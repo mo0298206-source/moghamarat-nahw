@@ -1281,6 +1281,10 @@ footer{background:var(--teal900)}
           شارك التطبيق مع أصدقائك
         </button>
       </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <b>صوت الدروس:</b>
+        <span style="color:var(--muted);font-size:.94rem">مقاطع مسجّلة تُشغَّل عند الضغط فقط، فلا تزيد حجم التطبيق — ويعمل صوت الجهاز احتياطيًا عند غياب المقطع.</span>
+      </div>
     </section>
     <section class="ads-panel" aria-label="عن التطبيق">
       <h4>عن التطبيق</h4>
@@ -2079,6 +2083,8 @@ var I18N={
 'شارك التطبيق مع أصدقائك':'Share the App with Your Friends',
 'شارك التطبيق':'Share the App',
 'شارك التطبيق:':'Share the App:',
+'صوت الدروس:':'Lesson Voice:',
+'مقاطع مسجّلة تُشغَّل عند الضغط فقط، فلا تزيد حجم التطبيق — ويعمل صوت الجهاز احتياطيًا عند غياب المقطع.':'Recorded clips that play only when tapped, so they never add to the app’s size — and the device voice steps in when a clip is missing.',
 'ادعُ أصدقاءك ليتعلّموا النحو مع نحّو ويجمعوا النجوم والأوسمة':'Invite your friends to learn grammar with Nahho and collect stars and badges',
 'شكرًا لتقييمك! رأيك يساعدنا على تطوير التطبيق.':'Thank you for rating! Your feedback helps us improve the app.',
 'لا توجد دروس مطابقة لبحثك — جرّب كلمة أخرى.':'No lessons match your search — try another word.',
@@ -2278,9 +2284,12 @@ function refreshStarsUI(){ $('totalStars').textContent=state.stars; }
 /* ================= التنقل ================= */
 var currentUnit=null;
 function showView(name){
-  if(window.TtsBridge && typeof window.TtsBridge.stop==='function'){ try{ window.TtsBridge.stop(); }catch(e){} }
-  if(window.speechSynthesis){ try{ speechSynthesis.cancel(); }catch(e){} }
-  if(typeof stopSpeakUI==='function') stopSpeakUI();
+  if(typeof stopAllSpeech==='function'){ stopAllSpeech(); }
+  else {
+    if(window.TtsBridge && typeof window.TtsBridge.stop==='function'){ try{ window.TtsBridge.stop(); }catch(e){} }
+    if(window.speechSynthesis){ try{ speechSynthesis.cancel(); }catch(e){} }
+    if(typeof stopSpeakUI==='function') stopSpeakUI();
+  }
   ['home','unit','lessons','hub','stars','certs','mistakes','report','index','placement','badges','profiles','honour'].forEach(function(v){
     $('view-'+v).classList.toggle('active', v===name);
   });
@@ -4214,17 +4223,38 @@ function renderPlacementQ(box){
 
 /* ---------- الاستماع للشرح ----------
    مسارات النطق بالترتيب:
-   ١) الجسر الأصلي داخل تطبيق أندرويد window.TtsBridge (محرك نطق الجهاز نفسه) — هو المسار الأساسي داخل التطبيق،
-      لأن WebView لا يوفّر أصواتًا لـ speechSynthesis فيبقى النطق صامتًا رغم وجود الزر.
-   ٢) speechSynthesis في المتصفح، مع انتظار تحميل الأصوات (voiceschanged + مهلة) واختيار أي صوت عربي متاح.
-   ٣) عند غياب الاثنين: رسالة واضحة «الصوت غير متاح على هذا الجهاز» بدل الصمت. */
+   ١) مقطع صوتي مسجّل جاهز بجانب الصفحة في مسار نسبي (audio/lessons|adhkar|reading/<id>.mp3) —
+      يُبثّ عند الضغط فقط بعنصر Audio واحد يُعاد استخدامه، ولا يُضمَّن أي ملف صوت داخل التطبيق
+      نفسه فيبقى خفيفًا؛ والمقطع الذي شُغّل مرة يُخزَّن مؤقتًا في متصفح الجهاز فيعمل بعدها أسرع.
+   ٢) عند غياب الملف أو فشل تحميله (أو غياب النت داخل الغلاف): الجسر الأصلي داخل تطبيق أندرويد
+      window.TtsBridge (محرك نطق الجهاز نفسه)، لأن WebView لا يوفّر أصواتًا لـ speechSynthesis.
+   ٣) speechSynthesis في المتصفح، مع انتظار تحميل الأصوات (voiceschanged + مهلة) واختيار أي صوت عربي متاح.
+   ٤) عند غياب الكل: رسالة واضحة «الصوت غير متاح على هذا الجهاز» بدل الصمت.
+   السقوط بين المسارات صامت تمامًا: لا يظهر للمستخدم أي خطأ. */
 var speaking=false;
 var speakingViaBridge=false;
+var speakingViaAudio=false;
+/* مشغّل واحد لكل المقاطع المسجّلة + ذاكرة جلسة للملفات الغائبة حتى لا تُطلب مرتين */
+var voiceAudio=null;
+var voiceToken=0;
+var AUDIO_MISS={};
+var voiceHandlers=null;
+function getVoiceAudio(){
+  if(!voiceAudio){ try{ voiceAudio=new Audio(); voiceAudio.preload='auto'; }catch(e){ voiceAudio=null; } }
+  return voiceAudio;
+}
+function stopVoiceAudio(){
+  voiceToken++;
+  if(voiceHandlers){ var h=voiceHandlers; voiceHandlers=null; try{ h(); }catch(e){} }
+  var a=voiceAudio; if(!a) return;
+  try{ a.pause(); }catch(e){}
+  try{ a.removeAttribute('src'); a.load(); }catch(e){}
+}
 var SPEAK_ICON='<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/>';
 var STOP_ICON='<rect x="6" y="6" width="12" height="12" rx="2.5"/>';
 function hasTtsBridge(){ return !!(window.TtsBridge && typeof window.TtsBridge.speak==='function'); }
 function hasSynth(){ return ('speechSynthesis' in window) && (typeof SpeechSynthesisUtterance!=='undefined'); }
-function speechOK(){ return hasTtsBridge() || hasSynth(); }
+function speechOK(){ return (typeof Audio!=='undefined') || hasTtsBridge() || hasSynth(); }
 function speakBtnHTML(){
   /* الزر يظهر دائمًا: حتى لو غاب محرك الصوت عن الجهاز، الضغط عليه يوضح ذلك برسالة بدل أن يبقى صامتًا */
   return '<button class="speak-btn" id="speakBtn" onclick="toggleSpeak()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+SPEAK_ICON+'</svg><span>'+L('استمع للشرح','Listen to the Lesson')+'</span></button>';
@@ -4235,8 +4265,9 @@ function setSpeakBtnPlaying(on){
   var sp=b.querySelector('span'); if(sp) sp.textContent= on? L('إيقاف القراءة','Stop Reading') : L('استمع للشرح','Listen to the Lesson');
   var svg=b.querySelector('svg'); if(svg) svg.innerHTML= on? STOP_ICON : SPEAK_ICON;
 }
-function stopSpeakUI(){ speaking=false; speakingViaBridge=false; setSpeakBtnPlaying(false); }
+function stopSpeakUI(){ speaking=false; speakingViaBridge=false; speakingViaAudio=false; setSpeakBtnPlaying(false); }
 function stopAllSpeech(){
+  stopVoiceAudio();
   if(hasTtsBridge() && typeof window.TtsBridge.stop==='function'){ try{ window.TtsBridge.stop(); }catch(e){} }
   if(hasSynth()){ try{ speechSynthesis.cancel(); }catch(e){} }
   stopSpeakUI();
@@ -4261,15 +4292,13 @@ function pickArabicVoice(vs){
   for(var i=0;i<vs.length;i++){ if(vs[i] && /^ar/i.test(vs[i].lang||'')) return vs[i]; }
   return null;
 }
-/* نطق نص بأي مسار متاح — onState(true) عند بدء النطق لتحديث زر الدرس */
-function speakText(text, rate, onState){
-  text=(text||'').replace(/\s+/g,' ').trim();
-  if(!text) return;
+/* المسار الاحتياطي: نطق الجهاز (الجسر الأصلي ثم speechSynthesis ثم رسالة عدم الإتاحة) */
+function speakViaDevice(text, rate, onState){
   if(hasTtsBridge()){
     try{
       if(typeof window.TtsBridge.stop==='function') window.TtsBridge.stop();
       window.TtsBridge.speak(text);
-      speaking=true; speakingViaBridge=true;
+      speaking=true; speakingViaBridge=true; speakingViaAudio=false;
       if(onState) onState(true); else setSpeakBtnPlaying(true);
       return;
     }catch(e){ /* إن فشل الجسر جرّب مسار المتصفح */ }
@@ -4286,7 +4315,7 @@ function speakText(text, rate, onState){
       if(ev && (ev.error==='interrupted' || ev.error==='canceled')){ stopSpeakUI(); return; }
       if(speaking) ttsUnavailable(); else stopSpeakUI();
     };
-    speaking=true; speakingViaBridge=false;
+    speaking=true; speakingViaBridge=false; speakingViaAudio=false;
     if(onState) onState(true); else setSpeakBtnPlaying(true);
     try{
       speechSynthesis.speak(utt);
@@ -4294,12 +4323,60 @@ function speakText(text, rate, onState){
     }catch(e){ ttsUnavailable(); return; }
     /* كشف الفشل الصامت (WebView بلا محرك نطق فعلي): لا نطق جارٍ ولا منتظر بعد مهلة قصيرة */
     setTimeout(function(){
-      if(speaking && !speakingViaBridge && hasSynth()){
+      if(speaking && !speakingViaBridge && !speakingViaAudio && hasSynth()){
         var active=false; try{ active=speechSynthesis.speaking||speechSynthesis.pending; }catch(e){}
         if(!active) ttsUnavailable();
       }
     }, 900);
   });
+}
+/* المسار الأول: مقطع مسجّل في مسار نسبي بجانب الصفحة — أي فشل يسقط بهدوء إلى نطق الجهاز */
+function tryRecordedClip(path, text, rate, onState){
+  var a=getVoiceAudio();
+  if(!a || AUDIO_MISS[path]){ speakViaDevice(text, rate, onState); return; }
+  var tk=++voiceToken;
+  var started=false, failed=false;
+  speaking=true; speakingViaAudio=true; speakingViaBridge=false;
+  if(onState) onState(true); else setSpeakBtnPlaying(true);
+  function cleanup(){
+    if(voiceHandlers===cleanup) voiceHandlers=null;
+    a.removeEventListener('playing', onPlaying);
+    a.removeEventListener('ended', onEnded);
+    a.removeEventListener('error', onFail);
+  }
+  if(voiceHandlers){ try{ voiceHandlers(); }catch(e){} }
+  voiceHandlers=cleanup;
+  function onPlaying(){ started=true; }
+  function onEnded(){ if(tk!==voiceToken) return; cleanup(); stopSpeakUI(); }
+  function onFail(){
+    if(tk!==voiceToken || failed) return; failed=true; cleanup();
+    AUDIO_MISS[path]=1;
+    stopVoiceAudio();
+    speaking=false; speakingViaAudio=false;
+    speakViaDevice(text, rate, onState);
+  }
+  a.addEventListener('playing', onPlaying);
+  a.addEventListener('ended', onEnded);
+  a.addEventListener('error', onFail);
+  try{ a.pause(); }catch(e){}
+  a.src=path;
+  try{ a.currentTime=0; }catch(e){}
+  var pr=null;
+  try{ pr=a.play(); }catch(e){ onFail(); return; }
+  if(pr && typeof pr.catch==='function'){ pr.catch(function(){ if(!started) onFail(); }); }
+  setTimeout(function(){
+    if(tk===voiceToken && speaking && speakingViaAudio && !started && !failed){
+      var ready=false; try{ ready=!a.paused && a.readyState>=2; }catch(e){}
+      if(!ready) onFail();
+    }
+  }, 5000);
+}
+/* نطق نص: مقطع مسجّل أولًا إن وُجد مساره، وإلا نطق الجهاز — onState(true) عند بدء النطق لتحديث زر الدرس */
+function speakText(text, rate, onState, audioPath){
+  text=(text||'').replace(/\s+/g,' ').trim();
+  if(!text) return;
+  if(audioPath){ tryRecordedClip(audioPath, text, rate, onState); return; }
+  speakViaDevice(text, rate, onState);
 }
 function toggleSpeak(){
   if(speaking){ stopAllSpeech(); return; }
@@ -4309,7 +4386,7 @@ function toggleSpeak(){
   var text=(tmp.textContent||'')+' ';
   u.ex.forEach(function(e){ var t1=document.createElement('div'); t1.innerHTML=e[0]; text+=(t1.textContent||'')+'. '; });
   if(u.note) text+=' '+u.note;
-  speakText(text, 0.92, function(on){ setSpeakBtnPlaying(on); });
+  speakText(text, 0.92, function(on){ setSpeakBtnPlaying(on); }, (u && u.id!=null)? ('audio/lessons/'+u.id+'.mp3') : null);
 }
 /* تسخين قائمة الأصوات مبكرًا حتى تنجح أول ضغطة على الزر */
 if(hasSynth()){ try{ speechSynthesis.getVoices(); speechSynthesis.addEventListener('voiceschanged', function(){ try{ speechSynthesis.getVoices(); }catch(e){} }); }catch(e){} }
@@ -4837,16 +4914,16 @@ function adhkarDoneCount(mode){
   list.forEach(function(z,i){ if((c.adhkar[mode][i]||0)>=z.n) d++; });
   return d;
 }
-function speakArText(text){
+function speakArText(text, audioPath){
   if(!text) return;
   if(typeof speakText==='function'){
     if(speaking && typeof stopAllSpeech==='function') stopAllSpeech();
-    speakText(text, 0.88, null);
+    speakText(text, 0.88, null, audioPath||null);
     return;
   }
   showToast(L('الصوت غير متاح على هذا الجهاز','Voice is not available on this device'));
 }
-function speakDhikr(i){ speakArText(ADHKAR[adhkarMode][i].x); }
+function speakDhikr(i){ speakArText(ADHKAR[adhkarMode][i].x, 'audio/adhkar/'+adhkarMode+'-'+i+'.mp3'); }
 function renderAdhkar(mode){
   adhkarMode=mode||adhkarMode;
   var box=$('adhkarBox'); if(!box) return;
@@ -5231,7 +5308,27 @@ function rdUnitState(id){
   if(!r.units[id]) r.units[id]={done:false,stars:0};
   return r.units[id];
 }
-function rdSpeak(text){ if(text) speakArText(text); }
+function rdSpeak(text, itemId){ if(text) speakArText(text, itemId? ('audio/reading/'+itemId+'.mp3') : null); }
+/* معرّفات عناصر القراءة من مواضعها داخل وحدتها — تطابق أسماء ملفات المقاطع المسجّلة */
+function rdCardItemId(gi, ii){ return rdCur? (rdCur.id+'-c'+gi+'-'+ii) : null; }
+function rdFindItemId(target){
+  if(!rdCur || !target) return null;
+  if(rdCur.groups){
+    for(var gi=0; gi<rdCur.groups.length; gi++){
+      var items=rdCur.groups[gi].items||[];
+      for(var ii=0; ii<items.length; ii++){ if(items[ii]===target || items[ii].d===target.d) return rdCur.id+'-c'+gi+'-'+ii; }
+    }
+  }
+  if(rdCur.spell){
+    for(var wi=0; wi<rdCur.spell.length; wi++){ if(rdCur.spell[wi].w===target.d) return rdCur.id+'-w'+wi; }
+  }
+  return null;
+}
+function rdSpellItemId(kind){
+  if(typeof rdSpellSt==='undefined' || !rdSpellSt || !rdSpellSt.word || !rdCur || !rdCur.spell) return null;
+  var wi=rdCur.spell.indexOf(rdSpellSt.word);
+  return wi>-1? (rdCur.id+'-'+kind+wi) : null;
+}
 
 /* ---------- الحروف والحركات: توليد البطاقات برمجيًا ---------- */
 var RD_F='َ', RD_K='ِ', RD_D='ُ', RD_S='ْ', RD_SH='ّ', RD_TF='ً', RD_TK='ٍ', RD_TD='ٌ';
@@ -5685,24 +5782,24 @@ function renderRdUnit(){
 }
 function rdCardTap(gi, ii, btn){
   var it=rdCur.groups[gi].items[ii]; if(!it) return;
-  rdSpeak(it.s);
+  rdSpeak(it.s, rdCardItemId(gi, ii));
   if(btn){ btn.classList.remove('playing'); void btn.offsetWidth; btn.classList.add('playing'); setTimeout(function(){ btn.classList.remove('playing'); },380); }
   if(typeof sfx==='function') sfx('tap');
 }
 function rdGroupSpeak(gi){
   var g=rdCur.groups[gi]; if(!g) return;
-  rdSpeak(g.items.map(function(it){ return it.s; }).join('، '));
+  rdSpeak(g.items.map(function(it){ return it.s; }).join('، '), rdCur.id+'-g'+gi);
 }
-function rdStorySpeak(){ rdSpeak(rdCur.story); }
-function rdPassSpeak(pi){ rdSpeak(rdCur.passages[pi].x); }
-function rdSentSpeak(si){ rdSpeak(rdCur.sents[si].x); }
+function rdStorySpeak(){ rdSpeak(rdCur.story, rdCur.id+'-story'); }
+function rdPassSpeak(pi){ rdSpeak(rdCur.passages[pi].x, rdCur.id+'-p'+pi); }
+function rdSentSpeak(si){ rdSpeak(rdCur.sents[si].x, rdCur.id+'-s'+si); }
 function rdHSentSpeak(si){
   var s=rdCur.hsents[si]; if(!s) return;
-  rdSpeak(s.words.map(function(w){ return w[0]; }).join(' ')+'.');
+  rdSpeak(s.words.map(function(w){ return w[0]; }).join(' ')+'.', rdCur.id+'-h'+si);
 }
 function rdSpellCardTap(wi, btn){
   var w=rdCur.spell[wi]; if(!w) return;
-  rdSpeak(w.parts.join('، ')+'، '+w.w);
+  rdSpeak(w.parts.join('، ')+'، '+w.w, rdCur.id+'-wp'+wi);
   if(btn){ btn.classList.remove('playing'); void btn.offsetWidth; btn.classList.add('playing'); setTimeout(function(){ btn.classList.remove('playing'); },380); }
 }
 
@@ -5737,9 +5834,9 @@ function rdListenRound(){
       return '<button class="rd-card'+(rdCur.dense?' dense':'')+(it.triple?' triple':'')+'" id="rdOpt'+ii+'" onclick="rdListenPick('+ii+',this)"><span class="rd-big no-i18n">'+esc(it.d)+'</span></button>';
     }).join('')+'</div><div class="feedback" id="rdListenFb"></div>';
   applyLang(stage);
-  setTimeout(function(){ rdSpeak(target.s); },200);
+  setTimeout(function(){ rdSpeak(target.s, rdFindItemId(target)); },200);
 }
-function rdListenPlay(){ if(rdListenSt && rdListenSt.target) rdSpeak(rdListenSt.target.s); }
+function rdListenPlay(){ if(rdListenSt && rdListenSt.target) rdSpeak(rdListenSt.target.s, rdFindItemId(rdListenSt.target)); }
 function rdListenPick(ii, btn){
   var st=rdListenSt; if(!st || st.busy) return;
   var it=st.opts[ii];
@@ -5794,8 +5891,8 @@ function rdSpellRound(){
     }).join('')+'</div><div class="feedback" id="rdSpellFb" style="text-align:center"></div>';
   applyLang(stage);
 }
-function rdSpellHearWord(){ if(rdSpellSt && rdSpellSt.word) rdSpeak(rdSpellSt.word.w); }
-function rdSpellHearParts(){ if(rdSpellSt && rdSpellSt.word) rdSpeak(rdSpellSt.word.parts.join('، ')+'، '+rdSpellSt.word.w); }
+function rdSpellHearWord(){ if(rdSpellSt && rdSpellSt.word) rdSpeak(rdSpellSt.word.w, rdSpellItemId('w')); }
+function rdSpellHearParts(){ if(rdSpellSt && rdSpellSt.word) rdSpeak(rdSpellSt.word.parts.join('، ')+'، '+rdSpellSt.word.w, rdSpellItemId('wp')); }
 function rdSpellPick(ci, btn){
   var st=rdSpellSt; if(!st || st.busy || btn.disabled) return;
   var chip=st.chips[ci];
@@ -5812,7 +5909,7 @@ function rdSpellPick(ci, btn){
       st.busy=true;
       if(fb){ fb.textContent=L('بنَيتَ الكلمة كاملة: ','You built the whole word: ')+st.word.w; fb.className='feedback good'; }
       if(typeof sfx==='function') sfx('correct');
-      setTimeout(function(){ rdSpeak(st.word.w); },250);
+      setTimeout(function(){ rdSpeak(st.word.w, rdSpellItemId('w')); },250);
       st.wi++;
       setTimeout(rdSpellRound, 1100);
     }
