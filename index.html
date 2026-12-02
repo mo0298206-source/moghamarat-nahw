@@ -710,6 +710,19 @@ footer{background:var(--teal900)}
 .comp-mini small{font-family:"Tajawal";font-weight:700;font-size:.72rem;opacity:.9;line-height:1.4;text-align:center}
 .comp-summary{margin-top:12px;font-size:.88rem;opacity:.95;display:flex;gap:8px;flex-wrap:wrap}
 .comp-summary span{background:rgba(0,0,0,.18);border-radius:999px;padding:3px 13px;font-weight:800}
+/* بطاقة «رفيقي المسلم» في الرئيسية: أول بطاقة بعد البطل — ذهبية مميزة لا تُفوَّت */
+.comp-entry-hero{margin-top:16px;padding:22px 20px 20px;position:relative;overflow:hidden;background:linear-gradient(155deg,#04382F 0%,#065A4A 42%,#7A5F00 84%,#B8860B 118%);border:3px solid #FFC531;box-shadow:0 18px 40px rgba(90,64,0,.35),inset 0 0 0 1.5px rgba(255,224,130,.35)}
+.comp-entry-hero .comp-crescent-big{position:absolute;top:-26px;inset-inline-end:-18px;color:#FFC531;opacity:.22;pointer-events:none;line-height:0}
+.comp-entry-hero .comp-entry-head{position:relative;z-index:1}
+.comp-entry-hero .comp-entry-head .cic{width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#FFE082,#F4A900 72%);color:#4A2F00;box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 -3px 0 rgba(0,0,0,.18)}
+.comp-entry-hero .comp-entry-head h3{font-size:clamp(1.55rem,5.5vw,1.95rem);color:#FFE082;text-shadow:0 2px 12px rgba(0,0,0,.4);line-height:1.3}
+.comp-entry-hero .comp-entry-head p{font-size:.95rem;opacity:.97}
+.comp-entry-hero .comp-mini-grid{position:relative;z-index:1;margin-top:16px}
+.comp-entry-hero .comp-mini{background:rgba(0,0,0,.28);border:1.5px solid rgba(255,213,79,.55);min-height:92px}
+.comp-entry-hero .comp-mini:hover{background:rgba(0,0,0,.42);border-color:#FFD54F}
+.comp-entry-hero .comp-mini .mic{background:rgba(244,169,0,.28);color:#FFE082}
+.comp-entry-hero .comp-summary{position:relative;z-index:1}
+.comp-entry-hero .comp-summary span{background:rgba(0,0,0,.3)}
 /* مستوى التحديات داخل بطاقة البطل */
 .hero-level{margin-top:14px;background:rgba(255,255,255,.13);border:1.5px solid rgba(255,255,255,.32);border-radius:16px;padding:12px 15px}
 .hero-level .hl-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
@@ -879,6 +892,9 @@ footer{background:var(--teal900)}
 
     <div id="heroCard"></div>
 
+    <!-- مدخل «رفيقي المسلم»: أول بطاقة بعد بطاقة البطل مباشرة -->
+    <div id="companionEntry"></div>
+
     <!-- بطاقة مجموعة الواتساب: رابط الدعوة يأتي من ثابت WHATSAPP_GROUP_URL -->
     <div class="wa-group-card">
       <span class="wa-ic" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.7 1.2 1.6 2 2.8 2.6.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg></span>
@@ -904,7 +920,6 @@ footer{background:var(--teal900)}
     </div>
 
     <div id="homeCards"></div>
-    <div id="companionEntry"></div>
     <div id="worldsBox"></div>
 
     <!-- إعلان أصلي (Native) بين العوالم — وحدة AdMob: native_between_worlds -->
@@ -4406,8 +4421,9 @@ function renderCompanionEntry(){
   function mini(icon, label, sub, onclick){
     return '<button class="comp-mini" onclick="'+onclick+'"><span class="mic">'+compIcon(icon,22)+'</span>'+label+'<small>'+sub+'</small></button>';
   }
-  box.innerHTML='<section class="comp-entry" aria-label="'+L('رفيقي المسلم','My Muslim Companion')+'">'
-   +'<div class="comp-entry-head"><span class="cic">'+compIcon('crescent',28)+'</span>'
+  box.innerHTML='<section class="comp-entry comp-entry-hero" aria-label="'+L('رفيقي المسلم','My Muslim Companion')+'">'
+   +'<span class="comp-crescent-big" aria-hidden="true">'+compIcon('crescent',150)+'</span>'
+   +'<div class="comp-entry-head"><span class="cic">'+compIcon('crescent',38)+'</span>'
    +'<span class="hmeta"><h3>'+L('رفيقي المسلم','My Muslim Companion')+'</h3><p>'+L('رفيقك اليومي: أذكار الصباح والمساء، مسبحة إلكترونية ملوّنة، أدعية حصن المسلم، وقصص الأنبياء والصالحين — عبادة ومتعة كل يوم.','Your daily companion: morning and evening adhkar, a colorful electronic tasbih, Hisn Al-Muslim duas, and stories of the prophets and the righteous — worship and joy every day.')+'</p></span>'
    +'<button class="big-btn" style="background:var(--gold);color:#3E2723" onclick="showView(\'companion\')">'+L('افتح المركز','Open the Center')+'</button></div>'
    +'<div class="comp-mini-grid">'
