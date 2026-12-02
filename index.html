@@ -48,6 +48,15 @@ a{min-height:44px}
 .lock-err{min-height:26px;color:var(--red);font-weight:800;margin-top:8px;font-size:.95rem}
 .lock-excl{margin-top:14px;font-size:.82rem;color:var(--muted);border-top:1.5px dashed var(--line);padding-top:12px;line-height:1.8}
 .wa-btn{display:inline-flex;align-items:center;gap:9px;background:#25D366;color:#06310F;font-weight:900;font-size:1rem;border-radius:999px;padding:12px 22px;text-decoration:none;margin-top:10px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.wa-btn-sm{padding:8px 18px;font-size:.95rem;margin-top:0}
+/* بطاقة مجموعة الواتساب في الرئيسية — الأخضر هنا لون واتساب الرسمي، استثناء مقصود لهذا الزر فقط */
+.wa-group-card{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--surface);border:2px solid #25D366;border-radius:20px;padding:16px 18px;margin-top:14px;box-shadow:0 8px 22px rgba(0,77,64,.06);text-align:start}
+.wa-group-card .wa-ic{width:52px;height:52px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;flex-shrink:0}
+.wa-group-card .wa-txt{flex:1;min-width:200px}
+.wa-group-card .wa-txt b{font-family:"Cairo";font-size:1.1rem;display:block;color:var(--teal-dark)}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .wa-group-card .wa-txt b{color:#7ED3C3}}html[data-theme="dark"] .wa-group-card .wa-txt b{color:#7ED3C3}
+.wa-group-card .wa-txt p{margin:2px 0 0;color:var(--muted);font-size:.92rem;line-height:1.6}
+.wa-group-card .wa-btn{margin-top:0}
 
 /* ===== TOP BAR ===== */
 .topbar{position:sticky;top:0;z-index:60;background:var(--teal);color:#fff;box-shadow:0 4px 18px rgba(0,77,64,.25)}
@@ -870,6 +879,19 @@ footer{background:var(--teal900)}
 
     <div id="heroCard"></div>
 
+    <!-- بطاقة مجموعة الواتساب: رابط الدعوة يأتي من ثابت WHATSAPP_GROUP_URL -->
+    <div class="wa-group-card">
+      <span class="wa-ic" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.7 1.2 1.6 2 2.8 2.6.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg></span>
+      <div class="wa-txt">
+        <b>مجموعة أبطال النحو على واتساب</b>
+        <p>انضم إلى مجتمع أولياء الأمور والطلاب: نصائح وتحديات وأخبار التطبيق أولًا بأول.</p>
+      </div>
+      <a class="wa-btn wa-group-link" href="https://chat.whatsapp.com/EgixD66gTOT0DVcPSoae8n?s=cl&p=a&iam=2" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.7 1.2 1.6 2 2.8 2.6.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+        انضم إلى مجموعة الواتساب
+      </a>
+    </div>
+
     <div class="trust-strip">
       <div class="trust-chip">
         <span class="tic" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
@@ -1051,6 +1073,13 @@ footer{background:var(--teal900)}
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px">
         <b>تواصل مع المطوّر:</b>
         <a class="dev-mail" href="mailto:mo0298206@gmail.com">mo0298206@gmail.com</a>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <b>مجموعة الواتساب:</b>
+        <a class="wa-btn wa-btn-sm wa-group-link" href="https://chat.whatsapp.com/EgixD66gTOT0DVcPSoae8n?s=cl&p=a&iam=2" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.7 1.2 1.6 2 2.8 2.6.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+          انضم إلى مجموعة الواتساب
+        </a>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px">
         <b>قيّم التطبيق:</b>
@@ -1417,6 +1446,10 @@ var SHARE_TEXT = {
   en: 'Try “Grammar Adventures”! A fun interactive app that teaches kids Arabic grammar with pictures and games: 54 lessons across 8 worlds, games, challenges and certificates, with their friend Nahho the mascot along the way. From the Student & Teacher Platform — I recommend it for your kids!'
 };
 function shareText(){ return LANG()==='en' ? SHARE_TEXT.en : SHARE_TEXT.ar; }
+/* رابط دعوة مجموعة الواتساب الرسمية — في مكان واحد فقط: زرّا «انضم إلى مجموعة الواتساب»
+   (بطاقة الرئيسية وصف الإعدادات) يأخذان الرابط من هذا الثابت عند الإقلاع، فتغييره هنا يكفي مستقبلًا.
+   (زر حجز الحصص wa.me/201122614046 منفصل تمامًا ولا يتأثر بهذا الرابط.) */
+var WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/EgixD66gTOT0DVcPSoae8n?s=cl&p=a&iam=2';
 var ADMOB_CONFIG = {
   publisherId: 'pub-4011440712193315',
   adsenseClient: 'ca-pub-4011440712193315',
@@ -1707,6 +1740,10 @@ var I18N={
 'عايز ابنك يتقن النحو خطوة بخطوة؟':'Want your child to master Arabic grammar step by step?',
 'احجز حصة تجريبية مجانية في القرآن الكريم واللغة العربية، وتعرّف على أسلوب الشرح المصوَّر التفاعلي بنفسك.':'Book a free trial lesson in the Holy Quran and Arabic language, and experience the interactive illustrated teaching style yourself.',
 'احجز حصة تجريبية مجانية':'Book a Free Trial Lesson',
+'انضم إلى مجموعة الواتساب':'Join our WhatsApp group',
+'مجموعة أبطال النحو على واتساب':'The Grammar Heroes WhatsApp Group',
+'انضم إلى مجتمع أولياء الأمور والطلاب: نصائح وتحديات وأخبار التطبيق أولًا بأول.':'Join our community of parents and students: tips, challenges and app news as they happen.',
+'مجموعة الواتساب:':'WhatsApp group:',
 'قد تظهر في التطبيق إعلانات مناسبة للأطفال عبر Google AdMob بتصنيف محتوى عام (G) ودون تتبّع شخصي':'The app may show child-friendly ads via Google AdMob, rated G for general audiences, with no personal tracking',
 'محتوى حصري لطلاب منصة الطالب والمعلم — جميع الحقوق محفوظة © منصة الطالب والمعلم':'Exclusive content for Student & Teacher Platform students — All rights reserved © Student & Teacher Platform',
 'يُمنع نسخ المحتوى أو مشاركته خارج المنصة':'Copying or sharing this content outside the platform is not allowed',
@@ -4822,6 +4859,7 @@ compInit();
 setMuteIcon(); refreshStarsUI(); renderProfileChip();
 applyTheme(); applySeasonal(); renderRating();
 document.querySelectorAll('.dev-mail').forEach(function(a){ a.href='mailto:mo0298206@gmail.com?subject='+encodeURIComponent('مغامرات النحو — تواصل'); });
+document.querySelectorAll('.wa-group-link').forEach(function(a){ a.href=WHATSAPP_GROUP_URL; });
 if(window.NahwAds) NahwAds.init();
 document.querySelector('#view-home .hero').insertAdjacentHTML('afterend','<div style="max-width:1080px;margin:0 auto;padding:0 14px">'+bubbleHTML()+'</div>');
 renderWorlds(); renderHub(); renderHomeCards(); dailyStreakCheck(); renderHomeCards(); setTimeout(function(){ checkBadges(true); },600);
