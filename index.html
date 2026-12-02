@@ -778,8 +778,6 @@ footer{background:var(--teal900)}
 .dhikr-prog{flex:1;min-width:130px}
 .dhikr-prog .world-progress{margin:0 0 3px}
 .dhikr-prog span{font-size:.82rem;color:var(--muted);font-weight:700}
-.listen-btn{display:inline-flex;align-items:center;gap:7px;background:transparent;color:var(--teal);border:2px solid var(--teal);border-radius:999px;padding:8px 18px;font-family:"Cairo";font-weight:900;font-size:.92rem}
-@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .listen-btn{color:#7ED3C3;border-color:#7ED3C3}}html[data-theme="dark"] .listen-btn{color:#7ED3C3;border-color:#7ED3C3}
 /* المسبحة الإلكترونية */
 .tasbih-stage{border-radius:24px;padding:20px 16px;margin-top:14px;text-align:center;color:#fff;position:relative;overflow:hidden;box-shadow:0 14px 32px rgba(4,56,47,.2)}
 .tb-emerald{background:linear-gradient(160deg,#04382F,#00695C 60%,#00917C)}
@@ -998,6 +996,40 @@ footer{background:var(--teal900)}
 .ch-hist-row .r.w{background:var(--green)} .ch-hist-row .r.l{background:var(--red)} .ch-hist-row .r.d{background:#78909C}
 .ch-err{background:#FCE4EC;border:1.5px solid var(--red);color:var(--red);border-radius:12px;padding:10px 14px;font-weight:800;margin-top:10px}
 @media (prefers-color-scheme: dark){html:not([data-theme="light"]) .ch-err{background:#3A1420}}html[data-theme="dark"] .ch-err{background:#3A1420}
+/* ============================================================
+   جولة «الأفضل في الشكل»: توليفة المنافسين بما يناسب التطبيق —
+   كتب واقفة لمسارات القراءة (روح «التأسيس المتكامل»)، مشهد هيدر
+   مرسوم دافئ بهوية التطبيق (روح «زاد الطفل»)، وبطاقات مسطحة
+   نظيفة (روح «مدرسة +6»). رسوم CSS/SVG فقط — بلا صور ولا مكتبات.
+   ============================================================ */
+/* --- مشهد الهيدر المرسوم أعلى الرئيسية --- */
+.hero-scene{border-radius:18px;overflow:hidden;margin-bottom:16px;border:2px solid rgba(255,213,79,.55);box-shadow:0 10px 24px rgba(0,0,0,.22);line-height:0}
+.hero-scene svg{width:100%;height:auto;display:block}
+.hero-scene .hs-star{animation:splashTwinkle 3.4s ease-in-out infinite}
+.hero-scene .hero-owl{animation:bob 3.2s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.hero-scene .hs-star,.hero-scene .hero-owl{animation:none!important}}
+/* --- بطاقات المسارات: كتب واقفة على رفّ --- */
+.rd-path-card{display:flex;flex-direction:column}
+.bk-stage{display:flex;flex-direction:column;align-items:center;padding:22px 12px 0;background:radial-gradient(95% 75% at 50% 12%,var(--surface) 0%,var(--surface2) 80%);border-bottom:1.5px solid var(--line)}
+.bk-book{position:relative;width:106px;height:134px;flex-shrink:0}
+.bk-pages{position:absolute;top:4px;bottom:4px;inset-inline-end:-6px;width:6px;background:repeating-linear-gradient(180deg,#FFFDF4 0 2px,#E3D9BE 2px 3px);border-start-end-radius:3px;border-end-end-radius:3px;box-shadow:0 8px 14px rgba(4,56,47,.22)}
+.bk-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 10px 12px;padding-inline-start:18px;border-start-start-radius:4px;border-end-start-radius:4px;border-start-end-radius:13px;border-end-end-radius:13px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18);overflow:hidden;text-align:center}
+.bk-cover::after{content:"";position:absolute;top:7px;bottom:7px;inset-inline-start:15px;width:1.5px;background:rgba(255,213,79,.55)}
+.bk-spine{position:absolute;top:0;bottom:0;inset-inline-start:0;width:11px;background:rgba(0,0,0,.24);border-inline-end:1.5px solid rgba(255,213,79,.6);border-start-start-radius:4px;border-end-start-radius:4px}
+.bk-art{display:grid;place-items:center;color:#FFE082;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+.bk-title{font-family:"Cairo";font-weight:900;font-size:1rem;line-height:1.45;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.35)}
+.bk-letter{position:absolute;bottom:-16px;inset-inline-end:2px;font-family:"Amiri",serif;font-weight:700;font-size:3.4rem;line-height:1;color:rgba(255,255,255,.17);pointer-events:none}
+.bk-shelf{width:158px;max-width:88%;height:10px;margin-top:2px;border-radius:99px;background:linear-gradient(90deg,#8D6E00,var(--gold) 30%,#FFD54F 50%,var(--gold) 70%,#8D6E00);box-shadow:0 5px 10px rgba(4,56,47,.25)}
+.rd-path-card:hover .bk-book{transform:translateY(-4px)}
+.bk-book{transition:transform .25s ease}
+.rd-path-card .rd-meta{display:block;width:100%}
+.rd-path-card .rd-pbar{display:block}
+/* كتاب مصغّر في بطاقات مدخل القراءة بالرئيسية */
+.bk-mini{position:relative;display:grid;place-items:center;width:37px;height:47px;flex-shrink:0;border-start-start-radius:3px;border-end-start-radius:3px;border-start-end-radius:8px;border-end-end-radius:8px;border-inline-start:6px solid rgba(0,0,0,.28);box-shadow:inset -2px 0 0 rgba(255,255,255,.35),0 5px 10px rgba(0,0,0,.3)}
+.bk-mini i{font-family:"Amiri",serif;font-style:normal;font-weight:700;font-size:1.25rem;line-height:1;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+/* نسبة تقدّم العوالم في الرئيسية */
+.path-chip.pct{background:var(--surface);border:2px solid var(--line);color:var(--teal-dark);font-family:"Cairo"}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .path-chip.pct{color:#7ED3C3}}html[data-theme="dark"] .path-chip.pct{color:#7ED3C3}
 </style>
 </head>
 <body>
@@ -1032,9 +1064,71 @@ footer{background:var(--teal900)}
 <main class="view active" id="view-home">
   <div class="wrap">
     <section class="hero">
-      <span class="mascot" aria-hidden="true">
-        <svg width="72" height="72" viewBox="0 0 24 24"><path d="M12 2.2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.4l-6.1 3.4 1.4-6.8L2.2 9.3l6.9-.8L12 2.2Z" fill="#F4A900" stroke="#B28700" stroke-width="1.1"/><circle cx="9.2" cy="11" r="1.15" fill="#004D40"/><circle cx="14.8" cy="11" r="1.15" fill="#004D40"/><path d="M9 14.2c1 .9 2 1.3 3 1.3s2-.4 3-1.3" stroke="#004D40" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>
-      </span>
+      <div class="hero-scene" aria-hidden="true">
+        <svg viewBox="0 0 720 200" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="heroSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#04503F"/><stop offset=".52" stop-color="#0B7A66"/><stop offset=".82" stop-color="#6FA257"/><stop offset="1" stop-color="#DFA83E"/>
+            </linearGradient>
+            <mask id="heroCres"><rect width="720" height="200" fill="#fff"/><circle cx="118" cy="36" r="20" fill="#000"/></mask>
+            <path id="hs8" d="M0-6 L1.8-1.8 6 0 1.8 1.8 0 6 -1.8 1.8 -6 0 -1.8-1.8Z"/>
+          </defs>
+          <rect width="720" height="200" fill="url(#heroSky)"/>
+          <circle cx="102" cy="46" r="24" fill="#FFD54F" mask="url(#heroCres)"/>
+          <g fill="#FFE082">
+            <path class="hs-star" d="M210 30l1.8 4 4.4.5-3.2 3 .8 4.3-3.8-2-3.8 2 .8-4.3-3.2-3 4.4-.5z"/>
+            <path class="hs-star" style="animation-delay:.7s" d="M330 18l1.4 3.1 3.4.4-2.5 2.3.6 3.3-2.9-1.6-2.9 1.6.6-3.3-2.5-2.3 3.4-.4z"/>
+            <path class="hs-star" style="animation-delay:1.3s" d="M560 24l1.6 3.5 3.8.5-2.8 2.6.7 3.8-3.3-1.8-3.3 1.8.7-3.8-2.8-2.6 3.8-.5z"/>
+            <path class="hs-star" style="animation-delay:1.9s" d="M652 52l1.3 2.9 3.2.4-2.3 2.2.5 3.1-2.7-1.5-2.7 1.5.5-3.1-2.3-2.2 3.2-.4z"/>
+            <path class="hs-star" style="animation-delay:.4s" d="M452 44l1.2 2.7 3 .4-2.2 2 .5 2.9-2.5-1.4-2.5 1.4.5-2.9-2.2-2 3-.4z"/>
+          </g>
+          <g class="cloud" fill="rgba(255,255,255,.75)"><ellipse cx="252" cy="42" rx="30" ry="9"/><ellipse cx="272" cy="36" rx="19" ry="7"/></g>
+          <g class="cloud c2" fill="rgba(255,255,255,.5)"><ellipse cx="520" cy="66" rx="24" ry="8"/><ellipse cx="536" cy="61" rx="15" ry="6"/></g>
+          <!-- مسجد بقبة ذهبية ومئذنتين -->
+          <g>
+            <rect x="316" y="86" width="10" height="66" fill="#03382E"/><rect x="311" y="102" width="20" height="6" rx="2" fill="#03382E"/><path d="M310 86 L321 66 L332 86Z" fill="#D9A419"/><rect x="319.6" y="56" width="2.6" height="10" fill="#D9A419"/><circle cx="321" cy="54" r="2.6" fill="#FFD54F"/>
+            <rect x="470" y="86" width="10" height="66" fill="#03382E"/><rect x="465" y="102" width="20" height="6" rx="2" fill="#03382E"/><path d="M464 86 L475 66 L486 86Z" fill="#D9A419"/><rect x="473.6" y="56" width="2.6" height="10" fill="#D9A419"/><circle cx="475" cy="54" r="2.6" fill="#FFD54F"/>
+            <path d="M363 120 a35 31 0 0 1 70 0Z" fill="#D9A419"/><rect x="396.6" y="76" width="2.8" height="13" fill="#D9A419"/><path d="M404 74a6.5 6.5 0 1 1-8-8.6A8 8 0 1 0 404 74Z" fill="#FFD54F"/>
+            <rect x="330" y="120" width="136" height="34" fill="#03382E"/>
+            <path d="M388 154 v-16 a10 12 0 0 1 20 0 v16Z" fill="#FFE082" opacity=".85"/>
+            <rect x="352" y="128" width="9" height="13" rx="4.5" fill="#FFE082" opacity=".55"/><rect x="435" y="128" width="9" height="13" rx="4.5" fill="#FFE082" opacity=".55"/>
+          </g>
+          <!-- تلال -->
+          <path d="M0 152 Q130 130 270 148 T720 142 V200 H0Z" fill="#065A4A" opacity=".85"/>
+          <path d="M0 172 Q190 150 390 166 T720 160 V200 H0Z" fill="#04382F"/>
+          <!-- نخلة -->
+          <g stroke-linecap="round" fill="none">
+            <path d="M118 176 Q112 138 122 108" stroke="#03382E" stroke-width="7"/>
+            <g stroke="#065A4A" stroke-width="5"><path d="M122 108 Q100 92 78 98"/><path d="M122 108 Q118 86 100 76"/><path d="M122 108 Q140 88 162 92"/><path d="M122 108 Q146 102 158 112"/><path d="M122 108 Q104 104 92 116"/></g>
+          </g>
+          <g fill="#FFD54F" opacity=".4">
+            <use href="#hs8" transform="translate(60 188) scale(.8)"/><use href="#hs8" transform="translate(180 192) scale(.6)"/><use href="#hs8" transform="translate(310 189) scale(.75)"/><use href="#hs8" transform="translate(452 193) scale(.55)"/><use href="#hs8" transform="translate(700 190) scale(.7)"/>
+          </g>
+          <!-- كتاب مفتوح يجلس عليه نحّو -->
+          <g>
+            <path d="M512 172 Q548 158 584 170 V192 Q548 180 512 192Z" fill="#FFF8E1"/>
+            <path d="M656 172 Q620 158 584 170 V192 Q620 180 656 192Z" fill="#FFF3D6"/>
+            <path d="M512 172 Q548 158 584 170 Q620 158 656 172 L656 178 Q620 166 584 176 Q548 166 512 178Z" fill="#F4A900"/>
+            <path d="M528 174 Q548 166 570 172 M528 182 Q548 174 570 180 M598 172 Q620 166 640 174 M598 180 Q620 174 640 182" stroke="#D9C98F" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          </g>
+          <g class="hero-owl">
+            <g transform="translate(530,44) scale(.9)">
+              <ellipse cx="60" cy="64" rx="34" ry="36" fill="#00695C"/>
+              <ellipse cx="60" cy="74" rx="21" ry="24" fill="#FFF8E1"/>
+              <circle cx="48" cy="56" r="10.5" fill="#fff"/><circle cx="72" cy="56" r="10.5" fill="#fff"/>
+              <circle cx="49" cy="57" r="5" fill="#132620"/><circle cx="71" cy="57" r="5" fill="#132620"/>
+              <circle cx="51" cy="55" r="1.8" fill="#fff"/><circle cx="73" cy="55" r="1.8" fill="#fff"/>
+              <path d="M55 68q5 4 10 0" stroke="#B28700" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <path d="M92 62q14-4 17-16" stroke="#00695C" stroke-width="9" fill="none" stroke-linecap="round"/>
+              <path d="M28 66q-10 2-13 12" stroke="#00695C" stroke-width="9" fill="none" stroke-linecap="round"/>
+              <rect x="34" y="86" width="24" height="17" rx="2.5" fill="#C62828"/><rect x="37" y="89" width="18" height="3.4" fill="#FFCDD2"/><rect x="37" y="95" width="18" height="3.4" fill="#FFCDD2"/>
+              <path d="M24 34 60 20l36 14-36 10z" fill="#263238"/><rect x="52" y="40" width="16" height="7" rx="2" fill="#263238"/>
+              <path d="M92 36v12" stroke="#F4A900" stroke-width="3.4" stroke-linecap="round"/><circle cx="92" cy="51" r="3.6" fill="#F4A900"/>
+              <path d="M38 44q22-9 44 0" stroke="#F4A900" stroke-width="3" fill="none"/>
+            </g>
+          </g>
+        </svg>
+      </div>
       <h2>هيّا ننطلق في مغامرات النحو!</h2>
       <p>رحلة نحو مصوَّرة كاملة من ٥٤ درسًا في ثمانية عوالم، من تأليف معلمك خصيصًا لك. في كل درس شرح مصوَّر ولعبة واختبار من ثلاث أسئلة وشهادة تقدير… اجمع النجوم والأوسمة وكن بطل النحو!</p>
       <div class="three-types">
@@ -2979,6 +3073,7 @@ function renderWorlds(){
     var isDone = dc===us.length;
     html+='<section class="world'+(isCur?' world-current':'')+(isDone?' world-complete':'')+'">'+worldBanner(w, wi);
     html+='<div class="path-meta">'
+      +'<span class="path-chip pct">'+pct+'%</span>'
       +(isDone? '<span class="path-chip crown"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18l-1.6-9.5L14 13l-2-6.5L10 13l-5.4-4.5L3 18Zm0 2.2h18V22H3z"/></svg>'+L('عالم مكتمل — توّجناك بطلًا له','World complete — crowned its hero')+'</span>' : '')
       +(isCur && !isDone? '<span class="path-chip here">'+L('أنت هنا الآن','You are here now')+'</span>' : '')
       +(state.placement && state.placement.rec===wi && !isDone && !isCur? '<span class="path-chip rec">'+L('نقطة البداية المقترحة من اختبار المستوى','Suggested starting point from the placement test')+'</span>' : '')
@@ -4223,7 +4318,8 @@ function renderPlacementQ(box){
 
 /* ---------- الاستماع للشرح ----------
    مسارات النطق بالترتيب:
-   ١) مقطع صوتي مسجّل جاهز بجانب الصفحة في مسار نسبي (audio/lessons|adhkar|reading/<id>.mp3) —
+   ١) مقطع صوتي مسجّل جاهز بجانب الصفحة في مسار نسبي (audio/lessons|reading/<id>.mp3) —
+      الأذكار بلا صوت نهائيًا بقرار صاحب التطبيق: لا أزرار استماع ولا مقاطع لها إطلاقًا.
       يُبثّ عند الضغط فقط بعنصر Audio واحد يُعاد استخدامه، ولا يُضمَّن أي ملف صوت داخل التطبيق
       نفسه فيبقى خفيفًا؛ والمقطع الذي شُغّل مرة يُخزَّن مؤقتًا في متصفح الجهاز فيعمل بعدها أسرع.
    ٢) عند غياب الملف أو فشل تحميله (أو غياب النت داخل الغلاف): الجسر الأصلي داخل تطبيق أندرويد
@@ -4923,7 +5019,6 @@ function speakArText(text, audioPath){
   }
   showToast(L('الصوت غير متاح على هذا الجهاز','Voice is not available on this device'));
 }
-function speakDhikr(i){ speakArText(ADHKAR[adhkarMode][i].x, 'audio/adhkar/'+adhkarMode+'-'+i+'.mp3'); }
 function renderAdhkar(mode){
   adhkarMode=mode||adhkarMode;
   var box=$('adhkarBox'); if(!box) return;
@@ -4950,7 +5045,6 @@ function renderAdhkar(mode){
      +'<p class="dhikr-text no-i18n">'+esc(z.x)+'</p>'
      +'<div class="dhikr-foot"><button class="count-btn" onclick="tapDhikr('+i+',this)" aria-label="'+L('عدّاد الذكر','Dhikr counter')+'"><span class="cn" id="dzc'+i+'">'+(done?'✓':rem)+'</span><small>'+(done? L('تمّ بحمد الله','Complete') : L('تبقّى — اضغط','left — tap'))+'</small></button>'
      +'<div class="dhikr-prog"><div class="world-progress"><i id="dzb'+i+'" style="width:'+Math.round(cur/z.n*100)+'%"></i></div><span id="dzl'+i+'">'+L('أنجزت ','Done ')+cur+' / '+z.n+'</span></div>'
-     +'<button class="listen-btn" onclick="speakDhikr('+i+')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>'+L('استمع','Listen')+'</button>'
      +'</div></div>';
   }).join('');
   if(doneN===list.length){
@@ -5596,7 +5690,7 @@ function renderReadingEntry(){
   rdInit();
   var tp=rdTotalProgress();
   function mini(p){
-    return '<button class="comp-mini" onclick="openRdPath(\''+p.id+'\')"><span class="mic">'+rdArt(p.art,24)+'</span>'+rdPathName(p)+'<small>'+rdPathProgress(p.id).done+' / '+rdPathProgress(p.id).total+' '+L('وحدات','units')+'</small></button>';
+    return '<button class="comp-mini" onclick="openRdPath(\''+p.id+'\')"><span class="bk-mini" style="background:linear-gradient(155deg,'+p.c2+','+p.c1+')"><i>'+p.letter+'</i></span>'+rdPathName(p)+'<small>'+rdPathProgress(p.id).done+' / '+rdPathProgress(p.id).total+' '+L('وحدات','units')+'</small></button>';
   }
   box.innerHTML='<section class="rd-entry" aria-label="'+L('ركن القراءة والهجاء','Reading & Spelling Corner')+'">'
    +'<span class="rd-letters-bg" aria-hidden="true"><span>ب</span><span>ت</span><span>ن</span><span>ق</span></span>'
@@ -5624,10 +5718,12 @@ function renderReading(){
   html+='<div class="rd-path-grid">'+RD_PATHS.map(function(p){
     var pr=rdPathProgress(p.id); var pp=pr.total? Math.round(pr.done/pr.total*100):0;
     return '<button class="rd-path-card" onclick="openRdPath(\''+p.id+'\')">'
-     +'<span class="rd-art" style="background:linear-gradient(140deg,'+p.c1+','+p.c2+')"><span class="rd-bg-letter" aria-hidden="true">'+p.letter+'</span>'+rdArt(p.art,58)+'</span>'
-     +'<span class="rd-meta"><b>'+rdPathName(p)+'</b><small>'+rdPathDesc(p)+'</small>'
+     +'<span class="bk-stage"><span class="bk-book"><span class="bk-pages" aria-hidden="true"></span>'
+     +'<span class="bk-cover" style="background:linear-gradient(155deg,'+p.c2+','+p.c1+')"><span class="bk-art">'+rdArt(p.art,40)+'</span><span class="bk-title">'+rdPathName(p)+'</span><span class="bk-letter" aria-hidden="true">'+p.letter+'</span></span>'
+     +'<span class="bk-spine" aria-hidden="true"></span></span><span class="bk-shelf" aria-hidden="true"></span></span>'
+     +'<span class="rd-meta"><small>'+rdPathDesc(p)+'</small>'
      +'<span class="rd-pbar"><i style="width:'+pp+'%;background:linear-gradient(90deg,'+p.c1+','+p.c2+')"></i></span>'
-     +'<span class="rd-pline">'+pr.done+' / '+pr.total+' '+L('وحدات','units')+' · '+pr.stars+' ★</span></span></button>';
+     +'<span class="rd-pline">'+pr.done+' / '+pr.total+' '+L('وحدات','units')+' · '+pp+'% · ★ '+pr.stars+'</span></span></button>';
   }).join('')+'</div>';
   box.innerHTML=html;
   applyLang(box);
