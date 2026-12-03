@@ -818,6 +818,15 @@ html[data-theme="dark"] .report-row .bar{background:#2A423B}
 .bottom-nav button{border-radius:14px;min-height:56px}
 .bottom-nav button.on{background:var(--teal-light)}
 
+/* إصلاح: كل تبويبات الشريط السفلي ظاهرة بالكامل على أي عرض هاتف — العناصر تتقلّص بالتساوي بدل دفع آخر تبويب (الإعدادات) خارج الشاشة */
+.bottom-nav button{flex:1 1 0;min-width:0;overflow:hidden}
+.bottom-nav button .nl{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:560px){
+  .bottom-nav{padding-inline:3px}
+  .bottom-nav button{font-size:clamp(.6rem,3vw,.78rem);padding-inline:1px;gap:3px}
+  .bottom-nav button svg{width:20px;height:20px;flex-shrink:0}
+}
+
 /* الرئيسية: شريط بطل أخضر متدرّج تسبح فيه البطاقات */
 #view-home .hero{background:linear-gradient(155deg,var(--teal900),var(--teal) 58%,var(--teal500));border-radius:24px;margin-top:16px;padding:28px 18px 22px;color:#fff;box-shadow:0 14px 32px rgba(4,56,47,.20);position:relative;overflow:hidden}
 #view-home .hero h2{color:#FFC531;text-shadow:0 2px 12px rgba(0,0,0,.25)}
@@ -2072,31 +2081,31 @@ img,svg,video,table{max-width:100%}
 <nav class="bottom-nav" aria-label="التنقل الرئيسي">
   <button id="nav-home" class="on" onclick="showView('home')">
     <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/></svg>
-    الرئيسية
+    <span class="nl">الرئيسية</span>
   </button>
   <button id="nav-lessons" onclick="showView('lessons')">
     <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
-    دروسي
+    <span class="nl">دروسي</span>
   </button>
   <button id="nav-index" onclick="showView('index')">
     <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1" fill="currentColor"/><circle cx="3.5" cy="12" r="1" fill="currentColor"/><circle cx="3.5" cy="18" r="1" fill="currentColor"/></svg>
-    الفهرس
+    <span class="nl">الفهرس</span>
   </button>
   <button id="nav-hub" onclick="showView('hub')">
     <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-    التمارين
+    <span class="nl">التمارين</span>
   </button>
   <button id="nav-certs" onclick="showView('certs')">
     <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.5 7 21l5-2.6L17 21l-1.8-7.5"/></svg>
-    شهاداتي
+    <span class="nl">شهاداتي</span>
   </button>
   <button id="nav-stars" onclick="showView('stars')">
     <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7L12 3Z"/></svg>
-    النجوم
+    <span class="nl">النجوم</span>
   </button>
   <button id="nav-settings" onclick="showView('settings')">
     <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
-    الإعدادات
+    <span class="nl">الإعدادات</span>
   </button>
 </nav>
 
@@ -2124,6 +2133,19 @@ img,svg,video,table{max-width:100%}
   <div class="splash-progress" aria-hidden="true"><i></i></div>
   <div class="splash-foot">منصة الطالب والمعلم</div>
 </div>
+<script>
+/* حارس شاشة التحميل: سكربت مستقل تمامًا عن بقية أكواد التهيئة، وظيفته الوحيدة أن
+   شاشة البداية (التحميل) لا تعلق أبدًا على الشاشة — تُخفى في موعدها مهما حدث في
+   أي كود آخر، وتُخفى فورًا عند أي تنقّل أو عند عودة الصفحة من الخلفية/الذاكرة. */
+(function(){
+  function hideSplash(){ var s=document.getElementById('splash'); if(s) s.classList.add('hide'); }
+  window.__hideSplash=hideSplash;
+  setTimeout(hideSplash, 2400);
+  window.addEventListener('load', function(){ setTimeout(hideSplash, 2000); });
+  window.addEventListener('pageshow', function(){ setTimeout(hideSplash, 250); });
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) setTimeout(hideSplash, 250); });
+})();
+</script>
 
 <!-- ===== شاشة اختيار مسار التعلّم: تظهر بعد شاشة البداية عند أول تشغيل لكل ملف طالب،
      وبطاقتا المسارين ظاهرتان معًا ليختار المستخدم: ناطق بالعربية أم ناطق بالإنجليزية ===== -->
@@ -3025,11 +3047,11 @@ function markFullBars(){
 /* ================= التنقل ================= */
 var currentUnit=null;
 function showView(name){
-  if(typeof stopAllSpeech==='function'){ stopAllSpeech(); }
+  if(typeof stopAllSpeech==='function'){ try{ stopAllSpeech(); }catch(e){} }
   else {
     if(window.TtsBridge && typeof window.TtsBridge.stop==='function'){ try{ window.TtsBridge.stop(); }catch(e){} }
     if(window.speechSynthesis){ try{ speechSynthesis.cancel(); }catch(e){} }
-    if(typeof stopSpeakUI==='function') stopSpeakUI();
+    if(typeof stopSpeakUI==='function'){ try{ stopSpeakUI(); }catch(e){} }
   }
   ['home','unit','finalexam','lessons','hub','stars','settings','certs','mistakes','report','index','placement','badges','profiles','honour'].forEach(function(v){
     $('view-'+v).classList.toggle('active', v===name);
@@ -3037,24 +3059,36 @@ function showView(name){
   ['home','lessons','hub','stars','settings','certs','index'].forEach(function(v){
     var b=$('nav-'+v); if(b) b.classList.toggle('on', v===name || (name==='unit'&&v==='home') || (name==='mistakes'&&v==='lessons') || (name==='report'&&v==='stars'));
   });
-  if(name==='lessons') renderLessons();
-  if(name==='index') renderIndex();
-  if(name==='stars') renderStars();
-  if(name==='certs') renderCerts();
-  if(name==='finalexam') renderFinalExam();
-  if(name==='mistakes') renderMistakes();
-  if(name==='report') renderReport();
-  if(name==='home') renderHomeCards();
-  if(name==='placement') renderPlacement();
-  if(name==='badges') renderBadges();
-  if(name==='profiles') renderProfiles();
-  if(name==='honour') renderHonour();
-  markFullBars();
+  /* أي تنقّل يعني أن التطبيق حمّل واشتغل: أخفِ شاشة التحميل فورًا إن كانت ظاهرة */
+  if(typeof window.__hideSplash==='function') window.__hideSplash();
+  /* ضمان: وجهة غير معروفة لأي قائمة شاشات تعود بالرئيسية بدل شاشة فارغة */
+  var _knownViews=['home','unit','finalexam','lessons','hub','stars','settings','certs','mistakes','report','index','placement','badges','profiles','honour'];
+  if(window.COMP_VIEWS) _knownViews=_knownViews.concat(window.COMP_VIEWS);
+  if(window.RD_VIEWS) _knownViews=_knownViews.concat(window.RD_VIEWS);
+  if(window.CH_VIEWS) _knownViews=_knownViews.concat(window.CH_VIEWS);
+  if(window.EN_VIEWS) _knownViews=_knownViews.concat(window.EN_VIEWS);
+  if(_knownViews.indexOf(name)===-1){ var hv=$('view-home'); if(hv) hv.classList.add('active'); }
+  /* عزل أخطاء الرسم: خطأ في رسم أي شاشة لا يكسر التنقّل ولا يترك شاشة فارغة عالقة */
+  try{
+    if(name==='lessons') renderLessons();
+    if(name==='index') renderIndex();
+    if(name==='stars') renderStars();
+    if(name==='certs') renderCerts();
+    if(name==='finalexam') renderFinalExam();
+    if(name==='mistakes') renderMistakes();
+    if(name==='report') renderReport();
+    if(name==='home') renderHomeCards();
+    if(name==='placement') renderPlacement();
+    if(name==='badges') renderBadges();
+    if(name==='profiles') renderProfiles();
+    if(name==='honour') renderHonour();
+    markFullBars();
+  }catch(e){}
   window.scrollTo({top:0, behavior:'smooth'});
   applyLang(document.body);
   tapSfx();
 }
-function goHome(){ showView('home'); renderWorlds(); }
+function goHome(){ showView('home'); try{ renderWorlds(); }catch(e){} }
 function blogPick(btn, ok, fbId){
   var fb=$(fbId); var box=btn.parentElement;
   if(ok){ box.querySelectorAll('button').forEach(function(x){x.disabled=true;}); btn.classList.add('correct'); fb.textContent=L('إجابة صحيحة! واصل قراءة مقالات المدونة وتحدّياتها.','Correct! Keep reading the blog articles and their challenges.'); fb.className='feedback good'; sfx('correct'); sparkle(btn); }
@@ -6946,15 +6980,17 @@ showView=function(name){
   _showViewOrig(name);
   COMP_VIEWS.forEach(function(v){ var el=$('view-'+v); if(el) el.classList.toggle('active', v===name); });
   if(COMP_VIEWS.indexOf(name)>-1){ var nb=$('nav-home'); if(nb) nb.classList.add('on'); }
-  if(name==='companion') renderCompanion();
-  if(name==='adhkar') renderAdhkar(adhkarMode);
-  if(name==='tasbih') renderTasbih();
-  if(name==='hisn') renderHisn();
-  if(name==='stories') renderStories();
-  if(name==='hub') renderWeekly();
+  try{
+    if(name==='companion') renderCompanion();
+    if(name==='adhkar') renderAdhkar(adhkarMode);
+    if(name==='tasbih') renderTasbih();
+    if(name==='hisn') renderHisn();
+    if(name==='stories') renderStories();
+    if(name==='hub') renderWeekly();
+  }catch(e){}
 };
 var _renderHomeCardsOrig=renderHomeCards;
-renderHomeCards=function(){ _renderHomeCardsOrig(); renderCompanionEntry(); };
+renderHomeCards=function(){ _renderHomeCardsOrig(); try{ renderCompanionEntry(); }catch(e){} };
 var _renderHeroCardOrig=renderHeroCard;
 renderHeroCard=function(){
   _renderHeroCardOrig();
@@ -7843,6 +7879,8 @@ xpWeekSync(); refreshXPUI();
 </script>
 <script>
 /* ================= التهيئة ================= */
+/* إخفاء شاشة التحميل يُجدوَل أولًا قبل أي خطوة تهيئة، حتى لا يمنع أي خطأ لاحق ظهور التطبيق */
+setTimeout(function(){ var s=$('splash'); if(s) s.classList.add('hide'); if(typeof handleDeepLink==='function') handleDeepLink(); }, 1800);
 setMuteIcon(); refreshStarsUI(); renderProfileChip();
 applyTheme(); applyPalette(); applySeasonal(); renderRating();
 document.querySelectorAll('.dev-mail').forEach(function(a){ a.href='mailto:mo0298206@gmail.com?subject='+encodeURIComponent('مغامرات النحو — تواصل'); });
@@ -8676,10 +8714,10 @@ showView=function(name){
   _rdShowViewOrig(name);
   RD_VIEWS.forEach(function(v){ var el=$('view-'+v); if(el) el.classList.toggle('active', v===name); });
   if(RD_VIEWS.indexOf(name)>-1){ var nb=$('nav-home'); if(nb) nb.classList.add('on'); }
-  if(name==='reading') renderReading();
+  if(name==='reading'){ try{ renderReading(); }catch(e){} }
 };
 var _rdHomeCardsOrig=renderHomeCards;
-renderHomeCards=function(){ _rdHomeCardsOrig(); renderReadingEntry(); };
+renderHomeCards=function(){ _rdHomeCardsOrig(); try{ renderReadingEntry(); }catch(e){} };
 rdInit();
 renderReadingEntry();
 
@@ -9076,10 +9114,10 @@ showView=function(name){
   if(name!=='challenge') chStopTimer();
   CH_VIEWS.forEach(function(v){ var el=$('view-'+v); if(el) el.classList.toggle('active', v===name); });
   if(CH_VIEWS.indexOf(name)>-1){ var nb=$('nav-home'); if(nb) nb.classList.add('on'); }
-  if(name==='challenge') renderChallenge();
+  if(name==='challenge'){ try{ renderChallenge(); }catch(e){} }
 };
 var _chHomeCardsOrig=renderHomeCards;
-renderHomeCards=function(){ _chHomeCardsOrig(); renderChallengeEntry(); };
+renderHomeCards=function(){ _chHomeCardsOrig(); try{ renderChallengeEntry(); }catch(e){} };
 chMig(state);
 renderChallengeEntry();
 
@@ -9362,7 +9400,7 @@ mascotGreet=function(){
 
 /* ---------- الربط والتهيئة ---------- */
 var _b1HomeCardsOrig=renderHomeCards;
-renderHomeCards=function(){ _b1HomeCardsOrig(); renderBundle1(); syncGoalUI(); };
+renderHomeCards=function(){ _b1HomeCardsOrig(); try{ renderBundle1(); syncGoalUI(); }catch(e){} };
 if(PROFILES && PROFILES.states){ Object.keys(PROFILES.states).forEach(function(k){ b1Mig(PROFILES.states[k]); }); }
 b1Mig(state); save();
 renderHomeCards();
@@ -9526,10 +9564,10 @@ showView=function(name){
   _enShowViewOrig(name);
   EN_VIEWS.forEach(function(v){ var el=$('view-'+v); if(el) el.classList.toggle('active', v===name); });
   if(EN_VIEWS.indexOf(name)>-1){ var nb=$('nav-home'); if(nb) nb.classList.add('on'); }
-  if(name==='enguide') renderEnGuide();
+  if(name==='enguide'){ try{ renderEnGuide(); }catch(e){} }
 };
 var _enHomeCardsOrig=renderHomeCards;
-renderHomeCards=function(){ _enHomeCardsOrig(); renderEnEntry(); };
+renderHomeCards=function(){ _enHomeCardsOrig(); try{ renderEnEntry(); }catch(e){} };
 renderEnEntry();
 </script>
 
@@ -9917,7 +9955,7 @@ function dashOrganize(){
   place(DASH_HEADS.chal); place($('challengeEntry'));
 }
 var _dashHomeCards=renderHomeCards;
-renderHomeCards=function(){ _dashHomeCards(); renderDash(); dashOrganize(); };
+renderHomeCards=function(){ _dashHomeCards(); try{ renderDash(); dashOrganize(); }catch(e){} };
 renderDash();
 dashOrganize();
 </script>
