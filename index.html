@@ -452,6 +452,12 @@ html[data-theme="dark"] .dev-mail{color:#7ED3C3}
 .share-btn:active{transform:scale(.97)}
 .share-btn svg{flex-shrink:0}
 .share-btn-sm{padding:8px 20px;font-size:.97rem;box-shadow:0 5px 14px rgba(244,169,0,.3)}
+.dl-btn{display:inline-flex;align-items:center;gap:9px;background:var(--teal);color:#fff;border:2.5px solid var(--teal-dark);border-radius:999px;padding:11px 26px;font-family:"Cairo";font-weight:900;font-size:1.05rem;text-decoration:none;box-shadow:0 8px 20px rgba(0,105,92,.3);transition:transform .15s,box-shadow .15s}
+.dl-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,105,92,.4)}
+.dl-btn:active{transform:scale(.97)}
+.dl-btn svg{flex-shrink:0}
+.dl-btn-sm{padding:8px 20px;font-size:.97rem;box-shadow:0 5px 14px rgba(0,105,92,.25)}
+.home-share .dl-btn{margin-top:10px}
 .home-share{margin:16px auto 2px;text-align:center}
 .home-share p{margin:7px auto 0;color:var(--muted);font-size:.9rem;max-width:520px}
 .foot-link{color:var(--gold);font-weight:800;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
@@ -1593,6 +1599,11 @@ img,svg,video,table{max-width:100%}
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6 15.4 6.4M8.6 13.4l6.8 4.2"/></svg>
           شارك التطبيق مع أصدقائك
         </button>
+        <br>
+        <a class="dl-btn app-dl-link" href="https://files.instinct.com/00mw1q136czh?via=wa" target="_blank" rel="noopener" aria-label="حمّل التطبيق">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+          حمّل التطبيق
+        </a>
         <p>ادعُ أصدقاءك ليتعلّموا النحو مع نحّو ويجمعوا النجوم والأوسمة</p>
       </div>
     </section>
@@ -1872,6 +1883,13 @@ img,svg,video,table{max-width:100%}
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6 15.4 6.4M8.6 13.4l6.8 4.2"/></svg>
           شارك التطبيق مع أصدقائك
         </button>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <b>حمّل التطبيق:</b>
+        <a class="dl-btn dl-btn-sm app-dl-link" href="https://files.instinct.com/00mw1q136czh?via=wa" target="_blank" rel="noopener" aria-label="حمّل التطبيق">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+          حمّل التطبيق
+        </a>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px">
         <b>صوت الدروس:</b>
@@ -2329,12 +2347,15 @@ function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
    فإذا لم يوجد غلاف (نسخة الويب) يعرض معاينة الموضع بدل الإعلان الحقيقي. */
 var ADMOB_APP_ID = 'ca-app-pub-4011440712193315~7559615060'; /* معرّف تطبيق AdMob الحقيقي — يُلصق في AndroidManifest.xml عند التغليف */
 /* ================= مشاركة التطبيق مع الأصدقاء =================
-   نص المشاركة في مكان واحد فقط: عند نشر التطبيق على متجر أو موقع لاحقًا
-   يُضاف الرابط هنا مرة واحدة فيعمل في كل أزرار المشاركة تلقائيًا.
-   (لا يوجد رابط حاليًا لأن التطبيق لم يُنشر على متجر بعد.) */
+   رابط التحميل الرسمي في مكان واحد فقط: أزرار «حمّل التطبيق» (الرئيسية
+   والإعدادات) تأخذ الرابط من هذا الثابت عند الإقلاع، ونصّا المشاركة
+   بالعربية والإنجليزية يحملانه، فتغييره هنا يكفي مستقبلًا. */
+var APP_DOWNLOAD_URL = 'https://files.instinct.com/00mw1q136czh?via=wa';
+/* نص المشاركة الرسمي (رسالة التوزيع المعتمدة) في مكان واحد فقط،
+   فيعمل في كل أزرار المشاركة تلقائيًا. */
 var SHARE_TEXT = {
-  ar: 'جرّب تطبيق «مغامرات النحو»! تطبيق تفاعلي ممتع يعلّم الأطفال النحو العربي بالصور والألعاب: ٥٤ درسًا في ٨ عوالم، ألعاب وتحديات وشهادات تقدير، ويرافقهم فيه الصديق «نحّو». من «منصة الطالب والمعلم» — أنصحك به لأطفالك!',
-  en: 'Try “Grammar Adventures”! A fun interactive app that teaches kids Arabic grammar with pictures and games: 54 lessons across 8 worlds, games, challenges and certificates, with their friend Nahho the mascot along the way. From the Student & Teacher Platform — I recommend it for your kids!'
+  ar: 'مغامرات النحو\nتطبيق مجاني لتعلّم اللغة العربية للأطفال والكبار وغير الناطقين بها: دروس نحو تفاعلية مصوّرة، ومعاه أذكار وسبحة إلكترونية وقصص الأنبياء والصالحين.\nحمّله من هنا: https://files.instinct.com/00mw1q136czh?via=wa\nبعد ما يتحمّل افتح الملف وثبّته، ولو الموبايل حذّرك لأنه من خارج المتجر اختر «التثبيت على أي حال». جرّبه وقول لي رأيك',
+  en: 'Grammar Adventures\nA free app for learning Arabic — for kids, adults and non-native speakers: interactive illustrated grammar lessons, plus adhkar, an electronic tasbih and stories of the prophets and the righteous.\nDownload it here: https://files.instinct.com/00mw1q136czh?via=wa\nOnce it downloads, open the file and install it — and if your phone warns you because it comes from outside the store, choose “Install anyway”. Try it and tell me what you think!'
 };
 function shareText(){ return LANG()==='en' ? SHARE_TEXT.en : SHARE_TEXT.ar; }
 /* رابط دعوة مجموعة الواتساب الرسمية — في مكان واحد فقط: زرّا «انضم إلى مجموعة الواتساب»
@@ -2766,6 +2787,8 @@ var I18N={
 'قيّم التطبيق':'Rate the App',
 'قيّم التطبيق ★★★★★':'Rate the App ★★★★★',
 'شارك التطبيق مع أصدقائك':'Share the App with Your Friends',
+'حمّل التطبيق':'Get the app',
+'حمّل التطبيق:':'Get the app:',
 'شارك التطبيق':'Share the App',
 'شارك التطبيق:':'Share the App:',
 'صوت الدروس:':'Lesson Voice:',
@@ -7824,6 +7847,7 @@ setMuteIcon(); refreshStarsUI(); renderProfileChip();
 applyTheme(); applyPalette(); applySeasonal(); renderRating();
 document.querySelectorAll('.dev-mail').forEach(function(a){ a.href='mailto:mo0298206@gmail.com?subject='+encodeURIComponent('مغامرات النحو — تواصل'); });
 document.querySelectorAll('.wa-group-link').forEach(function(a){ a.href=WHATSAPP_GROUP_URL; });
+document.querySelectorAll('.app-dl-link').forEach(function(a){ a.href=APP_DOWNLOAD_URL; });
 if(window.NahwAds) NahwAds.init();
 document.querySelector('#view-home .hero').insertAdjacentHTML('afterend','<div style="max-width:1080px;margin:0 auto;padding:0 14px">'+bubbleHTML()+'</div>');
 renderWorlds(); renderHub(); renderHomeCards(); dailyStreakCheck(); renderHomeCards(); setTimeout(function(){ checkBadges(true); },600);
