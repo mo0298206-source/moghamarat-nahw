@@ -3975,7 +3975,16 @@ function renderFinalQuestion(body){
    جدول توافق المدونة: املأ رابط المقال كاملًا مقابل رقم الدرس/معرّف القصة،
    فيظهر زر «اقرأ الشرح مكتوبًا» تلقائيًا — وما لا مقال له بعد لا يظهر له زر. */
 var BLOG_LINKS={
-  units:{ /* مثال: 1:'https://studentandteacherplatform.blogspot.com/2026/12/article.html' */ },
+  units:{
+    1:'https://studentandteacherplatform.blogspot.com/2026/12/blog-post_691.html',
+    7:'https://studentandteacherplatform.blogspot.com/2026/12/blog-post_754.html',
+    11:'https://studentandteacherplatform.blogspot.com/2026/12/blog-post_262.html',
+    12:'https://studentandteacherplatform.blogspot.com/2026/12/blog-post_02.html',
+    29:'https://studentandteacherplatform.blogspot.com/2026/12/blog-post_549.html',
+    30:'https://studentandteacherplatform.blogspot.com/2026/12/blog-post_44.html',
+    14:'https://studentandteacherplatform.blogspot.com/2026/12/blog-post_189.html',
+    37:'https://studentandteacherplatform.blogspot.com/2026/12/blog-post_363.html'
+  },
   stories:{ /* مثال: 'yusuf':'https://studentandteacherplatform.blogspot.com/2026/12/story.html' */ }
 };
 function blogBtnHTML(kind, id){
@@ -4242,7 +4251,7 @@ function exNamePlain(s){ var nm=studentName(); return String(s==null?'':s).split
    شرح مبسّط للقاعدة بالإنجليزية + ترجمة كل أمثلة الدرس (الأصلية والإضافية بالترتيب نفسه
    في allExamples). النصوص الإنجليزية أصلية من المنصة ومتسقة مع الشرح العربي،
    والمثال العربي المشكّل يبقى كما هو وبجانبه معناه. {name} يُستبدل باسم الطالب. */
-function exNameEn(s){ var nm=studentName(); return String(s==null?'':s).split('{name}').join(nm || 'the student'); }
+function exNameEn(s){ var nm=studentName(); return String(s==null?'':s).split('{name}').join(nm? esc(nm) : 'the student'); }
 var LESSON_EN={
 1:{r:'Every Arabic word belongs to one of three families: a <b>noun</b> (ism), a <b>verb</b> (fiʿl), or a <b>particle</b> (ḥarf). A noun is a word that names something we know: a person, an animal, a plant, or an object around us.',
 x:['{name} plays under the tree. — ‘{name}’ is a noun: it names a person.','The bird flew above the tree. — ‘al-ʿuṣfūr (the bird)’ is a noun naming an animal.','Sarah planted a red flower. — ‘zahrah (a flower)’ is a noun naming a plant.','I put the bag on the table. — ‘al-ḥaqībah (the bag)’ is a noun naming an object.','Layla drew a yellow sun. — ‘shams (sun)’ is a noun naming a thing in nature.','The fish swims in the water. — ‘as-samak (the fish)’ is a noun; ‘al-’ entered it.','Please hand me the scissors. — ‘al-maqaṣṣ (the scissors)’ is a noun naming a tool we use.']},
@@ -9127,7 +9136,7 @@ renderChallengeEntry();
 /* ===== الحزمة الأولى: مهمات اليوم + هدف الأسبوع + تقويم السلسلة ===== */
 .b1-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:12px;margin-top:12px}
 @media(max-width:760px){.b1-grid{grid-template-columns:1fr}}
-.b1-card{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:16px 17px;text-align:start;box-shadow:0 8px 22px rgba(0,77,64,.06)}
+.b1-card{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:16px 17px;text-align:start;box-shadow:0 8px 22px rgba(0,77,64,.06);min-width:0}
 .b1-card h4{margin:0 0 4px;font-family:"Cairo";font-size:1.12rem;color:var(--teal-dark);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 @media (prefers-color-scheme: dark){html:not([data-theme="light"]) .b1-card h4{color:var(--bright)}}html[data-theme="dark"] .b1-card h4{color:var(--bright)}
 .b1-card p{margin:0 0 10px;color:var(--muted);font-size:.92rem;line-height:1.6}
