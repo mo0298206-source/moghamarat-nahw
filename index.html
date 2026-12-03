@@ -1374,6 +1374,71 @@ body{transition:background-color .4s ease}
 .league-wk{font-family:"Cairo";font-weight:900;color:#B28700;white-space:nowrap}
 @media (prefers-color-scheme: dark){html:not([data-theme="light"]) .league-wk{color:var(--gold)}}html[data-theme="dark"] .league-wk{color:var(--gold)}
 </style>
+<style>
+/* ============================================================
+   جولة «المعيار العالمي»: وضع الشرح خطوة بخطوة + خريطة الدرس
+   + طبقة تلميع عامة (أهداف لمس، تركيز، حركة مخفّضة، لا تمرير أفقي)
+   كل الألوان من متغيرات اللوحات الخمس — تعمل في الوضعين واللغتين.
+   ============================================================ */
+.lesson-tools{margin-bottom:14px}
+.mode-switch{display:flex;gap:8px;flex-wrap:wrap;background:var(--surface2);border:1.5px solid var(--line);border-radius:999px;padding:5px}
+.mode-btn{flex:1 1 150px;border:2px solid transparent;background:transparent;color:var(--muted);border-radius:999px;padding:9px 14px;font-weight:900;font-family:"Cairo";font-size:.98rem;min-height:46px;transition:background .2s,color .2s,border-color .2s}
+.mode-btn.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.mode-btn:not(.on):hover{border-color:var(--gold);color:var(--ink)}
+.lesson-map{margin-top:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:6px 8px 2px}
+.lesson-map svg{display:block;width:100%;height:auto}
+.lesson-map .map-label{font-family:"Cairo";font-weight:800}
+.map-now-star{animation:mapPulse 1.6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes mapPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+/* --- بطاقات الخطوات --- */
+.step-wrap{animation:viewIn .3s ease}
+.step-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.step-count{font-family:"Cairo";font-weight:900;color:var(--teal-dark);font-size:.98rem}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .step-count{color:var(--bright)}}html[data-theme="dark"] .step-count{color:var(--bright)}
+.step-progress{flex:1 1 140px;height:10px;background:var(--surface2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.step-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:99px;transition:width .45s ease}
+.discover-btn{border:2px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:8px 15px;font-weight:900;font-family:"Cairo";font-size:.88rem;min-height:44px}
+.discover-btn.on{background:var(--gold);border-color:var(--gold);color:#3E2723}
+.step-card{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:16px;animation:stepIn .32s ease}
+@keyframes stepIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.step-kind{display:inline-block;background:var(--teal-light);color:var(--teal-dark);border-radius:999px;padding:2px 13px;font-family:"Cairo";font-weight:900;font-size:.85rem;margin-bottom:11px}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .step-kind{color:var(--bright2)}}html[data-theme="dark"] .step-kind{color:var(--bright2)}
+.step-card .more-box,.step-card .rule-box{margin-bottom:0}
+.step-para{border:none;padding:0}
+.step-para p{font-size:1.08rem}
+.observe-box{background:var(--gold-light);border:1.5px dashed var(--gold);border-radius:16px;padding:14px 17px;font-size:1.05rem;line-height:1.9}
+.observe-box b{color:var(--gold700)}
+.simple-btn{margin-top:12px;border:2px dashed var(--gold);background:transparent;color:var(--gold700);border-radius:999px;padding:8px 18px;font-weight:900;font-family:"Cairo";font-size:.92rem;min-height:44px}
+.simple-box{display:none;margin-top:12px;background:var(--gold-light);border:1.5px solid var(--gold);border-radius:14px;padding:12px 15px;font-size:1rem;line-height:1.85}
+.simple-box.show{display:block;animation:stepIn .25s ease}
+.simple-box b{color:var(--gold700)}
+.simple-tip{margin-top:7px;color:var(--muted);font-size:.93rem;border-top:1px dashed var(--gold);padding-top:7px}
+.step-nav{display:flex;gap:9px;margin-top:14px}
+.step-btn{flex:1;border-radius:14px;padding:11px 14px;font-weight:900;font-family:"Cairo";font-size:1rem;min-height:50px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.step-btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.step-btn:disabled{opacity:.45;cursor:default}
+.step-done-card{text-align:center;background:var(--gold-light);border:2px solid var(--gold);border-radius:20px;padding:20px 16px;animation:stepIn .3s ease}
+.step-done-card h4{margin:0 0 6px;font-family:"Cairo";font-size:1.2rem}
+.step-done-card p{margin:0 0 14px;color:var(--muted)}
+.step-done-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
+.step-done-actions .step-btn{flex:1 1 150px}
+/* --- طبقة التلميع العامة --- */
+html,body{overflow-x:clip}
+*{-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+.opt-btn{min-height:50px}
+.hint-btn{min-height:44px;padding:8px 16px}
+.icon-btn{width:44px;height:44px}
+.ad-close{width:44px;height:44px;min-height:44px}
+.wbtn{min-height:48px}
+.reset-btn{min-height:44px}
+img,svg,video,table{max-width:100%}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
 </head>
 <body>
 
@@ -2197,7 +2262,7 @@ body{transition:background-color .4s ease}
 
 <script>
 /* ================= الحالة والحفظ ================= */
-var DEF_STATE = {stars:0, game:{}, quiz:{}, done:{}, mistakes:{}, mastered:0, bestStreak:0, certs:{}, finals:{}, childName:'', muted:false, lang:'ar', path:null, guideSeen:false, theme:'auto', palette:'teal', certStyle:'royal', rating:0, placement:null, perfectQuiz:false, dailyDate:'', dailyQs:null, dailyDone:false, dailyEarned:0, dailyScore:0, dailyCount:0, dayStreak:0, lastDailyDate:'', badges:{}, homework:null, hwDoneDate:'', seasonal:false, starDays:{}, ratePrompts:0, reading:null, streakFrozen:{}, freezeWeek:'', weeklyGoal:5, weekActs:{}, weekDoneShown:'', missionsDate:'', missionsBase:null, missionsToday:null, missionsRewarded:'', lastVisitKey:'', visitCount:0, dayActs:null, xp:0, xpWeek:0, xpWeekKey:''};
+var DEF_STATE = {stars:0, game:{}, quiz:{}, done:{}, mistakes:{}, mastered:0, bestStreak:0, certs:{}, finals:{}, childName:'', muted:false, lang:'ar', path:null, guideSeen:false, theme:'auto', palette:'teal', certStyle:'royal', rating:0, placement:null, perfectQuiz:false, dailyDate:'', dailyQs:null, dailyDone:false, dailyEarned:0, dailyScore:0, dailyCount:0, dayStreak:0, lastDailyDate:'', badges:{}, homework:null, hwDoneDate:'', seasonal:false, starDays:{}, ratePrompts:0, reading:null, streakFrozen:{}, freezeWeek:'', weeklyGoal:5, weekActs:{}, weekDoneShown:'', missionsDate:'', missionsBase:null, missionsToday:null, missionsRewarded:'', lastVisitKey:'', visitCount:0, dayActs:null, xp:0, xpWeek:0, xpWeekKey:'', discover:false};
 /* حقل «path» (مسار التعلّم): null = لم يختر المستخدم بعد فتظهر شاشة الاختيار عند أول تشغيل،
    'ar' = مسار الناطق بالعربية، 'en' = مسار غير الناطق (واجهة إنجليزية + لوحات شرح إنجليزية مفتوحة).
    الهجرة آمنة: الملفات القديمة لا تحمل الحقل فتأخذه من DEF_STATE بقيمة null دون مساس بأي تقدّم. */
@@ -4631,6 +4696,11 @@ function openUnit(id){
   html+='<div class="station-card"><div class="station-head" style="background:linear-gradient(135deg,'+w.c1+','+w.c2+')">'
     +'<span class="num">'+u.id+'</span><div><h3>'+uTitle(u)+'</h3><p>'+wName(w,u.w)+' — '+uLesson(u)+' — '+uSub(u)+'</p></div></div>'
     +'<div class="station-body no-select" id="unitBody">'
+    +'<div class="lesson-tools"><div class="mode-switch" role="group" aria-label="'+L('طريقة عرض الشرح','How the explanation is shown')+'">'
+    +'<button type="button" class="mode-btn on" id="modeFullBtn" onclick="setLessonMode(\'full\')">'+L('العرض الكامل','Full view')+'</button>'
+    +'<button type="button" class="mode-btn" id="modeStepsBtn" onclick="setLessonMode(\'steps\')">'+L('اشرح لي خطوة بخطوة','Explain step by step')+'</button>'
+    +'</div><div id="lessonMap" class="lesson-map"></div></div>'
+    +'<div id="lessonFull">'
   var enPathNow = isEnPath() && !!fullEnOf(u);
   if(enPathNow){
     var FE=fullEnOf(u);
@@ -4659,12 +4729,14 @@ function openUnit(id){
     html+=enPanelHTML(u);
     html+=tryHTML(u);
   }
+  html+='</div><div id="lessonSteps" hidden></div>';
   html+='<div class="play-box" id="gameBox"></div>';
   html+='<div class="quiz-box" id="quizBox"></div>';
   html+='<div class="ad-slot ad-native inline" data-ad-slot="native-unit-end" data-ad-format="native" data-ad-unit="ca-app-pub-3940256099942544/2247696110"></div>';
   html+='<div class="done-banner" id="unitDoneBanner">'+L('أنهيت هذا الدرس كاملًا يا بطل! عد إلى الخريطة واختر الدرس التالي.','You finished this whole lesson, hero! Go back to the map and pick the next lesson.')+'</div>';
   html+='</div></div>';
   $('unitBox').innerHTML=html;
+  if(typeof renderLessonMap==='function'){ STEP=null; renderLessonMap(u); }
   if(window.NahwAds) NahwAds.refresh();
   showView('unit');
   mascotSay(L('<b>نحّو يقول:</b> أهلًا بك في درس «'+u.t+'». اقرأ القاعدة والأمثلة أولًا، ثم العب واختبر نفسك!','<b>Nahho says:</b> Welcome to the lesson \u201C'+uTitle(u)+'\u201D. Read the rule and the examples first, then play and test yourself!')); mascotPose('greet');
@@ -9599,6 +9671,351 @@ var _dashHomeCards=renderHomeCards;
 renderHomeCards=function(){ _dashHomeCards(); renderDash(); dashOrganize(); };
 renderDash();
 dashOrganize();
+</script>
+<script>
+/* ============================================================
+   وضع «اشرح لي خطوة بخطوة» + خريطة الدرس + وضع «اكتشف القاعدة»
+   كل المحتوى من بيانات الدرس الحالية نفسها (القاعدة، فقرات الشرح،
+   الأمثلة، الملحوظة، بنك الأسئلة) — لا شبكة ولا بيانات جديدة محفوظة
+   إلا مفتاح discover في حالة الطالب (هجرة آمنة عبر DEF_STATE).
+   ============================================================ */
+var SIMPLE_AR={
+1:'كل كلمة في كلامنا واحدة من ثلاثة: اسم (نسمّي به شيئًا)، أو فعل (شيء حدث)، أو حرف صغير يربط الكلمات.',
+2:'عشان تعرف إن الكلمة اسم، جرّب: حط قبلها «ال» أو حرف جر، أو شوف التنوين في آخرها، أو نادِها بـ«يا». لو نفع واحد منهم يبقى اسم.',
+3:'الفعل بيحكي إن حاجة حصلت. لو حصلت وخلصت يبقى ماضٍ، ولو بتحصل دلوقتي أو هتحصل بعدين يبقى مضارع.',
+4:'فعل الأمر يعني: اطلب من حد يعمل حاجة (اقرأْ! العبْ!)، وبنعمله من المضارع. والفعل ليه علامات: تاء في آخر الماضي (كتبتُ)، و«سوف» قبل المضارع، وياء للبنت (اكتبي).',
+5:'الحرف كلمة صغيرة معناها يبان بس جوه الجملة. أشهر الحروف حروف الجر زي: من، إلى، على، في.',
+6:'الاسم ممكن يكون واحد (مفرد)، أو اتنين (مثنّى: بنزود «ان/ين»)، أو كتير (جمع). والجمع ثلاثة أنواع: مذكر سالم (ون/ين)، ومؤنث سالم (ات)، وتكسير (شكل الكلمة بيتغيّر).',
+7:'الجملة الاسمية زي بيت بعمودين: المبتدأ اللي بنتكلم عنه، والخبر اللي بيقولنا خبر عنه. والاتنين مرفوعين دايمًا.',
+8:'أسماء الإشارة بنشاور بيها على الحاجات: هذا للواحد المذكر، وهذه للمؤنث، وهذان لاتنين، وهؤلاء لجماعة. والكلمة بعدها هي اللي بنشاور عليها.',
+9:'الضمير كلمة صغيرة بتقف مكان الاسم عشان ما نكرروش: أنا ونحن للمتكلم، وأنتَ وأنتِ للمخاطب، وهو وهي للغائب.',
+10:'افتكر: الجملة الاسمية = مبتدأ + خبر، وبنشاور بـ(هذا، هذه، هؤلاء)، وبنستعمل الضمائر (أنا، أنتَ، هو) بدل ما نكرر الأسماء.',
+11:'الجملة الفعلية بتبدأ بفعل، والفاعل هو اللي عمل الفعل ودايمًا مرفوع. عشان تلاقيه اسأل: مين اللي عمل؟',
+12:'المفعول به هو اللي وقع عليه الفعل، ودايمًا منصوب. عشان تلاقيه اسأل بعد الفعل: ماذا؟',
+13:'الكلمة اللي تيجي بعد حرف الجر اسمها اسم مجرور، وآخرها كسرة غالبًا. وحروف الجر: من، إلى، عن، على، في، الباء، اللام، الكاف.',
+14:'المضاف إليه كلمة بتيجي بعد اسم عشان تقولنا «بتاع إيه بالظبط»، ودايمًا مجرورة: بابُ البيتِ — عرفنا إنه باب البيت مش أي باب.',
+15:'ظرف المكان كلمة منصوبة بتقولنا الفعل حصل فين. اسأل: أين؟ زي: فوقَ، تحتَ، أمامَ، خلفَ.',
+16:'ظرف الزمان كلمة منصوبة بتقولنا الفعل حصل إمتى. اسأل: متى؟ زي: صباحًا، مساءً، غدًا.',
+17:'الاسم المفرد: مرفوع بضمة، منصوب بفتحة، مجرور بكسرة — على حسب مكانه في الجملة.',
+18:'المثنى (اتنين): مرفوع بألف (ولدانِ)، ومنصوب ومجرور بياء (ولدينِ). الألف للرفع، والياء للنصب والجر.',
+19:'جمع المذكر السالم: أكثر من اثنين بزيادة (ون/ين) من غير ما الكلمة تتغيّر. مرفوع بواو (معلّمونَ)، ومنصوب ومجرور بياء (معلّمينَ).',
+20:'جمع المؤنث السالم: أكثر من اثنتين بزيادة (ات). مرفوع بضمة (طالباتٌ)، ومنصوب ومجرور بكسرة — خلي بالك: منصوبه بكسرة مش فتحة!',
+21:'جمع التكسير: كلمة الجمع شكلها متغيّر عن المفرد (كتاب ← كُتُب)، وإعرابه زي المفرد بالظبط: ضمة وفتحة وكسرة.',
+22:'لو الفاعل مؤنث، الفعل ياخد تاء: كتبتِ البنتُ / تكتبُ البنتُ. والفعل في أول الجملة بيبقى مفرد دايمًا حتى لو الفاعل جمع: نجحَ الطالبانِ.',
+23:'المفعول المطلق كلمة منصوبة من نفس لفظ الفعل، بتأكد الفعل أو تقولنا نوعه: اجتهدتُ اجتهادًا.',
+24:'المفعول لأجله كلمة منصوبة بتقولنا «ليه» حصل الفعل. اسأل: لماذا؟ ذاكرتُ طلبًا للنجاح.',
+25:'الخبر المفرد: كلمة واحدة مرفوعة بتخبرنا عن المبتدأ وبتشبهه في العدد: الحديقةُ جميلةٌ.',
+26:'أحيانًا الخبر يكون جملة اسمية صغيرة كاملة جوه الجملة الكبيرة، ولازم فيها ضمير يرجع للمبتدأ: الحديقةُ أزهارُها متفتحةٌ.',
+27:'أحيانًا الخبر يكون جملة فعلية: العلمُ ينفعُ صاحبَه — جملة «ينفع صاحبه» هي الخبر.',
+28:'شبه الجملة: ظرف أو حرف جر مع اسم. لو أخبرت عن المبتدأ تبقى هي الخبر: العصفورُ فوقَ الشجرةِ.',
+29:'كان وأخواتها (أصبح، ظلّ، صار، ليس...) بتدخل على الجملة الاسمية: المبتدأ يبقى «اسم كان» مرفوع، والخبر يبقى «خبر كان» منصوب.',
+30:'إنّ وأخواتها (أنّ، كأنّ، لكنّ، ليت، لعلّ) عكس كان: بتنصب المبتدأ ويسمى «اسم إنّ»، وبترفع الخبر ويسمى «خبر إنّ».',
+31:'الفعل المضارع لو مفيش قبله حاجة تغيّره يبقى مرفوع بضمة: يكتبُ الطالبُ.',
+32:'الفعل المضارع بيتنصب بفتحة لو قبله: أنْ، لنْ، كي، حتى، أو لام التعليل: لن أتأخرَ.',
+33:'الفعل المضارع بيتجزم بسكون لو قبله: لمْ، أو لام الأمر، أو لا الناهية: لم يلعبْ، لا تلعبْ في الشارع.',
+34:'أدوات النفي: لمْ (ما حصلش في الماضي)، ولنْ (مش هيحصل في المستقبل)، ولا (بينفي المضارع وبيفضل مرفوع).',
+35:'الأفعال الخمسة: مضارع فيه ألف اثنين (يكتبانِ) أو واو جماعة (يكتبونَ) أو ياء بنت (تكتبينَ). مرفوعة والنون موجودة، ومنصوبة ومجزومة والنون محذوفة.',
+36:'الأسماء الخمسة: أب، أخ، حم، فم، ذو. إعرابها بحروف: واو للرفع (أبوكَ)، وألف للنصب (أباكَ)، وياء للجر (أبيكَ).',
+37:'النعت صفة بتوصف الكلمة اللي قبلها وتمشي وراها في كل حاجة: الإعراب والتعريف والنوع والعدد: طائرًا جميلًا.',
+38:'الحال كلمة منصوبة دايمًا بتقولنا «إزاي» كان صاحبها وقت الفعل، وصاحب الحال لازم يكون معرفة: عادَ الجنديُّ منتصرًا.',
+39:'العطف: كلمة بتتبع اللي قبلها في الإعراب وبيربطهم حرف عطف: الواو (معًا)، والفاء (بعده على طول)، وثمّ (بعد شوية)، وأو (اختيار).',
+40:'أدوات الاستفهام: مَن للإنسان، وما/ماذا للحاجة، ومتى للوقت، وأين للمكان، وكيف للحال، وكم للعدد، ولماذا للسبب، وهل للإجابة بنعم أو لا.',
+41:'دي محطة المراجعة الأخيرة يا بطل: كل اللي فات بيجتمع هنا — أقسام الكلام والجملتان والمفاعيل والنواسخ والتوابع. ركّز!',
+42:'النكرة: شيء مش معيّن (كتابٌ = أي كتاب). والمعرفة: شيء معيّن معروف (الكتابُ). أسهل طريقة: زوّد «ال» تبقى الكلمة معرفة.',
+43:'المعارف خمسة: اسم علم (مصر)، وضمير (هو)، واسم إشارة (هذا)، واسم موصول (الذي)، وكلمة فيها «ال» (الشمس).',
+44:'الكلمة يا إما معربة: آخرها بيتغيّر حسب مكانها (الكتابُ/الكتابَ/الكتابِ)، يا إما مبنية: آخرها ثابت دايمًا (هذا، أمسِ). وكل الحروف مبنية.',
+45:'الممنوع من الصرف: اسم مش بياخد تنوين، وبيتجر بفتحة بدل الكسرة: أحمد، فاطمة، مساجد، أحمر.',
+46:'الماضي والأمر مبنيان دايمًا: الماضي على الفتح (كتبَ) أو الضم (كتبوا) أو السكون (كتبتُ)، والأمر على السكون (اكتبْ).',
+47:'المضارع اللي آخره حرف علة (يسعى، يدعو، يرمي): الضمة والفتحة مش باينين على آخره، وفي الجزم بنحذف حرف العلة: لم يسعَ.',
+48:'ظنّ وأخواتها (حسبَ، خالَ، علمَ، وجدَ...) بتنصب المبتدأ والخبر الاتنين وبتخليهم مفعولين: ظننتُ الدرسَ سهلًا.',
+49:'لما ما نعرفش مين عمل الفعل بنبني الفعل للمجهول: كَتَبَ تبقى كُتِبَ، والمفعول به بيبقى «نائب فاعل» مرفوع.',
+50:'التمييز كلمة منصوبة بتوضّح كلام مبهم: اشتريتُ كيلو… كيلو إيه؟ أرزًا. وبييجي كتير بعد العدد والمقادير.',
+51:'الاستثناء: بنطلّع حد برّه الحكم بـ«إلا»: حضرَ الطلابُ إلا عليًّا. والمستثنى منصوب لما الكلام تام ومثبت.',
+52:'المنادى: بتنادي حد بـ«يا». لو اسم علم مفرد بيتبني على الضم (يا محمدُ)، ولو مضاف بيتنصب (يا طالبَ العلمِ).',
+53:'التوكيد بيقوّي الكلام: يا بتكرار اللفظ، يا بكلمات زي (نفس، كلّ، جميع): حضرَ الطلابُ كلُّهم. والبدل كلمة بتوضّح اللي قبلها وممكن تقف مكانها.',
+54:'العدد والمعدود: من ٣ لـ١٠ المعدود جمع مجرور (خمسةُ كُتُبٍ)، ومن ١١ لـ٩٩ مفرد منصوب (عشرونَ قصةً)، ومع مئة وألف مفرد مجرور (مئةُ كتابٍ).'
+};
+var STEP_TIPS={
+ rule:['تلميح نحّو: اقرأ القاعدة بصوت عالٍ مرة، ثم غطِّها وحاول أن تقولها بكلماتك أنت.','Nahho\u2019s tip: read the rule aloud once, then cover it and try to say it in your own words.'],
+ para:['تلميح نحّو: كل فقرة فكرة واحدة صغيرة — لخّصها في جملة قصيرة من عندك قبل أن تكمل.','Nahho\u2019s tip: each paragraph is one small idea — sum it up in one short sentence of your own before you move on.'],
+ ex:['تلميح نحّو: انظر إلى الكلمة الملوّنة في المثال؛ هي مفتاح القاعدة، واقرأ شرحها ببطء.','Nahho\u2019s tip: look at the highlighted word in the example — it is the key to the rule. Read its explanation slowly.'],
+ note:['تلميح نحّو: هذه ملحوظة ذهبية — احفظها وستوفّر عليك أخطاء كثيرة في الاختبار.','Nahho\u2019s tip: this is a golden note — memorise it and it will save you from many quiz mistakes.'],
+ watch:['تلميح نحّو: هذا خطأ يقع فيه كثيرون — انتبه له جيدًا حين تراه في سؤال.','Nahho\u2019s tip: many learners fall into this trap — watch out for it when you meet it in a question.'],
+ observe:['تلميح نحّو: لا تستعجل القاعدة — العب لعبة الملاحظة أولًا وستكتشفها بنفسك.','Nahho\u2019s tip: do not rush to the rule — play detective with the examples first, and you will discover it yourself.']
+};
+var STEP=null;
+function stepEn(u){ return isEnPath() && !!fullEnOf(u); }
+function stepSimpleRule(u){
+  if(stepEn(u)){ var EN=(typeof LESSON_EN!=='undefined')?LESSON_EN[u.id]:null; if(EN&&EN.r) return EN.r; }
+  return SIMPLE_AR[u.id]||'';
+}
+function buildLessonSteps(u){
+  var en=stepEn(u), LX=lessonExtraOf(u), FE=en?fullEnOf(u):null, steps=[];
+  function exSteps(){
+    if(en){
+      var EN=(typeof LESSON_EN!=='undefined')?LESSON_EN[u.id]:null;
+      return allExamples(u).map(function(e,i){
+        var tr=(EN&&EN.x)?EN.x[i]:''; var parts=exEnParts(tr?exNameEn(tr):'');
+        var h='<div class="ex-row ex-row-en"><span class="ex-ar">'+exName(e[0])+'</span>';
+        if(parts) h+='<span class="ex-en"><span class="ex-en-line"><b>Meaning:</b> '+parts.mean+'</span>'+(parts.irab?'<span class="ex-en-line"><b>I\u2019r\u0101b:</b> '+parts.irab+'</span>':'')+'</span>';
+        return {kind:'ex',seg:'examples',html:h+'</div>'};
+      });
+    }
+    return allExamples(u).map(function(e){
+      return {kind:'ex',seg:'examples',html:'<div class="ex-row"><span>'+exName(e[0])+'</span><span class="i3rab">'+exName(e[1])+'</span></div>'};
+    });
+  }
+  function paraSteps(){
+    var m=en?(FE?FE.m:null):(LX?LX.m:null);
+    if(!m) return [];
+    return m.split('||').map(function(p){
+      return {kind:'para',seg:'explain',html:'<div class="more-box step-para"><p>'+(en?exNameEn(p):exName(p))+'</p></div>'};
+    });
+  }
+  var ruleStep={kind:'rule',seg:'rule',html:'<div class="rule-box">'+(en?exNameEn(FE.rule):exName(u.rule))+'</div>'};
+  var note=en?(FE?FE.note:null):u.note;
+  var watch=en?(FE?FE.w:null):(LX?LX.w:null);
+  var care=[];
+  if(note) care.push({kind:'note',seg:'care',html:'<div class="note-box"><b>'+L('ملحوظة ذهبية:','Golden note:')+'</b> '+(en?exNameEn(note):exName(note))+'</div>'});
+  if(watch) care.push({kind:'watch',seg:'care',html:'<div class="watch-box"><b>✦ '+L('انتبه!','Watch out!')+'</b> '+(en?exNameEn(watch):exName(watch))+'</div>'});
+  if(state.discover){
+    steps.push({kind:'observe',seg:'examples',html:'<div class="observe-box"><b>'+L('لاحظ: ما المشترك؟','Observe: what is common?')+'</b><br>'+L('قبل أن ترى القاعدة، تأمّل الأمثلة التالية واحدةً واحدة، واسأل نفسك: ما الشيء المشترك بين الكلمات الملوّنة فيها؟ توقّع القاعدة في ذهنك… ثم أكمل لتكتشفها!','Before you see the rule, study the examples one by one and ask yourself: what do the highlighted words have in common? Guess the rule in your mind… then continue to reveal it!')+'</div>'});
+    steps=steps.concat(exSteps());
+    ruleStep.revealed=true;
+    steps.push(ruleStep);
+    steps=steps.concat(paraSteps());
+  } else {
+    steps.push(ruleStep);
+    steps=steps.concat(paraSteps());
+    steps=steps.concat(exSteps());
+  }
+  steps=steps.concat(care);
+  return steps;
+}
+function checkpointPool(u){
+  var pool=[], LX=lessonExtraOf(u), en=stepEn(u);
+  if(LX&&LX.t){
+    pool.push({q:en?exNameEn(fullEnOf(u).t[0]):exNamePlain(LX.t[0]),
+      opts:LX.t[1].map(function(o){ return exNamePlain(o); }),
+      a:exNamePlain(LX.t[1][LX.t[2]]),
+      why:en?exNameEn(fullEnOf(u).t[1]):exNamePlain(LX.t[3])});
+  }
+  (u.quiz||[]).forEach(function(q,i){
+    var qt=q.q;
+    if(en && typeof QUIZ_Q_EN!=='undefined' && QUIZ_Q_EN[u.id] && QUIZ_Q_EN[u.id][i]) qt=QUIZ_Q_EN[u.id][i];
+    pool.push({q:qt, opts:q.opts.slice(), a:q.a, why:q.why||''});
+  });
+  return pool;
+}
+function buildStepFlow(u){
+  var steps=buildLessonSteps(u), pool=checkpointPool(u), flow=[], cards=0, pi=0;
+  steps.forEach(function(s,idx){
+    flow.push(s); cards++;
+    if(pool.length && cards%2===0 && idx<steps.length-1){
+      flow.push({kind:'quiz',seg:s.seg,q:pool[pi%pool.length],done:false}); pi++;
+    }
+  });
+  return flow;
+}
+var MAP_SEGS=[
+ ['start','الدرس','The Lesson'],
+ ['rule','القاعدة','The Rule'],
+ ['explain','الشرح','Explanation'],
+ ['examples','الأمثلة','Examples'],
+ ['care','انتبه','Golden Notes'],
+ ['practice','التدريب','Practice']
+];
+function lessonSegs(u){
+  var present={start:1,practice:1};
+  buildLessonSteps(u).forEach(function(s){ present[s.seg]=1; });
+  return MAP_SEGS.filter(function(sg){ return present[sg[0]]; });
+}
+function star8Pts(cx,cy,r){
+  var p='';
+  for(var i=0;i<16;i++){ var rr=(i%2===0)?r:r*0.45; var a=Math.PI*i/8-Math.PI/2; p+=(cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1)+' '; }
+  return p;
+}
+function renderLessonMap(u){
+  var box=$('lessonMap'); if(!box||!u) return;
+  var segs=lessonSegs(u), rtl=(LANG()!=='en'), W=640, H=104, n=segs.length;
+  var states={};
+  if(STEP && STEP.u===u){
+    var lastIdx={};
+    STEP.flow.forEach(function(it,i){ lastIdx[it.seg]=i; });
+    segs.forEach(function(sg){
+      var key=sg[0];
+      if(STEP.finished){ states[key]=(key==='practice'&&!state.done[u.id])?'now':'done'; }
+      else if(key==='start'){ states[key]=STEP.i===0?'now':'done'; }
+      else if(key==='practice'){ states[key]='todo'; }
+      else {
+        var cur=STEP.flow[Math.min(STEP.i,STEP.flow.length-1)];
+        if(cur && cur.seg===key) states[key]='now';
+        else if(lastIdx[key]!==undefined && lastIdx[key]<STEP.i) states[key]='done';
+        else states[key]='todo';
+      }
+    });
+  } else {
+    segs.forEach(function(sg){ states[sg[0]]=state.done[u.id]?'done':(sg[0]==='start'?'now':'todo'); });
+  }
+  var xs=[], ys=[];
+  for(var i=0;i<n;i++){
+    var fx=(n===1)?0.5:i/(n-1);
+    xs.push(rtl? (W-48-fx*(W-96)) : (48+fx*(W-96)));
+    ys.push(38+((i%2===0)?-5:5));
+  }
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(L('خريطة الدرس','Lesson map'))+'">';
+  for(var j=0;j<n-1;j++){
+    var lit=(states[segs[j][0]]==='done' && states[segs[j+1][0]]!=='todo');
+    s+='<line x1="'+xs[j]+'" y1="'+ys[j]+'" x2="'+xs[j+1]+'" y2="'+ys[j+1]+'" stroke="'+(lit?'var(--gold)':'var(--line)')+'" stroke-width="'+(lit?4:3)+'" stroke-linecap="round" stroke-dasharray="'+(lit?'none':'2 7')+'"/>';
+  }
+  for(var k=0;k<n;k++){
+    var st=states[segs[k][0]];
+    var fill=st==='done'?'var(--gold)':(st==='now'?'var(--teal)':'var(--surface2)');
+    var stroke=st==='done'?'#B28700':(st==='now'?'var(--teal-dark)':'var(--line)');
+    s+='<g'+(st==='now'?' class="map-now-star"':'')+'><polygon points="'+star8Pts(xs[k],ys[k],17)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/></g>';
+    if(st==='done') s+='<path d="M '+(xs[k]-6)+' '+ys[k]+' l 4.4 4.6 l 8 -9.4" fill="none" stroke="#3E2723" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+    if(st==='now') s+='<circle cx="'+xs[k]+'" cy="'+ys[k]+'" r="4.4" fill="#fff"/>';
+    s+='<text class="map-label" x="'+xs[k]+'" y="86" text-anchor="middle" font-size="14.5" fill="'+(st==='todo'?'var(--muted)':'var(--ink)')+'">'+esc(LANG()==='en'?segs[k][2]:segs[k][1])+'</text>';
+  }
+  box.innerHTML=s+'</svg>';
+}
+function setLessonMode(mode){
+  var full=$('lessonFull'), st=$('lessonSteps');
+  if(!full||!st||!currentUnit) return;
+  var bf=$('modeFullBtn'), bs=$('modeStepsBtn');
+  if(mode==='steps'){
+    full.hidden=true; st.hidden=false;
+    if(bf) bf.classList.remove('on');
+    if(bs) bs.classList.add('on');
+    startSteps(currentUnit);
+    mascotSay(L('<b>نحّو يقول:</b> هنمشي خطوة خطوة يا بطل: فكرة صغيرة في كل بطاقة، وسؤال سريع بين كل خطوتين. ولو وقفت في خطوة اضغط «مش فاهم».','<b>Nahho says:</b> We will go step by step, hero: one small idea per card, and a quick question between every two steps. If a step feels hard, tap \u201CI don\u2019t get it\u201D.'));
+    mascotPose('greet');
+  } else {
+    st.hidden=true; full.hidden=false;
+    if(bs) bs.classList.remove('on');
+    if(bf) bf.classList.add('on');
+    STEP=null;
+    renderLessonMap(currentUnit);
+  }
+  sfx('pop');
+}
+function startSteps(u){
+  STEP={u:u, flow:buildStepFlow(u), i:0, finished:false};
+  renderStep();
+}
+function toggleDiscover(){
+  state.discover=!state.discover; save();
+  sfx(state.discover?'correct':'pop');
+  if(STEP && currentUnit) startSteps(currentUnit);
+}
+function stepKindLabel(it){
+  if(it.kind==='rule') return it.revealed? L('القاعدة انكشفت!','The Rule — Revealed!') : L('القاعدة','The Rule');
+  if(it.kind==='para') return L('الشرح خطوة خطوة','Explaining, Step by Step');
+  if(it.kind==='ex') return L('مثال','Example');
+  if(it.kind==='note') return L('ملحوظة ذهبية','Golden Note');
+  if(it.kind==='watch') return L('انتبه!','Watch Out!');
+  if(it.kind==='observe') return L('لاحظ أولًا','Observe First');
+  if(it.kind==='quiz') return L('سؤال سريع','Quick Check');
+  return '';
+}
+function renderStep(){
+  var box=$('lessonSteps'); if(!box||!STEP) return;
+  var u=STEP.u, total=STEP.flow.length;
+  if(STEP.i>=total){ renderStepDone(); return; }
+  var it=STEP.flow[STEP.i];
+  var pct=Math.round((STEP.i)/total*100);
+  var h='<div class="step-wrap"><div class="step-top">'
+    +'<span class="step-count">'+L('الخطوة ','Step ')+(STEP.i+1)+L(' من ',' of ')+total+'</span>'
+    +'<span class="step-progress"><i style="width:'+pct+'%"></i></span>'
+    +'<button type="button" class="discover-btn'+(state.discover?' on':'')+'" aria-pressed="'+(state.discover?'true':'false')+'" onclick="toggleDiscover()">'+L('اكتشف القاعدة','Discover the rule')+(state.discover?' ✓':'')+'</button>'
+    +'</div>'
+    +'<div class="step-card"><span class="step-kind">'+stepKindLabel(it)+'</span><div id="stepCardBody"></div>'
+    +(it.kind!=='quiz' ? '<button type="button" class="simple-btn" onclick="toggleSimple(this)">'+L('مش فاهم — اشرحها أبسط','I don\u2019t get it — simpler, please')+'</button><div class="simple-box" id="stepSimple"></div>' : '')
+    +'</div>'
+    +'<div class="step-nav">'
+    +'<button type="button" class="step-btn" id="stepPrevBtn" onclick="stepGo(-1)"'+(STEP.i===0?' disabled':'')+'>'+L('السابق','Back')+'</button>'
+    +'<button type="button" class="step-btn primary" id="stepNextBtn" onclick="stepGo(1)">'+(STEP.i===total-1? L('إنهاء الجولة','Finish the tour') : L('التالي','Next'))+'</button>'
+    +'</div></div>';
+  box.innerHTML=h;
+  var body=$('stepCardBody');
+  if(it.kind==='quiz'){ renderStepQuiz(it, body); }
+  else { body.innerHTML=it.html; }
+  var sb=$('stepSimple');
+  if(sb){
+    var simple=stepSimpleRule(u), tip=STEP_TIPS[it.kind]||STEP_TIPS.para;
+    sb.innerHTML='<b>'+L('بكلمات أبسط: ','In simpler words: ')+'</b>'+simple
+      +'<div class="simple-tip">'+(LANG()==='en'?tip[1]:tip[0])+'</div>';
+  }
+  renderLessonMap(u);
+  applyLang(box);
+}
+function toggleSimple(btn){
+  var sb=$('stepSimple'); if(!sb) return;
+  var open=sb.classList.toggle('show');
+  btn.textContent=open? L('فهمت — أغلق الشرح الأبسط','Got it — close the simpler explanation') : L('مش فاهم — اشرحها أبسط','I don\u2019t get it — simpler, please');
+  if(open){ sfx('pop'); mascotPose('think'); }
+}
+function renderStepQuiz(it, body){
+  var q=it.q;
+  var head=document.createElement('p'); head.className='q-text'; head.textContent=q.q; body.appendChild(head);
+  var fb=document.createElement('div'); fb.className='feedback';
+  var nextBtn=$('stepNextBtn');
+  if(nextBtn) nextBtn.disabled=!it.done;
+  shuffle(q.opts).forEach(function(opt){
+    var b=document.createElement('button'); b.className='opt-btn'; b.textContent=opt;
+    if(it.done){ b.disabled=true; if(opt===q.a) b.classList.add('correct'); }
+    b.onclick=function(){
+      if(it.done) return;
+      if(opt===q.a){
+        it.done=true;
+        body.querySelectorAll('button.opt-btn').forEach(function(x){ x.disabled=true; });
+        b.classList.add('correct');
+        fb.textContent=L('إجابة صحيحة! ','Correct! ')+(q.why||''); fb.className='feedback good';
+        sfx('correct'); sparkle(b);
+        mascotSay(L('<b>نحّو يقول:</b> ','<b>Nahho says:</b> ')+praise()); mascotPose('celebrate');
+        var nb=$('stepNextBtn'); if(nb) nb.disabled=false;
+      } else {
+        b.classList.add('wrong'); b.disabled=true;
+        fb.textContent=L('ليست هذه — فكّر في الخطوات السابقة وجرّب مرة أخرى.','Not this one — think back to the previous steps and try again.');
+        fb.className='feedback bad'; sfx('wrong');
+      }
+    };
+    body.appendChild(b);
+  });
+  body.appendChild(fb);
+  if(it.done){ fb.textContent=L('إجابة صحيحة! ','Correct! ')+(q.why||''); fb.className='feedback good'; }
+}
+function stepGo(d){
+  if(!STEP) return;
+  var it=STEP.flow[STEP.i];
+  if(d>0 && it && it.kind==='quiz' && !it.done) return;
+  STEP.i+=d;
+  if(STEP.i<0) STEP.i=0;
+  sfx('pop');
+  if(STEP.i>=STEP.flow.length){ STEP.finished=true; renderStepDone(); return; }
+  renderStep();
+}
+function renderStepDone(){
+  var box=$('lessonSteps'); if(!box||!STEP) return;
+  var u=STEP.u;
+  renderLessonMap(u);
+  box.innerHTML='<div class="step-wrap"><div class="step-top"><span class="step-count">'+L('اكتملت الجولة!','Tour complete!')+'</span><span class="step-progress"><i style="width:100%"></i></span></div>'
+    +'<div class="step-done-card"><h4>'+L('خريطة الدرس اكتملت وأضاءت بالكامل','The lesson map is complete and fully lit')+'</h4>'
+    +'<p>'+L('مشيت الدرس خطوة خطوة وفهمت قاعدته وأمثلته. الآن ثبّت ما تعلّمته: العب لعبة الدرس ثم اجتز اختباره.','You walked the whole lesson step by step and understood its rule and examples. Now lock it in: play the lesson game, then pass its quiz.')+'</p>'
+    +'<div class="step-done-actions">'
+    +'<button type="button" class="step-btn primary" onclick="scrollToBox(\'gameBox\')">'+L('العب لعبة الدرس','Play the lesson game')+'</button>'
+    +'<button type="button" class="step-btn primary" onclick="scrollToBox(\'quizBox\')">'+L('ابدأ اختبار الدرس','Start the lesson quiz')+'</button>'
+    +'<button type="button" class="step-btn" onclick="setLessonMode(\'full\')">'+L('العودة إلى العرض الكامل','Back to full view')+'</button>'
+    +'</div></div></div>';
+  sfx('level'); confetti(50);
+  mascotSay(L('<b>نحّو يقول:</b> ','<b>Nahho says:</b> ')+praise()+L(' أكملت جولة الدرس خطوة بخطوة!',' You completed the step-by-step tour of this lesson!'));
+  mascotPose('celebrate');
+  applyLang(box);
+}
+function scrollToBox(id){
+  var el=$(id); if(!el) return;
+  el.scrollIntoView({behavior:motionOK()?'smooth':'auto', block:'start'});
+}
 </script>
 </body>
 </html>
