@@ -10461,6 +10461,14 @@ function scrollToBox(id){
 .jm-frame text{font-family:"Cairo"}
 .jm-frame .jm-wname{font-family:"Amiri",serif}
 .jm-foot{color:var(--muted);font-size:.88rem;margin:12px 2px 4px;line-height:1.7}
+.jm-frame .jm-flag{transform-box:fill-box}
+.jm-frame .jm-flag-wave{transform-origin:0 50%;animation:jmFlagWave 1.5s ease-in-out infinite}
+@keyframes jmFlagWave{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg) scaleX(.93)}}
+@media (prefers-reduced-motion: reduce){.jm-frame .jm-flag-wave{animation:none}}
+.jm-st-title{font-weight:800;fill:#00574B;opacity:0;transition:opacity .25s}
+.jm-st-title.cur{opacity:1}
+.jm-st-title.locked{fill:#78909C}
+@media (min-width:640px){.jm-st-title{opacity:1}}
 .jm-entry{margin:2px 0 14px}
 .jm-entry-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:linear-gradient(135deg,#00695C,#004D40);color:#fff;border:2.5px solid var(--gold);border-radius:18px;padding:14px 16px;cursor:pointer;box-shadow:0 10px 24px rgba(0,77,64,.22);font-family:inherit}
 .jm-entry-btn:hover{filter:brightness(1.07)}
@@ -10505,12 +10513,12 @@ function jmLayout(){
   var W=620, zones=[], y=24;
   WORLDS.forEach(function(w, wi){
     var us=worldUnits(wi);
-    var bannerH=92, firstY=y+bannerH+140, rowH=66;
+    var bannerH=92, firstY=y+bannerH+140, rowH=90;
     var pts=us.map(function(u,i){ return {kind:'lesson', u:u, x:Math.round(W/2+JM_SWAY[i%8]), y:firstY+i*rowH}; });
-    var finY=firstY+Math.max(us.length-1,0)*rowH+80;
+    var finY=firstY+Math.max(us.length-1,0)*rowH+84;
     pts.push({kind:'final', wi:wi, x:Math.round(W/2+JM_SWAY[us.length%8]), y:finY});
-    zones.push({wi:wi, w:w, us:us, top:y, bannerH:bannerH, pts:pts, bottom:finY+66});
-    y=finY+66+20;
+    zones.push({wi:wi, w:w, us:us, top:y, bannerH:bannerH, pts:pts, bottom:finY+80});
+    y=finY+80+20;
   });
   return {W:W, H:y+6, zones:zones};
 }
@@ -10521,15 +10529,18 @@ function jmPathD(a){
   if(a.length>1) d+=' L'+a[a.length-1].x+' '+a[a.length-1].y;
   return d;
 }
-function jmLegendStar(fill, stroke, label){
-  return '<span class="jm-lg"><svg width="17" height="17" viewBox="0 0 34 34" aria-hidden="true"><polygon points="'+starPts(17,17,15.5,6.9,8,-Math.PI/2)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/></svg>'+label+'</span>';
+function jmLegendStation(fill, stroke, flagFill, label){
+  return '<span class="jm-lg"><svg width="17" height="17" viewBox="0 0 34 34" aria-hidden="true"><rect x="15.6" y="6" width="2.8" height="22" fill="#795548"/><polygon points="18.4,6 29,9.4 18.4,13" fill="'+flagFill+'" stroke="'+stroke+'" stroke-width="1.4" stroke-linejoin="round"/><rect x="6" y="13" width="22" height="12" rx="2" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.8"/><rect x="4" y="27" width="26" height="3.4" rx="1.7" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.2"/></svg>'+label+'</span>';
 }
-function jmHero(pt, z, title, cur){
-  var hx=pt.x-29, hy=Math.max(z.top+4, pt.y-80);
+function jmHero(pt, z, title, cur, kind, side){
+  var onFinal=(kind==='final');
+  var feetY=pt.y+(onFinal? 34 : 15);
+  var hx= side>0 ? pt.x+(onFinal? 46 : 36) : pt.x-(onFinal? 104 : 92);
+  var hy=Math.max(z.top+4, feetY-58);
   var hero=mascotSVG(58,false).replace('<svg ', '<svg x="'+hx+'" y="'+hy+'" ');
   var head=(cur && cur.complete) ? L('أكملت الرحلة!','Journey complete!') : L('أنت هنا','You are here');
   var bw=Math.min(330, Math.max(120, Math.round(Math.max(title.length, head.length)*8.6+38)));
-  var bub='<g transform="translate('+pt.x+' '+(hy-10)+')">'
+  var bub='<g transform="translate('+pt.x+' '+(hy-14)+')">'
    +'<path d="M-7 -2 L7 -2 L0 7 Z" fill="rgba(0,47,40,.95)"/>'
    +'<rect x="'+(-bw/2)+'" y="-48" width="'+bw+'" height="46" rx="16" fill="rgba(0,47,40,.95)" stroke="#F4A900" stroke-width="1.5"/>'
    +'<text y="-29" text-anchor="middle" font-size="11" font-weight="800" fill="#FFD54F">'+esc(head)+'</text>'
@@ -10541,25 +10552,37 @@ function jmFinalNode(z, pt, cur){
   var us=z.us, dc=worldDoneCount(wi), passed=finalPassed(wi), complete=dc===us.length;
   var isCur=!!(cur && cur.kind==='final' && cur.wi===wi);
   var motif=(CERT_MOTIFS[wi]||CERT_MOTIFS[0]);
-  var fill, stroke, mcol;
-  if(!unlocked){ fill='#CFD8DC'; stroke='#90A4AE'; mcol='#607D8B'; }
-  else if(passed){ fill='url(#jmNode)'; stroke='#B28700'; mcol='#004D40'; }
-  else if(complete){ fill='#004D40'; stroke='#F4A900'; mcol='#FFD54F'; }
-  else { fill='#FFFFFF'; stroke='#00695C'; mcol='#00695C'; }
+  var ready=unlocked&&complete&&!passed;
+  var aFill, aStroke, mFill, mStroke, mcol, flagFill, flagStroke, flagCls;
+  if(!unlocked){ aFill='url(#jmSkyLocked)'; aStroke='#90A4AE'; mFill='#CFD8DC'; mStroke='#90A4AE'; mcol='#607D8B'; flagFill='#B0BEC5'; flagStroke='#90A4AE'; flagCls='jm-flag'; }
+  else if(passed){ aFill='url(#jmSky'+wi+')'; aStroke='#B28700'; mFill='url(#jmNode)'; mStroke='#B28700'; mcol='#004D40'; flagFill='url(#jmGold)'; flagStroke='#B28700'; flagCls='jm-flag'; }
+  else if(ready){ aFill='url(#jmSky'+wi+')'; aStroke='#F4A900'; mFill='#004D40'; mStroke='#F4A900'; mcol='#FFD54F'; flagFill='#F4A900'; flagStroke='#B28700'; flagCls='jm-flag jm-flag-wave'; }
+  else { aFill='url(#jmSky'+wi+')'; aStroke='#00695C'; mFill='#FFFFFF'; mStroke='#00695C'; mcol='#00695C'; flagFill='#FFFFFF'; flagStroke='#00695C'; flagCls='jm-flag'; }
   var label=L('الاختبار النهائي','Final Exam')+(passed?' ✓':((unlocked&&!complete)?' · '+dc+'/'+us.length:''));
   var lw=Math.max(118, Math.round(label.length*8.6+34));
   var twpx=Math.min(300, Math.max(110, Math.round(wName(w,wi).length*8.4+34)));
-  var s='<ellipse cx="'+pt.x+'" cy="'+(pt.y+32)+'" rx="21" ry="5" fill="rgba(0,30,24,.16)"/>'
+  var archD='M'+(pt.x-44)+' '+(pt.y+24)+' L'+(pt.x-44)+' '+(pt.y-16)+' Q'+(pt.x-44)+' '+(pt.y-44)+' '+pt.x+' '+(pt.y-44)+' Q'+(pt.x+44)+' '+(pt.y-44)+' '+(pt.x+44)+' '+(pt.y-16)+' L'+(pt.x+44)+' '+(pt.y+24)+' Z';
+  var innerD='M'+(pt.x-31)+' '+(pt.y+24)+' L'+(pt.x-31)+' '+(pt.y-13)+' Q'+(pt.x-31)+' '+(pt.y-32)+' '+pt.x+' '+(pt.y-32)+' Q'+(pt.x+31)+' '+(pt.y-32)+' '+(pt.x+31)+' '+(pt.y-13)+' L'+(pt.x+31)+' '+(pt.y+24)+' Z';
+  var flagPts= !unlocked
+    ? (pt.x+1)+','+(pt.y-62)+' '+(pt.x+1)+','+(pt.y-48)+' '+(pt.x+10)+','+(pt.y-53)
+    : (pt.x+1)+','+(pt.y-62)+' '+(pt.x+23)+','+(pt.y-57)+' '+(pt.x+1)+','+(pt.y-51);
+  var s='<ellipse cx="'+pt.x+'" cy="'+(pt.y+36)+'" rx="46" ry="6" fill="rgba(0,30,24,.16)"/>'
    +'<g class="pnode clickable"'+(isCur?' id="jmCur"':'')+' tabindex="0" onclick="openFinalExam('+wi+')" role="button" aria-label="'+esc(L('الاختبار النهائي لعالم ','Final Exam of ')+wName(w,wi))+'">'
-   +((isCur||(unlocked&&complete&&!passed))?'<circle class="pulse-ring" cx="'+pt.x+'" cy="'+pt.y+'" r="38"/>':'')
-   +'<circle class="node-star" cx="'+pt.x+'" cy="'+pt.y+'" r="31" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(isCur?3.5:2.8)+'"/>'
+   +((isCur||ready)?'<circle class="pulse-ring" cx="'+pt.x+'" cy="'+(pt.y-4)+'" r="54"/>':'')
+   +'<rect x="'+(pt.x-1.8)+'" y="'+(pt.y-62)+'" width="3.6" height="20" fill="'+(unlocked?'#795548':'#90A4AE')+'"/>'
+   +'<polygon class="'+flagCls+'" points="'+flagPts+'" fill="'+flagFill+'" stroke="'+flagStroke+'" stroke-width="1.6" stroke-linejoin="round"/>'
+   +(passed? '<polygon points="'+starPts(pt.x+8.5,pt.y-56.5,3.4,1.5,5,-Math.PI/2)+'" fill="#fff"/>':'')
+   +'<path class="jm-arch" d="'+archD+'" fill="'+aFill+'" stroke="'+aStroke+'" stroke-width="'+(isCur?3.5:2.8)+'"/>'
+   +'<path d="'+innerD+'" fill="'+(unlocked?'#FFF8E1':'#ECEFF1')+'" opacity=".94"/>'
+   +'<rect x="'+(pt.x-50)+'" y="'+(pt.y+24)+'" width="100" height="9" rx="4" fill="'+(unlocked? z.w.c1 : '#B0BEC5')+'" stroke="'+aStroke+'" stroke-width="1.6"/>'
+   +'<circle class="node-star" cx="'+pt.x+'" cy="'+(pt.y-1)+'" r="17.5" fill="'+mFill+'" stroke="'+mStroke+'" stroke-width="2.4"/>'
    +(!unlocked
-      ? '<g transform="translate('+(pt.x-8.6)+' '+(pt.y-8.6)+') scale(0.72)" fill="#607D8B"><rect x="2.5" y="10.5" width="19" height="13.5" rx="3"/><path d="M7 10.5V7.5a5 5 0 0 1 10 0v3" fill="none" stroke="#607D8B" stroke-width="3.2"/></g>'
-      : '<g transform="translate('+(pt.x-13)+' '+(pt.y-13)+') scale(1.083)" fill="none" stroke="'+mcol+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+motif+'</g>')
-   +(passed? '<g transform="translate('+(pt.x+17)+' '+(pt.y-23)+')"><circle r="9" fill="#2E7D32" stroke="#fff" stroke-width="2"/><path d="M-4.5 0 L-1.5 3.5 L5 -3.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>':'')
-   +'<g class="node-tip" transform="translate('+pt.x+' '+(pt.y-58)+')"><rect x="'+(-twpx/2)+'" y="-14" width="'+twpx+'" height="28" rx="14" fill="rgba(0,47,40,.94)" stroke="#F4A900" stroke-width="1.5"/><text y="5" text-anchor="middle" font-size="13" fill="#FFF8E1">'+esc(wName(w,wi))+'</text></g>'
+      ? '<g transform="translate('+(pt.x-8.6)+' '+(pt.y-9.6)+') scale(0.72)" fill="#607D8B"><rect x="2.5" y="10.5" width="19" height="13.5" rx="3"/><path d="M7 10.5V7.5a5 5 0 0 1 10 0v3" fill="none" stroke="#607D8B" stroke-width="3.2"/></g>'
+      : '<g transform="translate('+(pt.x-10.5)+' '+(pt.y-11.5)+') scale(0.875)" fill="none" stroke="'+mcol+'" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+motif+'</g>')
+   +(passed? '<g transform="translate('+(pt.x+33)+' '+(pt.y-33)+')"><circle r="9.5" fill="#2E7D32" stroke="#fff" stroke-width="2"/><path d="M-4.5 0 L-1.5 3.5 L5 -3.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>':'')
+   +'<g class="node-tip" transform="translate('+pt.x+' '+(pt.y-86)+')"><rect x="'+(-twpx/2)+'" y="-14" width="'+twpx+'" height="28" rx="14" fill="rgba(0,47,40,.94)" stroke="#F4A900" stroke-width="1.5"/><text y="5" text-anchor="middle" font-size="13" fill="#FFF8E1">'+esc(wName(w,wi))+'</text></g>'
    +'<title>'+esc(L('الاختبار النهائي','Final Exam'))+'</title></g>'
-   +'<g transform="translate('+pt.x+' '+(pt.y+52)+')"><rect x="'+(-lw/2)+'" y="-13" width="'+lw+'" height="26" rx="13" fill="'+(passed?'#B28700':(unlocked&&complete?'#004D40':(unlocked?'#00695C':'#78909C')))+'"/><text y="4.5" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFF8E1">'+esc(label)+'</text></g>';
+   +'<g transform="translate('+pt.x+' '+(pt.y+52)+')"><rect x="'+(-lw/2)+'" y="-13" width="'+lw+'" height="26" rx="13" fill="'+(passed?'#B28700':(ready?'#004D40':(unlocked?'#00695C':'#78909C')))+'"/><text y="4.5" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFF8E1">'+esc(label)+'</text></g>';
   return s;
 }
 function jmSVG(lay, cur){
@@ -10640,38 +10663,49 @@ function jmSVG(lay, cur){
     z.pts.forEach(function(pt){
       if(pt.kind==='final'){
         s+=jmFinalNode(z, pt, cur);
-        if(cur && cur.kind==='final' && cur.wi===wi) heroInfo={pt:pt, z:z, title:(cur.complete? L('خط النهاية','The Finish Line') : L('الاختبار النهائي','Final Exam'))};
+        if(cur && cur.kind==='final' && cur.wi===wi){ var lp=z.pts[z.pts.length-2]; heroInfo={pt:pt, z:z, title:(cur.complete? L('خط النهاية','The Finish Line') : L('الاختبار النهائي','Final Exam')), kind:'final', side:(lp&&lp.x<pt.x)?1:-1}; }
         return;
       }
       var u=pt.u, title=uTitle(u);
       var done=!!state.done[u.id];
       var isCur=!!(cur && cur.kind==='lesson' && cur.id===u.id);
-      var fill, stroke, sw2, inner='';
-      if(!unlocked){ fill='#CFD8DC'; stroke='#90A4AE'; sw2=2.5;
-        inner='<g transform="translate('+(pt.x-7.2)+' '+(pt.y-7.2)+') scale(0.6)" fill="#607D8B"><rect x="2.5" y="10.5" width="19" height="13.5" rx="3"/><path d="M7 10.5V7.5a5 5 0 0 1 10 0v3" fill="none" stroke="#607D8B" stroke-width="3.2"/></g>';
-      } else if(done){ fill='url(#jmNode)'; stroke='#B28700'; sw2=2.5;
-        inner='<path d="M-8.5 0 L-2.5 6.5 L9.5 -6.5" transform="translate('+pt.x+' '+pt.y+')" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
-      } else if(isCur){ fill='#00695C'; stroke='#F4A900'; sw2=3.5;
-        inner='<text x="'+pt.x+'" y="'+(pt.y+6)+'" text-anchor="middle" font-size="16" fill="#fff">'+u.id+'</text>';
-      } else { fill='#FFFFFF'; stroke='#00695C'; sw2=2.5;
-        inner='<text x="'+pt.x+'" y="'+(pt.y+6)+'" text-anchor="middle" font-size="16" fill="#00695C">'+u.id+'</text>';
+      var fill, stroke, sw2, numFill, poleFill, platFill, platStroke, flagFill, flagStroke, flagCls='jm-flag', inner='';
+      if(!unlocked){ fill='#CFD8DC'; stroke='#90A4AE'; sw2=2.5; poleFill='#90A4AE'; platFill='#B0BEC5'; platStroke='#90A4AE'; flagFill='#B0BEC5'; flagStroke='#90A4AE';
+        inner='<g transform="translate('+(pt.x-7.2)+' '+(pt.y-36.2)+') scale(0.6)" fill="#607D8B"><rect x="2.5" y="10.5" width="19" height="13.5" rx="3"/><path d="M7 10.5V7.5a5 5 0 0 1 10 0v3" fill="none" stroke="#607D8B" stroke-width="3.2"/></g>';
+      } else if(done){ fill='url(#jmNode)'; stroke='#B28700'; sw2=2.5; numFill='#3E2723'; poleFill='#795548'; platFill='url(#jmGold)'; platStroke='#B28700'; flagFill='url(#jmGold)'; flagStroke='#B28700';
+        inner='<text x="'+pt.x+'" y="'+(pt.y-23.5)+'" text-anchor="middle" font-size="17" fill="'+numFill+'">'+u.id+'</text>';
+      } else if(isCur){ fill='#00695C'; stroke='#F4A900'; sw2=3.5; numFill='#FFFFFF'; poleFill='#795548'; platFill='#00695C'; platStroke='#F4A900'; flagFill='#F4A900'; flagStroke='#B28700'; flagCls='jm-flag jm-flag-wave';
+        inner='<text x="'+pt.x+'" y="'+(pt.y-23.5)+'" text-anchor="middle" font-size="17" fill="'+numFill+'">'+u.id+'</text>';
+      } else { fill='#FFFFFF'; stroke='#00695C'; sw2=2.5; numFill='#00695C'; poleFill='#795548'; platFill='#ECEFF1'; platStroke='#00695C'; flagFill='#FFFFFF'; flagStroke='#00695C';
+        inner='<text x="'+pt.x+'" y="'+(pt.y-23.5)+'" text-anchor="middle" font-size="17" fill="'+numFill+'">'+u.id+'</text>';
       }
+      var flagPts= !unlocked
+        ? (pt.x+2)+','+(pt.y-56)+' '+(pt.x+2)+','+(pt.y-42)+' '+(pt.x+11)+','+(pt.y-47.5)
+        : (pt.x+2)+','+(pt.y-56)+' '+(pt.x+24)+','+(pt.y-51)+' '+(pt.x+2)+','+(pt.y-45);
       var twpx=Math.min(300, Math.max(96, Math.round(title.length*8.2+30)));
-      var tipY=isCur? pt.y+56 : pt.y-54;
+      var tipY=isCur? pt.y+64 : pt.y-76;
       var tip='<g class="node-tip" transform="translate('+pt.x+' '+tipY+')"><rect x="'+(-twpx/2)+'" y="-15" width="'+twpx+'" height="30" rx="15" fill="rgba(0,47,40,.94)" stroke="#F4A900" stroke-width="1.5"/><text y="5.5" text-anchor="middle" font-size="13.5" fill="#FFF8E1">'+esc(title)+'</text></g>';
-      s+='<ellipse cx="'+pt.x+'" cy="'+(pt.y+25)+'" rx="17" ry="4.5" fill="rgba(0,30,24,.16)"/>'
+      var platX=isCur? pt.x-100 : pt.x-33, platW=isCur? 134 : 66;
+      var titleTL= (title.length*6.4>120) ? ' textLength="120" lengthAdjust="spacingAndGlyphs"' : '';
+      s+='<ellipse cx="'+pt.x+'" cy="'+(pt.y+27)+'" rx="'+(isCur?52:30)+'" ry="5" fill="rgba(0,30,24,.16)"/>'
        +'<g class="pnode clickable"'+(isCur?' id="jmCur"':'')+' tabindex="0" onclick="openUnit('+u.id+')" role="button" aria-label="'+esc(title)+'">'
-       +(isCur?'<circle class="pulse-ring" cx="'+pt.x+'" cy="'+pt.y+'" r="31"/>':'')
-       +'<polygon class="node-star" points="'+starPts(pt.x,pt.y,26,11.5,8,-Math.PI/2)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw2+'"/>'
-       +inner+tip+'<title>'+esc(title)+'</title></g>';
+       +(isCur?'<circle class="pulse-ring" cx="'+pt.x+'" cy="'+(pt.y-14)+'" r="46"/>':'')
+       +'<rect x="'+(pt.x-2)+'" y="'+(pt.y-56)+'" width="4" height="72" fill="'+poleFill+'"/>'
+       +'<rect x="'+platX+'" y="'+(pt.y+15)+'" width="'+platW+'" height="7" rx="3.5" fill="'+platFill+'" stroke="'+platStroke+'" stroke-width="1.4"/>'
+       +'<rect x="'+(pt.x-22)+'" y="'+(pt.y+22)+'" width="5" height="6" fill="'+poleFill+'"/><rect x="'+(pt.x+17)+'" y="'+(pt.y+22)+'" width="5" height="6" fill="'+poleFill+'"/>'
+       +'<polygon class="node-star" points="'+(pt.x-26)+','+(pt.y-42)+' '+(pt.x+26)+','+(pt.y-42)+' '+(pt.x+26)+','+(pt.y-16)+' '+(pt.x-26)+','+(pt.y-16)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw2+'"/>'
+       +'<polygon class="'+flagCls+'" points="'+flagPts+'" fill="'+flagFill+'" stroke="'+flagStroke+'" stroke-width="1.6" stroke-linejoin="round"/>'
+       +(done? '<polygon points="'+starPts(pt.x+9.5,pt.y-50.5,3.4,1.5,5,-Math.PI/2)+'" fill="#fff"/>':'')
+       +inner+tip+'<title>'+esc(title)+'</title></g>'
+       +'<text class="jm-st-title'+(isCur?' cur':'')+(unlocked?'':' locked')+'" x="'+pt.x+'" y="'+(pt.y+42)+'" text-anchor="middle" font-size="11.5"'+titleTL+'>'+esc(title)+'</text>';
       if(done){ var st=unitStars(u);
-        if(st>0) s+='<text x="'+pt.x+'" y="'+(pt.y+43)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#B28700">'+'★'.repeat(Math.min(st,4))+'</text>';
-        s+='<polygon class="tw" style="animation-delay:'+((u.id*3)%20/10).toFixed(1)+'s" points="'+starPts(pt.x+21,pt.y-21,6,2.5,4,-Math.PI/2)+'" fill="#FFD54F"/>';
+        if(st>0) s+='<text x="'+pt.x+'" y="'+(pt.y+58)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#B28700">'+'★'.repeat(Math.min(st,4))+'</text>';
+        s+='<polygon class="tw" style="animation-delay:'+((u.id*3)%20/10).toFixed(1)+'s" points="'+starPts(pt.x+30,pt.y-34,6,2.5,4,-Math.PI/2)+'" fill="#FFD54F"/>';
       }
-      if(isCur) heroInfo={pt:pt, z:z, title:title};
+      if(isCur) heroInfo={pt:pt, z:z, title:title, kind:'lesson', side:-1};
     });
   });
-  if(heroInfo) s+=jmHero(heroInfo.pt, heroInfo.z, heroInfo.title, cur);
+  if(heroInfo) s+=jmHero(heroInfo.pt, heroInfo.z, heroInfo.title, cur, heroInfo.kind, heroInfo.side);
   s+='</svg>';
   return s;
 }
@@ -10687,14 +10721,15 @@ function renderJourney(autoScroll){
    +(cur? '<button type="button" class="jm-go" onclick="scrollToJourneyCur(false)">'+L('أكمل من هنا','Continue Here')+' ✦</button>' : '')
    +'</div>'
    +'<div class="jm-legend">'
-   + jmLegendStar('#F4A900','#B28700', L('درس منجز','Lesson done'))
-   + jmLegendStar('#00695C','#F4A900', L('درسك الحالي','Your current lesson'))
-   + jmLegendStar('#FFFFFF','#00695C', L('درس بانتظارك','Lesson waiting'))
-   + jmLegendStar('#CFD8DC','#90A4AE', L('مقفول','Locked'))
-   +'<span class="jm-lg"><svg width="17" height="17" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="#004D40" stroke="#F4A900" stroke-width="2.4"/><circle cx="17" cy="17" r="5.5" fill="#FFD54F"/></svg>'+L('الاختبار النهائي','Final Exam')+'</span>'
+   + jmLegendStation('#F4A900','#B28700','#F4A900', L('درس منجز','Lesson done'))
+   + jmLegendStation('#00695C','#F4A900','#F4A900', L('درسك الحالي','Your current lesson'))
+   + jmLegendStation('#FFFFFF','#00695C','#FFFFFF', L('درس بانتظارك','Lesson waiting'))
+   + jmLegendStation('#CFD8DC','#90A4AE','#B0BEC5', L('مقفول','Locked'))
+   +'<span class="jm-lg"><svg width="17" height="17" viewBox="0 0 34 34" aria-hidden="true"><path d="M5 29 L5 15 Q5 5 17 5 Q29 5 29 15 L29 29 Z" fill="#004D40" stroke="#F4A900" stroke-width="2"/><circle cx="17" cy="17" r="5" fill="#FFD54F"/></svg>'+L('الاختبار النهائي','Final Exam')+'</span>'
    +'</div>'
    +'<div class="jm-frame">'+jmSVG(jmLayout(), cur)+'</div>'
-   +'<p class="jm-foot">'+L('اضغط نجمة أي درس لفتحه، واضغط ميدالية «الاختبار النهائي» في نهاية كل عالم عندما تكمل دروسه كلها.','Tap any lesson star to open it, and tap the “Final Exam” medal at the end of each world once you finish all its lessons.')+'</p>';
+   +'<div style="text-align:center;margin:12px 0 0"><button type="button" class="ghost-btn" style="margin:0" onclick="jmOpenTextIndex()">'+L('القائمة النصية والبحث في الدروس','Text List & Lesson Search')+'</button></div>'
+   +'<p class="jm-foot">'+L('اضغط محطة أي درس لفتحه، واضغط محطة «الاختبار النهائي» الكبرى في نهاية كل عالم عندما تكمل دروسه كلها.','Tap any lesson station to open it, and tap the grand “Final Exam” terminal at the end of each world once you finish all its lessons.')+'</p>';
   box.innerHTML=html;
   if(autoScroll!==false) setTimeout(function(){ scrollToJourneyCur(true); },450);
 }
@@ -10729,17 +10764,23 @@ renderLessons=function(){
   _jmLessonsOrig();
   try{ jmAddEntry($('lessonsBox'), true); }catch(e){}
 };
-/* ربط شاشة الخريطة بالتنقّل الحالي بنفس أسلوب الشاشات المضافة سابقًا */
+/* ربط شاشة الخريطة بالتنقّل الحالي بنفس أسلوب الشاشات المضافة سابقًا.
+   الخريطة هي الفهرس نفسه: أي تنقّل إلى «index» يفتح خريطة المحطات،
+   وزرّ «الفهرس» في الشريط السفلي يبقى مضيئًا أثناء عرضها */
 var _jmShowViewOrig=showView;
 showView=function(name){
+  if(name==='index') name='journey';
   _jmShowViewOrig(name);
   var el=$('view-journey'); if(el) el.classList.toggle('active', name==='journey');
   if(name==='journey'){
-    var nb=$('nav-lessons'); if(nb) nb.classList.add('on');
+    var ni=$('nav-index'); if(ni) ni.classList.add('on');
+    var nb=$('nav-lessons'); if(nb) nb.classList.remove('on');
     var nh=$('nav-home'); if(nh) nh.classList.remove('on');
     try{ renderJourney(true); }catch(e){}
   }
 };
+/* القائمة النصية القديمة للفهرس (بحث الدروس) تبقى متاحة من داخل الخريطة */
+function jmOpenTextIndex(){ _jmShowViewOrig('index'); }
 /* إعادة رسم الخريطة عند تبديل اللغة وهي الشاشة النشطة */
 var _jmSetLangOrig=setLang;
 setLang=function(l){
