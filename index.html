@@ -1389,6 +1389,9 @@ body{transition:background-color .4s ease}
       </div>
     </section>
 
+    <!-- مدخل «لغير الناطقين بالعربية»: بطاقة ثنائية اللغة تظهر من أول شاشة، قبل كل أقسام المحتوى -->
+    <div id="enEntry"></div>
+
     <div id="heroCard"></div>
 
     <!-- مدخل «رفيقي المسلم»: أول بطاقة بعد بطاقة البطل مباشرة -->
@@ -1492,7 +1495,7 @@ body{transition:background-color .4s ease}
         احجز حصة تجريبية مجانية
       </a>
       <p class="foot-small">تواصل مع المطوّر: <a class="dev-mail foot-mail" href="mailto:mo0298206@gmail.com">mo0298206@gmail.com</a></p>
-      <p class="foot-small"><a class="foot-link" href="#" onclick="showView('settings');return false;">قيّم التطبيق ★★★★★</a> · <a class="foot-link" href="#" onclick="showView('index');return false;">فهرس الموضوعات</a> · <a class="foot-link" href="#" onclick="shareApp();return false;">شارك التطبيق مع أصدقائك</a></p>
+      <p class="foot-small"><a class="foot-link" href="#" onclick="showView('settings');return false;">قيّم التطبيق ★★★★★</a> · <a class="foot-link" href="#" onclick="showView('index');return false;">فهرس الموضوعات</a> · <a class="foot-link" href="#" onclick="shareApp();return false;">شارك التطبيق مع أصدقائك</a> · <a class="foot-link" href="#" onclick="showView('enguide');return false;"><span class="en-badge-ft">EN</span> Guide for English Speakers</a></p>
       <p class="foot-small">قد تظهر في التطبيق إعلانات مناسبة للأطفال عبر Google AdMob بتصنيف محتوى عام (G) ودون تتبّع شخصي</p>
       <p class="foot-small">محتوى حصري لطلاب منصة الطالب والمعلم — جميع الحقوق محفوظة © منصة الطالب والمعلم</p>
       <p class="foot-small">يُمنع نسخ المحتوى أو مشاركته خارج المنصة</p>
@@ -1686,6 +1689,14 @@ body{transition:background-color .4s ease}
     <button class="back-btn" onclick="goHome()">→ عودة إلى الرئيسية</button>
     <div class="map-title"><h3>اختبار تحديد المستوى</h3><div class="line"></div></div>
     <div id="placementBox"></div>
+  </div>
+</main>
+
+<!-- ===== دليل غير الناطقين بالعربية (Guide for English Speakers) ===== -->
+<main class="view" id="view-enguide">
+  <div class="wrap">
+    <button class="back-btn" onclick="goHome()">→ عودة إلى الرئيسية</button>
+    <div id="enguideBox"></div>
   </div>
 </main>
 
@@ -8327,7 +8338,92 @@ syncGoalUI();
 .home-cards,.b1-grid{align-items:stretch}
 .hc-card,.b1-card{height:100%}
 @media (prefers-reduced-motion: reduce){.kpi,.soc-preview{transition:none}}
+/* ===== بطاقة وشاشة «لغير الناطقين بالعربية» (EN) ===== */
+.en-entry{margin-top:16px;background:linear-gradient(150deg,var(--teal-dark),var(--teal) 60%,#00897B);color:#fff;border:3px solid var(--gold);border-radius:24px;padding:18px;box-shadow:0 16px 36px rgba(0,77,64,.22)}
+.en-medal{width:52px;height:52px;border-radius:14px;background:var(--gold);color:#3E2723;display:grid;place-items:center;flex-shrink:0;font-family:"Cairo";font-weight:900;font-size:1.12rem;letter-spacing:.04em;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.en-l-ar{display:block}
+.en-l-en{display:block;direction:ltr;text-align:left}
+.en-entry h3 .en-l-en{font-size:1.04rem;color:#fff;font-weight:800;margin-top:1px}
+.en-entry p .en-l-en{opacity:.92;margin-top:2px}
+.en-badge-ft{display:inline-block;background:var(--gold);color:#3E2723;border-radius:6px;padding:0 6px;font-weight:900;font-size:.76rem;font-family:"Cairo";vertical-align:middle;line-height:1.5}
+.eng-wrap{direction:ltr;text-align:left}
+.eng-kicker{color:var(--muted);font-weight:800;font-size:.85rem;margin:2px 0 4px}
+.eng-title{font-family:"Cairo";font-size:1.45rem;line-height:1.35;margin:0 0 6px;color:var(--teal-dark)}
+.eng-intro{color:var(--muted);margin:0;max-width:660px;line-height:1.7}
+.eng-sec-title{font-family:"Cairo";font-size:1.14rem;margin:22px 0 10px;color:var(--ink)}
+.eng-sec-title span{color:var(--muted);font-size:.86rem;font-weight:800}
+.eng-feat{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:12px}
+.eng-feat h4{margin:0 0 4px;font-family:"Cairo";font-size:1.06rem;color:var(--teal-dark)}
+.eng-feat h4 .ar{color:var(--muted);font-size:.84rem;font-weight:800}
+.eng-feat p{margin:0 0 12px;color:var(--muted);font-size:.95rem;line-height:1.65}
+.eng-step{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.eng-num{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#3E2723;font-family:"Cairo";font-weight:900;display:grid;place-items:center;flex-shrink:0;font-size:1.05rem;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.eng-step .grow{flex:1;min-width:180px}
+.eng-step h4{margin:0 0 2px;font-family:"Cairo";font-size:1.0rem;color:var(--ink)}
+.eng-step p{margin:0 0 10px;color:var(--muted);font-size:.93rem;line-height:1.6}
+.eng-note{background:var(--gold-light);border:1.5px dashed var(--gold);border-radius:14px;padding:10px 14px;font-size:.92rem;color:var(--ink);line-height:1.65;margin-top:16px}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .eng-title,html:not([data-theme="light"]) .eng-feat h4{color:var(--bright)}}html[data-theme="dark"] .eng-title,html[data-theme="dark"] .eng-feat h4{color:var(--bright)}
 </style>
+
+<script>
+/* ============================================================
+   دليل غير الناطقين بالعربية — English Speakers Guide
+   بطاقة ثنائية اللغة أعلى الشاشة الرئيسية (تظهر من أول فتح)
+   + شاشة دليل بالإنجليزية: ماذا يقدم التطبيق لهم، وكيف يستخدمون
+   كل قسم، ومسار تعلّم مقترح بأزرار تنقّل حقيقية داخل التطبيق.
+   نصوص خفيفة فقط — بلا أي بيانات أو حفظ إضافي.
+   ============================================================ */
+function renderEnEntry(){
+  var box=$('enEntry'); if(!box) return;
+  box.innerHTML='<section class="en-entry no-i18n" aria-label="Learning Arabic as a second language">'
+   +'<div class="comp-entry-head"><span class="en-medal" aria-hidden="true">EN</span>'
+   +'<span class="hmeta"><h3><span class="en-l-ar">تتعلّم العربية كلغة ثانية؟</span><span class="en-l-en">Learning Arabic as a second language?</span></h3>'
+   +'<p><span class="en-l-ar">التطبيق يشرح لك بالإنجليزية أيضًا: القواعد مشروحة ببساطة، وكل الأمثلة مترجمة، ونطق الحروف والكلمات مكتوب بالحروف اللاتينية مع صوت مسموع.</span><span class="en-l-en">This app explains in English too: grammar in plain English, every example translated, and letters &amp; words pronounced in Latin letters with recorded audio.</span></p></span>'
+   +'<button class="big-btn" style="background:var(--gold);color:#3E2723" onclick="showView(\'enguide\')">ابدأ من هنا · Start here</button></div>'
+   +'</section>';
+}
+function enGoWorlds(){
+  goHome();
+  setTimeout(function(){ var w=$('worldsBox'); if(w) w.scrollIntoView({behavior:'smooth',block:'start'}); },550);
+}
+function renderEnGuide(){
+  var box=$('enguideBox'); if(!box) return;
+  function feat(ar, en, txt, btn, fn){
+    return '<div class="eng-feat"><h4>'+en+' <span class="ar">· '+ar+'</span></h4><p>'+txt+'</p>'
+     +'<button class="big-btn" style="margin:0" onclick="'+fn+'">'+btn+'</button></div>';
+  }
+  function step(n, en, txt, btn, fn){
+    return '<div class="eng-step"><span class="eng-num">'+n+'</span><span class="grow"><h4>'+en+'</h4><p>'+txt+'</p>'
+     +'<button class="ghost-btn" style="margin:0" onclick="'+fn+'">'+btn+'</button></span></div>';
+  }
+  box.innerHTML='<div class="eng-wrap no-i18n" dir="ltr">'
+   +'<p class="eng-kicker">دليل غير الناطقين بالعربية · Guide for non-Arabic speakers</p>'
+   +'<h3 class="eng-title">New to Arabic? Start here — this app speaks English too</h3>'
+   +'<p class="eng-intro">Grammar Adventures teaches Arabic grammar through pictures, games and stories. You do not need to read Arabic to begin: pronunciation in Latin letters, translations and plain-English explanations are built into every part of the app.</p>'
+   +'<h4 class="eng-sec-title">What the app gives you <span>· ماذا يقدّم لك التطبيق؟</span></h4>'
+   + feat('ركن القراءة والهجاء','Reading &amp; Spelling Corner','Every letter and word card shows how it sounds in Latin letters — Bā · Bū · Bī — and plays a clear recorded voice when you tap it. Four graded paths, including Al-Qaida An-Noorania, take you from the very first letter to reading full words and sentences.','Open the Reading Corner',"showView('reading')")
+   + feat('دروس النحو','Grammar Lessons — with an English panel','Open any of the 54 lessons and look for the “For English Speakers” panel: the rule explained in plain English, with every Arabic example translated, right beside the illustrated Arabic explanation.','Browse the Lessons',"showView('lessons')")
+   + feat('قصص الأنبياء والصالحين','Stories — with English summaries','Each of the 15 stories of the prophets and the righteous begins with a short English summary, so you can follow the story and enjoy it while your Arabic grows — then read it in Arabic, part by part.','Open the Stories',"showView('stories')")
+   +'<h4 class="eng-sec-title">Your learning path <span>· مسارك في التعلّم</span></h4>'
+   + step(1,'Step 1 — Learn to read first','Start in the Reading Corner: meet the letters, hear their sounds, and build your first words before any grammar.','Go to the Reading Corner',"showView('reading')")
+   + step(2,'Step 2 — Take the Placement Test','Ten quick questions across the eight worlds reveal your level and mark your best starting point on the journey map.','Start the Placement Test',"showView('placement')")
+   + step(3,'Step 3 — Begin World 1: Oasis of the Word','Your first grammar world — the three word types: noun, verb and particle — with the English panel inside every lesson to guide you.','Open the Worlds Map','enGoWorlds()')
+   +'<p class="eng-note"><b>Tip:</b> you can switch the whole app interface to English at any time with the “English” button at the top of the screen.</p>'
+   +'</div>';
+}
+/* ---------- ربط شاشة الدليل وبطاقة الرئيسية بالتنقّل الحالي ---------- */
+var EN_VIEWS=['enguide'];
+var _enShowViewOrig=showView;
+showView=function(name){
+  _enShowViewOrig(name);
+  EN_VIEWS.forEach(function(v){ var el=$('view-'+v); if(el) el.classList.toggle('active', v===name); });
+  if(EN_VIEWS.indexOf(name)>-1){ var nb=$('nav-home'); if(nb) nb.classList.add('on'); }
+  if(name==='enguide') renderEnGuide();
+};
+var _enHomeCardsOrig=renderHomeCards;
+renderHomeCards=function(){ _enHomeCardsOrig(); renderEnEntry(); };
+renderEnEntry();
+</script>
 
 <script>
 /* ================= بطاقات المشاركة الاجتماعية =================
@@ -8672,6 +8768,7 @@ function dashOrganize(){
   }
   var cursor=hero;
   function place(node){ if(!node) return; var nxt=cursor.nextSibling; if(node!==nxt) wrap.insertBefore(node, nxt); cursor=node; }
+  place($('enEntry'));
   place(dash);
   place($('heroCard'));
   place(DASH_HEADS.missions); place($('homeCards'));
