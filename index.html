@@ -1223,6 +1223,22 @@ footer{background:var(--teal900)}
 .en-ex .en-ex-ar{font-family:"Amiri",serif;font-size:1.22rem;line-height:1.9;direction:rtl;text-align:right;color:var(--ink)}
 .en-ex .en-ex-en{font-size:.95rem;line-height:1.65;color:var(--ink)}
 .en-ex .en-ex-en i{color:var(--muted);font-style:normal}
+/* ===== الشرح الإنجليزي الكامل أساسيًا في المسار الإنجليزي ===== */
+.ex-row-en{flex-direction:column;align-items:stretch;gap:4px}
+.ex-row-en .ex-ar{font-size:1.14rem}
+.ex-en{display:flex;flex-direction:column;gap:2px;border-top:1.5px dashed var(--line);padding-top:6px;direction:ltr;text-align:left}
+.ex-en-line{font-size:.93rem;line-height:1.65;color:var(--ink)}
+.ex-en-line b{color:var(--teal-dark);font-family:"Cairo",sans-serif;font-size:.86rem}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .ex-en-line b{color:#A7E8DB}}html[data-theme="dark"] .ex-en-line b{color:#A7E8DB}
+.q-en{display:block;font-size:.87rem;line-height:1.55;color:var(--muted);font-weight:600;direction:ltr;text-align:left;margin:-4px 0 10px}
+.q-ar{font-size:1rem;color:var(--muted);margin:-4px 0 10px;text-align:right}
+.ar-full{border:2px solid var(--gold);background:var(--gold-light);border-radius:18px;padding:6px 18px 14px;margin-top:15px}
+.ar-full summary{cursor:pointer;font-family:"Cairo",sans-serif;font-weight:900;font-size:1.05rem;color:#8D6E00;padding:10px 0 6px;list-style:none;display:flex;align-items:center;gap:9px;min-height:44px}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .ar-full summary{color:var(--gold)}}html[data-theme="dark"] .ar-full summary{color:var(--gold)}
+.ar-full summary::-webkit-details-marker{display:none}
+.ar-full summary .en-arrow{margin-inline-start:auto;font-size:.85rem;color:var(--muted);transition:transform .2s}
+.ar-full[open ] summary .en-arrow{transform:rotate(180deg)}
+.ar-full-body{padding-top:6px}
 /* ===== ملخص إنجليزي للقصص ===== */
 .story-en{display:block;direction:ltr;text-align:left;color:var(--muted);font-size:.8rem;line-height:1.55;font-weight:500;margin-top:2px}
 .story-en-full{background:var(--teal-light);border:1.5px solid var(--line);border-radius:14px;padding:11px 15px;margin-top:12px;direction:ltr;text-align:left;font-size:.94rem;line-height:1.7;color:var(--ink)}
@@ -2396,7 +2412,8 @@ function tone(freq, t0, dur, type, vol){
 }
 function sfx(name){
   if(state.muted) return;
-  if(name==='tap'){ tone(660,0,0.07,'triangle',0.08); }
+  if(name==='tap'){ /* «بوب» ناعم دافئ: 520Hz سينوسي + هارموني خفيف 1040Hz، انحسار سريع ~90ms، أهدأ من النقرة القديمة */
+    tone(520,0,0.09,'sine',0.055); tone(1040,0,0.05,'sine',0.016); }
   else if(name==='correct'){ tone(659,0,0.12,'sine',0.15); tone(880,0.09,0.16,'sine',0.15); }
   else if(name==='wrong'){ tone(392,0,0.16,'sine',0.085); tone(330,0.11,0.26,'sine',0.075); }
   else if(name==='star'){ tone(1046,0,0.1,'triangle',0.14); tone(1318,0.07,0.12,'triangle',0.14); tone(1568,0.14,0.2,'triangle',0.13); }
@@ -4190,6 +4207,376 @@ x:['All the students attended. — ‘kulluhum (all of them)’ is moral emphasi
 54:{r:'<b>Numbers</b> have three tamyīz rules according to the number’s value: from <b>3 to 10</b>, the counted noun is a plural in jarr (khamsatu aqlāmin = five pens); from <b>11 to 99</b>, it is a singular in naṣb (ʿishrūna ṭāliban = twenty students); and with <b>100 and 1000</b>, it is a singular in jarr (mi’atu ṣafḥah = a hundred pages). And remember: the numbers 3–10 take the <b>opposite gender</b> of the counted noun — ‘thalāthatu awlādin (three boys)’ but ‘thalāthu banātin (three girls)’.',
 x:['I have seven pens. — ‘aqlām (pens)’ is the tamyīz of the number (3–10): plural, in jarr.','I read fifteen stories. — ‘qiṣṣah (a story)’ is the tamyīz of the number (11–99): singular, in naṣb.','In our library there are a hundred books. — ‘kitāb (a book)’ is the tamyīz of the hundred: singular, in jarr.','‘The number of months with Allah is twelve months’ (Quran 9:36). — ‘shahran (a month)’ is the tamyīz of the number, in naṣb.','I have four books. — ‘kutub (books)’ is the tamyīz of the number (3–10): plural, in jarr.','In the class there are thirty students. — ‘ṭāliban (a student)’ is the tamyīz of the number (11–99): singular, in naṣb.','I read a hundred pages. — ‘ṣafḥah (a page)’ is the tamyīz of the hundred: singular, in jarr.']}
 };
+/* ============================================================
+   LESSON_FULL_EN — الشرح الإنجليزي الكامل لكل درس (٥٤ درسًا)
+   نسخة إنجليزية أصلية موازية لشرحنا العربي: rule = قاعدة الدرس،
+   m = فقرات الشرح الموسّع (تفصل بينها ||)، note = الملحوظة الذهبية،
+   w = تنبيه «انتبه!»، t = «جرّب بنفسك» [السؤال بالإنجليزية، تعليل الإجابة بالإنجليزية]
+   (خيارات «جرّب بنفسك» ورقم الصواب يأتيان من LESSON_EXTRA نفسه لأنها مادة عربية).
+   تُعرض هذه النسخة أساسًا في جسم الدرس عندما يكون مسار الطالب إنجليزيًا.
+   ============================================================ */
+var LESSON_FULL_EN={
+1:{rule:'Every word we say belongs to one of three families: a <b>noun</b> (ism), a <b>verb</b> (fiʿl), or a <b>particle</b> (ḥarf). A noun is a word we use to name something we know: a person, an animal, a plant, or an object around us.',
+m:'Imagine the words of our language as three big families living in the City of Speech: the family of <b>nouns</b>, the biggest family of all; the family of <b>verbs</b>, which loves movement and action; and the family of the small <b>particles</b>, which links everyone together. Every word you hear or read belongs to one of these three families — no exceptions!||Each family has signs by which we know it: a noun names the things around us, a verb tells us that something happened at a certain time, and a particle only makes sense when we put it inside a sentence. Once you know which family a word belongs to, its iʿrāb (grammar analysis) becomes easy for you.',
+note:'Try this test: anything you can point to and say “this is a…” — its name is a noun!',
+w:'Some words can trick you! «كتاب» (kitāb, a book) is a noun, but «كتبَ» (kataba, he wrote) is a verb — look at the word’s meaning and its vowels before you judge it.',
+t:['Which of the following words is a noun?','“Baḥr” (بحر, sea) is a noun naming a place in nature, while “yashrabu” (يشربُ) is a verb and “min” (من) is a particle.']},
+2:{rule:'How can you be sure a word is a noun? Test it with the <b>four signs of the noun</b>: <b>jarr</b> (coming after a preposition), <b>tanwīn</b> (the doubled ending) at its end, being <b>called</b> with “yā” (O…!), and <b>“al-”</b> (the) entering at its start. If it accepts even one of these signs, it is a noun.',
+m:'The four signs of the noun are like four lenses in your toolkit: test the word with each lens, and if it passes even one of them, it is certainly a noun. The fastest lens is “al-” (the): put it before the word and say it aloud — if the sentence sounds right, the word is a noun.||And remember: tanwīn is the noun’s loyal friend — it never sits at the end of a verb or a particle. So if you see a word like «قلمٌ» (qalamun, a pen) or «بيتًا» (baytan, a house), know at once that it is a noun, before you even think of any other sign.',
+w:'A common mistake: thinking that every word ending with a shadda (doubled letter) is a verb! Test the signs: «المقصُّ» (al-maqaṣṣ, the scissors) accepts “al-”, so it is a noun, not a verb.',
+t:['In the sentence “Sāfartu bil-qaṭār” (سافرتُ بالقطارِ — I travelled by train), what is the sign of the noun in “al-qaṭār” (the train)?','The preposition “bi-” (بـ, by) entered it and put it into jarr — and jarr is one of the signs of the noun.']},
+3:{rule:'A <b>verb</b> is a word that tells us something happened. If it happened and ended, it is <b>past</b> (māḍī); if it is happening now or will happen later, it is <b>present</b> (muḍāriʿ).',
+m:'A verb is like a short film: it has movement and an event, and a time when it happens. If the film has ended and we are now telling about it, we call it <b>past</b>. If the film is playing right now in front of our eyes, or will play a little later, it is <b>present</b>.||Try a quick trick: put the word “amsi” (أمس, yesterday) before the verb — if it fits, the verb is past. Put “al-ān” (الآن, now) or “ghadan” (غدًا, tomorrow) — if it fits, the verb is present. You will also find that the present verb often begins with one of the letters of “anaytu” (أنيت): ak­tubu, naktubu, yaktubu, taktubu (I write, we write, he writes, she/you write).',
+note:'A quick secret: the present verb usually begins with one of the letters of “anaytu” (أنيت): أكتبُ، نكتبُ، يكتبُ، تكتبُ.',
+w:'A common mistake: the word “amsi” (أمس, yesterday) points to past time, but it is NOT a verb! A verb is an event like “laʿiba” (لعبَ, he played), while “amsi” is a noun that names the time.',
+t:['Which verb tells of an event that has ended?','“Rasama” (رسمَ, he drew) is a past verb: the drawing happened and ended.']},
+4:{rule:'The <b>imperative</b> (fiʿl al-amr) is a verb we use to ask for something to be done in the future: iqra’ (اقرأْ, Read!), dhākir (ذاكرْ, Study!), ilʿab (العبْ, Play!). We build it from the present verb. The signs of the verb include: the <b>tā’ of the doer</b> at the end of the past (katabtu = I wrote), <b>“sa-” and “sawfa”</b> (will) before the present verb, and the <b>yā’ of address</b> in a girl’s imperative (uktubī = Write!, said to a girl).',
+m:'The imperative is the voice of the teacher and the leader: with it we ask a person in front of us to do something now or very soon. We build it from the present verb: we remove the present-tense letter from its start, and we usually put sukūn on its end — like: yaktubu (يكتبُ, he writes) → uktub (اكتبْ, Write!), and yalʿabu (يلعبُ) → ilʿab (العبْ).||As for the signs of the verb, they are its fingerprints that never fail: the tā’ of the doer sticks to the end of the past verb (katabtu, laʿibta), “sa-” and “sawfa” only stand before a present verb, and the yā’ of address only comes in a girl’s imperative (uktubī, dhākirī).',
+w:'Watch out! To a girl we say “uktubī” (اكتبي) and “dhākirī” (ذاكري) with the yā’ of address — it is not correct to say “uktub” to her as we say to a boy.',
+t:['What is the imperative of “ta’kulu” (تأكلُ, you eat) when we speak to a girl?','When speaking to a girl we add the yā’ of address: “kulī” (كُلي, Eat!).']},
+5:{rule:'A <b>particle</b> (ḥarf) is a small word whose meaning does not appear on its own, but only when it joins other words in a sentence. The most famous particles are the <b>prepositions</b> (ḥurūf al-jarr): min (from), ilā (to), ʿan (about/from), ʿalā (on), fī (in) — and the bā’, lām and kāf, which attach to the word after them.',
+m:'A particle is a small, humble word: alone it says nothing complete, but inside a sentence it becomes a bridge that links the words and clarifies the meaning. Compare: “al-kitāb al-maktabah” (the book… the library) is an incomplete sentence; once we bring in “ʿalā” (on), it becomes “al-kitābu ʿalā al-maktabah” (الكتابُ على المكتبةِ — the book is on the desk) — perfectly clear!||The prepositions are the most famous particles: they put the noun after them into jarr, so a kasra usually appears at its end. Some of them are friendly and stick to the word after them, never leaving it: the bā’, the kāf and the lām — like bil-qalam (بالقلمِ, with the pen), kal-qamar (كالقمرِ, like the moon), lil-muʿallim (للمعلّمِ, for the teacher).',
+note:'The bā’, the lām and the kāf never stand alone; they attach directly to the word after them.',
+w:'A common mistake: the kāf in “kal-qamar” (كالقمرِ, like the moon) is a preposition, but the kāf of “kitāb” (كتاب, book) is an original letter of the word itself — not a preposition!',
+t:['Which of the following words is a preposition?','“ʿAlā” (على) is one of the prepositions (ḥurūf al-jarr).']},
+6:{rule:'One noun is <b>singular</b> (mufrad); two are <b>dual</b> (muthannā), made by adding “-āni” or “-ayni” to the singular; and more than two are a <b>plural</b> (jamʿ). Plurals are of three kinds: the <b>sound masculine plural</b>, made by adding “-ūna/-īna”; the <b>sound feminine plural</b>, made by adding “-āt”; and the <b>broken plural</b> (jamʿ taksīr), in which the shape of the singular changes.',
+m:'A noun changes its shape according to the number it points to: if it points to one, it is singular; if to exactly two, it is dual; and if to three or more, it is a plural. The dual is the easiest of them: we take the singular and add “-āni” or “-ayni” without changing any of its letters.||The plural, however, takes three roads: the sound masculine plural adds “-ūna/-īna”, the sound feminine plural adds “-āt”, and the playful broken plural breaks the letters of the singular and rearranges them — like kitāb (كتاب) → kutub (كُتُب, books), and rajul (رجل) → rijāl (رجال, men). Learn the three roads and you will know the kind of every plural you meet.',
+w:'Watch out! Not everything ending in “-ān” is dual: “Ramaḍān” (رمضان) is one month, and “ʿUthmān” (عثمان) is one man’s name! The dual points to exactly two, and if you remove the addition it returns to a singular.',
+t:['The word “ṭālibatāni” (طالبتانِ, two female students), in terms of number, is…','It points to exactly two, and its ending “-āni” is the sign of the dual.']},
+7:{rule:'The <b>nominal sentence</b> (al-jumlah al-ismiyyah) begins with a raised noun called the <b>mubtada’</b> (the one we talk about), and after it comes the <b>khabar</b>, always raised, which tells us about it and completes the meaning.',
+m:'The nominal sentence is like a house with two pillars: the mubtada’ is the first pillar, with which we begin and on which we build; and the khabar is the second pillar, which completes the meaning and tells us about the mubtada’. If you say “al-ḥadīqah” (الحديقةُ, the garden) and stop, your listener keeps waiting: what about it? Once you say “wāsiʿah” (واسعةٌ, spacious), the house is complete.||Here is a golden trick to find the khabar: ask about the mubtada’ with the question “How is it?” or “What about it?” — the answer is the khabar. Both of them are always raised (marfūʿ), and you will see the ḍamma — or what stands in its place — at the end of each.',
+w:'A common mistake: thinking the khabar is always the word right after the mubtada’. It may come later or even before it — always ask: “What is the khabar of the mubtada’?” before you answer.',
+t:['In the sentence “Al-maktabatu qarībah” (المكتبةُ قريبةٌ — The library is near), where is the khabar?','“Qarībah” (near) tells us about the library and completes the meaning, so it is the khabar.']},
+8:{rule:'<b>Demonstrative nouns</b> (asmā’ al-ishārah) are words we use to point to something we see: <b>hādhā</b> (هذا) for one male, <b>hādhihi</b> (هذه) for one female, <b>hādhāni/hātāni</b> (هذان/هاتان) for two, and <b>hā’ulā’i</b> (هؤلاء) for a group. The noun after it is called the <b>pointed-to</b> (al-mushār ilayh).',
+m:'Demonstrative nouns are your finger in speech: with them you point to things and people without touching them. They are an organised family: “hādhā” for one near male, “hādhihi” for a female, “hādhāni/hātāni” for the dual, and “hā’ulā’i” for a plural of people.||And if the pointed-to thing is far away, the kāf enters the demonstrative: dhālika (ذلكَ, that), tilka (تلكَ), ulā’ika (أولئكَ). Remember: the word after the demonstrative is called “the pointed-to”, and it is the word that tells us exactly what is meant.',
+w:'Watch out! “Hā’ulā’i” (هؤلاء) is only used for rational beings (people). Do not say “hā’ulā’i kutub” — say “hādhihi kutub” (هذه كتبٌ, these are books), because books are not people.',
+t:['Which demonstrative fits: “… ṭālibatun mujtahidah” (… طالبةٌ مجتهدةٌ — … a hardworking student)?','The student is one female, so the fitting demonstrative is “hādhihi” (هذه).']},
+9:{rule:'A <b>pronoun</b> (ḍamīr) is a small word that stands in place of a noun. Pronouns are of three kinds: <b>first person</b> (the speaker: anā = I, naḥnu = we), <b>second person</b> (the one addressed: anta, anti, antumā, antum, antunna), and <b>third person</b> (the absent one: huwa = he, hiya = she, humā, hum, hunna).',
+m:'A pronoun is a short word that deputises for a noun and shortens speech: instead of repeating “Muḥammad… Muḥammad… Muḥammad”, we say “huwa” (he) once and it is enough. Pronouns are of two forms: <b>separate</b>, standing alone — like anā, naḥnu, huwa, hiya, hum — and <b>attached</b>, sticking to the end of a word — like the yā’ in “kitābī” (كتابي, my book) and the hā’ in “baytihi” (بيتِهِ, his house).||Every pronoun has its owner: the speaker talks about himself with “anā” and “naḥnu”, we address the one in front of us with “anta” and “anti”, and the absent one we call “huwa” and “hiya”. Pay attention to the vowel at the end of the pronoun — it is what separates masculine from feminine.',
+w:'A common mistake: “anta” (أنتَ) is for a boy and “anti” (أنتِ) for a girl — the vowel at the end of the pronoun alone changes the meaning! Watch it in speech and in writing.',
+t:['In the sentence “Hum yalʿabūn” (هم يلعبونَ — They are playing), the word “hum” is…','“Hum” (they) is a third-person pronoun for absent people.']},
+10:{rule:'Remember: the nominal sentence begins with a raised <b>mubtada’</b> followed by a raised <b>khabar</b>; we point with the demonstratives (hādhā, hādhihi, hādhāni, hā’ulā’i); and we use pronouns (anā, anta, huwa…) instead of repeating nouns.',
+m:'This lesson is a challenge station that gathers everything you learned in the Library of the Nominal Sentence: the mubtada’ and the khabar, the demonstratives, and the pronouns. Before you play, pass your eyes over the sentences and name each pillar aloud: this is a mubtada’, this is a khabar, this is a demonstrative.||And the secret of winning challenges is to build the sentence in your mind step by step: first decide its type, then look for its pillars, then check the endings of the words. Whoever takes his time beats whoever rushes.',
+w:'In a challenge, do not rush: the first answer that comes to your mind is not always the right one — read the sentence once more before you choose.',
+t:['In the sentence “Hādhā kitābun mufīd” (هذا كتابٌ مفيدٌ — This is a useful book), the word “mufīd” (useful) is…','“Mufīd” describes the book and completes the meaning, so it is a khabar — raised, like the mubtada’.']},
+11:{rule:'The <b>verbal sentence</b> (al-jumlah al-fiʿliyyah) begins with a verb, and the <b>fāʿil</b> (doer) is a noun that is always raised and tells us who did the action. To find the fāʿil, ask: “Who did it?”',
+m:'The verbal sentence begins with a verb, and its beating heart is the fāʿil: the one who did the action or is described by it. You will never lose the fāʿil if you ask the golden question: “Who did it?” — the answer is always the fāʿil.||The fāʿil is always raised, wherever it sits in your meaning: it may be a visible noun like “al-walad” (الولدُ, the boy), an attached pronoun like the tā’ in “katabtu” (كتبتُ, I wrote), or a hidden pronoun understood as “huwa” (he), as in “yalʿabu fil-ḥadīqah” (يلعبُ في الحديقةِ — he plays in the garden).',
+w:'A common mistake: the fāʿil is not always a visible noun after the verb — in “Katabtu ad-dars” (كتبتُ الدرسَ, I wrote the lesson), the fāʿil is the attached tā’ in “katabtu”!',
+t:['In the sentence “Shariba al-qiṭṭu al-laban” (شربَ القطُّ اللبنَ — The cat drank the milk), where is the fāʿil?','Ask: who drank? The cat — so “al-qiṭṭ” (the cat) is the fāʿil.']},
+12:{rule:'The <b>mafʿūl bih</b> (object) is a noun that is always in <b>naṣb</b> (mansūb), upon which the doer’s action falls. To find it, ask about the verb with “What…?”: Shariba al-waladu… — what did he drink? Al-ʿaṣīr (العصيرَ, the juice) — so it is the object.',
+m:'The object is the one upon whom the doer’s action falls: in “Akala al-waladu at-tuffāḥah” (أكلَ الولدُ التفاحةَ — the boy ate the apple), the apple did nothing — the eating fell upon it. To find it, ask: “What did the doer do?” or “Who/What was it done to?” — and you will find it waiting for you in naṣb.||And watch a beautiful skill: the object may come before the fāʿil, and even before the verb itself, to give it importance — as in “Iyyāka naʿbud” (إيّاكَ نعبدُ — You alone we worship). So do not judge a word by its place, but by its meaning and its question.',
+w:'A common mistake: mixing up the fāʿil and the object — remember: the fāʿil “does”, and the object “is done to”. Ask “Who did it?” and “What did he do?” and the confusion will melt away.',
+t:['In the sentence “Akaltu at-tuffāḥah” (أكلتُ التفاحةَ — I ate the apple), the object is…','Ask: what did I eat? The apple — so “at-tuffāḥah” is the object, in naṣb.']},
+13:{rule:'The noun that comes after a preposition is called a <b>noun in jarr</b> (ism majrūr), and its sign of jarr is the <b>kasra</b>, usually. The prepositions are: min, ilā, ʿan, ʿalā, fī, the bā’, the lām, and the kāf.',
+m:'A preposition is like a small magnet: it attracts the noun after it and changes its sign to jarr, so the kasra — or what stands in its place — appears at its end. The preposition and its noun together form one unit in meaning, and they usually answer the question “Where?”, “With what?” or “For whom?”.||The signs of jarr are three: the kasra for the singular, the broken plural and the sound feminine plural; the yā’ for the dual, the sound masculine plural and the Five Nouns; and the fatḥa for the noun that is prevented from tanwīn (al-mamnūʿ min aṣ-ṣarf) — you will study them all in detail in the Observatory of Iʿrāb.',
+w:'A common mistake: raising the noun after a preposition because its meaning feels important! The rule never changes: after a preposition, the noun is always in jarr, whatever role it plays in your imagination.',
+t:['In the sentence “Dhahabtu ilā as-sūq” (ذهبتُ إلى السوقِ — I went to the market), the noun in jarr is…','“As-sūq” came after the preposition “ilā”, so it is a noun in jarr with kasra.']},
+14:{rule:'The <b>muḍāf ilayh</b> is a noun that is always in <b>jarr</b>, coming after an indefinite noun (the muḍāf) to define and specify it: “Bābu al-bayt” (بابُ البيتِ — the door of the house) — the word “al-bayt” told us exactly which door we mean.',
+m:'Iḍāfah (annexation) is a friendship contract between two nouns: the first is the “muḍāf” and the second is the “muḍāf ilayh”, and together they produce a more precise meaning: “kitāb” (a book) alone is general, but once we annex it, it becomes “kitābu aṭ-ṭālib” (كتابُ الطالبِ — the student’s book) — defined and known. The muḍāf ilayh answers the question “Whose?” or “Of what?”.||The muḍāf has rules that protect it: it never accepts tanwīn, “al-” never enters it, and the nūn of the dual and the sound masculine plural is dropped from it when annexed. As for the muḍāf ilayh, its rule is fixed and never changes: always in jarr.',
+note:'The muḍāf is analysed according to its place in the sentence, but the muḍāf ilayh is always in jarr.',
+w:'Watch out! Do not say “kitābun aṭ-ṭālib” with tanwīn on the muḍāf; the muḍāf is stripped of tanwīn and of “al-” always. The correct form is: “kitābu aṭ-ṭālib” (كتابُ الطالبِ).',
+t:['In the sentence “Ḥadīqatu al-bayti jamīlah” (حديقةُ البيتِ جميلةٌ — The garden of the house is beautiful), the muḍāf ilayh is…','“Al-bayt” came after the muḍāf “ḥadīqah” to specify it, and it is in jarr — so it is the muḍāf ilayh.']}
+,
+15:{rule:'The <b>adverb of place</b> (ẓarf al-makān) is a noun in <b>naṣb</b> that tells the place where the action happened, and we know it by the question “Where?”. Among the adverbs of place: amāma (in front of), khalfa (behind), fawqa (above), taḥta (under), bayna (between), yamīna (to the right), yasāra (to the left), ḥawla (around). The noun after it is a muḍāf ilayh in jarr.',
+m:'The adverb of place is a noun in naṣb that draws you a map of the event: it tells you exactly where the action happened. Put the question “Where?” before it and it will answer at once: Where did the bird stand? Fawqa al-ghuṣn (فوقَ الغصنِ — above the branch). The most famous adverbs: amāma, khalfa, fawqa, taḥta, bayna, ʿinda (at/with), ḥawla.||The adverb usually needs a friend to complete it: the noun after it is a muḍāf ilayh in jarr, and together they form a precise description of the place — like “taḥta aṭ-ṭāwilah” (تحتَ الطاولةِ — under the table) and “bayna al-kursiyyayn” (بينَ الكرسيينِ — between the two chairs).',
+w:'A common mistake: “fawqa” (فوقَ) is an adverb in naṣb, but after a preposition it is put into jarr: “min fawqi as-saṭḥ” (من فوقِ السطحِ — from above the roof) — look at what comes before the word before you analyse it.',
+t:['In the sentence “Aṭ-ṭā’iru fawqa ash-shajarah” (الطائرُ فوقَ الشجرةِ — The bird is above the tree), the adverb of place is…','Ask “Where is the bird?” — the answer “fawqa” (above) tells the place, so it is the adverb of place.']},
+16:{rule:'The <b>adverb of time</b> (ẓarf az-zamān) is a noun in <b>naṣb</b> that tells the time when the action happened, and we know it by the question “When?”. Among the adverbs of time: ṣabāḥan (in the morning), masā’an (in the evening), ghadan (tomorrow), amsi (yesterday), laylan (at night), nahāran (by day), al-ān (now), yawman (for a day), sāʿah (for an hour).',
+m:'If the adverb of place draws the map, the adverb of time sets the clock: it tells you when the action happened, or how long it lasted. Ask “When?” and you will find it: ṣabāḥan, masā’an, ghadan, amsi, sāʿah, yawman. And it is always in naṣb, like its brother the adverb of place.||Some adverbs of time point to a short moment, like “laḥẓah” (لحظةً, a moment), and some point to a long period, like “shahran” (شهرًا, a month) and “ʿāman” (عامًا, a year). All of them answer the question of time — so make the question your compass, always.',
+w:'A common mistake: not every noun of time is an adverb! In “Al-yawmu jamīl” (اليومُ جميلٌ — Today is beautiful), the word “al-yawm” is a mubtada’ in rafʿ, because it did not answer the question “When did the action happen?”.',
+t:['In the sentence “Sa-udhākiru laylan” (سأذاكرُ ليلًا — I will study at night), the adverb of time is…','Ask “When will I study?” — the answer “laylan” (at night) tells the time, so it is the adverb of time.']},
+17:{rule:'The <b>singular</b> noun is analysed with the original vowel signs: it is raised with the <b>ḍamma</b>, put in naṣb with the <b>fatḥa</b>, and put in jarr with the <b>kasra</b> — according to its place in the sentence.',
+m:'The iʿrāb of the singular is the foundation on which all the signs are built: the singular is raised with ḍamma, put in naṣb with fatḥa, and put in jarr with kasra — three original signs that you can see with your own eyes at the end of the word. Learn them as you learn your own name, for they are the key to the whole Observatory.||But some singulars are shy and hide their sign: the maqṣūr noun, like “al-fatā” (الفتى, the young man), and the manqūṣ noun, like “al-qāḍī” (القاضي, the judge), have their vowels estimated (not visible); and the noun annexed to the yā’ of the speaker, like “kitābī” (كتابي, my book), has its ḍamma, fatḥa and kasra all estimated together.',
+w:'Watch out! The absence of a visible sign does not mean the word is built (mabnī); it may be analysed with an estimated sign, like “al-qāḍī” (القاضي) and “al-hudā” (الهدى).',
+t:['In the sentence “Kataba aṭ-ṭālibu ad-dars” (كتبَ الطالبُ الدرسَ — The student wrote the lesson), the word “ad-dars” is in naṣb, and its sign of naṣb is…','“Ad-dars” is a singular object, and the singular is put in naṣb with the fatḥa.']},
+18:{rule:'The <b>dual</b> (al-muthannā) is raised with the <b>alif</b> (waladāni = two boys), and put in naṣb and jarr with the <b>yā’</b> (waladayni). Remember: the alif is for rafʿ, and the yā’ is for naṣb and jarr together.',
+m:'The dual is a kind guest with only two signs: the alif when it is raised, and the yā’ when it is in naṣb or jarr. The nūn at its end stays as a substitute for the tanwīn of the singular, and it is dropped when the dual is annexed to what follows: “kitābā aṭ-ṭālib” (كتابا الطالبِ — the student’s two books).||Here is a trick to fix it in your mind: put the dual in three sentences — as a fāʿil, as an object, and after a preposition — and watch its ending: Jā’a aṭ-ṭālibāni (جاءَ الطالبانِ), Ra’aytu aṭ-ṭālibayni (رأيتُ الطالبينِ), Sallamtu ʿalā aṭ-ṭālibayni (سلّمتُ على الطالبينِ). The alif for rafʿ, and the yā’ for everything else — always.',
+w:'A very common mistake: saying “Ra’aytu aṭ-ṭālibāni”! The alif is for rafʿ only; in naṣb and jarr say “aṭ-ṭālibayni” with the yā’.',
+t:['In the sentence “Sallamtu ʿalā al-muʿallimayn” (سلّمتُ على المعلّمينِ — I greeted the two teachers), the word “al-muʿallimayn” is in jarr, and its sign of jarr is…','It is a dual in jarr after “ʿalā”, and the dual is put in jarr with the yā’.']},
+19:{rule:'The <b>sound masculine plural</b> (jamʿ al-mudhakkar as-sālim) points to more than two by adding “-ūna” or “-īna” to the singular without changing it. It is raised with the <b>wāw</b> (muʿallimūna = teachers), and put in naṣb and jarr with the <b>yā’</b> (muʿallimīna).',
+m:'The sound masculine plural is a polite noun: it adds “-ūna” or “-īna” to its singular without any of the singular’s letters ever changing. Its two signs are secondary: the wāw when it is raised, and the yā’ when it is in naṣb or jarr — exactly like the dual; the only difference between them is the number.||And remember its loyal friend: the nūn at its end is dropped in annexation, just as the nūn of the dual is dropped: “Ḥaḍara muʿallimū al-madrasah” (حضرَ معلّمو المدرسةِ — the school’s teachers came). Its condition is that it be for a rational male, usually — so do not make “kitāb” (book) a sound masculine plural!',
+w:'A common mistake: the nūn of the sound masculine plural is dropped in annexation — “muʿallimū al-madrasah” (معلّمو المدرسةِ), not “muʿallimūna al-madrasah”.',
+t:['In the sentence “Shāhadtu al-muhandisīn” (شاهدتُ المهندسينَ — I saw the engineers), the sign of naṣb of “al-muhandisīn” is…','It is a sound masculine plural in naṣb, and this plural is put in naṣb with the yā’.']},
+20:{rule:'The <b>sound feminine plural</b> (jamʿ al-mu’annath as-sālim) points to more than two females by adding “-āt” to the singular. It is raised with the <b>ḍamma</b> (ṭālibātun = female students), and put in naṣb and jarr with the <b>kasra</b> (ṭālibātin) — notice: its naṣb is with kasra, not fatḥa!',
+m:'The sound feminine plural adds “-āt” to its singular, like its masculine brother, without changing the letters. But it has a lovely surprise: it is put in naṣb with the kasra, not the fatḥa! It is the only plural that breaks the rule of naṣb. Its signs are: ḍamma for rafʿ, and kasra for naṣb and jarr together.||Joining it in this rule are words attached to it, like “ulāt” (أولات) and “ʿArafāt” (عرفات). Learn the magic sentence: “The sound feminine plural is always in naṣb with kasra”, and repeat it whenever you see “-āt” at the end of a noun.',
+w:'The most famous mistake in this lesson: putting the sound feminine plural in naṣb with fatḥa! The correct way is always kasra: “Ra’aytu aṭ-ṭālibāt” (رأيتُ الطالباتِ), not “aṭ-ṭālibāt” with fatḥa.',
+t:['In the sentence “Akramtu al-muʿallimāt” (أكرمتُ المعلّماتِ — I honoured the female teachers), the sign of naṣb of “al-muʿallimāt” is…','The sound feminine plural is put in naṣb with the kasra — it is the only plural with this rule.']},
+21:{rule:'The <b>broken plural</b> (jamʿ at-taksīr) points to more than two, with the shape of its singular changed: kitāb → kutub (كتاب ← كُتُب), rajul → rijāl (رجل ← رجال). It is analysed exactly like the singular: ḍamma for rafʿ, fatḥa for naṣb, and kasra for jarr.',
+m:'The broken plural is an adventurous plural: it breaks the letters of its singular and rearranges them, so the vowels change, and letters may be added or removed: kitāb → kutub, rajul → rijāl, qalb (قلب) → qulūb (قلوب, hearts). There is no single rule for its shape; it is learned by reading and listening.||As for its iʿrāb, it is the easiest thing of all: it is treated exactly like the singular — ḍamma for rafʿ, fatḥa for naṣb, kasra for jarr — unless it is prevented from tanwīn (mamnūʿ min aṣ-ṣarf), which has its own lesson in the Tower of the Advanced.',
+w:'A common mistake: thinking the broken plural has a special sign! No — its signs are the original ones, like the singular: ḍamma, fatḥa and kasra.',
+t:['In the sentence “Kataba at-talāmīdh ad-dars” (كتبَ التلاميذُ الدرسَ — The pupils wrote the lesson), the sign of rafʿ of “at-talāmīdh” is…','“At-talāmīdh” is a broken plural, and the broken plural is raised with the ḍamma, like the singular.']},
+22:{rule:'If the fāʿil is feminine, a <b>tā’</b> joins the verb: at the end of the past (katabat al-bintu = the girl wrote) and at the start of the present (taktubu al-bintu). And notice: a verb at the very start of the sentence is always <b>singular</b>, even if the fāʿil is dual or plural: “Najaḥa aṭ-ṭālibāni” (نجحَ الطالبانِ — the two students succeeded), not “najaḥā”.',
+m:'The verb and the fāʿil are two friends who agree in masculinity and femininity: if the fāʿil is feminine, the tā’ of femininity joins the verb (najaḥat al-bintu = the girl succeeded), and if it is masculine, the verb is free of it (najaḥa al-waladu). This is the first agreement, and it never changes.||As for number, it has a golden rule in two directions: if the sentence begins with the verb, the verb stays singular whatever the fāʿil is (yalʿabu al-awlādu = the boys play); but if the fāʿil comes before the verb, the verb matches it in number completely (al-awlādu yalʿabūna, wal-banātu yalʿabna).',
+w:'The golden rule: a verb at the start of the sentence is always singular (Ḥaḍara aṭ-ṭullāb = the students came), and it only matches in number when the fāʿil comes before it (aṭ-ṭullābu ḥaḍarū).',
+t:['Which sentence is correct?','When the verb comes first it stays singular: “Najaḥa aṭ-ṭālibāni” — the verb “najaḥa” is singular even though the fāʿil is dual.']},
+23:{rule:'The <b>mafʿūl muṭlaq</b> (absolute object) is a maṣdar (verbal noun) in <b>naṣb</b>, taken from the very letters of its own verb, coming to emphasise the verb or to show its manner: “Ijtahadtu ijtihādan” (اجتهدتُ اجتهادًا — I strove hard) emphasised the striving, and “Inṭalaqa inṭilāqa aṣ-ṣārūkh” (انطلقَ انطلاقَ الصاروخِ — it launched like a rocket) showed the manner.',
+m:'The absolute object is a maṣdar in naṣb, from the letters of the verb itself, coming to strengthen the meaning and emphasise it: “Intaṣara al-jayshu intiṣāran” (انتصرَ الجيشُ انتصارًا — the army won a victory). It is like the echo of a voice: the verb says the event, and the maṣdar repeats its echo in a clearer voice.||It has three benefits: emphasising the verb, showing its manner when described (ijtihādan kabīran = a great striving), or showing its number (ḍarbatayni = two strikes). All of them are in naṣb, and their sign follows the kind of the maṣdar: singular, dual or plural.',
+w:'A common mistake: the absolute object is usually from the letters of its verb; if it comes from different letters, like “Jalastu al-qurfuṣā’” (جلستُ القرفصاءَ — I sat cross-legged), it is a deputy for the absolute object (nā’ib ʿan al-mafʿūl al-muṭlaq).',
+t:['In the sentence “Inṭalaqa aṣ-ṣārūkhu inṭilāqan” (انطلقَ الصاروخُ انطلاقًا — The rocket launched), the word “inṭilāqan” is…','It is a maṣdar from the letters of the verb “inṭalaqa”, in naṣb to emphasise it — so it is an absolute object.']},
+24:{rule:'The <b>mafʿūl li-ajlih</b> (object of reason) is a maṣdar in <b>naṣb</b> that shows the reason for the action, and we know it by the question “Why?”: Udhākiru… — why? Ṭalaban lin-najāḥ (طلبًا للنجاحِ — seeking success). The word “ṭalaban” is the reason for studying.',
+m:'The object of reason is a maṣdar in naṣb that answers the question “Why?”: Why do you study? Ragbatan fit-tafawwuq (رغبةً في التفوق — out of desire to excel). It explains the verb and reveals its cause and motive, and it is also called al-mafʿūl min ajlih.||Its conditions: it must be a maṣdar of the heart (pointing to a feeling or motive — like ḥubban = out of love, khawfan = out of fear, ragbatan, ṭamaʿan), and it must share the same time and the same doer as the verb. If a condition is broken, we put it in jarr with the lām: “Ji’tu lir-ragbati fil-ʿilm” (جئتُ للرغبةِ في العلمِ — I came for the desire for knowledge).',
+w:'To tell them apart: the absolute object is from the letters of the verb and emphasises it, while the object of reason is a different maṣdar that answers “Why did he do it?”.',
+t:['In the sentence “Aqra’u ṭamaʿan fil-maʿrifah” (أقرأُ طمعًا في المعرفةِ — I read, longing for knowledge), the word “ṭamaʿan” is…','It answers the question “Why do I read?” — so it is an object of reason, in naṣb.']},
+25:{rule:'The <b>single khabar</b> (al-khabar al-mufrad) is a khabar that is neither a sentence nor a quasi-sentence, but one word (or what resembles it), always raised, matching the mubtada’ in number: “Al-ḥadīqatu jamīlah” (الحديقةُ جميلةٌ), “Al-waladāni nashīṭāni” (الولدانِ نشيطانِ), “Al-abṭālu fā’izūna” (الأبطالُ فائزونَ).',
+m:'The kinds of khabar are four, and the first and simplest is the single khabar: what is neither a sentence nor a quasi-sentence. And watch the lovely trap: “mufrad” (single) here does not mean one word only! The khabar may be dual (aṭ-ṭālibāni nājiḥāni = the two students are successful) or plural (al-muʿallimūna mukhliṣūna = the teachers are sincere) and still be a single khabar.||Its sign of rafʿ follows its kind: ḍamma for the singular, the broken plural and the feminine plural; alif for the dual; and wāw for the sound masculine plural — for the khabar matches the mubtada’ in number and kind, usually.',
+w:'“Mufrad” in the kinds of khabar means: not a sentence and not a quasi-sentence — it may be dual or plural and still be a single khabar!',
+t:['In the sentence “Al-jawwu bārid” (الجوُّ باردٌ — The weather is cold), the khabar “bārid” — its kind is…','“Bārid” is one word, neither a sentence nor a quasi-sentence — so it is a single khabar.']},
+26:{rule:'The khabar may be a complete <b>nominal sentence</b> (a mubtada’ and a khabar) telling about the first mubtada’, and it must contain a <b>pronoun that returns to the mubtada’</b>: “Al-ḥadīqatu azhāruhā mutafattiḥah” (الحديقةُ أزهارُها متفتحةٌ — The garden, its flowers are blooming) — the pronoun in “azhāruhā” (its flowers) returns to the garden.',
+m:'Sometimes one word is not enough for the khabar, so a whole sentence comes to tell about the mubtada’. When a nominal sentence is the khabar, it needs a link joining it to the mubtada’ — usually a pronoun returning to it, like the hā’ in “Al-ḥadīqatu azhāruhā jamīlah” (الحديقةُ أزهارُها جميلةٌ).||And the way to uncover it: cover the first mubtada’ and ask — is there still a complete sentence after it? “Azhāruhā jamīlah” is a nominal sentence standing by itself (a mubtada’ and a khabar) — so all of it is the khabar of the first mubtada’, and its place is rafʿ.',
+w:'An unforgettable condition: a khabar that is a nominal sentence needs a link returning to the mubtada’ — usually a pronoun — otherwise the connection between them is cut!',
+t:['In the sentence “Al-faṣlu nawāfidhuhu wāsiʿah” (الفصلُ نوافذُهُ واسعةٌ — The classroom, its windows are wide), the khabar is…','The whole sentence “nawāfidhuhu wāsiʿah” tells about the classroom, so it is a khabar that is a nominal sentence, linked by the pronoun hā’.']},
+27:{rule:'The khabar may be a <b>verbal sentence</b>, its verb usually present tense, and its fāʿil a pronoun returning to the mubtada’: “Al-ʿilmu yanfaʿu ṣāḥibah” (العلمُ ينفعُ صاحبَه — Knowledge benefits its owner) — the sentence “yanfaʿu ṣāḥibah” is in the place of a raised khabar.',
+m:'The third kind of khabar: the verbal sentence being the khabar — like “Al-muʿallimu yashraḥu ad-dars” (المعلّمُ يشرحُ الدرسَ — the teacher explains the lesson). The whole sentence “yashraḥu ad-dars” is in the place of a raised khabar, and its fāʿil is a hidden pronoun returning to the mubtada’ — and this pronoun is the hidden link.||And notice the fine difference: a nominal sentence begins with a noun (“Al-ʿilmu yanfaʿu…” — its khabar is a verbal sentence because it began with the verb “yanfaʿu”). So look at the first word of the khabar sentence: is it a noun or a verb?',
+w:'The link of a verbal-sentence khabar is hidden: a concealed pronoun inside the verb returning to the mubtada’ — look for it by estimating “huwa” (he) or “hiya” (she).',
+t:['In the sentence “Aṭ-ṭā’iru yaṭīru ʿāliyan” (الطائرُ يطيرُ عاليًا — The bird flies high), the kind of khabar is…','The khabar is the whole sentence “yaṭīru ʿāliyan”, which began with a verb — so it is a khabar that is a verbal sentence.']},
+28:{rule:'The <b>quasi-sentence</b> (shibh al-jumlah) is of two kinds: an adverb (of place or time) or a preposition with its noun. When it tells about the mubtada’, it is in the <b>place of a raised khabar</b>: “Al-ʿuṣfūru fawqa ash-shajarah” (العصفورُ فوقَ الشجرةِ — the bird is above the tree), “Al-kitābu ʿalā al-maktab” (الكتابُ على المكتبِ — the book is on the desk).',
+m:'The quasi-sentence is the fourth kind of khabar: a preposition with its noun (al-kitābu ʿalā aṭ-ṭāwilah = the book is on the table) or an adverb with what is annexed to it (al-ʿuṣfūru fawqa ash-shajarah). It was called “quasi” (almost) a sentence because it resembles a sentence in completing the meaning without being a complete sentence.||And we analyse it with one easy analysis: “the quasi-sentence is in the place of a raised khabar” — the words are not analysed separately as khabar, for the adverb alone, or the preposition alone, does not tell about the mubtada’; the whole group together is the khabar.',
+w:'The quasi-sentence is analysed as one unit, “in the place of a raised khabar” — do not say “fawqa: khabar” on its own, for the khabar is the whole “fawqa ash-shajarah”.',
+t:['In the sentence “Al-ḥadīqatu amāma al-bayt” (الحديقةُ أمامَ البيتِ — The garden is in front of the house), the kind of khabar is…','“Amāma al-bayt” is an adverb with its annexed noun — a quasi-sentence in the place of a raised khabar.']}
+,
+29:{rule:'<b>Kāna and its sisters</b> are copying verbs (nāsikh) that enter the nominal sentence: they raise the mubtada’, which is called their <b>ism</b> (noun), and put the khabar in naṣb, called their <b>khabar</b>. Its sisters are: aṣbaḥa (became in the morning), aḍḥā, ẓalla (kept on), amsā (became in the evening), bāta (spent the night), ṣāra (became), laysa (is not).',
+m:'Kāna and its sisters are guests who change the ruling of the nominal sentence: they enter it, the mubtada’ stays raised and is called “the ism of kāna”, and they put the khabar in naṣb, called “the khabar of kāna”. Each sister adds her own meaning: aṣbaḥa is for the morning, amsā for the evening, ẓalla for continuation, and laysa for negation.||And remember that they are incomplete verbs (afʿāl nāqiṣah): they do not need a fāʿil like other verbs; they need an ism and a khabar for their benefit to be complete. And their khabar comes in all four kinds of khabar: single, sentence, and quasi-sentence.',
+w:'The most famous mistake: raising the khabar of kāna as it was before kāna entered! After kāna and its sisters: the ism is raised and the khabar is in naṣb — always.',
+t:['In the sentence “Kāna ad-darsu sahlan” (كانَ الدرسُ سهلًا — The lesson was easy), the khabar of kāna is…','“Sahlan” is in naṣb after kāna — so it is the khabar of kāna.']},
+30:{rule:'<b>Inna and its sisters</b> are copying particles (ḥurūf nāsikhah) that enter the nominal sentence: they put the mubtada’ in naṣb, called their <b>ism</b>, and raise the khabar, called their <b>khabar</b>. Its sisters are: anna, ka’anna (as if), lākinna (but), layta (if only), laʿalla (perhaps).',
+m:'Inna and its sisters are copying particles that work exactly opposite to kāna: they put the mubtada’ in naṣb, called “the ism of inna”, and raise the khabar, called “the khabar of inna”. Each sister has a meaning: inna and anna are for emphasis, ka’anna for comparison, lākinna for correction, layta for wishing, and laʿalla for hoping.||Here is a trick that never fails: put your finger on the first noun after inna and you will find it always in naṣb (inna al-ʿilma…), and on the khabar and you will find it raised (…nāfiʿun). If you see a noun in naṣb at the start of a sentence, look for inna or one of its sisters near it.',
+w:'Inna is the exact opposite of kāna: kāna raises the ism and puts the khabar in naṣb, while inna puts the ism in naṣb and raises the khabar — do not mix up the two sisters!',
+t:['In the sentence “Inna al-ḥadīqata wāsiʿah” (إنَّ الحديقةَ واسعةٌ — Indeed, the garden is spacious), the ism of inna is…','“Al-ḥadīqah” came right after inna in naṣb — so it is the ism of inna.']},
+31:{rule:'The <b>present verb</b> is <b>raised with the ḍamma</b> when no particle of naṣb and no particle of jussive comes before it: “Yaktubu aṭ-ṭālib” (يكتبُ الطالبُ — the student writes), “Nalʿabu fil-ḥadīqah” (نلعبُ في الحديقةِ — we play in the garden). If you see the present verb alone, with no tools before it, it is raised.',
+m:'The present verb is a flexible friend: its ending changes according to what comes before it. If no nāṣib (naṣb particle) and no jāzim (jussive particle) comes before it, it is raised — and this is its original state. Its sign of rafʿ is the ḍamma if it is sound at the end, and the keeping of the nūn (thubūt an-nūn) if it is one of the Five Verbs.||So always look at what comes before the verb before you analyse it: nothing before it? Then it is raised. In the next two lessons you will study the guests who change its ruling: the nawāṣib and the jawāzim.',
+w:'The present verb is raised as long as no nāṣib or jāzim comes before it — always look for what comes before the verb before you judge it.',
+t:['In the sentence “Yaqra’u aṭ-ṭālibu al-qiṣṣah” (يقرأُ الطالبُ القصّةَ — The student reads the story), the verb “yaqra’u” is raised, and its sign of rafʿ is…','Nothing of naṣb or jussive came before it, and it is sound at the end — so it is raised with the ḍamma.']},
+32:{rule:'The <b>present verb</b> is put in <b>naṣb with the fatḥa</b> when a particle of naṣb comes before it: <b>an, lan, kay, ḥattā, and the lām of reason</b> (lām at-taʿlīl). For example: “Lan ata’akhkhara” (لن أتأخرَ — I will not be late), “Ji’tu li-ataʿallama” (جئتُ لأتعلمَ — I came in order to learn).',
+m:'The nawāṣib of the present verb are four famous ones: an, lan, kay, and the lām of reason — they enter the verb, put it in naṣb, and change its sign: fatḥa for the sound-ended verb, dropping the nūn for the Five Verbs, and dropping the weak letter for the weak-ended verb. Each nāṣib has a meaning: “lan” negates the future, and “kay” and the lām are for giving the reason.||The most famous of them is “an” the maṣdar particle: it enters the present verb and turns it, with it, into an interpreted maṣdar: “Urīdu an anjaḥa” (أريدُ أنْ أنجحَ — I want to succeed) means: I want success (an-najāḥ). If you see “an” before a verb, know that the verb after it is certainly in naṣb.',
+w:'A common mistake: “lan” is for naṣb and the future, and “lam” is for jussive and the past — one letter separates them and flips both the ruling and the time together!',
+t:['In the sentence “Lan alʿaba qabla al-wājib” (لن ألعبَ قبلَ الواجبِ — I will not play before the homework), the verb “alʿaba” is in naṣb with…','“Lan” put it in naṣb, and it is sound at the end — so its sign of naṣb is the fatḥa.']},
+33:{rule:'The <b>present verb</b> is put in the <b>jussive with sukūn</b> when a particle of jussive comes before it: <b>lam</b> (negating in the past), the <b>lām of command</b> (li-taktub = write!), and <b>lā the prohibiting</b> (lā talʿab fish-shāriʿ = do not play in the street).',
+m:'The jawāzim of the present verb make it end with sukūn, or drop its nūn, or drop its weak letter. The most famous is “lam”, which negates the verb and flips its time to the past: “Lam yaṣil” (لم يصلْ) means: he did not arrive. After it comes “lā” the prohibiting, which forbids you from the action: “Lā takdhib” (لا تكذبْ — do not lie).||And there are jawāzim that make two verbs jussive together in the conditional style: the verb of the condition and its answer — like “Man yajtahid yanjaḥ” (مَنْ يجتهدْ ينجحْ — whoever strives, succeeds). You will find that the sign of jussive is the same as the sign of naṣb in the Five Verbs and the weak-ended verb: dropping the nūn and dropping the weak letter.',
+w:'Watch out! “Lā” the prohibiting makes the verb jussive (lā talʿab), but “lā” the negating does not (lā yalʿabu) — the meaning separates them.',
+t:['In the sentence “Lam yaṣil akhī baʿd” (لم يصلْ أخي بعدُ — My brother has not arrived yet), the sign of jussive of “yaṣil” is…','“Lam” made it jussive, and it is sound at the end — so its sign of jussive is the sukūn.']},
+34:{rule:'The most famous <b>particles of negation</b> are three: <b>lam</b> negates the action in the past and makes the present verb jussive; <b>lan</b> negates the future and puts the present verb in naṣb; and <b>lā</b> negates the present, keeps the verb raised, and also enters upon nouns.',
+m:'Negation is to say: this did not happen, or will not happen. Our language is rich in its tools, and each tool has a time it suits: “mā” and “lam” negate the past, “lā” negates the present usually, “lan” negates the future, and “laysa” negates the nominal sentence.||Some negation tools also work in iʿrāb: “lam” makes jussive, “lan” makes naṣb, and “laysa” puts the khabar in naṣb, while the negating “mā” and “lā” usually change nothing. So choose your tool according to the time, and according to the effect you want.',
+w:'Every negation tool has its time: “mā” and “lam” for the past, “lā” for the present usually, and “lan” for the future — choose the tool according to the time of your sentence.',
+t:['Which tool negates the verb in the future?','“Lan” (لن) negates the future and puts the present verb in naṣb.']},
+35:{rule:'The <b>Five Verbs</b> (al-afʿāl al-khamsah) are every present verb joined by the <b>alif of the dual</b> (yaktubāni = the two of them write), the <b>wāw of the group</b> (yaktubūna = they write), or the <b>yā’ of the addressed female</b> (taktubīna = you, f., write). They are <b>raised by keeping the nūn</b>, and put in <b>naṣb and jussive by dropping it</b>.',
+m:'The Five Verbs are not five specific verbs! They are every present verb joined by the alif of the dual (yalʿabāni), the wāw of the group (yalʿabūna), or the yā’ of the addressed female (talʿabīna) — every verb that enters these shapes becomes one of the Five Verbs.||Their sign is one and never changes: they are raised by keeping the nūn, and put in naṣb and jussive by dropping it. The nūn is the hero of this lesson: look at it at the end of the verb and you will know its ruling at once.',
+w:'The nūn is the sign of the Five Verbs: keeping it means rafʿ, dropping it means naṣb or jussive — so if it is dropped with no nāṣib and no jāzim, the sentence is wrong!',
+t:['In the sentence “Aṭ-ṭālibāni yalʿabāni” (الطالبانِ يلعبانِ — The two students are playing), the verb “yalʿabāni” is raised, and its sign of rafʿ is…','It is one of the Five Verbs, and the Five Verbs are raised by keeping the nūn (thubūt an-nūn).']},
+36:{rule:'The <b>Five Nouns</b> (al-asmā’ al-khamsah) are: <b>ab (father), akh (brother), ḥam (father-in-law), fam (mouth), dhū (owner of)</b>. They are analysed with letters when they are singular and annexed to something other than the yā’ of the speaker: raised with the <b>wāw</b> (abūka = your father), put in naṣb with the <b>alif</b> (abāka), and put in jarr with the <b>yā’</b> (abīka).',
+m:'The Five Nouns are a small, famous family: abūka, akhūka, ḥamūka, fūka, dhū. They are analysed with letters, not vowels: raised with the wāw (abūka), put in naṣb with the alif (abāka), and put in jarr with the yā’ (abīka) — three secondary signs you learn in one go.||But with two conditions: that they be annexed (abū Muḥammadin), and that their annexation be to something other than the yā’ of the speaker; if they are annexed to the yā’, like “abī” (أبي, my father), they are analysed with estimated vowels, like the singular. And “dhū” is only annexed to a visible noun, with the meaning of “owner of”.',
+note:'“Dhū” means “owner of”: “dhū ʿilmin” (ذو علمٍ) means a person of knowledge. And “fam” (mouth) is analysed with letters when its mīm is dropped: “fūka” (فوكَ), not “famuka”.',
+w:'The Five Nouns are analysed with letters on condition of annexation to something other than the yā’ of the speaker; “abī” and “akhī” are analysed with estimated vowels!',
+t:['In the sentence “Ḥaḍara akhūka” (حضرَ أخوكَ — Your brother came), the word “akhūka” is raised, and its sign of rafʿ is…','It is one of the Five Nouns, annexed to the kāf — so it is raised with the wāw.']},
+37:{rule:'The <b>naʿt</b> (adjective) is a word that describes the noun before it (the manʿūt) and clarifies it, and it follows it in four things: <b>iʿrāb</b>, <b>definiteness and indefiniteness</b>, <b>gender</b> (masculine and feminine), and <b>number</b>. For example: “Ra’aytu ṭā’iran jamīlan” (رأيتُ طائرًا جميلًا — I saw a beautiful bird).',
+m:'The naʿt is the mirror of the manʿūt: it reflects its picture in everything — in rafʿ, naṣb and jarr; in definiteness and indefiniteness; in masculinity and femininity; and in singular, dual and plural. Its job is to describe the noun before it and specify it: “kitāb” is general; once you say “kitābun mufīd” (كتابٌ مفيدٌ — a useful book), the description has guided us to it.||To find the naʿt, ask about the noun: “How is it?” or “Which one?” — and you will find the naʿt following it like its shadow. If you see a description that does not match what is before it in its sign, know that there is a mistake in the sentence, or that the description belongs to something else.',
+w:'The naʿt follows the manʿūt in everything: iʿrāb, definiteness, gender and number — if one of them differs, the description is not its naʿt!',
+t:['In the sentence “Ra’aytu najman lāmiʿan” (رأيتُ نجمًا لامعًا — I saw a shining star), the word “lāmiʿan” is…','It describes “najman” and follows it in naṣb and indefiniteness — so it is a naʿt (adjective).']},
+38:{rule:'The <b>ḥāl</b> (circumstantial description) is an <b>indefinite noun, always in naṣb</b>, that shows the state of the fāʿil or the object at the time of the action, and its owner (ṣāḥib al-ḥāl) is always <b>definite</b>. We ask about it with “How?”: ʿĀda al-jundiyyu… — how did he return? Muntaṣiran (منتصرًا — victorious).',
+m:'The ḥāl describes the state of its owner at the time of the action: it does not tell us “what happened” but “how the doer was while it was happening”. ʿĀda akhī — how did he return? Masrūran (مسرورًا — happy). The ḥāl is the answer to the question “How?”, and it is always in naṣb and always indefinite.||Its owner is the opposite: always definite, because you are describing the state of a specific, known person or thing. Compare the naʿt and the ḥāl: “Jā’a al-waladu al-masrūr” (جاءَ الولدُ المسرورُ) is a naʿt (the boy is described in general), while “Jā’a al-waladu masrūran” (جاءَ الولدُ مسرورًا) is a ḥāl (he was happy only at the time of coming).',
+w:'The ḥāl is always an indefinite noun in naṣb, and its owner is definite — so if the description is definite, like “al-masrūr”, it is a naʿt, not a ḥāl!',
+t:['In the sentence “Rajaʿa akhī masrūran” (رجعَ أخي مسرورًا — My brother returned happy), the word “masrūran” is…','It shows my brother’s state at the time of returning, indefinite and in naṣb — so it is a ḥāl.']},
+39:{rule:'<b>ʿAṭf</b> (coordination) is a structure of three: the maʿṭūf ʿalayh (the first noun), a particle of ʿaṭf, and the maʿṭūf, which follows what is before it in iʿrāb. The particles of ʿaṭf: the <b>wāw</b> for sharing, the <b>fā’</b> for order and quick succession, <b>thumma</b> for order with a gap, and <b>aw</b> for choice.',
+m:'ʿAṭf is to make a word share the ruling of its sister through a particle of ʿaṭf: the wāw for joining, the fā’ for order and succession, thumma for order with delay, aw for choice, am for specifying in a question, bal for turning away (iḍrāb), and lā for negation after affirmation.||The maʿṭūf is a loyal follower: it takes the exact iʿrāb of the maʿṭūf ʿalayh — rafʿ, naṣb, jarr and jussive. So always look at the word before the particle of ʿaṭf, for it is the key to the iʿrāb of what comes after it.',
+w:'The maʿṭūf follows the maʿṭūf ʿalayh in iʿrāb only — focus on the word right before the particle of ʿaṭf; it is your reference.',
+t:['In the sentence “Qara’tu ad-darsa wal-qiṣṣah” (قرأتُ الدرسَ والقصّةَ — I read the lesson and the story), the word “al-qiṣṣah” is in naṣb because it is…','It is a maʿṭūf (coordinated) with the wāw upon “ad-dars”, which is in naṣb — and the maʿṭūf follows the maʿṭūf ʿalayh.']},
+40:{rule:'<b>Question tools</b> (adawāt al-istifhām) are what we ask with, and each has its job: <b>man</b> (who) for a person, <b>mā/mādhā</b> (what) for a non-person, <b>matā</b> (when) for time, <b>ayna</b> (where) for place, <b>kayfa</b> (how) for state, <b>kam</b> (how many) for number, <b>limādhā</b> (why) for the reason, and <b>hal</b>, which is answered with yes or no.',
+m:'Question tools are the keys of questions: each tool has a question it specialises in — “man” for a person, “mā/mādhā” for a non-person, “ayna” for place, “matā” for time, “kayfa” for state, “kam” for number, and “ayy” for specifying. Once you know the tool, you know the kind of answer required.||“Hal” and the hamza are two special guests: their answer is always “yes” or “no”. The hamza of questioning has the first place and enters both nominal and verbal sentences, and some of the tools are nouns that have a place in iʿrāb according to their position.',
+w:'A common mistake: the answer to “hal” and the hamza is “yes” or “no”, while “Man jā’a?” (مَن جاءَ؟ — Who came?) is answered with a name — do not answer it with “yes”!',
+t:['Which tool fits a question about time?','“Matā” (متى) is the tool for asking about time.']},
+41:{rule:'You have reached the <b>final station</b>, hero! Here all the rules of our journey gather: the parts of speech, the nominal and verbal sentences, the objects and adverbs, iʿrāb of all kinds, the copyists (nawāsikh), the present verb and its tools, the followers (tawābiʿ) and questioning. Focus… you are one step away from the Grammar Hero badge!',
+m:'You have reached the Heroes’ Challenge: a station gathering the whole journey of the six worlds — from the parts of speech to questioning. There is no new lesson here, but a mirror in which you see your strength: every question tests a skill from a different lesson, so switch your tools quickly, as a hero switches his weapons.||The heroes’ strategy is three steps for every sentence: decide the kind of the word, then decide its place in iʿrāb, then name its sign. Whoever masters the three steps will never be frightened by any sentence.',
+w:'In the grand review, ask about every word three questions: What is its kind? What is its place? What is its sign? — and you will solve any sentence.',
+t:['In the sentence “Inna an-najāḥa thamaratu al-juhd” (إنَّ النجاحَ ثمرةُ الجهدِ — Indeed, success is the fruit of effort), the word “an-najāḥ” is…','It came after “inna” in naṣb — so it is the ism of inna, in naṣb.']},
+42:{rule:'A noun is of two kinds: an <b>indefinite</b> (nakirah) pointing to something not specified (kitābun = any book), and a <b>definite</b> (maʿrifah) pointing to a specific thing known to us (al-kitābu = a particular book). The easiest way to turn an indefinite into a definite is to bring “al-” upon it.',
+m:'An indefinite noun points to something not specified: “kitābun” could be any book in the world. A definite noun points to one specific thing that you and your listener know: “al-kitābu” — the one in your hands. Tanwīn is the most famous sign of indefiniteness.||The definites are of seven kinds, which you will study in detail in the next lesson: the pronoun, the proper name (ʿalam), the demonstrative, the relative noun (mawṣūl), the noun defined by “al-”, the noun defined by annexation, and the intended vocative. All of them revolve around one idea: specifying and determining.',
+note:'An indefinite usually accepts tanwīn (kitābun, kitāban), but a definite is never given tanwīn.',
+w:'Watch out! An indefinite annexed to a definite becomes definite: “kitābun” is indefinite, but “kitābu aṭ-ṭālib” (كتابُ الطالبِ — the student’s book) is definite — annexation transfers definiteness!',
+t:['Which word is indefinite?','“Ḥadīqah” (حديقةٌ) with tanwīn points to any garden, not a specific one — so it is indefinite.']}
+,
+43:{rule:'The famous kinds of definites are five: the <b>proper name</b> (ʿalam) — the name of a specific person or place ({name}, Egypt); the <b>pronoun</b> (anā, huwa); the <b>demonstrative</b> (hādhā, hādhihi); the <b>relative noun</b> (alladhī, allatī = who/which); and the noun <b>defined by “al-”</b> (al-kitāb, ash-shams).',
+m:'The definites are a family ordered from the strongest in specification to the weakest: the pronoun first (anā, huwa), then the proper name (Muḥammad, Makkah), then the demonstrative (hādhā), then the relative noun (alladhī), then the noun defined by “al-”, then the noun annexed to a definite.||Each kind has its story: the proper name is a name given to a specific person or place, and the relative noun needs a sentence after it, called the ṣilah, to complete its meaning: “Jā’a alladhī najaḥa” (جاءَ الذي نجحَ — the one who succeeded came). So whenever you see a noun, ask: by which road did it become definite?',
+w:'Tanwīn and definiteness never meet! If you see tanwīn on a noun, it is usually indefinite, however famous it feels in your imagination.',
+t:['Which word is a definite noun?','“Alladhī” (الذي) is a relative noun — and relative nouns are among the kinds of definites.']},
+44:{rule:'Words are of two kinds: <b>analysed</b> (muʿrab), whose ending changes with their place in the sentence (al-kitābu, al-kitāba, al-kitābi), and <b>built</b> (mabnī), whose ending stays in one state whatever their place (hādhā, amsi, ḥaythu). All particles are built, and some nouns and verbs are built too.',
+m:'Nouns are of two kinds in the firmness of their vowel: analysed ones, whose final vowel changes with their place (kitābu, kitāba, kitābi), and built ones, which keep one vowel that never leaves them whatever their place (hādhā, amsi, ḥaythu). “Built” does not mean “without iʿrāb”! We say: built, in the place of rafʿ, naṣb or jarr.||The most famous built words: all the pronouns, the demonstratives, the relative nouns, the nouns of questioning and condition, and some adverbs like “amsi” and “al-ān”. As for verbs: the past and the imperative are always built, and the present is analysed except with the nūn of women and the nūn of emphasis.',
+note:'For a built word we do not say “raised” or “in naṣb”; we say: “built, in the place of rafʿ” or “in the place of naṣb”, according to its position in the sentence.',
+w:'A common mistake: being built does not cancel the iʿrāb place! “Hādhā” is built, but it is in the place of rafʿ, naṣb or jarr according to its position.',
+t:['Which word is built (mabnī)?','“Amsi” (أمسِ, yesterday) is an adverb built on kasra — its ending never changes.']},
+45:{rule:'The noun <b>prevented from tanwīn</b> (al-mamnūʿ min aṣ-ṣarf) is an analysed noun that does not accept <b>tanwīn</b>, and is put in jarr with the <b>fatḥa</b> instead of the kasra. Among its most famous causes: proper names like Aḥmad, Fāṭimah, ʿUthmān; the pattern of the utmost plurals (masājid, maṣābīḥ); and adjectives on the pattern afʿal (aḥmar = red, afḍal = better).',
+m:'The noun prevented from tanwīn is a special analysed noun: it is raised with ḍamma and put in naṣb with fatḥa as usual, but in jarr it takes the fatḥa instead of the kasra, and it never accepts tanwīn. Its causes are nine; the most famous for children: the pattern of utmost plurals (masājid = mosques, ḥadā’iq = gardens), the feminine proper name (Fāṭimah, Makkah), the foreign proper name (Ibrāhīm), and proper names on a verb pattern (Aḥmad, Yazīd).||It has one merciful exception: if “al-” enters it, or it is annexed to what follows, it returns to jarr with kasra: “fī al-masājid” (في المساجدِ — in the mosques), “masājidi al-madīnah” (مساجدِ المدينةِ). Learn the rule and its exception together.',
+note:'If “al-” enters the noun prevented from tanwīn, or it is annexed to what follows, it returns to jarr with kasra: “fī al-masājidi”, “masājidi al-madīnah”.',
+w:'The noun prevented from tanwīn is put in jarr with fatḥa and never takes tanwīn — but with “al-” or annexation it is put in jarr with kasra: “fī al-masājid”!',
+t:['In the sentence “Marartu bi-ḥadā’iq” (مررتُ بحدائقَ — I passed by gardens), the word “ḥadā’iq” is in jarr, and its sign of jarr is…','“Ḥadā’iq” is prevented from tanwīn (on the utmost-plural pattern), so it is put in jarr with the fatḥa.']},
+46:{rule:'Not all verbs are analysed! The <b>past verb</b> is always built: built on <b>fatḥa</b> usually (kataba), on <b>ḍamma</b> with the wāw of the group (katabū = they wrote), and on <b>sukūn</b> with the tā’ of the doer and the nūn of women (katabtu, katabna). The <b>imperative</b> is also built: on <b>sukūn</b> (uktub), on <b>dropping the weak letter</b> (udʿu = call!), or on <b>dropping the nūn</b> (uktubū).',
+m:'Not all verbs change: the past is always built (on fatḥa originally; on sukūn with the tā’ of the doer, “nā” and the nūn of women; and on ḍamma with the wāw of the group), and the imperative is always built too (on sukūn, or dropping the nūn, or dropping the weak letter, according to its ending).||The present is the only analysed verb among the verbs, but it is built in only two cases: if the nūn of women joins it, it is built on sukūn (yaktubna = they, f., write), and if the nūn of emphasis joins it, it is built on fatḥa (la-yaktubanna = he shall surely write). Other than these two, it is analysed: raised, put in naṣb, and made jussive.',
+w:'The present verb is built in only two cases: with the nūn of women on sukūn, and with the nūn of emphasis on fatḥa — other than them, it is analysed.',
+t:['Which verb is built (mabnī)?','“Kataba” (كتبَ) is a past verb — and the past is always built, here on fatḥa.']},
+47:{rule:'If the present verb ends with a weak letter (ā, w, y), it is called <b>weak-ended</b> (muʿtall al-ākhir). The <b>ḍamma</b> in rafʿ and the <b>fatḥa</b> in naṣb are estimated upon it and do not appear on its end (yasʿā, lan yasʿā); but in the <b>jussive</b>, the weak letter itself is dropped (lam yasʿa, lam yadʿu, lam yarmi).',
+m:'If the end of the present verb is a weak letter (wāw, yā’ or alif), it becomes weak-ended, and its vowels have gentle rulings: the alif prevents all vowels from appearing, because it is impossible (yasʿā: an estimated ḍamma and fatḥa); the wāw and the yā’ prevent the ḍamma and kasra because of heaviness, while the fatḥa appears on them (yadʿū, yamshī / lan yadʿuwa, lan yamshiya).||In the jussive, the weak letter itself is dropped, and a vowel suiting it is left on the letter before it: lam yadʿu (a ḍamma), lam yamshi (a kasra), lam yasʿa (a fatḥa) — the remaining vowel is your guide to the dropped letter.',
+w:'When making the weak-ended verb jussive, drop the weak letter and leave a vowel suiting it before it: a ḍamma for the wāw, a kasra for the yā’, and a fatḥa for the alif.',
+t:['In the sentence “Lan asʿā illā lil-khayr” (لن أسعى إلا للخيرِ — I will strive only for good), the verb “asʿā” is in naṣb, and its sign of naṣb is…','“Asʿā” ends with an alif, so its fatḥa is estimated — it does not appear on the alif.']},
+48:{rule:'<b>Ẓanna and its sisters</b> (ẓanna = thought, ḥasiba, khāla, zaʿama, ʿalima, ra’ā of the heart, wajada) are verbs that enter the nominal sentence and put both the mubtada’ and the khabar in naṣb, making them <b>two objects</b>: “Ad-darsu sahlun” (الدرسُ سهلٌ — the lesson is easy) becomes “Ẓanantu ad-darsa sahlan” (ظننتُ الدرسَ سهلًا — I thought the lesson easy). The first is the first object, and the second is the second object.',
+m:'Ẓanna and its sisters (ḥasiba, zaʿama, wajada, ʿalima, jaʿala, ra’ā of the heart) are clever verbs that take two objects, not one: they enter the nominal sentence and copy it — the mubtada’ becomes a first object, and the khabar a second object: “Al-ʿilmu nāfiʿun” (العلمُ نافعٌ) → “Ẓanantu al-ʿilma nāfiʿan” (ظننتُ العلمَ نافعًا — I thought knowledge beneficial).||To make sure of the two objects, try removing the verb and returning the sentence to its nominal origin; if it stands straight (ad-darsu sahlun), you are with ẓanna and its sisters. And watch out: “ra’ā” of sight takes one object, while “ra’ā” of the heart, meaning “knew and believed”, takes two.',
+note:'The origin of the two objects is a mubtada’ and a khabar; try it: “ad-darsa sahlan” ← “ad-darsu sahlun” — a nominal sentence complete in meaning!',
+w:'The two objects after ẓanna were originally a mubtada’ and a khabar — return the sentence to its origin, “ad-darsu sahlun”, to be sure before you analyse.',
+t:['In the sentence “ʿAlimtu an-najāḥa qarīban” (علمتُ النجاحَ قريبًا — I knew success was near), the word “qarīban” is…','“ʿAlima” is a sister of ẓanna; “qarīban” was originally a khabar — so it is a second object, in naṣb.']},
+49:{rule:'If we do not know who did the action, or do not want to mention him, we build the verb <b>for the unknown</b> (passive): the first letter of the past gets ḍamma and the letter before the last gets kasra (kutiba = it was written), and the first of the present gets ḍamma and the letter before the last gets fatḥa (yuktabu). Then the object becomes a <b>nā’ib fāʿil</b> (deputy doer), always raised.',
+m:'Sometimes we do not care who did the action, or we do not know him, so we build the verb for the unknown and remove the fāʿil: “Kutiba ad-dars” (كُتِبَ الدرسُ — the lesson was written). Then the object steps forward to take the fāʿil’s place and its rafʿ, and is called “nā’ib al-fāʿil” (the deputy doer).||The sign of building the verb for the unknown: in the past, ḍamma on its first letter and kasra on the letter before its last (kataba → kutiba); in the present, ḍamma on its first and fatḥa before its last (yaktubu → yuktabu). And the deputy doer is always raised, with the same signs as the fāʿil.',
+w:'The deputy doer is always raised, like the fāʿil; the difference is in the verb itself: built for the unknown — look at the verb’s vowels first.',
+t:['In the sentence “Shuriba al-mā’” (شُرِبَ الماءُ — The water was drunk), the word “al-mā’” is…','The verb is built for the unknown, and “al-mā’” took the fāʿil’s place raised — so it is a deputy doer (nā’ib fāʿil).']},
+50:{rule:'<b>Tamyīz</b> (specification) is an <b>indefinite noun, always in naṣb</b>, that comes after vague speech and removes its vagueness and clarifies what is meant: “Ishtaraytu kīlū aruzzan” (اشتريتُ كيلو أرزًا — I bought a kilo of rice) — a kilo of what? Rice. It comes often after numbers and measures (the kilo, the litre, the metre) and areas.',
+m:'Tamyīz is an indefinite noun in naṣb that removes the vagueness of what is before it: if you say “Ishtaraytu kīlū” (I bought a kilo), your listener asks: a kilo of what? Once you say “aruzzan” (rice), the vagueness is gone. It is of two kinds: tamyīz of essence, after measures, numbers and areas; and tamyīz of relation, after a vague sentence like “Ṭāba akhī nafsan” (طابَ أخي نفسًا — my brother became good in spirit).||It resembles the ḥāl in naṣb and indefiniteness, but the difference is clear: the ḥāl shows the state of its owner at the time of the action, while tamyīz explains a vague word or sentence before it. Both are in naṣb, and some tamyīz was originally a fāʿil or an object in meaning.',
+w:'Tamyīz removes the vagueness of what is before it, and the ḥāl shows the state of its owner — ask: “What exactly is meant?” for tamyīz, and “How?” for the ḥāl.',
+t:['In the sentence “ʿIndī ʿishrūna kitāban” (عندي عشرونَ كتابًا — I have twenty books), the word “kitāban” is…','It removed the vagueness of the number “ʿishrūna” (twenty of what? books) — so it is tamyīz, in naṣb.']},
+51:{rule:'<b>Exception</b> (istithnā’) is to take something out of a general rule: “Ḥaḍara aṭ-ṭullābu illā ʿAliyyan” (حضرَ الطلابُ إلا عليًّا — The students attended, except Ali). “Aṭ-ṭullāb” is the <b>mustathnā minhu</b> (the one excepted from), “illā” is the <b>tool of exception</b>, and “ʿAliyyan” is the <b>mustathnā</b> (the excepted), always in naṣb when the speech is complete and affirmative (the mustathnā minhu is mentioned and no negation precedes it).',
+m:'Exception is to take something out of a general rule before it, with a tool like “illā”: “Najaḥa aṭ-ṭullābu illā ṭāliban” (نجحَ الطلابُ إلا طالبًا — the students succeeded except one student) — we took one student out of the rule of success. Its pillars are three: the mustathnā minhu (the students), the tool of exception (illā), and the mustathnā (ṭāliban).||The ruling of the mustathnā follows the speech: if the speech is complete and affirmative (the mustathnā minhu is present and it is not negated), the mustathnā must be in naṣb; if it is negated, it may be in naṣb or follow the mustathnā minhu; and if it is incomplete (no mustathnā minhu), what comes after illā is analysed according to its place.',
+note:'If the speech is negated (mā, lā), the mustathnā may be in naṣb or analysed according to its place: “Mā najaḥa illā al-mujtahid” (ما نجحَ إلا المجتهدُ) — al-mujtahid is a raised fāʿil.',
+w:'Look at the speech before “illā” first: complete and affirmative = the mustathnā is certainly in naṣb; negated = naṣb or following is allowed.',
+t:['In the sentence “Ḥaḍara aḍ-ḍuyūfu illā ḍayfan” (حضرَ الضيوفُ إلا ضيفًا — The guests came except one guest), the word “ḍayfan” is…','The speech is complete and affirmative, so “ḍayfan” after illā is a mustathnā (excepted noun) in naṣb.']},
+52:{rule:'The <b>munādā</b> (vocative) is a noun whose coming you request with a tool of calling, the most famous of which is <b>“yā”</b>. Its most famous rulings: the <b>single proper name</b> is built on ḍamma in the place of naṣb (yā Muḥammadu), the <b>annexed</b> vocative is in naṣb (yā ṭāliba al-ʿilm = O seeker of knowledge), and the <b>intended indefinite</b> is also built on ḍamma (yā rajulu, aqbil = O man, come forward).',
+m:'Calling (nidā’) is to call a person to turn towards you with a tool like: yā, ayā, hayā, and the hamza for someone near. The vocative has five kinds, and its ruling turns between being built and being in naṣb: the single proper name and the intended indefinite are built on what they are raised with, in the place of naṣb (yā Muḥammadu); and the annexed, the quasi-annexed and the unintended indefinite are in naṣb (yā ṭāliba al-ʿilm).||The most famous picture in your daily life: calling with “yā” before names. So look at the vocative: is it one single name meant by itself? Then it is built. Was it annexed to what follows? Then it is in naṣb.',
+w:'The single proper-name vocative is built on ḍamma in the place of naṣb — do not say “yā Muḥammada” with fatḥa when it is a single proper name!',
+t:['In the sentence “Yā {name}, taʿāl” (يا {name}ُ، تعالَ — O {name}, come!), the word “{name}” is a vocative that is…','It is a single proper name, so it is built on ḍamma in the place of naṣb.']},
+53:{rule:'<b>Tawkīd</b> (emphasis) is a follower that strengthens the meaning and removes confusion. It is of two kinds: <b>verbal</b> (lafẓī), by repeating the word itself (jā’a jā’a al-muʿallimu = the teacher truly came), and <b>moral</b> (maʿnawī), with words like nafs, ʿayn, kull, jamīʿ (ḥaḍara aṭ-ṭullābu kulluhum = all the students attended). The <b>badal</b> (substitute) is a follower that clarifies what is before it and can take its place; its most famous kinds: the <b>matching</b> badal (jā’a al-qā’idu Khālidun = the leader, Khalid, came), and <b>part-of-whole</b> (qara’tu al-kitāba niṣfahu = I read the book, its half).',
+m:'Tawkīd is a follower that removes confusion and strengthens the meaning, of two kinds: verbal, by repeating the word itself (jā’a jā’a al-ḥaqqu = truth truly came), and moral, with special words: nafs, ʿayn, kull, jamīʿ, kilā and kiltā — on condition that a pronoun returning to the emphasised word joins them: “Ḥaḍara aṭ-ṭullābu kulluhum” (حضرَ الطلابُ كلُّهم).||The badal is another follower, meant by the ruling without a medium: it is the true intended one, and what is before it (the mubdal minhu) is a preparation for it. Its kinds: matching (al-khalīfatu ʿUmaru = the caliph, Umar), part-of-whole (qara’tu al-kitāba niṣfahu — it needs a pronoun), and inclusion (aʿjabanī aṭ-ṭālibu ijtihāduhu = the student pleased me — his diligence). Both of them follow what is before them in iʿrāb.',
+w:'Moral emphasis is not valid without a pronoun returning to the emphasised word: “kulluhum” is emphasis, but “kullu” alone at the start of speech is not emphasis!',
+t:['In the sentence “Jā’a al-qawmu jamīʿuhum” (جاءَ القومُ جميعُهم — The people all came), the word “jamīʿuhum” is…','It is a moral emphasis (tawkīd maʿnawī): it emphasised “al-qawm”, and their pronoun is attached to it.']},
+54:{rule:'Every number has a ruling with the counted noun after it, called <b>tamyīz of the number</b>: with <b>3–10</b> the counted noun is a <b>plural in jarr</b> (khamsatu kutubin = five books); with <b>11–99</b> it is a <b>singular in naṣb</b> (khamsata ʿashara kitāban, ʿishrūna qiṣṣatan = twenty stories); and with <b>100 and 1000</b> it is a <b>singular in jarr</b> (mi’atu kitābin = a hundred books).',
+m:'Tamyīz of the number has three rules according to the value of the number: from 3 to 10, the tamyīz is a plural in jarr (khamsatu aqlāmin = five pens); from 11 to 99, it is a singular in naṣb (ʿishrūna ṭāliban = twenty students); and with 100 and 1000, it is a singular in jarr (mi’atu ṣafḥatin = a hundred pages). Learn them on one ladder and you will master them.||And the thing that confuses pupils most: the numbers 3 to 10 oppose the counted noun in masculinity and femininity: “thalāthatu awlādin” (ثلاثةُ أولادٍ — three boys) and “thalāthu banātin” (ثلاثُ بناتٍ — three girls) — look at the singular of the counted noun and make the number its opposite. As for 11 and 12, both of their parts match the counted noun; from 13 to 19, the first part opposes and the second matches.',
+w:'The most famous mistake: the numbers 3 to 10 oppose the counted noun in gender — “thalāthatu awlādin” and “thalāthu banātin”!',
+t:['Which sentence is correct?','The number 5 opposes the masculine counted noun “qalam” (pen), so it is made feminine: “khamsatu aqlāmin”, and its tamyīz is a plural in jarr.']}
+};
+
+/* ============================================================
+   QUIZ_Q_EN — ترجمة إنجليزية صغيرة لصيغة كل سؤال من أسئلة اختبار
+   الدرس (٣ أسئلة × ٥٤ درسًا، بالترتيب نفسه في u.quiz). الأسئلة نفسها
+   تبقى بالعربية لأنها مادة الدراسة، وتظهر هذه الترجمة سطرًا صغيرًا
+   تحتها في المسار الإنجليزي فقط.
+   ============================================================ */
+var QUIZ_Q_EN={
+1:['Which of the following words is a noun?','The word “ʿuṣfūr” (a bird) is a noun that points to…','The three kinds of the word are:'],
+2:['In “Marartu bi-ḥadīqatin jamīlah” (I passed by a beautiful garden), the sign of the noun in “ḥadīqah” is:','Which word accepts “al-” entering it?','“Yā Khālidu” (O Khalid) — the sign of the noun here is:'],
+3:['In “Ṭāra al-ʿuṣfūr” (The bird flew), the verb “ṭāra” — its kind is:','Which verb points to an event happening now?','A verb always points to…'],
+4:['The imperative of “yashrabu” (he drinks) is:','“Sawfa yanjaḥu al-mujtahid” (The hardworking one will succeed) — the word “sawfa” is one of the signs of:','In “Ḥamalat al-bintu al-kitāb” (The girl carried the book), the tā’ was added to the verb because the fāʿil is…'],
+5:['Which of the following words is a preposition?','A particle differs from the noun and the verb because it…','Which preposition attaches to the word after it and never stands alone?'],
+6:['The dual points to…','The word “ṭālibāt” (female students) — its kind is:','Which word is a broken plural?'],
+7:['The nominal sentence begins with…','In “As-samā’u ṣāfiyah” (The sky is clear), the khabar is:','The mubtada’ and the khabar are always…'],
+8:['The fitting demonstrative: “… bintun laṭīfah” (… a kind girl)','In “Hādhā qalam” (This is a pen), the pointed-to is:','“Hātāni” (these two, f.) is used with…'],
+9:['The pronoun “anti” (you, f.) — its kind is:','Which pronoun fits: “… yalʿabāni fil-ḥadīqah” (… are playing in the garden — two absent boys)?','The first-person pronouns are:'],
+10:['In “Hā’ulā’i abṭāl” (These are heroes), the mubtada’ is:','The pronoun “antunna” is used with…','Complete with a fitting khabar: “Al-kitābu …” (The book is …)'],
+11:['The verbal sentence begins with…','In “Najaḥa aṭ-ṭālib” (The student succeeded), the fāʿil is:','The fāʿil is always…'],
+12:['The object (mafʿūl bih) is always…','In “Katabtu ad-dars” (I wrote the lesson), the object is:','The question that uncovers the object is:'],
+13:['The noun after a preposition is…','In “Aṭ-ṭā’iru fawqa ash-shajarah” (The bird is above the tree), the noun in jarr is:','Which word is NOT a preposition?'],
+14:['The muḍāf ilayh is always…','In “Miftāḥu as-sayyārah” (The car key), the muḍāf ilayh is:','The muḍāf is usually…'],
+15:['The adverb of place is always…','In “Sāra al-jundiyyu amāma aṣ-ṣaff” (The soldier walked in front of the row), the adverb of place is:','Which word is an adverb of place?'],
+16:['The question for the adverb of time is:','In “Laʿibnā ʿaṣran fil-ḥadīqah” (We played in the afternoon in the garden), the adverb of time is:','Which word is an adverb of time?'],
+17:['The singular noun is put in naṣb with…','In “Kāfa’a al-muʿallimu aṭ-ṭālib” (The teacher rewarded the student), “aṭ-ṭālib” is in naṣb because it is…','The singular is put in jarr with…'],
+18:['The dual is raised with…','In “Ishtaraytu kitābayn” (I bought two books), “kitābayn” is in naṣb with…','Which word is a dual in jarr?'],
+19:['The sound masculine plural is raised with…','In “Ra’aytu al-musāfirīn” (I saw the travellers), “al-musāfirīn” is in naṣb with…','Which word is NOT a sound masculine plural?'],
+20:['The sound feminine plural is put in naṣb with…','In “Rasamtu zaharātin jamīlah” (I drew beautiful flowers), “zaharāt” is in naṣb with…','Which word is a sound feminine plural?'],
+21:['The signs of iʿrāb of the broken plural are…','In “Qara’tu qiṣaṣan mumtiʿah” (I read enjoyable stories), “qiṣaṣan” is in naṣb with…','Which is a broken plural?'],
+22:['The correct sentence is:','In “Ghasalat al-ummu al-aṭbāq” (The mother washed the dishes), the tā’ in “ghasalat” — its reason is…','Choose the correct one: “… al-muʿallimātu ad-dars” (… the female teachers, the lesson)'],
+23:['The absolute object is always…','In “Ḍaḥika aṭ-ṭiflu ḍaḥkan” (The child laughed a laugh), the word “ḍaḥkan” is:','The job of the absolute object is…'],
+24:['The object of reason is always…','In “Sāfartu ṭalaban lil-ʿilm” (I travelled seeking knowledge), the object of reason is:','The difference between the absolute object and the object of reason is that the absolute object…'],
+25:['In “An-nashāṭu mufīd” (Activity is useful), the kind of khabar is:','The single khabar is always…','Which sentence has a single khabar?'],
+26:['A condition of the nominal-sentence khabar is the presence of…','In “Al-ḥadīqatu azhāruhā mutafattiḥah” (The garden, its flowers are blooming), the khabar is:','Which sentence has a khabar that is a nominal sentence?'],
+27:['In “Aṭ-ṭālibu yudhākiru durūsah” (The student studies his lessons), the khabar is:','In a verbal-sentence khabar, its verb is usually…','Which sentence has a khabar that is a verbal sentence?'],
+28:['In “Al-kitābu ʿalā ar-raff” (The book is on the shelf), the khabar is:','The quasi-sentence consists of…','Which sentence has a khabar that is a quasi-sentence?'],
+29:['Kāna and its sisters raise… and put in naṣb…','In “Bāta al-jundiyyu sāhiran” (The soldier spent the night awake), the khabar of bāta is:','Which sentence is correct?'],
+30:['Inna and its sisters put in naṣb… and raise…','In “Ka’anna al-qamara miṣbāḥ” (As if the moon were a lamp), the ism of ka’anna is:','Which sentence is correct?'],
+31:['The present verb in “Tasbaḥu as-samakah” (The fish swims) — its ruling is:','The sign of rafʿ of the present verb is…','The present verb stays raised if…'],
+32:['The present verb is put in naṣb with…','In “Lan nalʿaba fish-shāriʿ” (We will not play in the street), the tool of naṣb is:','Which tool is NOT one of the tools of naṣb?'],
+33:['The present verb is made jussive with…','“Lam” negates the verb in…','Which tool is for jussive?'],
+34:['“Lan” negates the verb in…','The present verb after the negating “lā” is…','Which sentence negates the past?'],
+35:['The Five Verbs are raised with…','In “Lam yalʿabū fish-shāriʿ” (They did not play in the street), the verb “yalʿabū” is jussive with…','Which verb is NOT one of the Five Verbs?'],
+36:['The Five Nouns are:','The Five Nouns are put in naṣb with…','The condition for analysing them with letters is that they be…'],
+37:['The naʿt follows the manʿūt in…','In “Jā’a rajulun karīm” (A generous man came), the naʿt is:','In “Ra’aytu bintan ṣaghīrah” (I saw a small girl), the naʿt “ṣaghīrah” is in naṣb because it…'],
+38:['The ḥāl is always…','In “Jā’a aṭ-ṭālibu faraḥan” (The student came happy), the word “faraḥan” is:','The owner of the ḥāl (ṣāḥib al-ḥāl) is always…'],
+39:['The maʿṭūf follows the maʿṭūf ʿalayh in…','The particle of ʿaṭf that gives choice is:','In “Akaltu al-khubza wal-jubn” (I ate the bread and the cheese), the maʿṭūf is:'],
+40:['The fitting tool: “… taskunu?” (… do you live? — asking about place)','“Hal” is answered with…','With the tool “mādhā” (what) we ask about…'],
+41:['In “Inna an-naẓāfata ʿunwānu at-taḥaḍḍur” (Indeed, cleanliness is the mark of civilisation), the ism of inna is:','The ḥāl in “ʿĀda al-farīqu muntaṣiran” (The team returned victorious) is:','The question tool for number is:'],
+42:['The word “ḥadīqah” (a garden), in terms of definiteness and indefiniteness, is:','Which word is definite?','In “Marartu bi-rajulin fa-sallamtu ʿalā ar-rajul” (I passed by a man, then greeted the man), “ar-rajul” is definite because it…'],
+43:['The word “allatī” (which, f.) — its kind among the definites is:','Which word is a proper name (ʿalam)?','In “Qara’tu al-kitāba alladhī ishtaraytuh” (I read the book that I bought), “alladhī” is definite because it is…'],
+44:['A built word (mabnī) is the one that…','Which word is built?','In “Najaḥa hādhā aṭ-ṭālib” (This student succeeded), the word “hādhā” is…'],
+45:['The noun prevented from tanwīn does not accept…','The noun prevented from tanwīn is put in jarr with…','In “Taʿallamtu fī madārisa kathīrah” (I learned in many schools), “madārisa” is in jarr with fatḥa because it is…'],
+46:['The past verb is always…','The past is built on ḍamma when joined by…','In “Uktubī wājibaki yā Sārah” (Write your homework, Sarah), the imperative “uktubī” is built on…'],
+47:['A weak-ended present verb is one that ends with…','The sign of jussive of a weak-ended present verb is…','In “Lā tansa wājibak” (Do not forget your homework), the verb “tansa” is…'],
+48:['Ẓanna and its sisters put in naṣb…','In “Ra’aytu al-ʿilma nāfiʿan” (I found knowledge beneficial — ra’ā of the heart), the second object is:','Which verb is NOT one of the sisters of ẓanna?'],
+49:['The deputy doer (nā’ib al-fāʿil) is always…','The past verb is built for the unknown by…','In “Yughsalu aṣ-ṣaḥnu baʿda al-akl” (The plate is washed after eating), the deputy doer is:'],
+50:['Tamyīz is always…','The job of tamyīz is…','In “Izdāda Naḥḥū ʿilman wa-nashāṭan” (Nahho increased in knowledge and energy), the word “ʿilman” is…'],
+51:['The mustathnā with “illā”, in complete affirmative speech, is…','The pillars of exception are three: a mustathnā minhu, a tool, and…','In “Lā yafūzu illā al-mujtahid” (None wins except the hardworking), the word “al-mujtahid” is…'],
+52:['The most famous tools of calling are…','In “Yā Khālidu”, the vocative “Khālid” is…','In “Yā ḥārisa al-madrasah” (O guard of the school), the vocative is in naṣb because it is…'],
+53:['Tawkīd and badal are among…','In “Ḥaḍara al-mudīru nafsuh” (The manager himself attended), the word “nafsuh” is…','In “Akaltu ar-raghīfa thulthah” (I ate the loaf, its third), the word “thulthah” is…'],
+54:['The tamyīz of numbers from 3 to 10 is…','Complete with a correct tamyīz: “Ḥafiẓtu ʿishrīna …” (I memorised twenty …)','In “Fī al-ḥadīqati mi’atu shajarah” (In the garden are a hundred trees), “shajarah” is in jarr because it is…']
+};
+
+/* ================= المسار الإنجليزي: الشرح الكامل بالإنجليزية =================
+   عندما يكون مسار الطالب إنجليزيًا (state.path==='en') يُعرض الشرح الإنجليزي
+   الكامل (LESSON_FULL_EN) أساسيًا في جسم الدرس من الأعلى، وتصبح الأمثلة:
+   المثال العربي المشكّل كما هو + معناه بالإنجليزية + إعرابه بالإنجليزية،
+   ويُنقل الشرح العربي الكامل إلى قسم قابل للطي أسفله «الشرح بالعربية».
+   في المسار العربي لا يتغيّر شيء: العربي أساسي ولوحة For English Speakers كما هي. */
+function isEnPath(){ return (typeof state!=='undefined' && state && state.path==='en'); }
+function fullEnOf(u){ return (typeof LESSON_FULL_EN!=='undefined' && u) ? LESSON_FULL_EN[u.id] : null; }
+function exEnParts(tr){
+  if(!tr) return null;
+  var i=tr.indexOf(' — ');
+  if(i>0) return {mean:tr.slice(0,i), irab:tr.slice(i+3)};
+  return {mean:tr, irab:''};
+}
+function enExamplesHTML(u){
+  var EN=(typeof LESSON_EN!=='undefined') ? LESSON_EN[u.id] : null;
+  return allExamples(u).map(function(e, i){
+    var tr=(EN && EN.x) ? EN.x[i] : '';
+    var parts=exEnParts(tr ? exNameEn(tr) : '');
+    var h='<div class="ex-row ex-row-en"><span class="ex-ar">'+exName(e[0])+'</span>';
+    if(parts){
+      h+='<span class="ex-en"><span class="ex-en-line"><b>Meaning:</b> '+parts.mean+'</span>'
+        +(parts.irab ? '<span class="ex-en-line"><b>I\u2019r\u0101b:</b> '+parts.irab+'</span>' : '')
+        +'</span>';
+    }
+    return h+'</div>';
+  }).join('');
+}
+function arFullHTML(u){
+  var LX=lessonExtraOf(u);
+  var h='<details class="ar-full no-i18n"><summary>الشرح بالعربية — The Explanation in Arabic<span class="en-arrow">▾</span></summary><div class="ar-full-body">'
+   +'<div class="rule-box">قاعدة الدرس: '+exName(u.rule)+'</div>';
+  if(LX && LX.m) h+='<div class="more-box">'+LX.m.split('||').map(function(p){ return '<p>'+exName(p)+'</p>'; }).join('')+'</div>';
+  h+='<h4 class="subhead">أمثلة مصوَّرة بالإعراب</h4><div class="ex-list">';
+  allExamples(u).forEach(function(e){ h+='<div class="ex-row"><span>'+exName(e[0])+'</span><span class="i3rab">'+exName(e[1])+'</span></div>'; });
+  h+='</div>';
+  if(u.note) h+='<div class="note-box"><b>ملحوظة ذهبية:</b> '+exName(u.note)+'</div>';
+  if(LX && LX.w) h+='<div class="watch-box"><b>✦ انتبه!</b> '+exName(LX.w)+'</div>';
+  return h+'</div></details>';
+}
+function tryHTMLEn(u){
+  var FE=fullEnOf(u); var LX=lessonExtraOf(u);
+  if(!FE || !FE.t || !LX || !LX.t) return '';
+  return '<div class="try-box" id="tryBox'+u.id+'" dir="ltr" style="text-align:left"><h4>✦ Try It Yourself</h4>'
+   +'<p class="q-text" dir="ltr" style="text-align:left">'+exNameEn(FE.t[0])+'</p>'
+   +'<p class="q-ar" dir="rtl">'+exName(LX.t[0])+'</p>'
+   + LX.t[1].map(function(o,i){ return '<button class="opt-btn" onclick="tryAnswerEn('+u.id+','+i+',this)">'+exName(o)+'</button>'; }).join('')
+   +'<div class="feedback" id="tryFb'+u.id+'"></div></div>';
+}
+function tryAnswerEn(uid, i, btn){
+  var FE=(typeof LESSON_FULL_EN!=='undefined') ? LESSON_FULL_EN[uid] : null;
+  var LX=(typeof LESSON_EXTRA!=='undefined') ? LESSON_EXTRA[uid] : null;
+  if(!FE || !FE.t || !LX || !LX.t) return;
+  var box=$('tryBox'+uid); if(!box || box.getAttribute('data-done')==='1') return;
+  var fb=$('tryFb'+uid);
+  if(i===LX.t[2]){
+    box.setAttribute('data-done','1');
+    box.querySelectorAll('.opt-btn').forEach(function(b){ b.disabled=true; });
+    btn.classList.add('correct');
+    fb.textContent='Well done! '+exNameEn(FE.t[1]); fb.className='feedback good';
+    sfx('correct'); sparkle(btn);
+  } else {
+    btn.classList.add('wrong'); btn.disabled=true;
+    fb.textContent='Not this one — think again and try another choice.';
+    fb.className='feedback bad'; sfx('wrong');
+  }
+}
 function enPanelHTML(u){
   var EN=(typeof LESSON_EN!=='undefined') ? LESSON_EN[u.id] : null;
   if(!EN) return '';
@@ -4244,18 +4631,34 @@ function openUnit(id){
   html+='<div class="station-card"><div class="station-head" style="background:linear-gradient(135deg,'+w.c1+','+w.c2+')">'
     +'<span class="num">'+u.id+'</span><div><h3>'+uTitle(u)+'</h3><p>'+wName(w,u.w)+' — '+uLesson(u)+' — '+uSub(u)+'</p></div></div>'
     +'<div class="station-body no-select" id="unitBody">'
-    +'<div class="rule-box">'+L('قاعدة الدرس: ','Lesson rule: ')+exName(u.rule)+'</div>'
-    + speakBtnHTML()
-    + blogBtnHTML('units', u.id)
-    + lessonMoreHTML(u)
-    +'<h4 class="subhead">'+L('أمثلة مصوَّرة بالإعراب','Illustrated Examples with I\u2019rab')+'</h4><div class="ex-list">';
-  allExamples(u).forEach(function(e){ html+='<div class="ex-row"><span>'+exName(e[0])+'</span><span class="i3rab">'+exName(e[1])+'</span></div>'; });
-  html+='</div>';
-  if(u.note) html+='<div class="note-box"><b>'+L('ملحوظة ذهبية:','Golden note:')+'</b> '+exName(u.note)+'</div>';
-  var LXw=lessonExtraOf(u);
-  if(LXw && LXw.w) html+='<div class="watch-box"><b>✦ '+L('انتبه!','Watch out!')+'</b> '+exName(LXw.w)+'</div>';
-  html+=enPanelHTML(u);
-  html+=tryHTML(u);
+  var enPathNow = isEnPath() && !!fullEnOf(u);
+  if(enPathNow){
+    var FE=fullEnOf(u);
+    html+='<div class="rule-box" dir="ltr" style="text-align:left"><b>Lesson rule:</b> '+exNameEn(FE.rule)+'</div>'
+      + speakBtnHTML()
+      + blogBtnHTML('units', u.id)
+      +'<div class="more-box" dir="ltr" style="text-align:left">'+FE.m.split('||').map(function(p){ return '<p>'+exNameEn(p)+'</p>'; }).join('')+'</div>'
+      +'<h4 class="subhead">'+L('أمثلة مصوَّرة بالإعراب','Examples — Arabic, Meaning & I\u2019rab')+'</h4><div class="ex-list">'
+      + enExamplesHTML(u)
+      +'</div>';
+    if(FE.note) html+='<div class="note-box" dir="ltr" style="text-align:left"><b>Golden note:</b> '+exNameEn(FE.note)+'</div>';
+    if(FE.w) html+='<div class="watch-box" dir="ltr" style="text-align:left"><b>✦ Watch out!</b> '+exNameEn(FE.w)+'</div>';
+    html+=arFullHTML(u);
+    html+=tryHTMLEn(u);
+  } else {
+    html+='<div class="rule-box">'+L('قاعدة الدرس: ','Lesson rule: ')+exName(u.rule)+'</div>'
+      + speakBtnHTML()
+      + blogBtnHTML('units', u.id)
+      + lessonMoreHTML(u)
+      +'<h4 class="subhead">'+L('أمثلة مصوَّرة بالإعراب','Illustrated Examples with I\u2019rab')+'</h4><div class="ex-list">';
+    allExamples(u).forEach(function(e){ html+='<div class="ex-row"><span>'+exName(e[0])+'</span><span class="i3rab">'+exName(e[1])+'</span></div>'; });
+    html+='</div>';
+    if(u.note) html+='<div class="note-box"><b>'+L('ملحوظة ذهبية:','Golden note:')+'</b> '+exName(u.note)+'</div>';
+    var LXw=lessonExtraOf(u);
+    if(LXw && LXw.w) html+='<div class="watch-box"><b>✦ '+L('انتبه!','Watch out!')+'</b> '+exName(LXw.w)+'</div>';
+    html+=enPanelHTML(u);
+    html+=tryHTML(u);
+  }
   html+='<div class="play-box" id="gameBox"></div>';
   html+='<div class="quiz-box" id="quizBox"></div>';
   html+='<div class="ad-slot ad-native inline" data-ad-slot="native-unit-end" data-ad-format="native" data-ad-unit="ca-app-pub-3940256099942544/2247696110"></div>';
@@ -4310,11 +4713,11 @@ function gameDone(u, fb, banner, el){
 function initGame(u){
   var box=$('gameBox'); var g=u.game;
   var fbId='gfb', bannerId='gdone';
-  var tail='<div class="feedback" id="'+fbId+'"></div><div class="done-banner" id="'+bannerId+'">رائع! حصلت على نجمة اللعبة ★</div><button class="reset-btn" onclick="initGame(currentUnit)">العب من جديد</button>';
+  var tail='<div class="feedback" id="'+fbId+'"></div><div class="done-banner" id="'+bannerId+'">'+L('رائع! حصلت على نجمة اللعبة ★','Wonderful! You earned the game star ★')+'</div><button class="reset-btn" onclick="initGame(currentUnit)">'+L('العب من جديد','Play Again')+'</button>';
   function fb(){ return $(fbId); }
   if(g.ty==='grid'){
     var items=shuffle(g.words); var total=items.filter(function(x){ return x[1]===1; }).length; var found=0;
-    box.innerHTML=gameHead(g)+'<div class="word-grid">'+items.map(function(x,i){ return '<button class="wbtn" data-i="'+i+'">'+x[0]+'</button>'; }).join('')+'</div><div class="score-line">وجدت: <span id="gcount">0</span> من '+total+'</div>'+tail;
+    box.innerHTML=gameHead(g)+'<div class="word-grid">'+items.map(function(x,i){ return '<button class="wbtn" data-i="'+i+'">'+x[0]+'</button>'; }).join('')+'</div><div class="score-line">'+L('وجدت: ','Found: ')+'<span id="gcount">0</span>'+L(' من ',' of ')+total+'</div>'+tail;
     box.querySelectorAll('.wbtn').forEach(function(b){
       b.onclick=function(){
         if(b.disabled) return; var it=items[+b.getAttribute('data-i')];
@@ -4347,7 +4750,7 @@ function initGame(u){
     var items=shuffle(g.items); var i2=0;
     box.innerHTML=gameHead(g)+'<div class="verb-stage"><div class="verb-big" id="gitem"></div><div class="buckets">'
       + g.cats.map(function(c,ci){ return '<button class="bucket c'+ci+'" data-c="'+ci+'">'+c+'</button>'; }).join('')+'</div></div>'
-      +'<div class="score-line" style="justify-content:center">تقدّمك: <span id="gcount">0</span> من '+items.length+'</div>'+tail;
+      +'<div class="score-line" style="justify-content:center">'+L('تقدّمك: ','Your progress: ')+'<span id="gcount">0</span>'+L(' من ',' of ')+items.length+'</div>'+tail;
     function show(){ if(i2<items.length){ $('gitem').textContent=items[i2][0]; $('gcount').textContent=i2; } }
     box.querySelectorAll('.bucket').forEach(function(b){
       b.onclick=function(){
@@ -4441,7 +4844,7 @@ function runTFList(body, items, fb, onDone){
     var it=items[idx];
     var p=document.createElement('p'); p.className='q-text'; p.textContent=(idx+1)+'. '+it.s; body.appendChild(p);
     var row=document.createElement('div'); row.className='tf-row';
-    [['صحيح',true],['خاطئ',false]].forEach(function(pair){
+    [[L('صحيح','True'),true],[L('خاطئ','False'),false]].forEach(function(pair){
       var b=document.createElement('button'); b.className='tf-btn '+(pair[1]?'tf-yes':'tf-no'); b.textContent=pair[0];
       b.onclick=function(){
         if(pair[1]===it.t){ row.querySelectorAll('button').forEach(function(x){ x.disabled=true; }); b.style.outline='4px solid var(--gold)'; fb.textContent=L('صح! ','Correct! ')+it.why; fb.className='feedback good'; sfx('correct'); sparkle(b); nahhoReact(true); idx++;
@@ -4461,7 +4864,7 @@ function runBuildList(body, items, fb, onDone){
     body.innerHTML='';
     if(idx>=items.length) return;
     var correct=items[idx].words; var placed=[];
-    var p=document.createElement('p'); p.className='q-text'; p.textContent='رتّب الكلمات لتكوّن جملة صحيحة ('+(idx+1)+' من '+items.length+'):'; body.appendChild(p);
+    var p=document.createElement('p'); p.className='q-text'; p.textContent=L('رتّب الكلمات لتكوّن جملة صحيحة ('+(idx+1)+' من '+items.length+'):','Arrange the words to make a correct sentence ('+(idx+1)+' of '+items.length+'):'); body.appendChild(p);
     var area=document.createElement('div'); area.className='build-area'; body.appendChild(area);
     var bank=document.createElement('div'); bank.className='chip-bank'; body.appendChild(bank);
     shuffle(correct.map(function(w,i){ return {w:w, i:i}; })).forEach(function(o){
@@ -4490,7 +4893,7 @@ function initQuiz(u){
   var box=$('quizBox');
   var questions=u.quiz; var idx=0, correct=0;
   var diffs = LANG()==='en' ? ['Easy Question','Medium Question','Challenge Question'] : ['سؤال سهل','سؤال متوسط','سؤال التحدي'];
-  box.innerHTML='<h4>اختبار الدرس — ٣ أسئلة</h4><div id="qbody"></div><div class="feedback" id="qfb"></div><div class="done-banner" id="qdone"></div><button class="reset-btn" onclick="initQuiz(currentUnit)">أعد الاختبار</button>';
+  box.innerHTML='<h4>'+L('اختبار الدرس — ٣ أسئلة','Lesson Quiz — 3 Questions')+'</h4><div id="qbody"></div><div class="feedback" id="qfb"></div><div class="done-banner" id="qdone"></div><button class="reset-btn" onclick="initQuiz(currentUnit)">'+L('أعد الاختبار','Retake the Quiz')+'</button>';
   var body=$('qbody'), fb=$('qfb');
   function render(){
     body.innerHTML='';
@@ -4515,6 +4918,9 @@ function initQuiz(u){
     var q=questions[idx];
     var tag=document.createElement('span'); tag.className='diff-tag diff-'+idx; tag.textContent=diffs[idx]; body.appendChild(tag);
     var p=document.createElement('p'); p.className='q-text'; p.textContent=L('س'+(idx+1)+': ','Q'+(idx+1)+': ')+q.q; body.appendChild(p);
+    if(isEnPath() && typeof QUIZ_Q_EN!=='undefined' && QUIZ_Q_EN[u.id] && QUIZ_Q_EN[u.id][idx]){
+      var qe=document.createElement('span'); qe.className='q-en'; qe.textContent=QUIZ_Q_EN[u.id][idx]; body.appendChild(qe);
+    }
     if(q.hint){
       var hb=document.createElement('button'); hb.className='hint-btn'; hb.textContent=L('تلميح من نحّو','A Hint from Nahho');
       var hbox=document.createElement('div'); hbox.className='hint-box'; hbox.textContent=q.hint;
