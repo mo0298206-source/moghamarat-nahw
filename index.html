@@ -1133,6 +1133,91 @@ footer{background:var(--teal900)}
 .path-chip.pct{background:var(--surface);border:2px solid var(--line);color:var(--teal-dark);font-family:"Cairo"}
 @media (prefers-color-scheme: dark){html:not([data-theme="light"]) .path-chip.pct{color:#7ED3C3}}html[data-theme="dark"] .path-chip.pct{color:#7ED3C3}
 </style>
+<style>
+/* ============================================================
+   لوحات ألوان التطبيق — خمسة ثيمات كاملة بمتغيرات CSS فقط (بلا صور ولا مكتبات)
+   الترتيب من الأفضل: ١) التيل والذهبي (الافتراضي) ٢) أزرق المحيط
+   ٣) غروب برتقالي ٤) بنفسجي المجرّة ٥) حديقة الورد.
+   الثيم يُحفظ في ملف الطالب (state.palette) ويُبدَّل من الإعدادات،
+   ويعمل مع الوضعين النهاري والليلي واللغتين. ألوان العوالم والأقسام
+   المميزة (بانرات العوالم، الشهادات، المسبحة، مشاهد الأذكار، مسارات
+   القراءة، غرفة التحديات) هويات ثابتة لا يمسّها الثيم.
+   ============================================================ */
+:root{--bright:#7ED3C3;--bright2:#A7E8DB;--hero-title:#FFC531;--splash-glow:#00897B;--grad-3:#00897B;--accent2:#E65100;--hero-grad:linear-gradient(155deg,#04382F 0%,#065A4A 42%,#7A5F00 84%,#B8860B 118%)}
+/* --- ٢) أزرق المحيط: أزرق ملكي + سماوي + لمسة مرجانية --- */
+:root[data-palette="ocean"]{--teal:#1565C0;--teal-dark:#0D47A1;--teal-light:#E1EFFA;--gold:#FF7043;--gold-light:#FFECE4;--bg:#F4F9FC;--surface2:#E9F2F9;--ink:#122A42;--muted:#54708C;--line:#CFE1EE;--teal900:#082F5C;--teal500:#1E88E5;--gold700:#C8400F;--paper:#F2F7FB;--hero-title:#FFAB91;--splash-glow:#1E88E5;--grad-3:#1E88E5;--accent2:#E64A19;--hero-grad:linear-gradient(155deg,#082F5C 0%,#0D47A1 42%,#8A3B12 84%,#E64A19 118%);--star-pattern:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='72'%20height='72'%20viewBox='0%200%2072%2072'%3E%3Cg%20fill='none'%20stroke='%231565C0'%20stroke-opacity='.05'%20stroke-width='1.4'%3E%3Cpath%20d='M36%2010l7.3%2018.7L62%2036l-18.7%207.3L36%2062l-7.3-18.7L10%2036l18.7-7.3z'/%3E%3Ccircle%20cx='36'%20cy='36'%20r='4'/%3E%3C/g%3E%3C/svg%3E")}
+/* --- ٣) غروب برتقالي: برتقالي دافئ + أحمر مرجاني + أصفر شمسي --- */
+:root[data-palette="sunset"]{--teal:#E65100;--teal-dark:#BF360C;--teal-light:#FDEBDD;--gold:#FFB300;--gold-light:#FFF6E0;--bg:#FDF8F2;--surface2:#FAEFE3;--ink:#33231A;--muted:#7D6252;--line:#F0DCC6;--teal900:#571C05;--teal500:#F57C00;--gold700:#9C6D00;--paper:#FBF3E3;--hero-title:#FFE082;--splash-glow:#FB8C00;--grad-3:#F57C00;--accent2:#E64A19;--hero-grad:linear-gradient(155deg,#571C05 0%,#BF360C 42%,#9C6D00 84%,#FFB300 118%);--star-pattern:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='72'%20height='72'%20viewBox='0%200%2072%2072'%3E%3Cg%20fill='none'%20stroke='%23E65100'%20stroke-opacity='.05'%20stroke-width='1.4'%3E%3Cpath%20d='M36%2010l7.3%2018.7L62%2036l-18.7%207.3L36%2062l-7.3-18.7L10%2036l18.7-7.3z'/%3E%3Ccircle%20cx='36'%20cy='36'%20r='4'/%3E%3C/g%3E%3C/svg%3E")}
+/* --- ٤) بنفسجي المجرّة: بنفسجي عميق + وردي + نجوم ذهبية --- */
+:root[data-palette="galaxy"]{--teal:#5E35B1;--teal-dark:#4527A0;--teal-light:#ECE5F7;--gold:#EC407A;--gold-light:#FCE4EE;--bg:#F8F6FC;--surface2:#EFEAF8;--ink:#251B3D;--muted:#6F6194;--line:#DED3F0;--teal900:#221244;--teal500:#7E57C2;--gold700:#AD1457;--paper:#F5F0FA;--hero-title:#FFD54F;--splash-glow:#7E57C2;--grad-3:#7E57C2;--accent2:#EC407A;--hero-grad:linear-gradient(155deg,#1B0F38 0%,#4527A0 42%,#AD1457 84%,#EC407A 118%);--star-pattern:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='72'%20height='72'%20viewBox='0%200%2072%2072'%3E%3Cg%20fill='none'%20stroke='%235E35B1'%20stroke-opacity='.05'%20stroke-width='1.4'%3E%3Cpath%20d='M36%2010l7.3%2018.7L62%2036l-18.7%207.3L36%2062l-7.3-18.7L10%2036l18.7-7.3z'/%3E%3Ccircle%20cx='36'%20cy='36'%20r='4'/%3E%3C/g%3E%3C/svg%3E")}
+/* --- ٥) حديقة الورد: وردي دافئ + أخضر نعناعي --- */
+:root[data-palette="rose"]{--teal:#C2185B;--teal-dark:#880E4F;--teal-light:#FCE4EC;--gold:#1F9D7A;--gold-light:#E0F4EC;--bg:#FBF6F7;--surface2:#F9ECEF;--ink:#33202A;--muted:#86636F;--line:#F0D2DB;--teal900:#470D2A;--teal500:#D81B60;--gold700:#0E7A5F;--paper:#FBF1EE;--hero-title:#A9F0D1;--splash-glow:#EC407A;--grad-3:#EC407A;--accent2:#1F9D7A;--hero-grad:linear-gradient(155deg,#470D2A 0%,#880E4F 42%,#0E7A5F 84%,#26A69A 118%);--star-pattern:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='72'%20height='72'%20viewBox='0%200%2072%2072'%3E%3Cg%20fill='none'%20stroke='%23C2185B'%20stroke-opacity='.05'%20stroke-width='1.4'%3E%3Cpath%20d='M36%2010l7.3%2018.7L62%2036l-18.7%207.3L36%2062l-7.3-18.7L10%2036l18.7-7.3z'/%3E%3Ccircle%20cx='36'%20cy='36'%20r='4'/%3E%3C/g%3E%3C/svg%3E")}
+/* --- الوضع الليلي لكل لوحة --- */
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"])[data-palette="ocean"]{--bg:#0A1624;--surface:#122335;--surface2:#182C43;--ink:#E9F3FB;--muted:#A4BED4;--line:#27455F;--teal-light:#143350;--gold-light:#3A2015;--paper:#15222E;--bright:#82B9EC;--bright2:#A9CDF2;--star-pattern:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='72'%20height='72'%20viewBox='0%200%2072%2072'%3E%3Cg%20fill='none'%20stroke='%2382B9EC'%20stroke-opacity='.06'%20stroke-width='1.4'%3E%3Cpath%20d='M36%2010l7.3%2018.7L62%2036l-18.7%207.3L36%2062l-7.3-18.7L10%2036l18.7-7.3z'/%3E%3Ccircle%20cx='36'%20cy='36'%20r='4'/%3E%3C/g%3E%3C/svg%3E")}
+:root:not([data-theme="light"])[data-palette="sunset"]{--bg:#1E130C;--surface:#2B1C12;--surface2:#352416;--ink:#FCEEE1;--muted:#D2B09A;--line:#4D3420;--teal-light:#3B2413;--gold-light:#33290F;--paper:#271B11;--bright:#FFAB7A;--bright2:#FFC4A3;--star-pattern:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='72'%20height='72'%20viewBox='0%200%2072%2072'%3E%3Cg%20fill='none'%20stroke='%23FFAB7A'%20stroke-opacity='.06'%20stroke-width='1.4'%3E%3Cpath%20d='M36%2010l7.3%2018.7L62%2036l-18.7%207.3L36%2062l-7.3-18.7L10%2036l18.7-7.3z'/%3E%3Ccircle%20cx='36'%20cy='36'%20r='4'/%3E%3C/g%3E%3C/svg%3E")}
+:root:not([data-theme="light"])[data-palette="galaxy"]{--bg:#130E26;--surface:#1E1938;--surface2:#272047;--ink:#F0EBFA;--muted:#B5A9D9;--line:#3B3163;--teal-light:#2B2352;--gold-light:#33182A;--paper:#1D1734;--bright:#C3AEEF;--bright2:#D5C8F5;--star-pattern:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='72'%20height='72'%20viewBox='0%200%2072%2072'%3E%3Cg%20fill='none'%20stroke='%23B39DDB'%20stroke-opacity='.06'%20stroke-width='1.4'%3E%3Cpath%20d='M36%2010l7.3%2018.7L62%2036l-18.7%207.3L36%2062l-7.3-18.7L10%2036l18.7-7.3z'/%3E%3Ccircle%20cx='36'%20cy='36'%20r='4'/%3E%3C/g%3E%3C/svg%3E")}
+:root:not([data-theme="light"])[data-palette="rose"]{--bg:#1F1017;--surface:#2B1821;--surface2:#341F2A;--ink:#FAEDF1;--muted:#CBA4B1;--line:#4A2C3A;--teal-light:#3B1E2B;--gold-light:#12312A;--paper:#25161E;--bright:#F48FB1;--bright2:#F8BBD0;--star-pattern:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='72'%20height='72'%20viewBox='0%200%2072%2072'%3E%3Cg%20fill='none'%20stroke='%23F48FB1'%20stroke-opacity='.06'%20stroke-width='1.4'%3E%3Cpath%20d='M36%2010l7.3%2018.7L62%2036l-18.7%207.3L36%2062l-7.3-18.7L10%2036l18.7-7.3z'/%3E%3Ccircle%20cx='36'%20cy='36'%20r='4'/%3E%3C/g%3E%3C/svg%3E")}
+}
+:root[data-theme="dark"][data-palette="ocean"]{--bg:#0A1624;--surface:#122335;--surface2:#182C43;--ink:#E9F3FB;--muted:#A4BED4;--line:#27455F;--teal-light:#143350;--gold-light:#3A2015;--paper:#15222E;--bright:#82B9EC;--bright2:#A9CDF2;--star-pattern:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='72'%20height='72'%20viewBox='0%200%2072%2072'%3E%3Cg%20fill='none'%20stroke='%2382B9EC'%20stroke-opacity='.06'%20stroke-width='1.4'%3E%3Cpath%20d='M36%2010l7.3%2018.7L62%2036l-18.7%207.3L36%2062l-7.3-18.7L10%2036l18.7-7.3z'/%3E%3Ccircle%20cx='36'%20cy='36'%20r='4'/%3E%3C/g%3E%3C/svg%3E")}
+:root[data-theme="dark"][data-palette="sunset"]{--bg:#1E130C;--surface:#2B1C12;--surface2:#352416;--ink:#FCEEE1;--muted:#D2B09A;--line:#4D3420;--teal-light:#3B2413;--gold-light:#33290F;--paper:#271B11;--bright:#FFAB7A;--bright2:#FFC4A3;--star-pattern:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='72'%20height='72'%20viewBox='0%200%2072%2072'%3E%3Cg%20fill='none'%20stroke='%23FFAB7A'%20stroke-opacity='.06'%20stroke-width='1.4'%3E%3Cpath%20d='M36%2010l7.3%2018.7L62%2036l-18.7%207.3L36%2062l-7.3-18.7L10%2036l18.7-7.3z'/%3E%3Ccircle%20cx='36'%20cy='36'%20r='4'/%3E%3C/g%3E%3C/svg%3E")}
+:root[data-theme="dark"][data-palette="galaxy"]{--bg:#130E26;--surface:#1E1938;--surface2:#272047;--ink:#F0EBFA;--muted:#B5A9D9;--line:#3B3163;--teal-light:#2B2352;--gold-light:#33182A;--paper:#1D1734;--bright:#C3AEEF;--bright2:#D5C8F5;--star-pattern:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='72'%20height='72'%20viewBox='0%200%2072%2072'%3E%3Cg%20fill='none'%20stroke='%23B39DDB'%20stroke-opacity='.06'%20stroke-width='1.4'%3E%3Cpath%20d='M36%2010l7.3%2018.7L62%2036l-18.7%207.3L36%2062l-7.3-18.7L10%2036l18.7-7.3z'/%3E%3Ccircle%20cx='36'%20cy='36'%20r='4'/%3E%3C/g%3E%3C/svg%3E")}
+:root[data-theme="dark"][data-palette="rose"]{--bg:#1F1017;--surface:#2B1821;--surface2:#341F2A;--ink:#FAEDF1;--muted:#CBA4B1;--line:#4A2C3A;--teal-light:#3B1E2B;--gold-light:#12312A;--paper:#25161E;--bright:#F48FB1;--bright2:#F8BBD0;--star-pattern:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='72'%20height='72'%20viewBox='0%200%2072%2072'%3E%3Cg%20fill='none'%20stroke='%23F48FB1'%20stroke-opacity='.06'%20stroke-width='1.4'%3E%3Cpath%20d='M36%2010l7.3%2018.7L62%2036l-18.7%207.3L36%2062l-7.3-18.7L10%2036l18.7-7.3z'/%3E%3Ccircle%20cx='36'%20cy='36'%20r='4'/%3E%3C/g%3E%3C/svg%3E")}
+/* في الوضع الليلي تتبع العناوين والأيقونات لونَ اللوحة الفاتح بدل التيل الثابت */
+@media (prefers-color-scheme: dark){
+html:not([data-theme="light"]) .lock-card h2,html:not([data-theme="light"]) .wa-group-card .wa-txt b,html:not([data-theme="light"]) .world-head h3,html:not([data-theme="light"]) .ads-panel h4,html:not([data-theme="light"]) .back-btn,html:not([data-theme="light"]) .subhead,html:not([data-theme="light"]) .result-card h4,html:not([data-theme="light"]) .stat-card .n,html:not([data-theme="light"]) .blog-link,html:not([data-theme="light"]) .map-title h3,html:not([data-theme="light"]) .bottom-nav button.on,html:not([data-theme="light"]) .bubble b,html:not([data-theme="light"]) .dev-mail,html:not([data-theme="light"]) .hc-card h4,html:not([data-theme="light"]) .rate-modal-card h3,html:not([data-theme="light"]) .dhikr-top b,html:not([data-theme="light"]) .sel-row .sel-label,html:not([data-theme="light"]) .dua-head b,html:not([data-theme="light"]) .weekly-card h4,html:not([data-theme="light"]) .rd-group-h,html:not([data-theme="light"]) .rd-ex h4,html:not([data-theme="light"]) .ch-side .pts,html:not([data-theme="light"]) .path-chip.pct,html:not([data-theme="light"]) .try-box h4{color:var(--bright)}
+html:not([data-theme="light"]) .ghost-btn{color:var(--bright);border-color:var(--bright)}
+html:not([data-theme="light"]) .play-box h4,html:not([data-theme="light"]) .blog-card .btag,html:not([data-theme="light"]) .trust-chip .tic,html:not([data-theme="light"]) .story-part-card .sp-tag{color:var(--bright2)}
+}
+html[data-theme="dark"] .lock-card h2,html[data-theme="dark"] .wa-group-card .wa-txt b,html[data-theme="dark"] .world-head h3,html[data-theme="dark"] .ads-panel h4,html[data-theme="dark"] .back-btn,html[data-theme="dark"] .subhead,html[data-theme="dark"] .result-card h4,html[data-theme="dark"] .stat-card .n,html[data-theme="dark"] .blog-link,html[data-theme="dark"] .map-title h3,html[data-theme="dark"] .bottom-nav button.on,html[data-theme="dark"] .bubble b,html[data-theme="dark"] .dev-mail,html[data-theme="dark"] .hc-card h4,html[data-theme="dark"] .rate-modal-card h3,html[data-theme="dark"] .dhikr-top b,html[data-theme="dark"] .sel-row .sel-label,html[data-theme="dark"] .dua-head b,html[data-theme="dark"] .weekly-card h4,html[data-theme="dark"] .rd-group-h,html[data-theme="dark"] .rd-ex h4,html[data-theme="dark"] .ch-side .pts,html[data-theme="dark"] .path-chip.pct,html[data-theme="dark"] .try-box h4{color:var(--bright)}
+html[data-theme="dark"] .ghost-btn{color:var(--bright);border-color:var(--bright)}
+html[data-theme="dark"] .play-box h4,html[data-theme="dark"] .blog-card .btag,html[data-theme="dark"] .trust-chip .tic,html[data-theme="dark"] .story-part-card .sp-tag{color:var(--bright2)}
+/* لمسات لونية من اللوحة داخل الواجهة */
+body{transition:background-color .4s ease}
+.topbar{transition:background .4s ease}
+#view-home .hero h2{color:var(--hero-title)}
+.comp-entry-head h3{color:var(--hero-title)}
+.splash h2{color:var(--hero-title)}
+.splash{background:radial-gradient(130% 80% at 50% -10%,var(--splash-glow) 0%,rgba(0,137,123,0) 55%),linear-gradient(165deg,var(--teal900),var(--teal-dark) 48%,var(--teal))}
+.hero-card{background:linear-gradient(150deg,var(--teal-dark),var(--teal) 62%,var(--grad-3))}
+.parent-card{background:linear-gradient(150deg,var(--teal-dark),var(--teal) 65%,var(--grad-3))}
+.comp-entry-hero{background:var(--hero-grad)}
+.timer-fill{background:linear-gradient(90deg,var(--gold),var(--accent2))}
+.unit-node .node-bar i{background:linear-gradient(90deg,var(--teal500),var(--gold))}
+.unit-stars{color:var(--gold700)}
+.hw-item .hw-st{color:var(--gold700)}
+.story-meta .st-prog{color:var(--gold700)}
+.rd-unit-row .rd-u-st{color:var(--gold700)}
+.rule-box b{color:var(--gold700)}
+.hint-btn{color:var(--gold700)}
+.path-chip.rec{color:var(--gold700)}
+.sel-chip.on{color:var(--gold700)}
+/* منتقي لوحات الألوان في الإعدادات — مرتبة من الأفضل، والأولى بشارة «الأفضل — الافتراضي» */
+.pal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:11px;margin-top:8px;padding-top:11px}
+.pal-card{position:relative;background:var(--surface);border:2.5px solid var(--line);border-radius:16px;padding:13px 13px 11px;text-align:start;color:var(--ink);font-family:inherit;width:100%}
+.pal-card:hover{border-color:var(--gold)}
+.pal-card.on{border-color:var(--gold);background:var(--gold-light);box-shadow:0 6px 16px rgba(0,0,0,.10)}
+.pal-dots{display:flex;gap:5px;margin-bottom:8px}
+.pal-dots i{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.85);box-shadow:0 1px 4px rgba(0,0,0,.25);display:block}
+.pal-card b{font-family:"Cairo";font-size:.99rem;display:block;line-height:1.4}
+.pal-card small{color:var(--muted);font-size:.77rem;line-height:1.5;display:block}
+.pal-best{position:absolute;top:-11px;inset-inline-start:10px;background:var(--gold);color:#3E2723;border-radius:999px;padding:1px 10px;font-size:.7rem;font-weight:900;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.pal-check{position:absolute;top:8px;inset-inline-end:11px;color:var(--green);font-weight:900;font-size:1.05rem;display:none}
+.pal-card.on .pal-check{display:block}
+/* ============================================================
+   إثراء الدروس: شرح موسّع + تنبيه «انتبه!» + تدريب «جرّب بنفسك»
+   ============================================================ */
+.more-box{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:13px 17px;margin-bottom:14px}
+.more-box p{margin:0 0 8px;font-size:1.03rem;line-height:1.9}
+.more-box p:last-child{margin-bottom:0}
+.watch-box{background:#FDECEC;border:1.5px solid #E05252;border-radius:14px;padding:11px 15px;margin-top:13px;font-size:.99rem}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .watch-box{background:#3A1420}}html[data-theme="dark"] .watch-box{background:#3A1420}
+.watch-box b{color:#C62828}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .watch-box b{color:#EF9A9A}}html[data-theme="dark"] .watch-box b{color:#EF9A9A}
+.try-box{border:2px dashed var(--teal);background:var(--teal-light);border-radius:20px;padding:15px 17px;margin-top:15px}
+.try-box h4{margin:0 0 8px;font-family:"Cairo";font-size:1.1rem;color:var(--teal-dark)}
+.try-box .q-text{font-size:1.06rem;margin-bottom:10px}
+</style>
 </head>
 <body>
 
@@ -1434,6 +1519,11 @@ footer{background:var(--teal900)}
           <button id="themeLight" onclick="setTheme('light')">نهاري</button>
           <button id="themeDark" onclick="setTheme('dark')">ليلي</button>
         </div>
+      </div>
+      <div style="margin-top:14px">
+        <b>ألوان التطبيق:</b>
+        <div class="pal-grid" id="paletteRow" role="group" aria-label="ألوان التطبيق"></div>
+        <small style="color:var(--muted)">اختر لوحة الألوان التي تعجبك — تُحفظ في ملف الطالب الحالي، وتتغيّر تلقائيًا عند تبديل الملفات.</small>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px">
         <b>المظهر الموسمي:</b>
@@ -1821,7 +1911,7 @@ footer{background:var(--teal900)}
 
 <script>
 /* ================= الحالة والحفظ ================= */
-var DEF_STATE = {stars:0, game:{}, quiz:{}, done:{}, mistakes:{}, mastered:0, bestStreak:0, certs:{}, finals:{}, childName:'', muted:false, lang:'ar', theme:'auto', rating:0, placement:null, perfectQuiz:false, dailyDate:'', dailyQs:null, dailyDone:false, dailyEarned:0, dailyScore:0, dailyCount:0, dayStreak:0, lastDailyDate:'', badges:{}, homework:null, hwDoneDate:'', seasonal:false, starDays:{}, ratePrompts:0, reading:null};
+var DEF_STATE = {stars:0, game:{}, quiz:{}, done:{}, mistakes:{}, mastered:0, bestStreak:0, certs:{}, finals:{}, childName:'', muted:false, lang:'ar', theme:'auto', palette:'teal', rating:0, placement:null, perfectQuiz:false, dailyDate:'', dailyQs:null, dailyDone:false, dailyEarned:0, dailyScore:0, dailyCount:0, dayStreak:0, lastDailyDate:'', badges:{}, homework:null, hwDoneDate:'', seasonal:false, starDays:{}, ratePrompts:0, reading:null};
 /* ================= ملفات الطلاب (متعددة على نفس الجهاز) =================
    كل ملف يحتفظ بحالة كاملة مستقلة. الترحيل: تقدّم النسخة أحادية الملف السابق
    (nahw2_state) يصبح الملف الأول كما هو دون فقدان أي شيء. */
@@ -2371,6 +2461,7 @@ function setLang(l){
   }
   if($('homeCards')) renderHomeCards();
   renderProfileChip();
+  renderPaletteUI();
   if(window.NahwAds){ document.querySelectorAll('.ad-slot').forEach(function(el){ el.removeAttribute('data-filled'); }); NahwAds.refresh(); }
   applyLang(document.body);
   if(!active || active.id==='view-home'){ mascotGreet(); mascotPose('greet'); }
@@ -2436,7 +2527,7 @@ var cvs, ctx2;
 function confetti(n){
   cvs=$('confettiCanvas'); ctx2=cvs.getContext('2d');
   cvs.width=innerWidth; cvs.height=innerHeight;
-  var colors=['#F4A900','#00695C','#C62828','#6A1B9A','#26A69A','#FB8C00'];
+  var colors=(typeof paletteDef==='function') ? paletteDef().confetti : ['#F4A900','#00695C','#C62828','#6A1B9A','#26A69A','#FB8C00'];
   var parts=[]; n=n||70;
   for(var i=0;i<n;i++){ parts.push({x:Math.random()*cvs.width, y:-20-Math.random()*cvs.height*0.35, w:6+Math.random()*7, h:8+Math.random()*8, c:colors[i%colors.length], vy:2.2+Math.random()*3.2, vx:-1.4+Math.random()*2.8, r:Math.random()*Math.PI, vr:-0.12+Math.random()*0.24}); }
   var t0=performance.now();
@@ -3420,6 +3511,267 @@ function handleDeepLink(){
   if(s && typeof storyById==='function' && storyById(s)){ openStory(s); }
 }
 
+/* ================= إثراء الدروس: شرح موسّع وأمثلة إضافية و«جرّب بنفسك» =================
+   بيانات إضافية آمنة الهجرة بجانب بيانات الدرس الأصلية: لا تغيير في بنية
+   الدرس ولا في اختباراته ولا في أي بيانات محفوظة. المفتاح = رقم الدرس.
+   m: فقرات شرح إضافية (تفصل بينها ||) — x: أمثلة إضافية بنفس صيغة الدرس
+   [جملة ملوّنة، إعراب] — w: سطر «انتبه!» لخطأ شائع —
+   t: تدريب «جرّب بنفسك» [سؤال، [اختيارات]، رقم الصواب، تعليل]. */
+var LESSON_EXTRA={
+1:{m:'تخيّل أنّ كلمات لغتنا ثلاثُ أُسَرٍ كبيرة تعيش في مدينة الكلام: أسرة الأسماء وهي أكبر الأسر، وأسرة الأفعال التي تحبّ الحركة والعمل، وأسرة الحروف الصغيرة التي تربط بين الجميع. كلّ كلمة تسمعها أو تقرؤها تنتمي حتمًا إلى واحدة من هذه الأسر الثلاث.||ولكلّ أسرة علامات نعرفها بها: الاسم نسمّي به الأشياء من حولنا، والفعل يخبرنا أنّ شيئًا حدث في زمن، والحرف لا نفهم معناه إلا إذا وضعناه داخل جملة. إذا عرفت أسرة الكلمة صار إعرابها سهلًا عليك.',
+x:[['رسمتْ ليلى <span class="hl-n">شمسًا</span> صفراءَ','«شمسًا» اسم يدلّ على شيء في الطبيعة'],['يسبحُ <span class="hl-n">السمكُ</span> في الماءِ','«السمكُ» اسم دخلت عليه «ال»'],['ناولْني <span class="hl-n">المقصَّ</span> من فضلكَ','«المقصَّ» اسم يدلّ على أداة نستعملها']],
+w:'بعض الكلمات تخدعك! «كتاب» اسم، لكنّ «كتبَ» فعل — انظر إلى معنى الكلمة وحركتها قبل أن تحكم عليها.',
+t:['أيّ كلمة من التالية اسم؟',['يشربُ','بحر','من'],1,'«بحر» اسم يدلّ على مكان في الطبيعة، أما «يشربُ» ففعل، و«من» حرف.']},
+2:{m:'علامات الاسم الأربع مثل أربع عدسات في عدّتك: جرّب الكلمة على كلّ عدسة، فإن نجحت في واحدة منها فهي اسم بلا شك. وأسرع العدسات هي «ال» التعريف: ضعها قبل الكلمة وانطقها، فإن استقام الكلام فالكلمة اسم.||وتذكّر أنّ التنوين صديق الأسماء الوفيّ: لا يجلس في آخر فعل أو حرف أبدًا. فإذا رأيت كلمة مثل «قلمٌ» أو «بيتًا» فاعلم فورًا أنّها اسم، قبل أن تفكّر في أيّ علامة أخرى.',
+x:[['﴿بِسْمِ <span class="hl-n">اللَّهِ</span> الرَّحْمَنِ الرَّحِيمِ﴾','«اللهِ» اسم مجرور — وعلامة الاسم هنا الجرّ (الفاتحة ١)'],['يا <span class="hl-n">بطلُ</span>، أنتَ الفائزُ','«بطلُ» اسم ناديناه بـ«يا»'],['اشترتْ أمّي <span class="hl-n">فستانًا</span> جميلًا','«فستانًا» اسم في آخره تنوين']],
+w:'خطأ شائع: نظنّ أنّ أيّ كلمة تنتهي بحرف مشدّد فعل! جرّب العلامات: «المقصُّ» يقبل «ال» فهو اسم، وليس فعلًا.',
+t:['في جملة «سافرتُ بالقطارِ» ما علامة الاسم في «القطارِ»؟',['النداء','الجرّ بحرف الجر','التنوين'],1,'دخل عليه حرف الجرّ «الباء» فصار مجرورًا، والجرّ من علامات الاسم.']},
+3:{m:'الفعل يشبه فيلمًا قصيرًا: فيه حركة وحدث، وله وقت يحدث فيه. فإذا انتهى الفيلم وصرنا نحكي عنه قلنا عنه «ماضٍ»، وإذا كان الفيلم يُعرَض الآن أمام عيوننا أو سيُعرَض بعد قليل فهو «مضارع».||جرّب حيلة سريعة: ضع كلمة «أمس» قبل الفعل، فإن صلح فهو ماضٍ؛ وضع «الآن» أو «غدًا»، فإن صلح فهو مضارع. وستجد المضارع يبدأ غالبًا بحرف من حروف «أنيت».',
+x:[['<span class="hl-v">غسلتُ</span> يديَّ قبلَ الأكلِ','«غسلتُ» ماضٍ: انتهى الغسل'],['<span class="hl-v">تُشرقُ</span> الشمسُ كلَّ صباحٍ','«تُشرقُ» مضارع: يتكرّر حدوثه'],['<span class="hl-v">سنزورُ</span> جدّي غدًا','«سنزورُ» مضارع دخلت عليه السين للمستقبل']],
+w:'خطأ شائع: كلمة «أمس» تدلّ على الزمن الماضي لكنّها ليست فعلًا! الفعل حدثٌ مثل «لعبَ»، أمّا «أمس» فاسم يدلّ على الوقت.',
+t:['أيّ فعل يدلّ على حدث انتهى؟',['يكتبُ','رسمَ','سنلعبُ'],1,'«رسمَ» فعل ماضٍ: الرسم حدث وانتهى.']},
+4:{m:'فعل الأمر هو صوت المعلّم والقائد: به نطلب من شخص أمامنا أن يفعل شيئًا الآن أو بعد قليل. ونصنعه من المضارع: نحذف حرف المضارعة من أوله، وننظر إلى آخره فنسكّنه غالبًا، مثل: يكتبُ ← اكتبْ، ويلعبُ ← العبْ.||أمّا علامات الفعل فهي بصماته التي لا تخطئ: تاء الفاعل تلتصق بآخر الماضي (كتبتُ، لعبتَ)، والسين وسوف لا تقفان إلا قبل فعل مضارع، وياء المخاطبة لا تأتي إلا في أمر البنت (اكتبي، ذاكري).',
+x:[['<span class="hl-v">اجلسْ</span> هنا يا كريمُ','«اجلسْ» فعل أمر من «يجلسُ»'],['<span class="hl-v">سوفَ نتدربُ</span> كلَّ يومٍ','«سوف» لا تدخل إلا على الفعل المضارع'],['<span class="hl-v">ذاكرتُ</span> دروسي مبكرًا','تاء الفاعل في آخر «ذاكرتُ» من علامات الفعل']],
+w:'انتبه! للبنت نقول «اكتبي» و«ذاكري» بياء المخاطبة، ولا يصحّ أن نقول لها «اكتبْ» كما نقول للولد.',
+t:['ما فعل الأمر من «تأكلُ» إذا خاطبنا بنتًا؟',['كُلْ','كُلي','أكلتْ'],1,'للمخاطبة المؤنثة نضيف ياء المخاطبة: «كُلي».']},
+5:{m:'الحرف كلمة صغيرة متواضعة: وحدها لا تقول شيئًا كاملًا، لكنّها داخل الجملة تصير جسرًا يربط الكلمات ويوضّح المعنى. قارن: «الكتاب المكتبة» جملة ناقصة، فإذا أدخلنا «على» صارت «الكتابُ على المكتبةِ» واضحة تمامًا!||وحروف الجرّ أشهر الحروف: تجرّ الاسم بعدها فتظهر الكسرة على آخره غالبًا. وبعضها ودود يلتصق بالكلمة التي بعده ولا يفارقها: الباء والكاف واللام، مثل: بالقلمِ، كالقمرِ، للمعلّمِ.',
+x:[['﴿<span class="hl-h">بِسْمِ</span> اللَّهِ الرَّحْمَنِ الرَّحِيمِ﴾','الباء حرف جرّ يتصل بالكلمة بعده — البسملة'],['علّقتُ اللوحةَ <span class="hl-h">على</span> الحائطِ','«على» حرف جرّ يدلّ على الاستعلاء'],['خرجنا <span class="hl-h">إلى</span> الحديقةِ صباحًا','«إلى» حرف جرّ يدلّ على الاتجاه']],
+w:'خطأ شائع: الكاف في «كالقمرِ» حرف جرّ، أمّا كاف «كتاب» فحرف أصليّ من حروف الكلمة نفسها وليست حرف جرّ!',
+t:['أيّ كلمة من التالية حرف جرّ؟',['حديقة','عن','ذهبَ'],1,'«عن» من حروف الجرّ، ومعناها يظهر داخل الجملة.']},
+6:{m:'الاسم يتغيّر شكله بحسب العدد الذي يدلّ عليه: فإذا دلّ على واحد فهو مفرد، وإذا دلّ على اثنين بالضبط فهو مثنّى، وإذا دلّ على ثلاثة فأكثر فهو جمع. والمثنّى أسهلها: نأخذ المفرد ونضيف إليه «ان» أو «ين» دون أن نغيّر حروفه.||أمّا الجمع فيسلك ثلاث طرق: مذكّر سالم يضيف «ون/ين»، ومؤنّث سالم يضيف «ات»، وتكسير شقيّ يكسّر حروف المفرد ويعيد ترتيبها مثل: كتاب ← كُتُب، ورجل ← رجال. احفظ الطرق الثلاث وستعرف نوع أيّ جمع يقابلك.',
+x:[['في حقيبتي ثلاثةُ <span class="hl-n">أقلامٍ</span>','«أقلام» جمع تكسير: تغيّر شكل المفرد «قلم»'],['فازَ <span class="hl-n">لاعبانِ</span> بالجائزةِ','«لاعبانِ» مثنّى: زاد على المفرد ألفًا ونونًا'],['تحبُّ <span class="hl-n">المعلّماتُ</span> تلميذاتِهنَّ','«المعلّماتُ» جمع مؤنث سالم: زاد ألفًا وتاءً']],
+w:'انتبه! ليس كلّ ما انتهى بـ«ان» مثنّى: «رمضان» شهر واحد، و«عثمان» اسم رجل واحد! المثنّى يدلّ على اثنين، وإذا حذفت الزيادة عاد مفردًا.',
+t:['كلمة «طالبتانِ» من حيث العدد…',['مفرد','مثنّى','جمع'],1,'«طالبتانِ» مثنّى: تدلّ على اثنتين بزيادة «ان» على المفرد «طالبة».']},
+7:{m:'الجملة الاسمية مثل بيت له عمودان: المبتدأ هو العمود الأول الذي نبدأ به ونبني عليه، والخبر هو العمود الثاني الذي يكمل المعنى ويخبرنا عن حال المبتدأ. فإذا قلت «الحديقةُ» وسكتّ، ظلّ السامع منتظرًا: ما بها؟ فإذا قلت «واسعةٌ» اكتمل البيت.||وحيلة ذهبية للعثور على الخبر: اسأل عن المبتدأ بسؤال «ما به؟» أو «كيف هو؟» — فالإجابة هي الخبر. وكلاهما مرفوع دائمًا، وسترى الضمة أو ما ينوب عنها على آخر كلّ منهما.',
+x:[['﴿<span class="hl-n">اللَّهُ</span> <span class="hl-n">نُورُ</span> السَّمَاوَاتِ وَالْأَرْضِ﴾','اللهُ: مبتدأ مرفوع — نورُ: خبر مرفوع (النور ٣٥)'],['<span class="hl-n">الحديقةُ</span> واسعةٌ','الحديقةُ: مبتدأ مرفوع — واسعةٌ: خبر مرفوع'],['<span class="hl-n">النظافةُ</span> عنوانُ المؤمنِ','النظافةُ: مبتدأ — عنوانُ: خبر مرفوع وهو مضاف'],['<span class="hl-n">أخي</span> مجتهدٌ في دروسِهِ','أخي: مبتدأ مرفوع — مجتهدٌ: خبر مرفوع']],
+w:'خطأ شائع: نظنّ أنّ الخبر دائمًا الكلمة التي بعد المبتدأ مباشرة؛ فقد يتأخّر أو يتقدّم — اسأل دائمًا: «ما خبر المبتدأ؟» قبل أن تجيب.',
+t:['في جملة «المكتبةُ قريبةٌ» أين الخبر؟',['المكتبةُ','قريبةٌ','لا يوجد خبر'],1,'«قريبةٌ» هي الخبر: أخبرتنا عن حال المكتبة.']},
+8:{m:'أسماء الإشارة هي إصبعك في الكلام: بها تشير إلى الأشياء والأشخاص دون أن تمسّهم. ولها عائلة منظمة: «هذا» للمفرد المذكّر القريب، و«هذه» للمؤنث، و«هذان/هاتان» للمثنّى، و«هؤلاء» لجمع العقلاء.||وإذا كان المُشار إليه بعيدًا دخلت الكاف على اسم الإشارة: ذلكَ، تلكَ، أولئكَ. وتذكّر أنّ الكلمة التي بعد اسم الإشارة تُسمّى «المُشار إليه»، وهي التي نفهم منها المقصود بالضبط.',
+x:[['﴿<span class="hl-n">هَٰذَا</span> كِتَابُنَا﴾','هذا: اسم إشارة للقريب (الجاثية ٢٩)'],['<span class="hl-n">تلكَ</span> نجمةٌ لامعةٌ في السماءِ','تلكَ: اسم إشارة للبعيد المؤنث'],['<span class="hl-n">هؤلاءِ</span> أصدقائي في الفريقِ','هؤلاءِ: اسم إشارة لجمع العقلاء'],['أحبُّ <span class="hl-n">هاتينِ</span> القصّتينِ','هاتينِ: اسم إشارة للمثنّى المؤنث']],
+w:'انتبه! «هؤلاء» لا تُستعمل إلا للعقلاء؛ فلا تقل «هؤلاء كتبٌ» بل قل «هذه كتبٌ» لأنّ الكتب غير عاقلة.',
+t:['أيّ اسم إشارة يناسب: «… طالبةٌ مجتهدةٌ»؟',['هذا','هذه','هؤلاء'],1,'«هذه» اسم إشارة للمفرد المؤنث القريب.']},
+9:{m:'الضمير كلمة قصيرة تنوب عن الاسم وتختصر الكلام: بدل أن نكرّر «محمد… محمد… محمد» نقول «هو» مرّة واحدة ويكفي. والضمائر نوعان: منفصلة تقف وحدها مثل: أنا، نحنُ، هوَ، هيَ، هم — ومتصلة تلتصق بآخر الكلمة مثل ياء «كتابي» وهاء «بيتِهِ».||ولكلّ ضمير صاحب: فالمتكلّم يتحدّث عن نفسه بـ«أنا ونحنُ»، والمخاطب نكلّمه بـ«أنتَ وأنتِ»، والغائب غاب عنّا فنقول «هوَ وهيَ». انتبه لحركة آخر الضمير فهي تفرّق بين المذكّر والمؤنث.',
+x:[['<span class="hl-n">نحنُ</span> نحبُّ مدرستَنا','نحنُ: ضمير منفصل للمتكلّمين'],['كتبتْ <span class="hl-n">هيَ</span> القصّةَ بنفسِها','هيَ: ضمير منفصل للغائبة'],['هذا كتاب<span class="hl-n">ي</span> الجديدُ','الياء في «كتابي» ضمير متصل']],
+w:'خطأ شائع: «أنتَ» للولد و«أنتِ» للبنت — حركة آخر الضمير وحدها تغيّر المعنى! انتبه لها نطقًا وكتابة.',
+t:['في جملة «هم يلعبونَ» كلمة «هم»…',['ضمير متصل','ضمير منفصل','اسم إشارة'],1,'«هم» ضمير منفصل: يقف وحده ولا يتصل بكلمة قبله.']},
+10:{m:'هذا الدرس محطّة تحدٍّ تجمع كلّ ما تعلّمته في مكتبة الجملة الاسمية: المبتدأ والخبر، وأسماء الإشارة، والضمائر. قبل أن تلعب، مرّر عينك على الجمل وسمِّ كلّ ركن بصوت عالٍ: هذا مبتدأ، وهذا خبر، وهذا اسم إشارة.||وسرّ الفوز في التحدّيات أن تبني الجملة في ذهنك خطوة خطوة: حدّد نوعها أولًا، ثم ابحث عن أركانها، ثم تأكّد من العلامات على أواخر الكلمات. مَن يتأنّى يسبق مَن يتسرّع.',
+x:[['<span class="hl-n">المكتبةُ</span> مليئةٌ بالقصصِ','المكتبةُ: مبتدأ — مليئةٌ: خبر مرفوع'],['<span class="hl-n">أولئكَ</span> قرّاءٌ ماهرونَ','أولئكَ: اسم إشارة لجمع العقلاء البعيد'],['<span class="hl-n">أنتَ</span> بطلُ القراءةِ','أنتَ: ضمير منفصل للمخاطب'],['قرأتُ <span class="hl-n">هذينِ</span> الكتابينِ','هذينِ: اسم إشارة للمثنّى المذكّر']],
+w:'في التحدّي لا تتسرّع: أول إجابة تخطر ببالك ليست دائمًا الصواب — أعد قراءة الجملة مرة ثانية قبل الاختيار.',
+t:['في جملة «هذا كتابٌ مفيدٌ» كلمة «مفيدٌ»…',['مبتدأ','خبر','مشار إليه'],1,'«مفيدٌ» خبر مرفوع: أخبرنا عن الكتاب.']},
+11:{m:'الجملة الفعلية تبدأ بفعل، وقلبها النابض هو الفاعل: الذي قام بالفعل أو اتّصف به. ولن تجد الفاعل ضائعًا أبدًا إذا سألت السؤال الذهبي: «مَن الذي فعل؟» فالإجابة هي الفاعل دائمًا.||والفاعل مرفوع دائمًا مهما تغيّر موقعه في معناك؛ فقد يكون اسمًا ظاهرًا مثل «الولدُ»، أو ضميرًا متصلًا مثل تاء «كتبتُ»، أو مستترًا تقديره «هو» كما في «يلعبُ في الحديقةِ».',
+x:[['﴿خَلَقَ <span class="hl-n">اللَّهُ</span> السَّمَاوَاتِ وَالْأَرْضَ﴾','اللهُ: فاعل مرفوع بالضمة (العنكبوت ٤٤)'],['<span class="hl-v">غنّى</span> <span class="hl-n">العصفورُ</span> فوقَ الغصنِ','العصفورُ: فاعل مرفوع بالضمة'],['<span class="hl-v">تقرأُ</span> <span class="hl-n">البنتُ</span> قصّةً ممتعةً','البنتُ: فاعل مرفوع بالضمة'],['<span class="hl-v">فازَ</span> <span class="hl-n">فريقُنا</span> بالمباراةِ','فريقُنا: فاعل مرفوع وهو مضاف']],
+w:'خطأ شائع: الفاعل ليس دائمًا اسمًا ظاهرًا بعد الفعل؛ ففي «كتبتُ الدرسَ» الفاعل هو التاء المتصلة في «كتبتُ»!',
+t:['في جملة «شربَ القطُّ اللبنَ» أين الفاعل؟',['اللبنَ','القطُّ','شربَ'],1,'«القطُّ» هو الفاعل: هو الذي قام بالشرب.']},
+12:{m:'المفعول به هو الذي وقع عليه فعل الفاعل: ففي «أكلَ الولدُ التفاحةَ» التفاحة لم تفعل شيئًا، بل وقع الأكل عليها. وللعثور عليه اسأل: «ماذا فعل الفاعل؟» أو «مَن فعل به؟» — وستجده منصوبًا ينتظرك.||وانتبه لمهارة جميلة: قد يتقدّم المفعول به على الفاعل والفعل نفسه للاهتمام به، كما في «إيّاكَ نعبدُ»؛ فلا تحكم على الكلمة من مكانها، بل من معناها وسؤالها.',
+x:[['﴿<span class="hl-n">إِيَّاكَ</span> نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ﴾','إيّاكَ: مفعول به مقدّم منصوب (الفاتحة ٥)'],['يحترمُ الطالبُ <span class="hl-n">معلّمَهُ</span>','معلّمَهُ: مفعول به منصوب وهو مضاف'],['زرعتُ <span class="hl-n">شجرةً</span> أمامَ بيتِنا','شجرةً: مفعول به منصوب بالفتحة'],['هل قرأتَ <span class="hl-n">القصّةَ</span> كلَّها؟','القصّةَ: مفعول به منصوب بالفتحة']],
+w:'خطأ شائع: الخلط بين الفاعل والمفعول به — تذكّر: الفاعل «يفعل» والمفعول «يُفعَل به». اسأل «مَن فعل؟» و«ماذا فعل؟» وستنفكّ الحيرة.',
+t:['في جملة «أكلتُ التفاحةَ» المفعول به هو…',['أكلتُ','التفاحةَ','لا يوجد مفعول به'],1,'«التفاحةَ» مفعول به: هي التي وقع عليها الأكل.']},
+13:{m:'حرف الجرّ مثل مغناطيس صغير: يجذب الاسم الذي بعده ويغيّر علامته إلى الجرّ، فتظهر الكسرة أو ما ينوب عنها على آخره. والجارّ والمجرور معًا وحدة واحدة في المعنى، يجيبان غالبًا عن سؤال «أين؟» أو «بمَ؟» أو «لمن؟».||وعلامات الجرّ ثلاث: الكسرة للمفرد وجمع التكسير وجمع المؤنث السالم، والياء للمثنّى وجمع المذكّر السالم والأسماء الخمسة، والفتحة للممنوع من الصرف — وستدرسها كلها بالتفصيل في مرصد الإعراب.',
+x:[['﴿<span class="hl-h">مِنَ</span> <span class="hl-n">الْمَسْجِدِ</span> الْحَرَامِ إِلَى الْمَسْجِدِ الْأَقْصَى﴾','المسجدِ: اسم مجرور بـ«من» (الإسراء ١)'],['وضعتُ القلمَ <span class="hl-h">في</span> <span class="hl-n">الحقيبةِ</span>','الحقيبةِ: اسم مجرور بـ«في» وعلامة جرّه الكسرة'],['سلّمتُ <span class="hl-h">على</span> <span class="hl-n">جارتِنا</span>','جارتِنا: اسم مجرور بـ«على» وهو مضاف'],['أكتبُ واجبي <span class="hl-h">بِـ</span><span class="hl-n">قلمٍ</span> أزرقَ','قلمٍ: اسم مجرور بالباء وعلامة جرّه الكسرة']],
+w:'خطأ شائع: نرفع الاسم بعد حرف الجرّ لأنّ معناه مهمّ! القاعدة لا تتغيّر: بعد حرف الجرّ اسم مجرور دائمًا مهما كان دوره في خيالك.',
+t:['في جملة «ذهبتُ إلى السوقِ» الاسم المجرور هو…',['ذهبتُ','إلى','السوقِ'],2,'«السوقِ» اسم مجرور بـ«إلى» وعلامة جرّه الكسرة.']},
+14:{m:'الإضافة عقد صداقة بين اسمين: الأول «مضاف» والثاني «مضاف إليه»، يتعاونان ليُنتجا معنى أدقّ: «كتاب» وحده عام، فإذا أضفناه صار «كتابُ الطالبِ» محددًا معروفًا. والمضاف إليه يجيب عن سؤال «لمن؟» أو «ماذا؟».||وللمضاف أحكام تحفظه: لا يقبل التنوين أبدًا، ولا تدخله «ال»، ويُحذف منه نون المثنّى وجمع المذكّر عند الإضافة. أمّا المضاف إليه فحكمه ثابت لا يتغيّر: مجرور دائمًا.',
+x:[['﴿رَبِّ <span class="hl-n">الْعَالَمِينَ</span>﴾','العالمينَ: مضاف إليه مجرور بالياء (الفاتحة ٢)'],['بابُ <span class="hl-n">المدرسةِ</span> مفتوحٌ','المدرسةِ: مضاف إليه مجرور بالكسرة'],['أحبُّ رائحةَ <span class="hl-n">الوردِ</span>','الوردِ: مضاف إليه مجرور بالكسرة'],['سمعتُ صوتَ <span class="hl-n">العصافيرِ</span> صباحًا','العصافيرِ: مضاف إليه مجرور بالكسرة']],
+w:'انتبه! لا تقل «كتابٌ الطالبِ» بتنوين المضاف؛ المضاف يتجرّد من التنوين ومن «ال» دائمًا، فالصواب: «كتابُ الطالبِ».',
+t:['في جملة «حديقةُ البيتِ جميلةٌ» المضاف إليه هو…',['حديقةُ','البيتِ','جميلةٌ'],1,'«البيتِ» مضاف إليه مجرور: بيّن صاحب الحديقة.']},
+15:{m:'ظرف المكان اسم منصوب يرسم لك خريطة الحدث: يخبرك أين وقع الفعل بالضبط. ضع قبله سؤال «أين؟» وستجده يجيب فورًا: أين وقف العصفور؟ فوقَ الغصنِ. وأشهر الظروف: أمامَ، خلفَ، فوقَ، تحتَ، بينَ، عندَ، حولَ.||والظرف غالبًا يحتاج صديقًا يكمله: الاسم الذي بعده يكون مضافًا إليه مجرورًا، فيتكوّن منهما معًا وصف دقيق للمكان مثل: «تحتَ الطاولةِ» و«بينَ الكرسيينِ».',
+x:[['﴿وَ<span class="hl-v">عِنْدَ</span>هُ مَفَاتِحُ الْغَيْبِ﴾','عندَ: ظرف مكان منصوب وهو مضاف (الأنعام ٥٩)'],['جلسَ القطُّ <span class="hl-v">بينَ</span> <span class="hl-n">الكرسيينِ</span>','بينَ: ظرف مكان منصوب — الكرسيينِ: مضاف إليه مجرور بالياء'],['طارتِ الفراشةُ <span class="hl-v">حولَ</span> <span class="hl-n">الأزهارِ</span>','حولَ: ظرف مكان منصوب'],['وقفَ الحارسُ <span class="hl-v">خلفَ</span> <span class="hl-n">البابِ</span>','خلفَ: ظرف مكان منصوب']],
+w:'خطأ شائع: «فوقَ» ظرف منصوب، لكنّها بعد حرف الجرّ تُجرّ: «من فوقِ السطحِ» — انتبه لما قبل الكلمة قبل إعرابها.',
+t:['في جملة «الطائرُ فوقَ الشجرةِ» ظرف المكان هو…',['الطائرُ','فوقَ','الشجرةِ'],1,'«فوقَ» ظرف مكان منصوب: دلّ على مكان الطائر.']},
+16:{m:'إذا كان ظرف المكان يرسم الخريطة، فظرف الزمان يضبط الساعة: يخبرك متى حدث الفعل أو كم دام. اسأل «متى؟» وستجده: صباحًا، مساءً، غدًا، أمسِ، ساعةً، يومًا. وهو منصوب دائمًا مثل أخيه ظرف المكان.||ومن ظروف الزمان ما يدلّ على لحظة قصيرة مثل «لحظةً»، ومنها ما يدلّ على مدّة طويلة مثل «شهرًا» و«عامًا». وكلّها تجيب عن سؤال الزمن، فاجعل السؤال بوصلتك دائمًا.',
+x:[['أستيقظُ <span class="hl-v">صباحًا</span> نشيطًا','صباحًا: ظرف زمان منصوب بالفتحة'],['زارنا جدّي <span class="hl-v">مساءً</span>','مساءً: ظرف زمان منصوب'],['سأسافرُ <span class="hl-v">غدًا</span> إلى البحرِ','غدًا: ظرف زمان منصوب للمستقبل'],['لعبنا <span class="hl-v">ساعةً</span> كاملةً','ساعةً: ظرف زمان منصوب دلّ على المدّة']],
+w:'خطأ شائع: ليس كلّ اسم زمان ظرفًا! في «اليومُ جميلٌ» كلمة «اليومُ» مبتدأ مرفوع، لأنّها لم تُجب عن «متى حدث الفعل؟».',
+t:['في جملة «سأذاكرُ ليلًا» ظرف الزمان هو…',['سأذاكرُ','ليلًا','لا يوجد ظرف'],1,'«ليلًا» ظرف زمان منصوب: أجاب عن سؤال «متى؟».']},
+17:{m:'إعراب المفرد هو الأساس الذي تُبنى عليه كلّ العلامات: فالمفرد يُرفع بالضمة، ويُنصب بالفتحة، ويُجرّ بالكسرة — ثلاث علامات أصلية ظاهرة تراها بعينك على آخر الكلمة. احفظها كما تحفظ اسمك، فهي مفتاح المرصد كله.||لكنّ بعض المفردات خجولة تخفي علامتها: فالاسم المقصور مثل «الفتى» والمنقوص مثل «القاضي» تُقدَّر عليهما الحركات، واسم المضاف إلى ياء المتكلّم مثل «كتابي» تُقدَّر عليه الضمة والفتحة والكسرة معًا.',
+x:[['نجحَ <span class="hl-n">المجتهدُ</span> في الامتحانِ','المجتهدُ: فاعل مرفوع بالضمة الظاهرة'],['قرأتُ <span class="hl-n">كتابًا</span> شيّقًا','كتابًا: مفعول به منصوب بالفتحة'],['مررتُ بـ<span class="hl-n">صديقٍ</span> قديمٍ','صديقٍ: اسم مجرور بالكسرة'],['هذا <span class="hl-n">قلمي</span> المفضّلُ','قلمي: خبر مرفوع بالضمة المقدّرة']],
+w:'انتبه! غياب العلامة الظاهرة لا يعني أنّ الكلمة مبنيّة؛ فقد تكون معربة بعلامة مقدّرة مثل «القاضي» و«الهدى».',
+t:['في جملة «كتبَ الطالبُ الدرسَ» كلمة «الدرسَ» منصوبة وعلامة نصبها…',['الضمة','الفتحة','الكسرة'],1,'المفرد يُنصب بالفتحة الظاهرة على آخره.']},
+18:{m:'المثنّى ضيف كريم له علامتان فقط: الألف إذا كان مرفوعًا، والياء إذا كان منصوبًا أو مجرورًا. وتبقى النون التي في آخره عوضًا عن التنوين في المفرد، وتُحذف إذا أُضيف المثنّى إلى ما بعده: «كتابا الطالبِ».||وحيلة للتثبيت: جرّب أن تضع المثنّى في ثلاث جمل — فاعلًا ومفعولًا وبعد حرف جرّ — وراقب آخره: جاءَ الطالبانِ، رأيتُ الطالبينِ، سلّمتُ على الطالبينِ. الألف للرفع، والياء لغيره، دائمًا.',
+x:[['﴿وَلِمَنْ خَافَ مَقَامَ رَبِّهِ <span class="hl-n">جَنَّتَانِ</span>﴾','جنتانِ: خبر مرفوع بالألف لأنّه مثنّى (الرحمن ٤٦)'],['رأيتُ <span class="hl-n">طائرينِ</span> جميلينِ','طائرينِ: مفعول به منصوب بالياء لأنّه مثنّى'],['لعبَ الولدانِ بـ<span class="hl-n">الكرتينِ</span>','الكرتينِ: اسم مجرور بالياء لأنّه مثنّى'],['هذانِ <span class="hl-n">كتابانِ</span> جديدانِ','كتابانِ: خبر مرفوع بالألف لأنّه مثنّى']],
+w:'خطأ شائع جدًا: أن نقول «رأيتُ الطالبانِ»! الألف للرفع فقط؛ ففي النصب والجرّ قل: «الطالبينِ» بالياء.',
+t:['في جملة «سلّمتُ على المعلّمينِ» كلمة «المعلّمينِ» مجرورة وعلامة جرّها…',['الكسرة','الياء','الألف'],1,'المثنّى يُجرّ بالياء نيابة عن الكسرة.']},
+19:{m:'جمع المذكّر السالم اسم مهذّب: يزيد على مفرده «ون» أو «ين» دون أن تتغيّر حروف المفرد أبدًا. وعلامتاه فرعيتان: الواو إذا كان مرفوعًا، والياء إذا كان منصوبًا أو مجرورًا — تمامًا مثل المثنّى، والفرق بينهما في العدد فقط.||وتذكّر صديقه الوفيّ: النون التي في آخره تُحذف عند الإضافة كما تُحذف نون المثنّى: «حضرَ معلّمو المدرسةِ». وشرطه أن يكون لمذكّر عاقل غالبًا، فلا تجمع «كتاب» جمع مذكّر سالم!',
+x:[['﴿قَدْ أَفْلَحَ <span class="hl-n">الْمُؤْمِنُونَ</span>﴾','المؤمنونَ: فاعل مرفوع بالواو (المؤمنون ١)'],['كرّمَ المديرُ <span class="hl-n">المعلّمينَ</span>','المعلّمينَ: مفعول به منصوب بالياء'],['نلعبُ معَ <span class="hl-n">اللاعبينَ</span> الجددِ','اللاعبينَ: مضاف إليه مجرور بالياء'],['يحبُّ الناسُ <span class="hl-n">الصادقينَ</span>','الصادقينَ: مفعول به منصوب بالياء']],
+w:'خطأ شائع: نون جمع المذكّر تُحذف عند الإضافة — «معلّمو المدرسةِ» لا «معلّمونَ المدرسةِ».',
+t:['في جملة «شاهدتُ المهندسينَ» علامة نصب «المهندسينَ» هي…',['الفتحة','الياء','الواو'],1,'جمع المذكّر السالم يُنصب بالياء نيابة عن الفتحة.']},
+20:{m:'جمع المؤنث السالم يزيد على مفرده «ات» مثل أخيه المذكّر دون تغيير في الحروف. لكنّ له مفاجأة لطيفة: يُنصب بالكسرة لا بالفتحة! فهو الجمع الوحيد الذي يخالف قاعدة النصب، وعلامتاه: الضمة للرفع والكسرة للنصب والجرّ معًا.||وينضمّ إليه في الحكم ما لُحِق به مثل «أولات» و«عرفات». احفظ الجملة السحرية: «جمع المؤنث السالم منصوب بالكسرة دائمًا» وردّدها كلّما رأيت «ات» في آخر اسم.',
+x:[['﴿إِنَّ الْمُسْلِمِينَ وَ<span class="hl-n">الْمُسْلِمَاتِ</span>﴾','المسلماتِ: منصوب بالكسرة لأنه جمع مؤنث سالم (الأحزاب ٣٥)'],['تساعدُ <span class="hl-n">الطالباتُ</span> بعضَهنَّ','الطالباتُ: فاعل مرفوع بالضمة'],['أهديتُ <span class="hl-n">الورداتِ</span> لأمّي','الورداتِ: مفعول به منصوب بالكسرة'],['مررنا بـ<span class="hl-n">مكتباتٍ</span> كثيرةٍ','مكتباتٍ: اسم مجرور بالكسرة']],
+w:'أشهر خطأ في هذا الدرس: نصب جمع المؤنث بالفتحة! الصواب الكسرة دائمًا: «رأيتُ الطالباتِ» لا «الطالباتَ».',
+t:['في جملة «أكرمتُ المعلّماتِ» علامة نصب «المعلّماتِ» هي…',['الفتحة','الكسرة','الياء'],1,'جمع المؤنث السالم يُنصب بالكسرة نيابة عن الفتحة.']},
+21:{m:'جمع التكسير جمع مغامر: يكسر حروف مفرده ويعيد ترتيبها، فتتغيّر الحركات وربما زادت حروف أو نقصت: كتاب ← كُتُب، ورجل ← رجال، وقلب ← قلوب. ولا قاعدة واحدة لشكله؛ يُحفظ بالقراءة والسماع.||أمّا إعرابه فأسهل ما يكون: يُعامل معاملة المفرد تمامًا — ضمة للرفع، وفتحة للنصب، وكسرة للجرّ — ما لم يكن ممنوعًا من الصرف، وله درس خاصّ في برج المتقدّمين.',
+x:[['في الحديقةِ <span class="hl-n">أشجارٌ</span> عاليةٌ','أشجارٌ: مبتدأ مؤخّر مرفوع بالضمة'],['قرأتُ <span class="hl-n">قصصًا</span> ممتعةً','قصصًا: مفعول به منصوب بالفتحة'],['حلّقتِ <span class="hl-n">الطيورُ</span> بعيدًا','الطيورُ: فاعل مرفوع بالضمة'],['مررتُ بـ<span class="hl-n">رجالٍ</span> كرامٍ','رجالٍ: اسم مجرور بالكسرة']],
+w:'خطأ شائع: أن تظنّ لجمع التكسير علامة خاصة! لا — علاماته أصلية كالمفرد: ضمة وفتحة وكسرة.',
+t:['في جملة «كتبَ التلاميذُ الدرسَ» علامة رفع «التلاميذُ» هي…',['الواو','الضمة','الألف'],1,'جمع التكسير يُرفع بالضمة الظاهرة مثل المفرد.']},
+22:{m:'الفعل والفاعل صديقان يتّفقان في التذكير والتأنيث: فإن كان الفاعل مؤنثًا لحقت بالفعل تاء التأنيث (نجحتِ البنتُ)، وإن كان مذكّرًا تجرّد منها (نجحَ الولدُ). هذه هي المطابقة الأولى التي لا تتغيّر.||أمّا العدد فله قاعدة ذهبية باتجاهين: إذا بدأت الجملة بالفعل بقي الفعل مفردًا مهما كان الفاعل (يلعبُ الأولادُ)، فإذا تقدّم الفاعل على الفعل طابقه في العدد تمامًا (الأولادُ يلعبونَ، والبناتُ يلعبْنَ).',
+x:[['<span class="hl-v">نجحتِ</span> <span class="hl-n">الطالباتُ</span> كلُّهنَّ','لحقت بالفعل تاء التأنيث لأنّ الفاعل مؤنث'],['<span class="hl-v">يلعبُ</span> <span class="hl-n">الأولادُ</span> في الساحةِ','بقي الفعل مفردًا لأنّه في أول الجملة'],['<span class="hl-n">البناتُ</span> <span class="hl-v">يذاكرْنَ</span> دروسَهنَّ','اتصلت بالفعل نون النسوة لمطابقة الفاعل المتقدّم'],['<span class="hl-v">حضرتْ</span> <span class="hl-n">أمّي</span> إلى المدرسةِ','حضرتْ: لحقته تاء التأنيث الساكنة']],
+w:'القاعدة الذهبية: الفعل في أول الجملة مفرد دائمًا (حضرَ الطلابُ)، ولا يطابق في العدد إلا إذا سبقه الفاعل (الطلابُ حضروا).',
+t:['أيّ جملة صحيحة؟',['البناتُ يلعبُ في الحديقةِ','البناتُ يلعبْنَ في الحديقةِ','البناتُ يلعبونَ في الحديقةِ'],1,'مع الفاعل المؤنث المتقدّم تتصل بالفعل نون النسوة: «يلعبْنَ».']},
+23:{m:'المفعول المطلق مصدر منصوب من لفظ الفعل نفسه، يأتي ليقوّي المعنى ويؤكّده: «انتصرَ الجيشُ انتصارًا». وهو يشبه صدى الصوت: الفعل يقول الحدث، والمصدر يردّد صداه بصوت أوضح.||وله ثلاث فوائد: تأكيد الفعل، أو بيان نوعه إذا وُصف (اجتهادًا كبيرًا)، أو بيان عدده (ضربتينِ). وكلّها منصوبة، وعلامتها بحسب نوع المصدر: مفردًا كان أو مثنّى أو جمعًا.',
+x:[['﴿وَكَلَّمَ اللَّهُ مُوسَىٰ <span class="hl-n">تَكْلِيمًا</span>﴾','تكليمًا: مفعول مطلق منصوب (النساء ١٦٤)'],['اجتهدَ الطالبُ <span class="hl-n">اجتهادًا</span> كبيرًا','اجتهادًا: مفعول مطلق منصوب بيّن النوع'],['فرحتُ بنجاحي <span class="hl-n">فرحًا</span> عظيمًا','فرحًا: مفعول مطلق منصوب أكّد الفعل'],['ضربَ اللاعبُ الكرةَ <span class="hl-n">ضربتينِ</span>','ضربتينِ: مفعول مطلق منصوب بالياء بيّن العدد']],
+w:'خطأ شائع: المفعول المطلق من لفظ الفعل غالبًا؛ فإذا جاء من غير لفظه مثل «جلستُ القرفصاءَ» فهو نائب عن المفعول المطلق.',
+t:['في جملة «انطلقَ الصاروخُ انطلاقًا» كلمة «انطلاقًا»…',['مفعول به','مفعول مطلق','حال'],1,'«انطلاقًا» مصدر من لفظ الفعل منصوب: مفعول مطلق.']},
+24:{m:'المفعول لأجله مصدر منصوب يجيب عن سؤال «لماذا؟»: لماذا تذاكر؟ رغبةً في التفوق. فهو يعلّل الفعل ويكشف سببه ودافعه، ويُسمّى أيضًا المفعول من أجله.||وشروطه أن يكون مصدرًا قلبيًّا (يدلّ على شعور أو دافع مثل: حبًّا، خوفًا، رغبةً، طمعًا) وأن يتّحد مع الفعل في الزمن والفاعل. فإذا اختلّ شرط جررناه باللام: «جئتُ للرغبةِ في العلمِ».',
+x:[['أذاكرُ <span class="hl-n">رغبةً</span> في التفوقِ','رغبةً: مفعول لأجله منصوب بيّن السبب'],['تصدّقَ الغنيُّ <span class="hl-n">طلبًا</span> لرضا اللهِ','طلبًا: مفعول لأجله منصوب'],['نهضتُ مبكرًا <span class="hl-n">خوفًا</span> من التأخّرِ','خوفًا: مفعول لأجله أجاب عن «لماذا؟»'],['أزورُ المكتبةَ <span class="hl-n">حبًّا</span> في القراءةِ','حبًّا: مفعول لأجله منصوب']],
+w:'للتفرقة: المفعول المطلق من لفظ الفعل ويؤكّده، والمفعول لأجله مصدر مختلف يجيب عن «لماذا فعل؟».',
+t:['في جملة «أقرأُ طمعًا في المعرفةِ» كلمة «طمعًا»…',['مفعول مطلق','مفعول لأجله','مفعول به'],1,'«طمعًا» بيّنت سبب القراءة ودافعها: مفعول لأجله.']},
+25:{m:'أنواع الخبر أربعة، وأوّلها وأبسطها الخبر المفرد: وهو ما ليس جملة ولا شبه جملة. وانتبه للفخّ اللطيف: «مفرد» هنا لا تعني كلمة واحدة فقط! فقد يكون الخبر مثنّى (الطالبانِ ناجحانِ) أو جمعًا (المعلّمونَ مخلصونَ) ويبقى خبرًا مفردًا.||وعلامة رفعه تتبع نوعه: الضمة للمفرد وجمع التكسير وجمع المؤنث، والألف للمثنّى، والواو لجمع المذكّر السالم — فالخبر يطابق المبتدأ في العدد والنوع غالبًا.',
+x:[['الشمسُ <span class="hl-n">ساطعةٌ</span>','ساطعةٌ: خبر مفرد مرفوع بالضمة'],['المعلّمُ <span class="hl-n">مخلصٌ</span> في عملِهِ','مخلصٌ: خبر مفرد مرفوع بالضمة'],['الطالبانِ <span class="hl-n">ناجحانِ</span>','ناجحانِ: خبر مفرد مرفوع بالألف'],['العصفورانِ <span class="hl-n">مغرّدانِ</span>','مغرّدانِ: خبر مفرد مرفوع بالألف لأنّه مثنّى']],
+w:'«مفرد» في أنواع الخبر تعني: ليس جملة ولا شبه جملة — فقد يكون مثنّى أو جمعًا ويظلّ خبرًا مفردًا!',
+t:['في جملة «الجوُّ باردٌ» الخبر «باردٌ» نوعه…',['جملة اسمية','مفرد','شبه جملة'],1,'«باردٌ» خبر مفرد: ليس جملة ولا شبه جملة.']},
+26:{m:'أحيانًا لا يكفي الخبر كلمة واحدة، فيأتي جملة كاملة تخبر عن المبتدأ. فإذا كانت الجملة الاسمية خبرًا احتاجت رابطًا يصلها بالمبتدأ — غالبًا ضمير يعود عليه مثل الهاء في «الحديقةُ أزهارُها جميلةٌ».||وطريقة كشفها: غطِّ المبتدأ الأول واسأل: هل بقيت جملة تامة بعده؟ «أزهارُها جميلةٌ» جملة اسمية قائمة بنفسها (مبتدأ وخبر) — إذن هي كلّها خبر للمبتدأ الأول، ومحلّها الرفع.',
+x:[['﴿اللَّهُ <span class="hl-n">لَا إِلَٰهَ إِلَّا هُوَ</span>﴾','«لا إله إلا هو» جملة اسمية خبر المبتدأ (البقرة ٢٥٥)'],['الحديقةُ <span class="hl-n">أزهارُها جميلةٌ</span>','أزهارُها جميلةٌ: خبر جملة اسمية، والهاء رابط'],['أخي <span class="hl-n">خلقُهُ كريمٌ</span>','خلقُهُ كريمٌ: خبر جملة اسمية'],['الكتابُ <span class="hl-n">صفحاتُهُ ملوّنةٌ</span>','صفحاتُهُ ملوّنةٌ: خبر جملة اسمية']],
+w:'شرط لا يُنسى: خبر الجملة الاسمية يحتاج رابطًا يعود على المبتدأ — غالبًا ضمير — وإلا انقطعت الصلة بينهما!',
+t:['في جملة «الفصلُ نوافذُهُ واسعةٌ» الخبر هو…',['الفصلُ','نوافذُهُ واسعةٌ','واسعةٌ'],1,'الخبر جملة اسمية كاملة: «نوافذُهُ واسعةٌ».']},
+27:{m:'النوع الثالث من الخبر: أن تكون الجملة الفعلية هي الخبر، مثل: «المعلّمُ يشرحُ الدرسَ». فجملة «يشرحُ الدرسَ» كلّها في محلّ رفع خبر، وفاعلها ضمير مستتر يعود على المبتدأ — وهذا الضمير هو الرابط الخفيّ.||ولاحظ الفرق الدقيق: الجملة الاسمية تبدأ باسم («العلمُ ينفعُ» خبرها جملة فعلية لأنّها بدأت بفعل «ينفعُ») — فانظر إلى أول كلمة في الجملة الخبرية: اسمٌ أم فعل؟',
+x:[['المعلّمُ <span class="hl-v">يشرحُ</span> الدرسَ','يشرحُ الدرسَ: خبر جملة فعلية'],['العصافيرُ <span class="hl-v">تغرّدُ</span> في الصباحِ','تغرّدُ: خبر جملة فعلية وفاعلها مستتر'],['أختي <span class="hl-v">ترسمُ</span> لوحاتٍ جميلةً','ترسمُ لوحاتٍ: خبر جملة فعلية'],['النهرُ <span class="hl-v">يجري</span> بينَ الحقولِ','يجري: خبر جملة فعلية']],
+w:'رابط خبر الجملة الفعلية خفيّ: ضمير مستتر في الفعل يعود على المبتدأ — ابحث عنه بتقدير «هو» أو «هي».',
+t:['في جملة «الطائرُ يطيرُ عاليًا» نوع الخبر…',['مفرد','جملة فعلية','شبه جملة'],1,'الخبر جملة فعلية: «يطيرُ» وفاعلها مستتر يعود على الطائر.']},
+28:{m:'شبه الجملة هي النوع الرابع من الخبر: جارّ ومجرور (الكتابُ على الطاولةِ) أو ظرف وما أُضيف إليه (العصفورُ فوقَ الشجرةِ). وسُمّيت «شبه» جملة لأنّها تشبه الجملة في إتمام المعنى دون أن تكون جملة كاملة.||ونُعربها إعرابًا واحدًا سهلًا: «شبه الجملة في محلّ رفع خبر» — فلا تُعرب الكلمات منفردة خبرًا؛ إذ الظرف وحده أو حرف الجرّ وحده لا يخبر عن المبتدأ، بل المجموع كلّه هو الخبر.',
+x:[['﴿<span class="hl-n">الْحَمْدُ</span> <span class="hl-h">لِلَّهِ</span> رَبِّ الْعَالَمِينَ﴾','للهِ: جارّ ومجرور في محلّ رفع خبر (الفاتحة ١)'],['الكتابُ <span class="hl-h">على</span> <span class="hl-n">الطاولةِ</span>','على الطاولةِ: خبر شبه جملة (جارّ ومجرور)'],['العصفورُ <span class="hl-v">فوقَ</span> <span class="hl-n">الشجرةِ</span>','فوقَ الشجرةِ: خبر شبه جملة (ظرف ومضاف إليه)'],['الاجتماعُ <span class="hl-v">غدًا</span> صباحًا','غدًا: ظرف زمان في محلّ رفع خبر']],
+w:'شبه الجملة تُعرب وحدة واحدة «في محلّ رفع خبر» — لا تقل «فوقَ: خبر» وحدها، فالخبر هو «فوقَ الشجرةِ» كلّها.',
+t:['في جملة «الحديقةُ أمامَ البيتِ» نوع الخبر…',['مفرد','جملة اسمية','شبه جملة'],2,'«أمامَ البيتِ» ظرف ومضاف إليه: خبر شبه جملة.']},
+29:{m:'كانَ وأخواتها ضيوف يغيّرون حكم الجملة الاسمية: يدخلون عليها فيبقى المبتدأ مرفوعًا ويُسمّى «اسم كان»، وينصبون الخبر ويُسمّى «خبر كان». وكلّ أخت لها معنى تضيفه: أصبحَ للصباح، وأمسى للمساء، وظلَّ للاستمرار، وليسَ للنفي.||وتذكّر أنّها أفعال ناقصة: لا تحتاج فاعلًا كسائر الأفعال، بل تحتاج اسمًا وخبرًا لتتمّ فائدتها. وخبرها يأتي بأنواع الخبر الأربعة كلّها: مفردًا وجملة وشبه جملة.',
+x:[['﴿وَكَانَ <span class="hl-n">اللَّهُ</span> غَفُورًا رَحِيمًا﴾','اللهُ: اسم كان مرفوع — غفورًا: خبرها منصوب (النساء ٩٦)'],['<span class="hl-v">أصبحَ</span> <span class="hl-n">الجوُّ</span> باردًا','أصبحَ: فعل ناسخ — الجوُّ: اسمها — باردًا: خبرها منصوب'],['<span class="hl-v">ليسَ</span> <span class="hl-n">الكسلُ</span> طريقَ النجاحِ','ليسَ: فعل ناسخ للنفي — طريقَ: خبرها منصوب'],['<span class="hl-v">ظلَّ</span> <span class="hl-n">الطالبُ</span> مجتهدًا','ظلَّ: فعل ناسخ يفيد الاستمرار — مجتهدًا: خبرها منصوب']],
+w:'أشهر خطأ: رفع خبر كان كما كان قبل دخولها! بعد كان وأخواتها: الاسم مرفوع والخبر منصوب دائمًا.',
+t:['في جملة «كانَ الدرسُ سهلًا» خبر كان هو…',['كانَ','الدرسُ','سهلًا'],2,'«سهلًا» خبر كان منصوب بالفتحة.']},
+30:{m:'إنَّ وأخواتها حروف ناسخة تعمل عكس كان تمامًا: تنصب المبتدأ ويُسمّى «اسمها»، وترفع الخبر ويُسمّى «خبرها». ولكلّ أخت معنى: إنَّ وأنَّ للتوكيد، وكأنَّ للتشبيه، ولكنَّ للاستدراك، وليتَ للتمنّي، ولعلَّ للترجّي.||وحيلة لا تخطئ: ضع إصبعك على الاسم الأول بعد إنَّ وستجده منصوبًا دائمًا (إنَّ العلمَ)، وعلى الخبر وستجده مرفوعًا (نافعٌ). فإذا رأيت اسمًا منصوبًا في أول الجملة فابحث عن إنَّ أو إحدى أخواتها قربه.',
+x:[['﴿إِنَّ <span class="hl-n">اللَّهَ</span> غَفُورٌ رَحِيمٌ﴾','اللهَ: اسم إنَّ منصوب — غفورٌ: خبرها مرفوع (البقرة ١٧٣)'],['إنَّ <span class="hl-n">العلمَ</span> نافعٌ','العلمَ: اسم إنَّ منصوب — نافعٌ: خبرها مرفوع'],['لكنَّ <span class="hl-n">المجتهدَ</span> فائزٌ','لكنَّ: حرف ناسخ للاستدراك — المجتهدَ: اسمها منصوب'],['ليتَ <span class="hl-n">الإجازةَ</span> طويلةٌ','ليتَ: حرف ناسخ للتمنّي — الإجازةَ: اسمها منصوب']],
+w:'إنَّ عكس كان تمامًا: كان ترفع الاسم وتنصب الخبر، وإنَّ تنصب الاسم وترفع الخبر — لا تخلط بين الأختين!',
+t:['في جملة «إنَّ الحديقةَ واسعةٌ» اسم إنَّ هو…',['الحديقةَ','واسعةٌ','إنَّ'],0,'«الحديقةَ» اسم إنَّ منصوب بالفتحة.']},
+31:{m:'الفعل المضارع صديق مرن: يتغيّر آخره بحسب ما يسبقه. فإذا لم يسبقه ناصب ولا جازم كان مرفوعًا — وهذه حالته الأصلية — وعلامة رفعه الضمة إن كان صحيح الآخر، وثبوت النون إن كان من الأفعال الخمسة.||فانظر دائمًا إلى ما قبل الفعل قبل إعرابه: لا شيء قبله؟ إذن هو مرفوع. وستدرس في الدرسين التاليين الضيوف الذين يغيّرون حكمه: النواصب والجوازم.',
+x:[['﴿<span class="hl-n">اللَّهُ</span> <span class="hl-v">يَبْسُطُ</span> الرِّزْقَ﴾','يبسطُ: فعل مضارع مرفوع بالضمة (الرعد ٢٦)'],['<span class="hl-v">نكتبُ</span> الواجبَ كلَّ يومٍ','نكتبُ: مضارع مرفوع بالضمة'],['<span class="hl-v">تلمعُ</span> النجومُ في الليلِ','تلمعُ: مضارع مرفوع بالضمة'],['<span class="hl-v">يساعدُ</span> الأخُ أختَهُ','يساعدُ: مضارع مرفوع بالضمة']],
+w:'المضارع يُرفع ما لم يسبقه ناصب أو جازم — ابحث دائمًا عمّا قبل الفعل قبل أن تحكم عليه.',
+t:['في جملة «يقرأُ الطالبُ القصّةَ» الفعل «يقرأُ» مرفوع وعلامة رفعه…',['الفتحة','الضمة','السكون'],1,'المضارع صحيح الآخر يُرفع بالضمة الظاهرة.']},
+32:{m:'نواصب المضارع أربعة مشهورة: أنْ، ولنْ، وكي، ولام التعليل — تدخل على الفعل فتنصبه وتغيّر علامته: الفتحة لصحيح الآخر، وحذف النون للأفعال الخمسة، وحذف حرف العلّة للمعتلّ. ولكلّ ناصب معنى: «لن» تنفي المستقبل، و«كي» و«اللام» للتعليل.||وأشهرها «أنْ» المصدرية: تدخل على المضارع فيصير معها مصدرًا مؤوّلًا: «أريدُ أنْ أنجحَ» أي: أريد النجاح. فإذا رأيت «أنْ» قبل فعل فاعلم أنّ الفعل بعدها منصوب حتمًا.',
+x:[['﴿<span class="hl-h">لَنْ</span> <span class="hl-v">تَنَالُوا</span> الْبِرَّ﴾','تنالوا: مضارع منصوب بـ«لن» وعلامة نصبه حذف النون (آل عمران ٩٢)'],['أريدُ <span class="hl-h">أنْ</span> <span class="hl-v">أنجحَ</span>','أنجحَ: مضارع منصوب بـ«أنْ» وعلامة نصبه الفتحة'],['ذاكرْ <span class="hl-h">كي</span> <span class="hl-v">تتفوقَ</span>','تتفوقَ: مضارع منصوب بـ«كي»'],['لنْ <span class="hl-v">أتأخرَ</span> عن المدرسةِ','أتأخرَ: مضارع منصوب بـ«لن»']],
+w:'خطأ شائع: «لن» للنصب والمستقبل، و«لم» للجزم والماضي — حرف واحد يفرّق بينهما ويقلب الحكم والزمن معًا!',
+t:['في جملة «لن ألعبَ قبلَ الواجبِ» الفعل «ألعبَ» منصوب بـ…',['لم','لن','لا'],1,'«لن» أداة نصب تنفي الفعل في المستقبل.']},
+33:{m:'جوازم المضارع تجعله ساكن الآخر أو محذوف النون أو محذوف حرف العلّة. وأشهرها «لم» التي تنفي الفعل وتقلب زمنه إلى الماضي: «لم يصلْ» أي ما وصلَ. وبعدها «لا» الناهية التي تنهاك عن الفعل: «لا تكذبْ».||وهناك جوازم تجزم فعلين معًا في أسلوب الشرط: فعل الشرط وجوابه، مثل: «مَنْ يجتهدْ ينجحْ». وستجد علامة الجزم هي نفسها علامة النصب في الأفعال الخمسة والمعتلّ: حذف النون وحذف حرف العلّة.',
+x:[['﴿<span class="hl-h">لَمْ</span> <span class="hl-v">يَلِدْ</span> وَلَمْ يُولَدْ﴾','يلدْ: مضارع مجزوم بـ«لم» وعلامة جزمه السكون (الإخلاص ٣)'],['لمْ <span class="hl-v">أهملْ</span> واجبي','أهملْ: مضارع مجزوم بـ«لم»'],['<span class="hl-h">لا</span> <span class="hl-v">تكذبْ</span> أبدًا','تكذبْ: مضارع مجزوم بلا الناهية'],['مَنْ <span class="hl-v">يجتهدْ</span> <span class="hl-v">ينجحْ</span>','يجتهدْ وينجحْ: فعل الشرط وجوابه مجزومان']],
+w:'انتبه! «لا» الناهية تجزم (لا تلعبْ)، أمّا «لا» النافية فلا تجزم (لا يلعبُ) — المعنى يفرّق بينهما.',
+t:['في جملة «لم يصلْ أخي بعدُ» علامة جزم «يصلْ» هي…',['الفتحة','حذف حرف العلّة','السكون'],2,'«يصلْ» صحيح الآخر فجُزم بالسكون.']},
+34:{m:'النفي أن تقول: هذا لم يحدث أو لن يحدث. ولغتنا غنيّة بأدواته، ولكلّ أداة زمن تصلح له: «ما» و«لم» تنفيان الماضي، و«لا» تنفي الحاضر غالبًا، و«لن» تنفي المستقبل، و«ليس» تنفي الجملة الاسمية.||وبعض أدوات النفي تعمل في الإعراب: «لم» تجزم، و«لن» تنصب، و«ليس» تنصب الخبر، أمّا «ما» و«لا» النافيتان فلا تغيّران شيئًا غالبًا. فاختر أداتك بحسب الزمن وبحسب الأثر الذي تريده.',
+x:[['﴿<span class="hl-h">لَا</span> إِلَٰهَ إِلَّا اللَّهُ﴾','لا: أداة نفي — أشهر جملة نفي في حياتنا'],['<span class="hl-h">ما</span> <span class="hl-v">تأخرتُ</span> عن صديقي','ما: أداة نفي دخلت على الماضي'],['<span class="hl-h">ليسَ</span> <span class="hl-n">البردُ</span> شديدًا اليومَ','ليسَ: فعل ناسخ يفيد النفي وينصب الخبر'],['<span class="hl-h">لنْ</span> <span class="hl-v">أستسلمَ</span> أبدًا','لنْ: أداة نفي ونصب للمستقبل']],
+w:'لكلّ أداة نفي زمنها: «ما ولم» للماضي، و«لا» للحاضر غالبًا، و«لن» للمستقبل — اختر الأداة بحسب زمن جملتك.',
+t:['أيّ أداة تنفي الفعل في المستقبل؟',['لم','لن','ما'],1,'«لن» تنفي الفعل المضارع في المستقبل وتنصبه.']},
+35:{m:'الأفعال الخمسة ليست خمسة أفعال بعينها! بل هي كلّ فعل مضارع اتصلت به ألف الاثنين (يلعبانِ)، أو واو الجماعة (يلعبونَ)، أو ياء المخاطبة (تلعبينَ) — فكلّ فعل يدخل في هذه الصور يصير من الأفعال الخمسة.||وعلامتها واحدة لا تتغيّر: تُرفع بثبوت النون، وتُنصب وتُجزم بحذفها. فالنون هي بطلة هذا الدرس: انظر إليها في آخر الفعل وستعرف حكمه فورًا.',
+x:[['الأخوانِ <span class="hl-v">يتعاونانِ</span> دائمًا','يتعاونانِ: من الأفعال الخمسة مرفوع بثبوت النون'],['أنتم <span class="hl-v">تحافظونَ</span> على النظافةِ','تحافظونَ: من الأفعال الخمسة مرفوع بثبوت النون'],['لنْ <span class="hl-v">تهملوا</span> دروسَكم','تهملوا: من الأفعال الخمسة منصوب بحذف النون'],['يا فاطمةُ، هل <span class="hl-v">تكتبينَ</span> الواجبَ؟','تكتبينَ: من الأفعال الخمسة مرفوع بثبوت النون']],
+w:'النون علامة الأفعال الخمسة: ثبوتها رفع، وحذفها نصب أو جزم — فإذا حُذفت بلا ناصب ولا جازم فالجملة خاطئة!',
+t:['في جملة «الطالبانِ يلعبانِ» الفعل «يلعبانِ» مرفوع وعلامة رفعه…',['الضمة','ثبوت النون','الألف'],1,'الأفعال الخمسة تُرفع بثبوت النون.']},
+36:{m:'الأسماء الخمسة عائلة صغيرة مشهورة: أبوكَ، أخوكَ، حموكَ، فوكَ، ذو. تُعرب بالحروف لا بالحركات: تُرفع بالواو (أبوكَ)، وتُنصب بالألف (أباكَ)، وتُجرّ بالياء (أبيكَ) — ثلاث علامات فرعية تحفظها دفعة واحدة.||لكن بشرطين: أن تكون مضافة (أبو محمدٍ)، وأن تكون إضافتها إلى غير ياء المتكلّم؛ فإن أُضيفت إلى الياء مثل «أبي» أُعربت بحركات مقدّرة كالمفرد. و«ذو» لا تُضاف إلا إلى اسم ظاهر بمعنى صاحب.',
+x:[['﴿ابْعَثْ مَعَنَا <span class="hl-n">أَخَانَا</span>﴾','أخانا: من الأسماء الخمسة منصوب بالألف (يوسف ٦٣)'],['<span class="hl-n">أبوكَ</span> رجلٌ كريمٌ','أبوكَ: مبتدأ مرفوع بالواو لأنّه من الأسماء الخمسة'],['أطعْ <span class="hl-n">أباكَ</span> وأمَّكَ','أباكَ: مفعول به منصوب بالألف'],['سلّمتُ على <span class="hl-n">أخيكَ</span>','أخيكَ: اسم مجرور بالياء لأنّه من الأسماء الخمسة']],
+w:'الأسماء الخمسة تُعرب بالحروف بشرط الإضافة لغير ياء المتكلّم؛ فـ«أبي» و«أخي» تُعربان بحركات مقدّرة!',
+t:['في جملة «حضرَ أخوكَ» كلمة «أخوكَ» مرفوعة وعلامة رفعها…',['الضمة','الواو','الألف'],1,'الأسماء الخمسة تُرفع بالواو نيابة عن الضمة.']},
+37:{m:'النعت مرآة المنعوت: يعكس صورته في كلّ شيء — في الرفع والنصب والجرّ، وفي التعريف والتنكير، وفي التذكير والتأنيث، وفي الإفراد والتثنية والجمع. وظيفته أن يصف الاسم قبله ويخصّصه: «كتاب» عام، فإذا قلت «كتابٌ مفيدٌ» صار الوصف دليلًا عليه.||وللعثور على النعت اسأل عن الاسم: «كيف هو؟» أو «أيّ واحد؟» — وستجد النعت يتبعه كظلّه. فإذا رأيت وصفًا لا يطابق ما قبله في العلامة فاعلم أنّ في الجملة خطأ أو أنّ الوصف لشيء آخر.',
+x:[['﴿عَلَىٰ صِرَاطٍ <span class="hl-n">مُّسْتَقِيمٍ</span>﴾','مستقيمٍ: نعت مجرور تبع «صراطٍ» (يس ٤)'],['هذا ثوبٌ <span class="hl-n">نظيفٌ</span>','نظيفٌ: نعت مرفوع تبع «ثوبٌ»'],['أكلتُ تفاحةً <span class="hl-n">لذيذةً</span>','لذيذةً: نعت منصوب تبع «تفاحةً»'],['جلستُ تحتَ شجرةٍ <span class="hl-n">عاليةٍ</span>','عاليةٍ: نعت مجرور تبع «شجرةٍ»']],
+w:'النعت يتبع المنعوت في كلّ شيء: الإعراب والتعريف والتذكير والعدد — فإذا اختلف واحد منها فالوصف ليس نعتًا له!',
+t:['في جملة «رأيتُ نجمًا لامعًا» كلمة «لامعًا»…',['منعوت','نعت','خبر'],1,'«لامعًا» نعت منصوب: وصف النجم وتبعه في النصب والتنكير.']},
+38:{m:'الحال تصف هيئة صاحبها وقت حدوث الفعل: لا تخبرنا «ماذا حدث» بل «كيف كان صاحب الفعل وهو يحدث». عادَ أخي — كيف عاد؟ مسرورًا. فالحال جواب سؤال «كيف؟»، وهي منصوبة دائمًا ونكرة دائمًا.||وصاحب الحال على العكس: معرفة دائمًا، لأنّك تصف هيئة شخص أو شيء معروف بعينه. قارن بين النعت والحال: «جاءَ الولدُ المسرورُ» نعت (الولد موصوف دائمًا)، و«جاءَ الولدُ مسرورًا» حال (كان مسرورًا وقت المجيء فقط).',
+x:[['عادَ أبي من العملِ <span class="hl-n">متعبًا</span>','متعبًا: حال منصوبة بيّنت هيئة الفاعل'],['أشربُ العصيرَ <span class="hl-n">طازجًا</span>','طازجًا: حال منصوبة بيّنت هيئة المفعول به'],['دخلَ الطلابُ <span class="hl-n">مبتسمينَ</span>','مبتسمينَ: حال منصوبة بالياء لأنّها جمع مذكّر سالم'],['وقفتِ البنتُ <span class="hl-n">واثقةً</span> أمامَ الجمهورِ','واثقةً: حال منصوبة بيّنت هيئة الفاعل']],
+w:'الحال دائمًا نكرة منصوبة وصاحبها معرفة — فإذا كان الوصف معرفة مثل «المسرورُ» فهو نعت لا حال!',
+t:['في جملة «رجعَ أخي مسرورًا» كلمة «مسرورًا»…',['نعت','حال','مفعول به'],1,'«مسرورًا» حال: بيّنت هيئة أخي وقت الرجوع.']},
+39:{m:'العطف أن تشرك كلمة في حكم أختها بحرف من حروف العطف: الواو للجمع، والفاء للترتيب والتعقيب، وثمَّ للترتيب مع التراخي، وأو للتخيير، وأم للتعيين في السؤال، وبل للإضراب، ولا للنفي بعد الإثبات.||والمعطوف تابع وفيّ: يأخذ إعراب المعطوف عليه تمامًا — رفعًا ونصبًا وجرًّا وجزمًا. فانظر دائمًا إلى الكلمة قبل حرف العطف، فهي مفتاح إعراب ما بعده.',
+x:[['أكلتُ الخبزَ و<span class="hl-n">الجبنَ</span>','الجبنَ: معطوف منصوب تبع المعطوف عليه'],['جاءَ <span class="hl-n">خالدٌ</span> و<span class="hl-n">عمرٌ</span>','عمرٌ: معطوف مرفوع تبع «خالدٌ»'],['مررتُ بأخي و<span class="hl-n">صديقِهِ</span>','صديقِهِ: معطوف مجرور تبع «أخي»'],['أتحبُّ الشايَ أمِ <span class="hl-n">العصيرَ</span>؟','العصيرَ: معطوف منصوب بـ«أم»']],
+w:'المعطوف يتبع المعطوف عليه في الإعراب فقط — ركّز على الكلمة قبل حرف العطف مباشرة فهي مرجعك.',
+t:['في جملة «قرأتُ الدرسَ والقصّةَ» كلمة «القصّةَ» منصوبة لأنّها…',['مفعول به ثانٍ','معطوف على منصوب','حال'],1,'«القصّةَ» معطوف على «الدرسَ» المنصوب فتبعه في النصب.']},
+40:{m:'أدوات الاستفهام مفتاح الأسئلة: لكلّ أداة سؤال تختصّ به — «مَن» للعاقل، و«ما/ماذا» لغير العاقل، و«أين» للمكان، و«متى» للزمان، و«كيف» للحال، و«كم» للعدد، و«أيّ» للتعيين. فإذا عرفت الأداة عرفت نوع الإجابة المطلوبة.||و«هل» والهمزة ضيفتان خاصّتان: جوابهما دائمًا «نعم» أو «لا». أمّا همزة الاستفهام فلها الصدارة وتدخل على الجملتين الاسمية والفعلية، وبعض الأدوات أسماء لها محلّ من الإعراب بحسب موقعها.',
+x:[['﴿<span class="hl-h">هَلْ</span> أَتَاكَ حَدِيثُ الْغَاشِيَةِ﴾','هلْ: أداة استفهام جوابها نعم أو لا (الغاشية ١)'],['<span class="hl-h">كم</span> كتابًا قرأتَ هذا الشهرَ؟','كم: أداة استفهام عن العدد'],['<span class="hl-h">أينَ</span> حقيبتُكَ؟','أينَ: أداة استفهام عن المكان'],['<span class="hl-h">كيفَ</span> حالُ جدّتِكَ اليومَ؟','كيفَ: أداة استفهام عن الحال']],
+w:'خطأ شائع: جواب «هل» والهمزة يكون بنعم أو لا، أمّا «مَن جاء؟» فجوابها باسم — لا تجب عنها بنعم!',
+t:['أيّ أداة تناسب سؤالًا عن الزمان؟',['أينَ','متى','ماذا'],1,'«متى» أداة استفهام عن الزمان.']},
+41:{m:'وصلت إلى تحدّي الأبطال: محطّة تجمع رحلة العوالم الستة كلّها — من أقسام الكلام إلى الاستفهام. لا درس جديد هنا، بل مرآة ترى فيها قوّتك: كلّ سؤال يختبر مهارة من درس مختلف، فبدّل أدواتك بسرعة كما يبدّل البطل أسلحته.||واستراتيجية الأبطال ثلاث خطوات لكلّ جملة: حدّد نوع الكلمة، ثم حدّد موقعها من الإعراب، ثم اذكر علامتها. مَن أتقن الخطوات الثلاث لم تُخفِه جملة أبدًا.',
+x:[['<span class="hl-n">المثابرةُ</span> طريقُ الفائزينَ','المثابرةُ: مبتدأ — طريقُ: خبر مرفوع وهو مضاف'],['لنْ <span class="hl-v">ينجحَ</span> الكسولُ','ينجحَ: مضارع منصوب بـ«لن»'],['كتبَ البطلُ قصّتَهُ <span class="hl-n">فخورًا</span>','فخورًا: حال منصوبة بيّنت هيئة الفاعل'],['رأيتُ <span class="hl-n">المعلّمينَ</span> و<span class="hl-n">المعلّماتِ</span>','المعلّماتِ: معطوف منصوب بالكسرة لأنّه جمع مؤنث سالم']],
+w:'في المراجعة الشاملة اسأل عن كلّ كلمة ثلاثًا: ما نوعها؟ وما موقعها؟ وما علامتها؟ — وستحلّ أيّ جملة.',
+t:['في جملة «إنَّ النجاحَ ثمرةُ الجهدِ» كلمة «النجاحَ»…',['خبر إنَّ','اسم إنَّ منصوب','مبتدأ'],1,'«النجاحَ» اسم إنَّ منصوب بالفتحة.']},
+42:{m:'النكرة اسم يدلّ على شيء غير معيّن: «كتابٌ» قد يكون أيّ كتاب في العالم. والمعرفة اسم يدلّ على شيء معيّن بعينه تعرفه أنت والسامع: «الكتابُ» الذي بين يديك. والتنوين علامة النكرة الأشهر.||والمعارف سبعة أنواع ستدرسها بالتفصيل في الدرس التالي: الضمير، والعلم، واسم الإشارة، والاسم الموصول، والمُعرَّف بـ«ال»، والمُعرَّف بالإضافة، والمنادى المقصود. وكلّها تدور حول فكرة واحدة: التعيين والتحديد.',
+x:[['في الحديقةِ <span class="hl-n">عصفورٌ</span> صغيرٌ','عصفورٌ: نكرة دلّت على أيّ عصفور'],['جاءَ <span class="hl-n">الرجلُ</span> الذي نعرفُهُ','الرجلُ: معرفة دخلت عليه «ال»'],['هذا <span class="hl-n">كتابُ</span> خالدٍ','كتابُ: معرفة لأنّه أُضيف إلى معرفة'],['رأيتُ <span class="hl-n">نجمًا</span> لامعًا','نجمًا: نكرة منوّنة لا تدلّ على نجم بعينه']],
+w:'انتبه! النكرة إذا أُضيفت إلى معرفة صارت معرفة: «كتابٌ» نكرة، و«كتابُ الطالبِ» معرفة — الإضافة تنقل التعريف!',
+t:['أيّ كلمة نكرة؟',['القمرُ','قمرٌ','هذا'],1,'«قمرٌ» نكرة: منوّنة لا تدلّ على قمر بعينه.']},
+43:{m:'للمعارف عائلة مرتّبة من الأقوى إلى الأضعف تعيينًا: الضمير أولًا (أنا، هو)، ثم العلم (محمد، مكة)، ثم اسم الإشارة (هذا)، ثم الاسم الموصول (الذي)، ثم المُعرَّف بـ«ال»، ثم المضاف إلى معرفة.||وكلّ نوع له قصّة: العلم اسم وُضع لشخص أو مكان بعينه، والموصول يحتاج جملة بعده تُسمّى «الصلة» تكمل معناه: «جاءَ الذي نجحَ». فإذا رأيت اسمًا فاسأل: بأيّ طريق صار معرفة؟',
+x:[['<span class="hl-n">مريمُ</span> طالبةٌ مجتهدةٌ','مريمُ: علم — من المعارف'],['قرأتُ <span class="hl-n">هذا</span> الكتابَ','هذا: اسم إشارة — من المعارف'],['<span class="hl-n">الذي</span> يذاكرْ ينجحْ','الذي: اسم موصول — من المعارف'],['<span class="hl-n">سيارةُ</span> أبي جديدةٌ','سيارةُ: معرفة لأنّها أُضيفت إلى ضمير']],
+w:'التنوين والتعريف لا يجتمعان! فإذا رأيت تنوينًا على اسم فهو نكرة غالبًا، مهما كان مشهورًا في خيالك.',
+t:['أيّ كلمة معرفة؟',['مدينةٌ','أنا','رجلٌ'],1,'«أنا» ضمير، والضمائر كلّها معارف.']},
+44:{m:'الأسماء قسمان في ثبات الحركة: معربة تتغيّر حركة آخرها بحسب موقعها (كتابُ، كتابَ، كتابِ)، ومبنيّة تلزم حركة واحدة لا تفارقها مهما تغيّر موقعها (هذا، أمسِ، حيثُ). والمبنيّ لا يعني بلا إعراب! بل نقول: مبنيّ في محلّ رفع أو نصب أو جرّ.||وأشهر المبنيّات: الضمائر كلّها، وأسماء الإشارة، والأسماء الموصولة، وأسماء الاستفهام والشرط، وبعض الظروف مثل «أمسِ» و«الآنَ». أمّا الأفعال فالماضي والأمر مبنيّان دائمًا، والمضارع معرب إلا مع نوني النسوة والتوكيد.',
+x:[['<span class="hl-n">هؤلاءِ</span> أصدقائي','هؤلاءِ: اسم إشارة مبنيّ على الكسر في محلّ رفع'],['<span class="hl-v">كتبتُ</span> الدرسَ أمسِ','كتبتُ: فعل ماضٍ مبنيّ على السكون'],['<span class="hl-h">منذُ</span> الصباحِ وأنا أذاكرُ','منذُ: حرف جرّ مبنيّ على الضم'],['<span class="hl-n">أينَ</span> الكتابُ؟','أينَ: اسم استفهام مبنيّ على الفتح في محلّ نصب']],
+w:'خطأ شائع: البناء لا يلغي المحلّ الإعرابي! «هذا» مبنيّ لكنّه يكون في محلّ رفع أو نصب أو جرّ بحسب موقعه.',
+t:['أيّ كلمة مبنيّة؟',['الكتابُ','أمسِ','قلمٌ'],1,'«أمسِ» اسم مبنيّ على الكسر لا تتغيّر حركته.']},
+45:{m:'الممنوع من الصرف اسم معرب خاصّ: يُرفع بالضمة ويُنصب بالفتحة كالمعتاد، لكنّه عند الجرّ يأخذ الفتحة بدل الكسرة، ولا يقبل التنوين أبدًا. وأسبابه تسعة، أشهرها للصغار: صيغة منتهى الجموع (مساجد، حدائق)، والعلم المؤنث (فاطمة، مكة)، والعلم الأعجمي (إبراهيم)، ووزن الفعل في العلم (أحمد، يزيد).||وله استثناء رحيم: إذا دخلت عليه «ال» أو أُضيف إلى ما بعده عاد يُجرّ بالكسرة: «في المساجدِ»، و«مساجدِ المدينةِ». فاحفظ القاعدة واستثناءها معًا.',
+x:[['﴿مَنَعَ <span class="hl-n">مَسَاجِدَ</span> اللَّهِ﴾','مساجدَ: ممنوع من الصرف منصوب بالفتحة (البقرة ١١٤)'],['صلّينا في <span class="hl-n">مساجدَ</span> كثيرةٍ','مساجدَ: اسم مجرور بالفتحة لأنّه ممنوع من الصرف'],['زرنا <span class="hl-n">حدائقَ</span> جميلةً','حدائقَ: ممنوع من الصرف على وزن منتهى الجموع'],['سكنَ <span class="hl-n">إبراهيمُ</span> في مكةَ','إبراهيمُ: علم أعجميّ ممنوع من الصرف']],
+w:'الممنوع من الصرف يُجرّ بالفتحة ولا يُنوَّن — لكنّه مع «ال» أو الإضافة يُجرّ بالكسرة: «في المساجدِ»!',
+t:['في جملة «مررتُ بحدائقَ» كلمة «حدائقَ» مجرورة وعلامة جرّها…',['الكسرة','الفتحة','الياء'],1,'«حدائقَ» ممنوع من الصرف فيُجرّ بالفتحة نيابة عن الكسرة.']},
+46:{m:'الأفعال ليست كلّها متغيّرة: فالماضي مبنيّ دائمًا (على الفتح أصلًا، وعلى السكون مع تاء الفاعل ونا ونون النسوة، وعلى الضمّ مع واو الجماعة)، والأمر مبنيّ دائمًا كذلك (على السكون أو حذف النون أو حذف حرف العلّة بحسب آخره).||والمضارع هو الوحيد المعرب بين الأفعال، لكنّه يُبنى في حالتين فقط: إذا اتصلت به نون النسوة بُني على السكون (يكتبْنَ)، وإذا اتصلت به نون التوكيد بُني على الفتح (ليكتبَنَّ). وما عداهما فهو معرب يرفع ويُنصب ويُجزم.',
+x:[['﴿<span class="hl-v">اقْرَأْ</span> بِاسْمِ رَبِّكَ﴾','اقرأْ: فعل أمر مبنيّ على السكون (العلق ١)'],['<span class="hl-v">كتبتْ</span> البنتُ الدرسَ','كتبتْ: فعل ماضٍ مبنيّ على الفتح، والتاء تاء التأنيث'],['البناتُ <span class="hl-v">يكتبْنَ</span> الواجبَ','يكتبْنَ: مضارع مبنيّ على السكون لاتصاله بنون النسوة'],['<span class="hl-v">ذهبوا</span> إلى الرحلةِ','ذهبوا: فعل ماضٍ مبنيّ على الضمّ لاتصاله بواو الجماعة']],
+w:'المضارع يُبنى في حالتين فقط: مع نون النسوة على السكون، ومع نون التوكيد على الفتح — وما عداهما فهو معرب.',
+t:['أيّ فعل مبنيّ؟',['يكتبُ','العبْ','لن يكتبَ'],1,'«العبْ» فعل أمر، والأمر مبنيّ دائمًا.']},
+47:{m:'إذا كان آخر المضارع حرف علّة (واو أو ياء أو ألف) صار معتلّ الآخر، ولحركاته أحكام لطيفة: الألف تمنع ظهور الحركات كلّها للتعذّر (يسعى: ضمة وفتحة مقدّرتان)، والواو والياء تمنعان الضمة والكسرة للثقل وتظهر عليهما الفتحة (يدعو، يمشي / لن يدعوَ، لن يمشيَ).||أمّا عند الجزم فيُحذف حرف العلّة نفسه ويُعوَّض عنه بحركة تناسبه على الحرف قبله: لم يدعُ (ضمّة)، لم يمشِ (كسرة)، لم يسعَ (فتحة) — فالحركة الباقية دليلك على الحرف المحذوف.',
+x:[['﴿فَمِنْهُم مَّن <span class="hl-v">يَمْشِي</span> عَلَىٰ بَطْنِهِ﴾','يمشي: مضارع مرفوع بالضمة المقدّرة على الياء (النور ٤٥)'],['لنْ <span class="hl-v">أرضى</span> بالكسلِ','أرضى: مضارع منصوب بالفتحة المقدّرة على الألف'],['لمْ <span class="hl-v">يدعُ</span> إلى الشرِّ','يدعُ: مضارع مجزوم بحذف حرف العلّة'],['<span class="hl-v">يسقي</span> الفلاحُ الزرعَ','يسقي: مضارع مرفوع بالضمة المقدّرة على الياء']],
+w:'عند جزم المعتلّ احذف حرف العلّة واترك حركة تناسبه قبله: ضمّة للواو، وكسرة للياء، وفتحة للألف.',
+t:['في جملة «لن أسعى إلا للخيرِ» الفعل «أسعى» منصوب وعلامة نصبه…',['الفتحة الظاهرة','الفتحة المقدّرة','حذف النون'],1,'آخره ألف فتُقدَّر الفتحة عليه للتعذّر.']},
+48:{m:'ظنَّ وأخواتها (حسبَ، زعمَ، وجدَ، علمَ، جعلَ، رأى القلبية) أفعال ذكيّة تنصب مفعولين لا واحدًا: تدخل على الجملة الاسمية فتنسخها — يصير المبتدأ مفعولًا أول، والخبر مفعولًا ثانيًا: «العلمُ نافعٌ» ← «ظننتُ العلمَ نافعًا».||وللتأكّد من المفعولين جرّب حذف الفعل وإعادة الجملة لأصلها الاسمي؛ فإن استقامت (الدرسُ سهلٌ) فأنت مع ظنَّ وأخواتها. وانتبه: «رأى» البصرية تنصب مفعولًا واحدًا، أمّا القلبية بمعنى «علم واعتقد» فتنصب اثنين.',
+x:[['ظننتُ <span class="hl-n">الدرسَ</span> <span class="hl-n">سهلًا</span>','الدرسَ: مفعول أول — سهلًا: مفعول ثانٍ'],['وجدتُ <span class="hl-n">القراءةَ</span> <span class="hl-n">ممتعةً</span>','القراءةَ وممتعةً: مفعولا «وجدتُ»'],['حسبتُ <span class="hl-n">الجوَّ</span> <span class="hl-n">صافيًا</span>','الجوَّ: مفعول أول — صافيًا: مفعول ثانٍ'],['جعلَ النجارُ <span class="hl-n">الخشبَ</span> <span class="hl-n">بابًا</span>','الخشبَ وبابًا: مفعولا «جعلَ» الدالّة على التحويل']],
+w:'المفعولان بعد ظنَّ أصلهما مبتدأ وخبر — ردّ الجملة لأصلها «الدرسُ سهلٌ» لتتأكّد قبل الإعراب.',
+t:['في جملة «علمتُ النجاحَ قريبًا» كلمة «قريبًا»…',['خبر','مفعول به ثانٍ','حال'],1,'«قريبًا» مفعول به ثانٍ لـ«علمتُ» من أخوات ظنَّ.']},
+49:{m:'أحيانًا لا يهمّنا مَن فعل الفعل، أو لا نعرفه، فنبني الفعل للمجهول ونحذف الفاعل: «كُتِبَ الدرسُ». وعندها يتقدّم المفعول به ليأخذ مكان الفاعل ورفعه، ويُسمّى «نائب الفاعل».||وعلامة بناء الفعل للمجهول: في الماضي ضمّ أوله وكسر ما قبل آخره (كَتَبَ ← كُتِبَ)، وفي المضارع ضمّ أوله وفتح ما قبل آخره (يَكتُبُ ← يُكتَبُ). ونائب الفاعل مرفوع دائمًا بعلامات الفاعل نفسها.',
+x:[['﴿وَقُضِيَ <span class="hl-n">الْأَمْرُ</span>﴾','قُضيَ: ماضٍ مبنيّ للمجهول — الأمرُ: نائب فاعل مرفوع (هود ٤٤)'],['<span class="hl-v">كُتِبَ</span> <span class="hl-n">الدرسُ</span> على السبورةِ','الدرسُ: نائب فاعل مرفوع بالضمة'],['<span class="hl-v">يُكرَّمُ</span> <span class="hl-n">المجتهدونَ</span>','المجتهدونَ: نائب فاعل مرفوع بالواو'],['<span class="hl-v">زُرِعَتِ</span> <span class="hl-n">الأزهارُ</span>','الأزهارُ: نائب فاعل مرفوع بالضمة']],
+w:'نائب الفاعل مرفوع دائمًا كالفاعل، والفرق في الفعل نفسه: مبنيّ للمجهول — انظر إلى حركات الفعل أولًا.',
+t:['في جملة «شُرِبَ الماءُ» كلمة «الماءُ»…',['مفعول به','نائب فاعل','فاعل'],1,'«الماءُ» نائب فاعل: ناب عن الفاعل المحذوف وأخذ الرفع.']},
+50:{m:'التمييز اسم نكرة منصوب يزيل إبهام ما قبله: فإذا قلت «اشتريتُ كيلو» سألك السامع: كيلو ماذا؟ فإذا قلت «أرزًا» زال الإبهام. وهو نوعان: تمييز ذات يأتي بعد المقادير والأعداد والمساحات، وتمييز نسبة يأتي بعد جملة مبهمة مثل «طابَ أخي نفسًا».||ويشبه الحال في النصب والتنكير، لكنّ الفرق واضح: الحال يبيّن هيئة صاحبه وقت الفعل، والتمييز يفسّر كلمة أو جملة غامضة قبله. وكلاهما منصوب، وبعض التمييز أصله فاعل أو مفعول في المعنى.',
+x:[['﴿أَنَا أَكْثَرُ مِنكَ <span class="hl-n">مَالًا</span> وَأَعَزُّ نَفَرًا﴾','مالًا: تمييز منصوب أزال الإبهام (الكهف ٣٤)'],['ازدادَ الطالبُ <span class="hl-n">علمًا</span>','علمًا: تمييز منصوب بيّن جهة الازدياد'],['اشتريتُ كيلو <span class="hl-n">أرزًا</span>','أرزًا: تمييز منصوب بعد مقدار'],['طابَ أخي <span class="hl-n">نفسًا</span>','نفسًا: تمييز نسبة منصوب']],
+w:'التمييز يزيل إبهام ما قبله، والحال يبيّن هيئة صاحبه — اسأل: «ما المقصود بالضبط؟» للتمييز، و«كيف؟» للحال.',
+t:['في جملة «عندي عشرونَ كتابًا» كلمة «كتابًا»…',['تمييز','حال','نعت'],0,'«كتابًا» تمييز عدد منصوب أزال إبهام العشرين.']},
+51:{m:'الاستثناء أن تُخرج شيئًا من حكم عامّ قبله بأداة مثل «إلا»: «نجحَ الطلابُ إلا طالبًا» — أخرجنا طالبًا من حكم النجاح. وأركانه ثلاثة: المستثنى منه (الطلاب)، وأداة الاستثناء (إلا)، والمستثنى (طالبًا).||وحكم المستثنى بحسب الكلام: إن كان الكلام تامًّا مثبتًا (موجودًا فيه المستثنى منه وغير منفيّ) وجب نصب المستثنى، وإن كان منفيًّا جاز نصبه أو إتباعه للمستثنى منه، وإن كان ناقصًا (لا مستثنى منه) أُعرب ما بعد إلا بحسب موقعه.',
+x:[['﴿وَمَا مُحَمَّدٌ <span class="hl-h">إِلَّا</span> <span class="hl-n">رَسُولٌ</span>﴾','رسولٌ: خبر مرفوع — إلا أداة استثناء في أسلوب قصر (آل عمران ١٤٤)'],['نجحَ الطلابُ إلا <span class="hl-n">طالبًا</span>','طالبًا: مستثنى منصوب — الكلام تامّ مثبت'],['ما نجحَ إلا <span class="hl-n">المجتهدُ</span>','المجتهدُ: فاعل مرفوع — الكلام منفيّ ناقص'],['حفظتُ القصائدَ إلا <span class="hl-n">قصيدةً</span>','قصيدةً: مستثنى منصوب']],
+w:'انظر إلى الكلام قبل «إلا» أولًا: تامّ مثبت = المستثنى منصوب حتمًا؛ منفيّ = يجوز النصب أو الإتباع.',
+t:['في جملة «حضرَ الضيوفُ إلا ضيفًا» كلمة «ضيفًا»…',['فاعل','مستثنى منصوب','مفعول به'],1,'«ضيفًا» مستثنى بـ«إلا» منصوب: الكلام تامّ مثبت.']},
+52:{m:'النداء أن تنادي شخصًا لتُقبل عليه بأداة مثل: يا، وأيا، وهيا، والهمزة للقريب. والمنادى له خمسة أنواع، وحكمه يدور بين البناء والنصب: فالعلم المفرد والنكرة المقصودة يُبنيان على ما يُرفعان به في محلّ نصب (يا محمدُ)، والمضاف والشبيه بالمضاف والنكرة غير المقصودة تُنصب (يا طالبَ العلمِ).||وأشهر صورة في حياتك اليومية: النداء بـ«يا» قبل الأسماء. فانظر إلى المنادى: هل هو اسم واحد مقصود بعينه؟ إذن هو مبنيّ. وهل أُضيف إلى ما بعده؟ إذن هو منصوب.',
+x:[['﴿<span class="hl-h">يَا</span> أَيُّهَا الَّذِينَ آمَنُوا﴾','يا: حرف نداء — أيُّها: منادى مبنيّ على الضم (البقرة ١٠٤)'],['يا <span class="hl-n">طالبَ</span> العلمِ، اجتهدْ','طالبَ: منادى منصوب لأنّه مضاف'],['يا <span class="hl-n">محمدُ</span>، ساعدْ أخاكَ','محمدُ: منادى علم مبنيّ على الضم في محلّ نصب'],['يا <span class="hl-n">بائعَ</span> الوردِ، ما أجملَ وردَكَ!','بائعَ: منادى منصوب لأنّه مضاف']],
+w:'المنادى العلم المفرد يُبنى على الضمّ في محلّ نصب — فلا تقل «يا محمدَ» بالفتح إذا كان علمًا مفردًا!',
+t:['في جملة «يا خالدُ، تعالَ» كلمة «خالدُ» منادى…',['منصوب بالفتحة','مبنيّ على الضم في محلّ نصب','مرفوع بالضمة'],1,'المنادى العلم المفرد يُبنى على الضمّ في محلّ نصب.']},
+53:{m:'التوكيد تابع يزيل اللبس ويقوّي المعنى، وهو نوعان: لفظيّ بتكرار اللفظ نفسه (جاءَ جاءَ الحقُّ)، ومعنويّ بألفاظ مخصوصة: نفس، وعين، وكلّ، وجميع، وكلا وكلتا — بشرط أن يتصل بها ضمير يعود على المؤكَّد: «حضرَ الطلابُ كلُّهم».||والبدل تابع آخر يقصد بالحكم دون واسطة: وهو المقصود الحقيقي وما قبله تمهيد له (المبدل منه). وأنواعه: مطابق (الخليفةُ عمرُ)، وبعض من كلّ (قرأتُ الكتابَ نصفَهُ) ويحتاج ضميرًا، واشتمال (أعجبني الطالبُ اجتهادُهُ). وكلاهما يتبع ما قبله في الإعراب.',
+x:[['حضرَ الطلابُ <span class="hl-n">كلُّهم</span>','كلُّهم: توكيد معنويّ مرفوع تبع «الطلابُ»'],['قرأتُ الكتابَ <span class="hl-n">نصفَهُ</span>','نصفَهُ: بدل بعض من كلّ منصوب'],['أعجبني الطالبُ <span class="hl-n">اجتهادُهُ</span>','اجتهادُهُ: بدل اشتمال مرفوع'],['جاءَ <span class="hl-n">جاءَ</span> الربيعُ','جاءَ الثانية: توكيد لفظيّ للأولى']],
+w:'التوكيد المعنويّ لا يصحّ بلا ضمير يعود على المؤكَّد: «كلُّهم» توكيد، أمّا «كلُّ» وحدها في أول الكلام فليست توكيدًا!',
+t:['في جملة «جاءَ القومُ جميعُهم» كلمة «جميعُهم»…',['بدل','توكيد معنويّ','نعت'],1,'«جميعُهم» توكيد معنويّ: أكّدت القوم واتصل بها ضميرهم.']},
+54:{m:'تمييز العدد له ثلاث قواعد بحسب قيمة العدد: من ٣ إلى ١٠ يكون التمييز جمعًا مجرورًا (خمسةُ أقلامٍ)، ومن ١١ إلى ٩٩ يكون مفردًا منصوبًا (عشرونَ طالبًا)، والمئة والألف يكون مفردًا مجرورًا (مئةُ صفحةٍ). احفظها في سلم واحد وستتقنها.||وأشهر ما يربك التلاميذ: العدد من ٣ إلى ١٠ يخالف المعدود في التذكير والتأنيث: «ثلاثةُ أولادٍ» و«ثلاثُ بناتٍ» — انظر إلى مفرد المعدود واعكس العدد عنه. أمّا ١١ و١٢ فيطابق جزؤهما المعدود، ومن ١٣ إلى ١٩ يعاكس الجزء الأول ويطابق الثاني.',
+x:[['﴿إِنَّ عِدَّةَ الشُّهُورِ عِندَ اللَّهِ <span class="hl-n">اثْنَا عَشَرَ</span> شَهْرًا﴾','شهرًا: تمييز عدد منصوب (التوبة ٣٦)'],['عندي <span class="hl-n">أربعةُ</span> <span class="hl-h">كتبٍ</span>','كتبٍ: تمييز عدد (٣–١٠) جمع مجرور'],['في الفصلِ <span class="hl-n">ثلاثونَ</span> <span class="hl-h">طالبًا</span>','طالبًا: تمييز عدد (١١–٩٩) مفرد منصوب'],['قرأتُ <span class="hl-n">مئةَ</span> <span class="hl-h">صفحةٍ</span>','صفحةٍ: تمييز المئة مفرد مجرور']],
+w:'أشهر خطأ: العدد من ٣ إلى ١٠ يعاكس المعدود تذكيرًا وتأنيثًا — «ثلاثةُ أولادٍ» و«ثلاثُ بناتٍ»!',
+t:['أيّ جملة صحيحة؟',['عندي خمسةُ أقلامٍ','عندي خمسُ أقلامٍ','عندي خمسةَ قلمٍ'],0,'العدد ٥ يعاكس المعدود المذكّر «قلم» فيؤنّث: «خمسةُ أقلامٍ»، وتمييزه جمع مجرور.']}
+
+};
+function lessonExtraOf(u){ return (typeof LESSON_EXTRA!=='undefined' && u) ? LESSON_EXTRA[u.id] : null; }
+function allExamples(u){
+  var LX=lessonExtraOf(u);
+  return (LX && LX.x) ? u.ex.concat(LX.x) : u.ex;
+}
+function lessonMoreHTML(u){
+  var LX=lessonExtraOf(u);
+  if(!LX || !LX.m) return '';
+  return '<div class="more-box">'+LX.m.split('||').map(function(p){ return '<p>'+p+'</p>'; }).join('')+'</div>';
+}
+function tryHTML(u){
+  var LX=lessonExtraOf(u);
+  if(!LX || !LX.t) return '';
+  return '<div class="try-box" id="tryBox'+u.id+'"><h4>✦ '+L('جرّب بنفسك','Try It Yourself')+'</h4>'
+   +'<p class="q-text">'+LX.t[0]+'</p>'
+   + LX.t[1].map(function(o,i){ return '<button class="opt-btn" onclick="tryAnswer('+u.id+','+i+',this)">'+o+'</button>'; }).join('')
+   +'<div class="feedback" id="tryFb'+u.id+'"></div></div>';
+}
+function tryAnswer(uid, i, btn){
+  var LX=(typeof LESSON_EXTRA!=='undefined') ? LESSON_EXTRA[uid] : null;
+  if(!LX || !LX.t) return;
+  var box=$('tryBox'+uid); if(!box || box.getAttribute('data-done')==='1') return;
+  var fb=$('tryFb'+uid);
+  if(i===LX.t[2]){
+    box.setAttribute('data-done','1');
+    box.querySelectorAll('.opt-btn').forEach(function(b){ b.disabled=true; });
+    btn.classList.add('correct');
+    fb.textContent=L('أحسنت! ','Well done! ')+LX.t[3]; fb.className='feedback good';
+    sfx('correct'); sparkle(btn);
+  } else {
+    btn.classList.add('wrong'); btn.disabled=true;
+    fb.textContent=L('ليست هذه — فكّر مرة أخرى وجرّب اختيارًا آخر.','Not this one — think again and try another choice.');
+    fb.className='feedback bad'; sfx('wrong');
+  }
+}
+
 /* ================= شاشة الدرس ================= */
 function openUnit(id){
   var u=unitById(id); if(!u) return;
@@ -3433,10 +3785,14 @@ function openUnit(id){
     +'<div class="rule-box">'+L('قاعدة الدرس: ','Lesson rule: ')+u.rule+'</div>'
     + speakBtnHTML()
     + blogBtnHTML('units', u.id)
+    + lessonMoreHTML(u)
     +'<h4 class="subhead">'+L('أمثلة مصوَّرة بالإعراب','Illustrated Examples with I\u2019rab')+'</h4><div class="ex-list">';
-  u.ex.forEach(function(e){ html+='<div class="ex-row"><span>'+e[0]+'</span><span class="i3rab">'+e[1]+'</span></div>'; });
+  allExamples(u).forEach(function(e){ html+='<div class="ex-row"><span>'+e[0]+'</span><span class="i3rab">'+e[1]+'</span></div>'; });
   html+='</div>';
   if(u.note) html+='<div class="note-box"><b>'+L('ملحوظة ذهبية:','Golden note:')+'</b> '+u.note+'</div>';
+  var LXw=lessonExtraOf(u);
+  if(LXw && LXw.w) html+='<div class="watch-box"><b>✦ '+L('انتبه!','Watch out!')+'</b> '+LXw.w+'</div>';
+  html+=tryHTML(u);
   html+='<div class="play-box" id="gameBox"></div>';
   html+='<div class="quiz-box" id="quizBox"></div>';
   html+='<div class="ad-slot ad-native inline" data-ad-slot="native-unit-end" data-ad-format="native" data-ad-unit="ca-app-pub-3940256099942544/2247696110"></div>';
@@ -4358,9 +4714,9 @@ function renderReport(){
 function resetProgress(){
   var b=event.target;
   if(b.getAttribute('data-arm')!=='1'){ b.setAttribute('data-arm','1'); b.textContent=L('متأكد؟ اضغط مرة أخرى لتصفير كل التقدّم','Are you sure? Tap again to reset all progress'); return; }
-  var keepName=state.childName, keepMute=state.muted, keepLang=state.lang, keepTheme=state.theme, keepRating=state.rating, keepSeasonal=state.seasonal===true;
-  state=Object.assign({}, DEF_STATE, {childName:keepName, muted:keepMute, lang:keepLang, theme:keepTheme, rating:keepRating, seasonal:keepSeasonal});
-  save(); refreshStarsUI(); renderWorlds(); renderStars(); renderCerts(); applySeasonal(); renderHeroCard();
+  var keepName=state.childName, keepMute=state.muted, keepLang=state.lang, keepTheme=state.theme, keepPalette=state.palette||'teal', keepRating=state.rating, keepSeasonal=state.seasonal===true;
+  state=Object.assign({}, DEF_STATE, {childName:keepName, muted:keepMute, lang:keepLang, theme:keepTheme, palette:keepPalette, rating:keepRating, seasonal:keepSeasonal});
+  save(); refreshStarsUI(); renderWorlds(); renderStars(); renderCerts(); applySeasonal(); applyPalette(); renderHeroCard();
   b.removeAttribute('data-arm'); b.textContent=L('تصفير التقدّم والبدء من جديد','Reset progress and start over');
 }
 
@@ -4389,6 +4745,44 @@ function setTheme(t){
   save(); applyTheme(); sfx('tap');
 }
 function toggleTheme(){ setTheme(effectiveTheme()==='dark' ? 'light' : 'dark'); }
+
+/* ================= لوحات ألوان التطبيق (ثيمات لونية كاملة) =================
+   مرتبة من الأفضل: التيل والذهبي أولًا وهو الافتراضي، ثم أزرق المحيط،
+   ثم غروب برتقالي، ثم بنفسجي المجرّة، ثم حديقة الورد.
+   الثيم يُحفظ في ملف الطالب الحالي (state.palette) ويُطبَّق بمتغيرات CSS فقط. */
+var PALETTES=[
+ {id:'teal', ar:'التيل والذهبي', en:'Teal & Gold', desc:'هوية التطبيق الأصلية — الأفضل والأكثر راحة للعين', den:'The app\u2019s original identity — the best, easiest on the eyes', dots:['#00695C','#F4A900','#26A69A'], confetti:['#F4A900','#00695C','#C62828','#6A1B9A','#26A69A','#FB8C00'], meta:'#00695C'},
+ {id:'ocean', ar:'أزرق المحيط', en:'Ocean Blue', desc:'أزرق ملكي وسماوي بلمسة مرجانية دافئة', den:'Royal blue and sky with a warm coral touch', dots:['#1565C0','#29B6F6','#FF7043'], confetti:['#1565C0','#29B6F6','#FF7043','#FFD54F','#42A5F5','#FFAB91'], meta:'#1565C0'},
+ {id:'sunset', ar:'غروب برتقالي', en:'Orange Sunset', desc:'برتقالي دافئ وأحمر مرجاني وأصفر شمسي مشرق', den:'Warm orange, coral red and bright sunny yellow', dots:['#E65100','#FF7043','#FFB300'], confetti:['#E65100','#FB8C00','#FFB300','#FF7043','#FFD54F','#BF360C'], meta:'#E65100'},
+ {id:'galaxy', ar:'بنفسجي المجرّة', en:'Galaxy Violet', desc:'بنفسجي عميق وردي مع نجوم ذهبية', den:'Deep violet and pink with golden stars', dots:['#5E35B1','#EC407A','#FFD54F'], confetti:['#5E35B1','#EC407A','#FFD54F','#7E57C2','#F48FB1','#FFB300'], meta:'#5E35B1'},
+ {id:'rose', ar:'حديقة الورد', en:'Rose Garden', desc:'وردي دافئ مع أخضر نعناعي منعش', den:'Warm rose pink with refreshing mint green', dots:['#C2185B','#F48FB1','#1F9D7A'], confetti:['#C2185B','#F48FB1','#1F9D7A','#F8BBD0','#80CBC4','#FFD54F'], meta:'#C2185B'}
+];
+function paletteDef(){
+  var id=(typeof state!=='undefined' && state && state.palette) || 'teal';
+  for(var i=0;i<PALETTES.length;i++) if(PALETTES[i].id===id) return PALETTES[i];
+  return PALETTES[0];
+}
+function renderPaletteUI(){
+  var row=$('paletteRow'); if(!row) return;
+  var cur=paletteDef().id;
+  row.innerHTML=PALETTES.map(function(p,i){
+    return '<button class="pal-card'+(p.id===cur?' on':'')+'" onclick="setPalette(\''+p.id+'\')" aria-pressed="'+(p.id===cur)+'">'
+     +(i===0?'<span class="pal-best">★ '+L('الأفضل — الافتراضي','Best — Default')+'</span>':'')
+     +'<span class="pal-check">✓</span>'
+     +'<span class="pal-dots">'+p.dots.map(function(d){ return '<i style="background:'+d+'"></i>'; }).join('')+'</span>'
+     +'<b>'+(LANG()==='en'?p.en:p.ar)+'</b><small>'+(LANG()==='en'?p.den:p.desc)+'</small></button>';
+  }).join('');
+}
+function applyPalette(){
+  var p=paletteDef();
+  document.documentElement.setAttribute('data-palette', p.id);
+  var mt=document.querySelector('meta[name="theme-color"]'); if(mt) mt.setAttribute('content', p.meta);
+  renderPaletteUI();
+}
+function setPalette(id){
+  state.palette=id; save(); applyPalette(); sfx('tap');
+  showToast(L('ألوان التطبيق: ','App colors: ')+(LANG()==='en'?paletteDef().en:paletteDef().ar));
+}
 
 /* ================= المظهر الموسمي (ثيم رمضان — زخارف CSS خفيفة فقط) ================= */
 function applySeasonal(){
@@ -4943,6 +5337,12 @@ function toggleSpeak(){
   var text=(tmp.textContent||'')+' ';
   u.ex.forEach(function(e){ var t1=document.createElement('div'); t1.innerHTML=e[0]; text+=(t1.textContent||'')+'. '; });
   if(u.note) text+=' '+u.note;
+  var LXs=(typeof LESSON_EXTRA!=='undefined') ? LESSON_EXTRA[u.id] : null;
+  if(LXs){
+    if(LXs.m) text+=' '+LXs.m.replace(/\|\|/g,' ');
+    if(LXs.x) LXs.x.forEach(function(e){ var t2=document.createElement('div'); t2.innerHTML=e[0]; text+=(t2.textContent||'')+'. '; });
+    if(LXs.w) text+=' انتبه! '+LXs.w;
+  }
   speakText(text, 0.92, function(on){ setSpeakBtnPlaying(on); }, (u && u.id!=null)? ('audio/lessons/'+u.id+'.mp3') : null);
 }
 /* تسخين قائمة الأصوات مبكرًا حتى تنجح أول ضغطة على الزر */
@@ -5163,7 +5563,7 @@ function pfSwitch(id){
   if(typeof stopAllSpeech==='function') stopAllSpeech();
   else if(window.speechSynthesis){ try{ speechSynthesis.cancel(); }catch(e){} }
   if(typeof clearHubTimer==='function') clearHubTimer();
-  setMuteIcon(); refreshStarsUI(); applyTheme(); applySeasonal(); renderRating(); renderProfileChip();
+  setMuteIcon(); refreshStarsUI(); applyTheme(); applyPalette(); applySeasonal(); renderRating(); renderProfileChip();
   renderWorlds(); renderHub(); renderHomeCards();
   document.documentElement.lang=LANG(); document.documentElement.dir=LANG()==='en'?'ltr':'rtl'; syncLangButtons();
   showView('home'); mascotGreet(); applyLang(document.body);
@@ -5178,7 +5578,7 @@ function pfDelete(btn, id){
   delete PROFILES.states[id];
   if(wasActive){ PROFILES.active=PROFILES.list[0].id; state=Object.assign({}, DEF_STATE, PROFILES.states[PROFILES.active]); PROFILES.states[PROFILES.active]=state; }
   persistProfiles(); save();
-  setMuteIcon(); refreshStarsUI(); applyTheme(); applySeasonal(); renderRating(); renderProfileChip(); renderWorlds(); renderHub(); renderHomeCards();
+  setMuteIcon(); refreshStarsUI(); applyTheme(); applyPalette(); applySeasonal(); renderRating(); renderProfileChip(); renderWorlds(); renderHub(); renderHomeCards();
   renderProfiles(); showToast(L('تم حذف الملف','Profile deleted')); sfx('tap');
 }
 
@@ -5911,7 +6311,7 @@ compInit();
 <script>
 /* ================= التهيئة ================= */
 setMuteIcon(); refreshStarsUI(); renderProfileChip();
-applyTheme(); applySeasonal(); renderRating();
+applyTheme(); applyPalette(); applySeasonal(); renderRating();
 document.querySelectorAll('.dev-mail').forEach(function(a){ a.href='mailto:mo0298206@gmail.com?subject='+encodeURIComponent('مغامرات النحو — تواصل'); });
 document.querySelectorAll('.wa-group-link').forEach(function(a){ a.href=WHATSAPP_GROUP_URL; });
 if(window.NahwAds) NahwAds.init();
