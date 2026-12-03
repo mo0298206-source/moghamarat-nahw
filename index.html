@@ -1921,6 +1921,14 @@ body{transition:background-color .4s ease}
     <p style="color:var(--muted);margin:0 0 12px">اجتز اختبار أي وحدة بنجاح (إجابتان صحيحتان على الأقل من ٣) لتحصل على شهادة تقدير باسم الوحدة. اضغط أي شهادة لفتحها وتحميلها صورة.</p>
     <div id="certsGrid" class="hub-grid"></div>
     <div id="certGalleryBox"></div>
+    <section class="soc-promo" aria-label="شارك نجاحك">
+      <span class="soc-promo-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6 15.4 6.4M8.6 13.4l6.8 4.2"/></svg></span>
+      <div class="soc-promo-txt">
+        <b>شارك نجاحك مع العالم</b>
+        <p>حوّل تقدّمك إلى بطاقة نشر احترافية بهوية «مغامرات النحو» — بمقاس مربع للمنشورات ومقاس ستوري — وشاركها على مواقع التواصل بضغطة واحدة. تظهر البطاقة اسمك الأول وإنجازك فقط.</p>
+      </div>
+      <button class="big-btn soc-btn" onclick="openSocialProgress()">بطاقة تقدّمي للنشر</button>
+    </section>
     <div id="certViewBox"></div>
   </div>
 </main>
@@ -1932,8 +1940,38 @@ body{transition:background-color .4s ease}
     <div id="certModalBody"></div>
     <div style="display:flex;gap:9px;justify-content:center;margin-top:14px;flex-wrap:wrap">
       <button class="big-btn" id="certDownloadBtn">تحميل الشهادة صورة</button>
+      <button class="big-btn soc-btn" id="certSocialBtn" style="display:none" onclick="openSocialCert()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6 15.4 6.4M8.6 13.4l6.8 4.2"/></svg>
+        شارك على السوشيال
+      </button>
       <button class="ghost-btn" style="background:var(--surface)" onclick="closeCertModal()">إغلاق</button>
     </div>
+  </div>
+</div>
+
+<!-- نافذة بطاقة المشاركة الاجتماعية: معاينة حية للبطاقة بمقاسين + نص مرافق + تنزيل ومشاركة -->
+<div id="socialModal" style="display:none;position:fixed;inset:0;z-index:182;background:rgba(0,30,25,.78);overflow-y:auto;padding:18px 12px">
+  <div style="max-width:520px;margin:0 auto">
+    <div class="soc-head">
+      <h3 id="socialTitle">بطاقة النشر</h3>
+      <p>بطاقة مصممة للنشر بهوية التطبيق — اختر المقاس، عدّل النص المرافق إن أحببت، ثم نزّل الصورة أو شاركها مباشرة.</p>
+    </div>
+    <div class="soc-sizes" role="group" aria-label="مقاس البطاقة">
+      <button class="cert-stylechip on" id="socSizeSquare" onclick="setSocialSize('square')"><span class="soc-sq"></span>مربعة 1080×1080</button>
+      <button class="cert-stylechip" id="socSizeStory" onclick="setSocialSize('story')"><span class="soc-st"></span>ستوري 1080×1920</button>
+    </div>
+    <div class="soc-preview" id="socialPreview"><canvas id="socialCanvas" width="1080" height="1080"></canvas></div>
+    <label class="soc-label" for="socialText">النص المرافق للنشر</label>
+    <textarea id="socialText" rows="3"></textarea>
+    <div style="display:flex;gap:9px;justify-content:center;margin-top:13px;flex-wrap:wrap">
+      <button class="big-btn soc-btn" onclick="shareSocialCard()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6 15.4 6.4M8.6 13.4l6.8 4.2"/></svg>
+        مشاركة البطاقة
+      </button>
+      <button class="big-btn" onclick="downloadSocial()">تنزيل PNG</button>
+      <button class="ghost-btn" style="background:var(--surface)" onclick="closeSocialModal()">إغلاق</button>
+    </div>
+    <p class="soc-note">تحمل البطاقة اسمك الأول وإنجازك فقط — تمامًا كما يظهران في شهادتك وتقدّمك داخل التطبيق.</p>
   </div>
 </div>
 
@@ -4809,7 +4847,7 @@ function renderStars(){
   $('statStreak').textContent=state.bestStreak;
   var bp=$('badgesPreview'); if(bp) bp.innerHTML=badgesPreviewHTML();
   $('starsWorlds').innerHTML='<h4 class="subhead">تقدّمك في العوالم</h4>'+WORLDS.map(function(w,wi){ return worldRow(w,wi,false); }).join('')
-   +'<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px"><button class="ghost-btn" style="margin:0" onclick="showView(\'mistakes\')">دفتر أخطائي <span class="badge-count">'+activeMistakes().length+'</span></button><button class="ghost-btn" style="margin:0" onclick="showView(\'report\')">تقرير ولي الأمر والشهادات</button></div>';
+   +'<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px"><button class="ghost-btn" style="margin:0" onclick="showView(\'mistakes\')">دفتر أخطائي <span class="badge-count">'+activeMistakes().length+'</span></button><button class="ghost-btn" style="margin:0" onclick="showView(\'report\')">تقرير ولي الأمر والشهادات</button><button class="ghost-btn" style="margin:0" onclick="openSocialProgress()">'+L('بطاقة تقدّمي للنشر','My Shareable Progress Card')+'</button></div>';
 }
 /* نجوم آخر ٧ أيام (من تتبّع starDays في addStars) */
 function weekStars(){
@@ -4835,7 +4873,10 @@ function parentCardHTML(){
    + stat(wc+' / '+WORLDS.length, L('عوالم مكتملة','Worlds completed'))
    + stat(bc+' / '+nb, L('أوسمة','Badges'))
    +'</div>'
-   +'<div class="pc-share"><button class="share-btn share-btn-sm" onclick="shareProgress()">'
+   +'<div class="pc-share"><button class="share-btn share-btn-sm" onclick="openSocialProgress()">'
+   +'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.6" fill="currentColor"/><path d="M21 15.5 16 10.5 5 21"/></svg>'
+   +L('بطاقة تقدّم للنشر (صورة)','Shareable Progress Card (Image)')+'</button> '
+   +'<button class="share-btn share-btn-sm" onclick="shareProgress()">'
    +'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6 15.4 6.4M8.6 13.4l6.8 4.2"/></svg>'
    +L('شارك بطاقة التقدّم','Share Progress Card')+'</button></div></div>';
 }
@@ -7894,6 +7935,434 @@ b1Mig(state); save();
 renderHomeCards();
 mascotGreet();
 syncGoalUI();
+</script>
+
+<style>
+/* ============================================================
+   بطاقات المشاركة الاجتماعية + لوحة تحكم الرئيسية الاحترافية
+   نفس نظام التصميم: تيل/ذهبي، بطاقات 20px، ظل موحّد، رسوم SVG فقط.
+   ============================================================ */
+.soc-btn{background:linear-gradient(135deg,#F4A900,#FFC531);color:#3E2723;border:none}
+.soc-btn:hover{filter:brightness(1.06);background:linear-gradient(135deg,#F4A900,#FFC531)}
+.soc-promo{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(150deg,var(--teal900),var(--teal) 62%,var(--grad-3));color:#fff;border-radius:20px;padding:18px;margin-top:26px;box-shadow:0 12px 28px rgba(4,56,47,.20);text-align:start}
+.soc-promo-ic{width:52px;height:52px;border-radius:16px;background:var(--gold);color:#3E2723;display:grid;place-items:center;flex-shrink:0}
+.soc-promo-txt{flex:1;min-width:210px}
+.soc-promo-txt b{font-family:"Cairo";font-size:1.15rem;display:block}
+.soc-promo-txt p{margin:2px 0 0;font-size:.92rem;line-height:1.65;opacity:.94}
+.soc-promo .soc-btn{margin-inline-start:auto}
+.soc-head{background:var(--surface);border-radius:18px;padding:14px 18px;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.soc-head h3{margin:0;font-family:"Cairo";font-size:1.25rem;color:var(--teal-dark)}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .soc-head h3{color:var(--bright)}}html[data-theme="dark"] .soc-head h3{color:var(--bright)}
+.soc-head p{margin:3px 0 0;color:var(--muted);font-size:.9rem;line-height:1.6}
+.soc-sizes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:13px 0}
+.soc-sq,.soc-st{display:inline-block;background:var(--teal);border-radius:3px;flex-shrink:0}
+.soc-sq{width:15px;height:15px}.soc-st{width:10px;height:17px}
+.cert-stylechip.on .soc-sq,.cert-stylechip.on .soc-st{background:#B28700}
+.soc-preview{max-width:400px;margin:0 auto;transition:max-width .25s}
+.soc-preview.story{max-width:290px}
+#socialCanvas{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 20px 44px rgba(0,0,0,.4);background:#04382F}
+.soc-label{display:block;margin:14px 2px 6px;font-weight:900;font-family:"Cairo";color:#fff;font-size:.95rem}
+#socialText{width:100%;border:2px solid var(--line);border-radius:14px;padding:11px 14px;font:inherit;font-size:.98rem;line-height:1.7;background:var(--surface);color:var(--ink);resize:vertical}
+#socialText:focus{outline:none;border-color:var(--gold)}
+.soc-note{color:rgba(255,255,255,.85);font-size:.83rem;text-align:center;margin:12px 0 4px;line-height:1.6}
+
+/* ===== لوحة التحكم: رأس ترحيبي + مؤشرات + عناوين أقسام ===== */
+#dashHead{margin-top:14px}
+.dash-panel{position:relative;overflow:hidden;background:linear-gradient(150deg,var(--teal900),var(--teal) 58%,var(--grad-3));color:#fff;border-radius:24px;padding:20px;box-shadow:0 16px 36px rgba(4,56,47,.22)}
+.dash-panel::before{content:"";position:absolute;inset:0;background-image:var(--star-pattern);opacity:.5;pointer-events:none}
+.dash-top{position:relative;display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.dash-ava{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-size:2.05rem;flex-shrink:0;border:3px solid var(--gold);box-shadow:0 6px 16px rgba(0,0,0,.28);overflow:hidden}
+.dash-meta{flex:1;min-width:190px}
+.dash-hi{display:block;font-size:.9rem;font-weight:700;opacity:.92}
+.dash-meta b{font-family:"Cairo";font-weight:900;font-size:1.55rem;line-height:1.3;display:block}
+.dash-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.dchip{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 13px;font-weight:800;font-size:.83rem;line-height:1.5}
+.dchip.gold{background:var(--gold);color:#3E2723;border-color:#FFD54F}
+.dash-ring{position:relative;color:#fff;flex-shrink:0;margin-inline-start:auto;text-align:center}
+.dash-ring small{display:block;font-size:.76rem;font-weight:800;opacity:.92;margin-top:2px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+@media(max-width:820px){.kpi-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:380px){.kpi-grid{grid-template-columns:1fr}}
+.kpi{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;box-shadow:var(--card-shadow);padding:14px 15px;display:flex;gap:12px;align-items:center;text-align:start;transition:transform .18s ease,box-shadow .18s ease}
+.kpi:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(4,56,47,.10)}
+.kpi .ki{width:47px;height:47px;border-radius:14px;display:grid;place-items:center;color:#fff;flex-shrink:0}
+.kpi .kv{font-family:"Cairo";font-weight:900;font-size:1.7rem;line-height:1.15;color:var(--teal-dark)}
+.kpi .kv .unit{font-size:.92rem;color:var(--muted);font-weight:800}
+.kpi small{color:var(--muted);font-weight:700;display:block;font-size:.8rem;line-height:1.45}
+.kpi .goal-ring{color:var(--teal-dark);flex-shrink:0}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .kpi .kv,html:not([data-theme="light"]) .kpi .goal-ring{color:var(--bright)}}html[data-theme="dark"] .kpi .kv,html[data-theme="dark"] .kpi .goal-ring{color:var(--bright)}
+.dash-sec-head{display:flex;align-items:center;gap:10px;margin:28px 0 6px}
+.dash-sec-head h3{margin:0;font-family:"Cairo";font-weight:900;font-size:1.32rem;color:var(--teal-dark);display:flex;align-items:center;gap:9px}
+.dash-sec-head h3::before{content:"";width:11px;height:11px;border-radius:3px;background:var(--gold);flex-shrink:0}
+.dash-sec-head .line{flex:1;height:2px;background:var(--line);border-radius:2px}
+.dash-sec-head span{color:var(--muted);font-size:.86rem;font-weight:700}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .dash-sec-head h3{color:var(--bright)}}html[data-theme="dark"] .dash-sec-head h3{color:var(--bright)}
+/* «أكمل من حيث توقفت» عنصر بطولي واضح داخل بطاقة البطل */
+.hero-continue{display:flex;flex-direction:column;gap:7px;margin-top:14px}
+.hero-continue .cont-btn{width:100%;justify-content:center;font-size:1.14rem;padding:15px 26px;border-radius:18px}
+.hero-continue small{text-align:center;opacity:.95}
+/* توحيد إيقاع أقسام الرئيسية وشبكاتها */
+#view-home #companionEntry>*,#view-home #readingEntry>*,#view-home #challengeEntry>*{margin-top:0}
+.home-cards,.b1-grid{align-items:stretch}
+.hc-card,.b1-card{height:100%}
+@media (prefers-reduced-motion: reduce){.kpi,.soc-preview{transition:none}}
+</style>
+
+<script>
+/* ================= بطاقات المشاركة الاجتماعية =================
+   بطاقة شهادة وبطاقة تقدّم مرسومتان على Canvas بقالب نشر واحد بهوية
+   التطبيق، بمقاسين (مربع 1080×1080 وستوري 1080×1920)، بلا صور خارجية
+   (الشعار المحلي فقط). الخصوصية: الاسم الأول للطالب كما في ملفه فقط. */
+function socialFirstName(){ var n=''; try{ n=studentName(); }catch(e){} if(!n) n=L('بطل النحو','Grammar Hero'); return n.split(/\s+/)[0]; }
+function socialCertCount(){ return Object.keys(state.certs||{}).length; }
+function socialBadgeCount(){ return (typeof BADGE_DEFS!=='undefined'?BADGE_DEFS:[]).filter(function(b){ return state.badges && state.badges[b.id]; }).length; }
+function socialCurrentWorld(){
+  var n=nextUnitId();
+  if(!n) return {label:L('كل العوالم مكتملة — بطل النحو','All worlds complete — Grammar Hero'), wi:7};
+  var u=unitById(n); return {label:wName(WORLDS[u.w],u.w), wi:u.w};
+}
+var SOC={kind:'cert', info:null, size:'square'};
+function socialTextDefault(){
+  var nm=socialFirstName(); var en=LANG()==='en';
+  if(SOC.kind==='cert' && SOC.info){
+    var t=SOC.info.title||'';
+    if(SOC.info.kind==='excellence') t=en?'the Excellence Certificate':'شهادة التميّز';
+    else if(SOC.info.kind==='world') t=en?('the World Completion Certificate: '+t):('شهادة إتمام عالم '+t);
+    else t=en?('a Certificate of Appreciation in: '+t):('شهادة تقدير في: '+t);
+    return en ? ('I am '+nm+' 🌟 I earned '+t+' in the “Grammar Adventures” app — Student & Teacher Platform. So proud of myself!')
+              : ('أنا '+nm+' 🌟 حصلت على '+t+' في تطبيق «مغامرات النحو» — منصة الطالب والمعلم. فخور بنفسي!');
+  }
+  var cw=socialCurrentWorld();
+  return en ? ('I am '+nm+' 🌟 My progress in “Grammar Adventures”: '+state.stars+' stars, a '+(state.dayStreak||0)+'-day streak, '+socialCertCount()+' certificates and '+socialBadgeCount()+' badges — my current world: '+cw.label+'!')
+            : ('أنا '+nm+' 🌟 تقدّمي في تطبيق «مغامرات النحو»: '+state.stars+' نجمة، وسلسلة '+(state.dayStreak||0)+' أيام متتالية، و'+socialCertCount()+' شهادات و'+socialBadgeCount()+' أوسمة — وعالمي الحالي: '+cw.label+'!');
+}
+function openSocialCert(){
+  if(certPreviewMode || !currentCertKey) return;
+  var info=certInfo(currentCertKey); if(!info) return;
+  if(!state.childName){ showToast(L('سجّل اسم الطالب أولًا ليظهر على البطاقة','Register the student’s name first so it appears on the card')); return; }
+  SOC.kind='cert'; SOC.info=info; SOC.size='square';
+  openSocialModal();
+}
+function openSocialProgress(){ SOC.kind='progress'; SOC.info=null; SOC.size='square'; openSocialModal(); }
+function openSocialModal(){
+  $('socialTitle').textContent = SOC.kind==='cert' ? L('بطاقة شهادتك للنشر','Your Certificate Share Card') : L('بطاقة تقدّمك للنشر','Your Progress Share Card');
+  $('socialText').value=socialTextDefault();
+  syncSocialSizeUI();
+  $('socialModal').style.display='block';
+  applyLang($('socialModal'));
+  drawSocialCard();
+}
+function closeSocialModal(){ var m=$('socialModal'); if(m) m.style.display='none'; }
+function setSocialSize(s){ SOC.size=s; syncSocialSizeUI(); drawSocialCard(); sfx('tap'); }
+function syncSocialSizeUI(){
+  var sq=$('socSizeSquare'), st=$('socSizeStory'), pv=$('socialPreview');
+  if(sq) sq.classList.toggle('on', SOC.size==='square');
+  if(st) st.classList.toggle('on', SOC.size==='story');
+  if(pv) pv.classList.toggle('story', SOC.size==='story');
+}
+/* التفاف نص عريض على أسطر داخل اللوحة */
+function socWrap(x, text, maxW){
+  var words=String(text).split(' '); var lines=[]; var cur='';
+  words.forEach(function(w){ var t=cur?cur+' '+w:w; if(x.measureText(t).width>maxW && cur){ lines.push(cur); cur=w; } else cur=t; });
+  if(cur) lines.push(cur);
+  return lines;
+}
+function socDivider(x, cx, cy, col){
+  drawStar8Canvas(x, cx-46, cy, 10, col, .85);
+  drawStar8Canvas(x, cx, cy, 15, col, .95);
+  drawStar8Canvas(x, cx+46, cy, 10, col, .85);
+}
+function drawSocialCard(){
+  var cv=$('socialCanvas'); if(!cv) return;
+  var story=SOC.size==='story';
+  cv.width=1080; cv.height=story?1920:1080;
+  var x=cv.getContext('2d');
+  withCertLogo(function(img){ paintSocial(x, cv.width, cv.height, img); });
+}
+function paintSocial(x, W, H, img){
+  var en=LANG()==='en'; var story=H>W; var cx=W/2;
+  var g=x.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,'#04382F'); g.addColorStop(.55,'#00695C'); g.addColorStop(1,'#00917C');
+  x.fillStyle=g; x.fillRect(0,0,W,H);
+  drawStar8Canvas(x, 96, 128, 26, '#F4A900', .16);
+  drawStar8Canvas(x, W-112, 96, 20, '#F4A900', .14);
+  drawStar8Canvas(x, 118, H-148, 20, '#F4A900', .13);
+  drawStar8Canvas(x, W-94, H-116, 28, '#F4A900', .16);
+  drawStar8Canvas(x, W-170, 300, 13, '#FFD54F', .20);
+  drawStar8Canvas(x, 168, 330, 12, '#FFD54F', .18);
+  x.strokeStyle='#F4A900'; x.lineWidth=6; rr(x,26,26,W-52,H-52,36); x.stroke();
+  x.strokeStyle='rgba(244,169,0,.45)'; x.lineWidth=2; rr(x,46,46,W-92,H-92,28); x.stroke();
+  x.textAlign='center'; x.direction=en?'ltr':'rtl';
+  var topY=story?150:104;
+  drawLogoBadge(x, img, cx, topY, 104, '#F4A900');
+  x.fillStyle='#FFC531'; x.font='900 64px Cairo, sans-serif';
+  x.fillText(en?'Grammar Adventures':'مغامرات النحو', cx, topY+120);
+  x.fillStyle='rgba(255,255,255,.93)'; x.font='700 34px Tajawal, sans-serif';
+  x.fillText(en?'Student & Teacher Platform':'منصة الطالب والمعلم', cx, topY+170);
+  socDivider(x, cx, topY+208, '#F4A900');
+  if(SOC.kind==='cert' && SOC.info) paintSocialCert(x, W, H, img, topY, en);
+  else paintSocialProgress(x, W, H, img, topY, en);
+  x.fillStyle='rgba(255,255,255,.9)'; x.font='700 29px Tajawal, sans-serif';
+  x.fillText(en?'Learn Arabic grammar with fun — Grammar Adventures':'تعلّم النحو العربي بمتعة — مغامرات النحو', cx, H-72);
+}
+function paintSocialCert(x, W, H, img, topY, en){
+  var info=SOC.info; var story=H>W; var cx=W/2;
+  var isX=info.kind==='excellence';
+  var wi=isX?7:((typeof info.wi==='number')?info.wi:0);
+  var th=CERT_THEMES[wi];
+  var sv=isX?{frame:'#B28700',accent:'#E3B93E',title:'#8D6E00'}:certSV(th, info.kind==='world');
+  var dark=(!isX && certStyle()==='night');
+  var ink=dark?'#EAF0FF':'#263238'; var mute=dark?'#B9C4F2':'#5A6D66';
+  var panelX=64, panelW=W-128, panelY=topY+240, panelH=story?640:500;
+  if(isX){ var gx=x.createLinearGradient(panelX,panelY,panelX+panelW,panelY+panelH); gx.addColorStop(0,'#FFFBEB'); gx.addColorStop(.5,'#FFEC9E'); gx.addColorStop(1,'#FFF7D6'); x.fillStyle=gx; }
+  else if(certStyle()==='night'){ x.fillStyle='#16265C'; }
+  else if(certStyle()==='royal'){ x.fillStyle='#FBF7E4'; }
+  else { x.fillStyle=th.bg1; }
+  rr(x,panelX,panelY,panelW,panelH,26); x.fill();
+  x.strokeStyle=sv.frame; x.lineWidth=isX?9:7; rr(x,panelX,panelY,panelW,panelH,26); x.stroke();
+  x.strokeStyle=sv.accent; x.lineWidth=2.5; rr(x,panelX+16,panelY+16,panelW-32,panelH-32,20); x.stroke();
+  var y=panelY;
+  x.textAlign='center'; x.direction=en?'ltr':'rtl';
+  x.fillStyle=sv.title; x.font='700 '+(story?60:56)+'px Amiri, serif';
+  var kindT=isX?(en?'Excellence Certificate':'شهادة التميّز'):(info.kind==='unit'?(en?'Certificate of Appreciation':'شهادة تقدير'):(en?'World Completion Certificate':'شهادة إتمام عالم'));
+  x.fillText(kindT, cx, y+(story?98:86));
+  x.strokeStyle=sv.accent; x.lineWidth=2.5;
+  x.beginPath(); x.moveTo(cx-172,y+(story?122:108)); x.lineTo(cx-26,y+(story?122:108)); x.moveTo(cx+26,y+(story?122:108)); x.lineTo(cx+172,y+(story?122:108)); x.stroke();
+  x.fillStyle=sv.accent; x.beginPath(); var dcy=y+(story?122:108);
+  x.moveTo(cx,dcy-11); x.lineTo(cx+11,dcy); x.lineTo(cx,dcy+11); x.lineTo(cx-11,dcy); x.closePath(); x.fill();
+  x.fillStyle=mute; x.font='500 '+(story?34:32)+'px Tajawal, sans-serif';
+  x.fillText(en?'This certificate is proudly awarded to:':'تُمنح هذه الشهادة بفخرٍ للطالب/ة:', cx, y+(story?178:152));
+  var ng=x.createLinearGradient(cx-280,0,cx+280,0);
+  ng.addColorStop(0,'#8D6E00'); ng.addColorStop(.32,'#C9973F'); ng.addColorStop(.5,'#E9C860'); ng.addColorStop(.68,'#C9973F'); ng.addColorStop(1,'#8D6E00');
+  x.fillStyle=ng; x.font='700 '+(story?96:86)+'px Amiri, serif';
+  x.fillText(socialFirstName(), cx, y+(story?282:240));
+  x.strokeStyle=sv.accent; x.lineWidth=3; x.beginPath(); x.moveTo(cx-230,y+(story?306:262)); x.lineTo(cx+230,y+(story?306:262)); x.stroke();
+  x.fillStyle=ink; x.font='700 '+(story?38:35)+'px Tajawal, sans-serif';
+  var ach=isX?(en?'For completing the full Grammar Adventures journey — all 54 lessons across the eight worlds':'لإتمامه رحلة «مغامرات النحو» كاملةً — ٥٤ درسًا عبر العوالم الثمانية')
+    : info.kind==='unit' ? (en?'For excellence in the unit quiz: '+info.title : 'لتفوقه في اختبار وحدة: '+info.title)
+    : (en?'For completing all lessons of the world: '+info.title : 'لإتمامه جميع دروس عالم: '+info.title);
+  socWrap(x, ach, panelW-130).slice(0,2).forEach(function(ln,i){ x.fillText(ln, cx, y+(story?372:318)+i*(story?54:50)); });
+  drawMedalCanvas(x, cx, y+(story?492:392), story?48:36, wi, isX?'#8D6E00':th.p, isX?'#E3B93E':th.a, '', ink);
+  var bottomY=panelY+panelH;
+  x.fillStyle='#FFFFFF'; x.font='900 '+(story?58:52)+'px Cairo, sans-serif';
+  x.fillText(en?('Well done, '+socialFirstName()+'!'):('أحسنت يا '+socialFirstName()+'!'), cx, bottomY+(story?112:84));
+  x.fillStyle='rgba(255,255,255,.88)'; x.font='700 '+(story?27:25)+'px Tajawal, sans-serif';
+  var meta=(en?'Date: ':'التاريخ: ')+(info.date||'')+'   •   '+(en?'Certificate No.: ':'رقم الشهادة: ')+certSerial(info);
+  x.fillText(meta, cx, bottomY+(story?162:122));
+  if(story){
+    x.fillStyle='#FFC531'; x.font='900 42px Cairo, sans-serif';
+    x.fillText(en?'Every day a new lesson, a new star!':'كل يوم درس جديد ونجمة جديدة!', cx, bottomY+268);
+    socDivider(x, cx, bottomY+330, '#F4A900');
+  }
+}
+function paintSocialProgress(x, W, H, img, topY, en){
+  var story=H>W; var cx=W/2;
+  var p=(typeof activeProfile==='function')?activeProfile():null;
+  var ava=p?p.avatar:'\uD83E\uDD89'; var col=p?p.color:'#00695C';
+  var cw=socialCurrentWorld();
+  var doneN=UNITS.filter(function(u){ return state.done[u.id]; }).length;
+  var pct=Math.round(doneN/UNITS.length*100);
+  x.textAlign='center'; x.direction=en?'ltr':'rtl';
+  var avaCY=topY+(story?330:262), avaR=story?88:64;
+  x.beginPath(); x.arc(cx,avaCY,avaR,0,Math.PI*2); x.fillStyle=col; x.fill();
+  x.lineWidth=5; x.strokeStyle='#F4A900'; x.stroke();
+  if(ava==='\uD83E\uDD89'){ drawLogoBadge(x, img, cx, avaCY, avaR*1.5, '#F4A900'); }
+  else { x.fillStyle='#FFFFFF'; x.font=(avaR*1.05)+'px serif'; x.fillText(ava, cx, avaCY+avaR*0.36); }
+  x.fillStyle='#FFFFFF'; x.font='900 '+(story?76:66)+'px Cairo, sans-serif';
+  x.fillText(socialFirstName(), cx, avaCY+avaR+(story?104:92));
+  var chipTxt=(en?'Current world: ':'العالم الحالي: ')+cw.label+(state.placement?('  •  '+(en?'Level: ':'المستوى: ')+placementLevelName(state.placement.score)):'');
+  x.font='800 32px Tajawal, sans-serif';
+  var chipW=Math.min(W-140, x.measureText(chipTxt).width+56);
+  var chipY=avaCY+avaR+(story?132:118);
+  x.fillStyle='#F4A900'; rr(x,cx-chipW/2,chipY,chipW,54,27); x.fill();
+  x.fillStyle='#3E2723'; x.fillText(chipTxt, cx, chipY+38);
+  var barY=chipY+(story?118:96);
+  x.fillStyle='rgba(255,255,255,.92)'; x.font='700 29px Tajawal, sans-serif';
+  x.fillText((en?'Lessons completed: ':'الدروس المكتملة: ')+doneN+' / '+UNITS.length+'  ('+pct+'%)', cx, barY);
+  var barX=140, barW=W-280;
+  x.fillStyle='rgba(255,255,255,.18)'; rr(x,barX,barY+16,barW,26,13); x.fill();
+  if(pct>0){ x.fillStyle='#F4A900'; rr(x,barX,barY+16,Math.max(26,barW*pct/100),26,13); x.fill(); }
+  var wk=b1WeekKey(); var freezeUsed=state.freezeWeek===wk;
+  var tiles=[
+    {v:String(state.stars), l:en?'Total stars':'مجموع النجوم', s:(en?'This week: ':'هذا الأسبوع: ')+weekStars()},
+    {v:String(state.dayStreak||0), l:en?'Day streak':'سلسلة الأيام', s:freezeUsed?(en?'Freeze used this week':'تجميد الأسبوع استُخدم'):(en?'Freeze available':'تجميد متاح ❄')},
+    {v:socialCertCount()+' / '+(WORLDS.length+1), l:en?'Certificates':'شهادات التقدير', s:en?'Keep going!':'واصل التألق!'},
+    {v:socialBadgeCount()+' / '+(typeof BADGE_DEFS!=='undefined'?BADGE_DEFS.length:10), l:en?'Badges':'الأوسمة', s:en?'Collect them all':'اجمعها كلها'}
+  ];
+  var gridX=64, gridW=W-128, gap=20, tileW=(gridW-gap)/2, tileH=story?168:112;
+  var gridY=barY+(story?110:84);
+  tiles.forEach(function(t,i){
+    var tx=gridX+(i%2)*(tileW+gap), ty=gridY+Math.floor(i/2)*(tileH+gap);
+    x.fillStyle='rgba(255,255,255,.12)'; rr(x,tx,ty,tileW,tileH,22); x.fill();
+    x.strokeStyle='rgba(255,255,255,.35)'; x.lineWidth=2; rr(x,tx,ty,tileW,tileH,22); x.stroke();
+    x.fillStyle='#FFE082'; x.font='900 '+(t.v.length>4?(story?52:44):(story?62:52))+'px Cairo, sans-serif';
+    x.fillText(t.v, tx+tileW/2, ty+(story?72:52));
+    x.fillStyle='#FFFFFF'; x.font='800 '+(story?32:28)+'px Tajawal, sans-serif';
+    x.fillText(t.l, tx+tileW/2, ty+(story?114:86));
+    if(story){ x.fillStyle='rgba(255,255,255,.82)'; x.font='600 27px Tajawal, sans-serif'; x.fillText(t.s, tx+tileW/2, ty+148); }
+    else if(i===0 || i===1){ x.fillStyle='rgba(255,255,255,.82)'; x.font='600 21px Tajawal, sans-serif'; x.fillText(t.s, tx+tileW/2, ty+106); }
+  });
+  if(story){
+    x.fillStyle='#FFC531'; x.font='900 44px Cairo, sans-serif';
+    x.fillText(en?'I learn, play and collect stars every day!':'أتعلّم وألعب وأجمع النجوم كل يوم!', cx, gridY+2*(tileH+gap)+120);
+    socDivider(x, cx, gridY+2*(tileH+gap)+186, '#F4A900');
+  }
+}
+function downloadSocial(){
+  var cv=$('socialCanvas'); if(!cv) return;
+  var a=document.createElement('a');
+  a.download='nahw-'+SOC.kind+'-'+(SOC.size==='story'?'story-1080x1920':'square-1080x1080')+'.png';
+  a.href=cv.toDataURL('image/png'); a.click();
+  showToast(L('تم تنزيل صورة البطاقة — شاركها أينما تحب','Card image downloaded — share it anywhere you like'));
+}
+function shareSocialCard(){
+  var text=($('socialText').value||'').trim()||socialTextDefault();
+  var cv=$('socialCanvas');
+  if(cv && cv.toBlob){
+    cv.toBlob(function(blob){
+      var file=null;
+      try{ if(blob && typeof File!=='undefined') file=new File([blob],'nahw-card.png',{type:'image/png'}); }catch(e){}
+      shareSocialChain(text, file);
+    },'image/png');
+  } else shareSocialChain(text, null);
+}
+/* نفس سلسلة المشاركة القائمة: ShareBridge ثم navigator.share ثم النسخ —
+   ومع الصورة أولًا متى دعمها الجهاز (canShare بالملفات). */
+function shareSocialChain(text, file){
+  try{
+    if(window.ShareBridge && typeof window.ShareBridge.share==='function'){
+      var r=window.ShareBridge.share(text);
+      if(r && typeof r.then==='function'){ r.then(function(){ shareCelebrate(); }).catch(function(){}); }
+      else shareCelebrate();
+      return;
+    }
+  }catch(e){}
+  if(navigator.share){
+    if(file && navigator.canShare){
+      try{
+        if(navigator.canShare({files:[file]})){
+          navigator.share({files:[file], title:L('مغامرات النحو','Grammar Adventures'), text:text}).then(function(){ shareCelebrate(); }).catch(function(err){
+            if(err && err.name==='AbortError') return;
+            shareSocialTextOnly(text);
+          });
+          return;
+        }
+      }catch(e){}
+    }
+    shareSocialTextOnly(text);
+    return;
+  }
+  copyShareText(text);
+}
+function shareSocialTextOnly(text){
+  navigator.share({title:L('مغامرات النحو','Grammar Adventures'), text:text}).then(function(){ shareCelebrate(); }).catch(function(err){
+    if(err && err.name==='AbortError') return;
+    copyShareText(text);
+  });
+}
+/* زر «شارك على السوشيال» يظهر مع الشهادات المكتسبة فقط (لا النماذج) */
+function syncCertSocialBtn(){
+  var b=$('certSocialBtn'); if(!b) return;
+  b.style.display=(!certPreviewMode && currentCertKey && state.childName)?'':'none';
+}
+var _socOpenCertModal=openCertModal;
+openCertModal=function(key){ _socOpenCertModal(key); syncCertSocialBtn(); };
+var _socOpenCertPreview=openCertPreview;
+openCertPreview=function(wi){ _socOpenCertPreview(wi); syncCertSocialBtn(); };
+var _socOpenXPreview=openExcellencePreview;
+openExcellencePreview=function(){ _socOpenXPreview(); syncCertSocialBtn(); };
+var _socSaveName=saveNameFromCert;
+saveNameFromCert=function(){ _socSaveName(); syncCertSocialBtn(); };
+
+/* ================= لوحة تحكم الرئيسية =================
+   رأس ترحيبي (أفاتار + اسم + العالم/المستوى الحالي + حلقة تقدّم كلية)،
+   صف مؤشرات نظيفة، وترتيب أقسام صارم — بلا أي تغيير في الوظائف أو البيانات. */
+function dashRingColor(){
+  try{
+    var cs=getComputedStyle(document.documentElement);
+    var v=cs.getPropertyValue(effectiveTheme()==='dark'?'--bright':'--teal');
+    v=(v||'').trim(); if(v) return v;
+  }catch(e){}
+  return '#00695C';
+}
+function renderDash(){
+  var wrap=document.querySelector('#view-home .wrap'); if(!wrap) return;
+  var host=$('dashHead');
+  if(!host){
+    host=document.createElement('div'); host.id='dashHead';
+    var hero=wrap.querySelector('.hero');
+    if(hero && hero.nextSibling) wrap.insertBefore(host, hero.nextSibling); else wrap.appendChild(host);
+  }
+  var p=(typeof activeProfile==='function')?activeProfile():null;
+  var nm=state.childName?esc(state.childName):(p?esc(p.name):L('بطل النحو','Grammar Hero'));
+  var ava=p?p.avatar:'\uD83E\uDD89'; var col=p?p.color:'#00695C';
+  var doneN=UNITS.filter(function(u){ return state.done[u.id]; }).length;
+  var pct=Math.round(doneN/UNITS.length*100);
+  var cw=socialCurrentWorld();
+  var h=new Date().getHours();
+  var greet=LANG()==='en'?(h<12?'Good morning':(h<18?'Welcome back':'Good evening')):(h<12?'صباح الخير':(h<18?'أهلًا بعودتك':'مساء الخير'));
+  var goal=b1Goal(); var acts=b1WeekActs(); var gpct=Math.min(100, Math.round(acts/goal*100));
+  var freezeUsed=state.freezeWeek===b1WeekKey();
+  var certs=socialCertCount(); var badges=socialBadgeCount();
+  var starIc='<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7L12 3Z"/></svg>';
+  var flameIc='<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2s1 3.5-1.5 6C8 10.5 7 12.6 7 15a5 5 0 0 0 10 0c0-1.8-.8-3.2-1.7-4.5-.4 1-1.1 1.8-2 2.3.3-3-.3-7.3-1.3-10.8Z"/></svg>';
+  var certIc='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.5 7 21l5-2.6L17 21l-1.8-7.5"/></svg>';
+  host.innerHTML='<div class="dash-panel"><div class="dash-top">'
+   +'<span class="dash-ava" style="background:'+col+'">'+avaHTML(ava,42)+'</span>'
+   +'<span class="dash-meta"><span class="dash-hi">'+greet+'</span><b>'+nm+'</b>'
+   +'<span class="dash-chips"><span class="dchip gold">'+L('العالم الحالي: ','Current world: ')+esc(cw.label)+'</span>'
+   +(state.placement?'<span class="dchip">'+L('المستوى: ','Level: ')+esc(placementLevelName(state.placement.score))+'</span>':'')
+   +'<span class="dchip">'+doneN+' / '+UNITS.length+' '+L('درسًا مكتملًا','lessons done')+'</span></span></span>'
+   +'<span class="dash-ring">'+progressRingSVG(pct,'#F4A900',92)+'<small>'+L('تقدّم الرحلة','Journey progress')+'</small></span>'
+   +'</div></div>'
+   +'<div class="kpi-grid">'
+   +'<div class="kpi"><span class="ki" style="background:var(--gold);color:#3E2723">'+starIc+'</span><span><span class="kv">'+state.stars+' <span class="unit">★</span></span><small>'+L('مجموع النجوم — ','Total stars — ')+weekStars()+' '+L('هذا الأسبوع','this week')+'</small></span></div>'
+   +'<div class="kpi"><span class="ki" style="background:var(--accent2)">'+flameIc+'</span><span><span class="kv">'+(state.dayStreak||0)+' <span class="unit">'+L('يوم','days')+'</span></span><small>'+L('سلسلة الأيام — ','Day streak — ')+(freezeUsed?L('تجميد هذا الأسبوع استُخدم ❄','this week’s freeze used ❄'):L('تجميد متاح هذا الأسبوع ❄','a freeze is available ❄'))+'</small></span></div>'
+   +'<div class="kpi"><span class="goal-ring">'+progressRingSVG(gpct, dashRingColor(),58)+'</span><span><span class="kv">'+acts+' / '+goal+'</span><small>'+L('هدف الأسبوع — أنشطة مكتملة','Weekly goal — activities done')+'</small></span></div>'
+   +'<div class="kpi"><span class="ki" style="background:var(--teal)">'+certIc+'</span><span><span class="kv">'+certs+' <span class="unit">/ '+(WORLDS.length+1)+'</span></span><small>'+L('شهادات التقدير — ','Certificates — ')+badges+' '+L('أوسمة محققة','badges earned')+'</small></span></div>'
+   +'</div>';
+  applyLang(host);
+}
+var DASH_HEADS=null;
+function dashSectionHead(id, ar, en, subAr, subEn){
+  var el=$(id);
+  if(!el){ el=document.createElement('div'); el.id=id; el.className='dash-sec-head'; }
+  el.innerHTML='<h3>'+L(ar,en)+'</h3><div class="line"></div>'+(subAr?'<span>'+L(subAr,subEn)+'</span>':'');
+  return el;
+}
+function dashOrganize(){
+  var wrap=document.querySelector('#view-home .wrap'); if(!wrap) return;
+  var hero=wrap.querySelector('.hero'); var dash=$('dashHead');
+  if(!hero || !dash) return;
+  if(!DASH_HEADS){
+    DASH_HEADS={
+      missions:dashSectionHead('dashHeadMissions','مهمات اليوم ونشاطك','Today’s Missions & Activity','ثلاث مهمات يومية وهدف أسبوعي','Three daily missions and a weekly goal'),
+      worlds:dashSectionHead('dashHeadWorlds','عوالم التعلم','Learning Worlds','٨ عوالم — ٥٤ درسًا','8 worlds — 54 lessons'),
+      comp:dashSectionHead('dashHeadComp','رفيقي المسلم','My Muslim Companion','أذكار ومسبحة وقصص وحصن المسلم','Adhkar, tasbih, stories and Hisn al-Muslim'),
+      read:dashSectionHead('dashHeadRead','ركن القراءة والهجاء','Reading & Spelling Corner','قراءة متدرجة وقواعد الهجاء','Graded reading and spelling rules'),
+      chal:dashSectionHead('dashHeadChal','غرفة التحديات','Challenge Room','تحديات ممتعة على نفس الجهاز','Fun challenges on the same device')
+    };
+  } else {
+    DASH_HEADS.missions=dashSectionHead('dashHeadMissions','مهمات اليوم ونشاطك','Today’s Missions & Activity','ثلاث مهمات يومية وهدف أسبوعي','Three daily missions and a weekly goal');
+    DASH_HEADS.worlds=dashSectionHead('dashHeadWorlds','عوالم التعلم','Learning Worlds','٨ عوالم — ٥٤ درسًا','8 worlds — 54 lessons');
+    DASH_HEADS.comp=dashSectionHead('dashHeadComp','رفيقي المسلم','My Muslim Companion','أذكار ومسبحة وقصص وحصن المسلم','Adhkar, tasbih, stories and Hisn al-Muslim');
+    DASH_HEADS.read=dashSectionHead('dashHeadRead','ركن القراءة والهجاء','Reading & Spelling Corner','قراءة متدرجة وقواعد الهجاء','Graded reading and spelling rules');
+    DASH_HEADS.chal=dashSectionHead('dashHeadChal','غرفة التحديات','Challenge Room','تحديات ممتعة على نفس الجهاز','Fun challenges on the same device');
+  }
+  var cursor=hero;
+  function place(node){ if(!node) return; var nxt=cursor.nextSibling; if(node!==nxt) wrap.insertBefore(node, nxt); cursor=node; }
+  place(dash);
+  place($('heroCard'));
+  place(DASH_HEADS.missions); place($('homeCards'));
+  place(DASH_HEADS.worlds); place($('worldsBox'));
+  place(DASH_HEADS.comp); place($('companionEntry'));
+  place(DASH_HEADS.read); place($('readingEntry'));
+  place(DASH_HEADS.chal); place($('challengeEntry'));
+}
+var _dashHomeCards=renderHomeCards;
+renderHomeCards=function(){ _dashHomeCards(); renderDash(); dashOrganize(); };
+renderDash();
+dashOrganize();
 </script>
 </body>
 </html>
