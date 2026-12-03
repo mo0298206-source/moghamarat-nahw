@@ -1143,6 +1143,19 @@ footer{background:var(--teal900)}
 .bk-spine{position:absolute;top:0;bottom:0;inset-inline-start:0;width:11px;background:rgba(0,0,0,.24);border-inline-end:1.5px solid rgba(255,213,79,.6);border-start-start-radius:4px;border-end-start-radius:4px}
 .bk-art{display:grid;place-items:center;color:#FFE082;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
 .bk-title{font-family:"Cairo";font-weight:900;font-size:1rem;line-height:1.45;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.35)}
+.bk-title-en{display:block;font-family:"Cairo";font-weight:800;font-size:.74rem;line-height:1.35;color:#FFE082;text-shadow:0 1px 4px rgba(0,0,0,.4);letter-spacing:.01em}
+/* ===== لوحة «About this method» الإنجليزية داخل شاشات المسارات ===== */
+.rd-about{background:var(--surface);border:2px solid var(--gold);border-radius:18px;padding:6px 18px 14px;margin-top:14px;direction:ltr;text-align:left;box-shadow:0 8px 22px rgba(4,56,47,.07)}
+.rd-about summary{cursor:pointer;font-family:"Cairo";font-weight:900;font-size:1.02rem;color:var(--teal-dark);padding:10px 0 4px;list-style:none;display:flex;align-items:center;gap:9px}
+.rd-about summary::-webkit-details-marker{display:none}
+.rd-about summary .en-badge{background:var(--gold);color:#3E2723;border-radius:7px;padding:1px 8px;font-size:.78rem;font-weight:900}
+.rd-about summary .rd-about-arrow{margin-inline-start:auto;color:var(--muted);transition:transform .25s}
+.rd-about[open ] summary .rd-about-arrow{transform:rotate(180deg)}
+.rd-about p{margin:8px 0 0;color:var(--muted);font-size:.94rem;line-height:1.7}
+.rd-about p b{color:var(--ink)}
+.rd-about ol{margin:6px 0 2px;padding-inline-start:20px;color:var(--muted);font-size:.94rem;line-height:1.7}
+.rd-about ol li{margin-top:3px}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .rd-about summary{color:var(--bright)}}html[data-theme="dark"] .rd-about summary{color:var(--bright)}
 .bk-letter{position:absolute;bottom:-16px;inset-inline-end:2px;font-family:"Amiri",serif;font-weight:700;font-size:3.4rem;line-height:1;color:rgba(255,255,255,.17);pointer-events:none}
 .bk-shelf{width:158px;max-width:88%;height:10px;margin-top:2px;border-radius:99px;background:linear-gradient(90deg,#8D6E00,var(--gold) 30%,#FFD54F 50%,var(--gold) 70%,#8D6E00);box-shadow:0 5px 10px rgba(4,56,47,.25)}
 .rd-path-card:hover .bk-book{transform:translateY(-4px)}
@@ -6936,16 +6949,16 @@ function rdWordGroup(h, words){ return [{h:h, items:words.map(function(w){ retur
 
 /* ---------- المسارات ---------- */
 var RD_PATHS=[
- {id:'grad', ar:'القراءة المتدرجة', en:'Graded Reading', c1:'#00695C', c2:'#26A69A', art:'book', letter:'ق',
+ {id:'grad', ar:'القراءة المتدرجة', en:'Graded Reading', enname:'Graded Reading', c1:'#00695C', c2:'#26A69A', art:'book', letter:'ق',
   desc:'ابدأ من الكلمة، ثم الجملة، ثم القصة — ثلاث خطوات ممتعة حتى تقرأ وحدك بثقة وفرح.',
   endesc:'Start with the word, then the sentence, then the story — three joyful steps until you read on your own with confidence.'},
- {id:'noorani', ar:'القاعدة النورانية', en:'Al-Qaida An-Noorania', c1:'#4527A0', c2:'#7E57C2', art:'moon', letter:'ن',
+ {id:'noorani', ar:'القاعدة النورانية', en:'Al-Qaida An-Noorania', enname:'Al-Qaida An-Nooraniah', c1:'#4527A0', c2:'#7E57C2', art:'moon', letter:'ن',
   desc:'الطريقة المشهورة لتعليم الهجاء والنطق الصحيح: الحروف والمقاطع والحركات خطوة خطوة كما تُدرَّس في حلقات التحفيظ.',
   endesc:'The famous method for spelling and correct pronunciation: letters, syllables and vowel marks step by step, as taught in memorization circles.'},
- {id:'bayan', ar:'نور البيان', en:'Noor Al-Bayan', c1:'#E65100', c2:'#FB8C00', art:'sun', letter:'ب',
+ {id:'bayan', ar:'نور البيان', en:'Noor Al-Bayan', enname:'Noor Al-Bayan', c1:'#E65100', c2:'#FB8C00', art:'sun', letter:'ب',
   desc:'تدرّج لطيف من الحرف بالحركات الثلاث إلى الكلمة فالجملة فقطعة القراءة — أساس قوي لقراءة عربية صحيحة.',
   endesc:'A gentle ladder from the letter with its three vowels to the word, the sentence and the reading passage — a strong foundation for correct Arabic reading.'},
- {id:'baghdadi', ar:'القاعدة البغدادية', en:'Al-Qaida Al-Baghdadia', c1:'#1565C0', c2:'#42A5F5', art:'dome', letter:'غ',
+ {id:'baghdadi', ar:'القاعدة البغدادية', en:'Al-Qaida Al-Baghdadia', enname:'Al-Baghdadiah', c1:'#1565C0', c2:'#42A5F5', art:'dome', letter:'غ',
   desc:'الطريقة التراثية العريقة: حروف ومقاطع صوتية وكلمات مهجّاة مقطعًا مقطعًا حتى تنطلق القراءة بسلاسة.',
   endesc:'The time-honored traditional method: letters, sound syllables and words spelled syllable by syllable until reading flows smoothly.'}
 ];
@@ -7189,7 +7202,7 @@ function renderReading(){
     var pr=rdPathProgress(p.id); var pp=pr.total? Math.round(pr.done/pr.total*100):0;
     return '<button class="rd-path-card" onclick="openRdPath(\''+p.id+'\')">'
      +'<span class="bk-stage"><span class="bk-book"><span class="bk-pages" aria-hidden="true"></span>'
-     +'<span class="bk-cover" style="background:linear-gradient(155deg,'+p.c2+','+p.c1+')"><span class="bk-art">'+rdArt(p.art,40)+'</span><span class="bk-title">'+rdPathName(p)+'</span><span class="bk-letter" aria-hidden="true">'+p.letter+'</span></span>'
+     +'<span class="bk-cover" style="background:linear-gradient(155deg,'+p.c2+','+p.c1+')"><span class="bk-art">'+rdArt(p.art,40)+'</span><span class="bk-title">'+rdPathName(p)+'</span><span class="bk-title-en no-i18n" dir="'+(LANG()==='en'?'rtl':'ltr')+'">'+(LANG()==='en'? p.ar : p.enname)+'</span><span class="bk-letter" aria-hidden="true">'+p.letter+'</span></span>'
      +'<span class="bk-spine" aria-hidden="true"></span></span><span class="bk-shelf" aria-hidden="true"></span></span>'
      +'<span class="rd-meta"><small>'+rdPathDesc(p)+'</small>'
      +'<span class="rd-pbar"><i style="width:'+pp+'%;background:linear-gradient(90deg,'+p.c1+','+p.c2+')"></i></span>'
@@ -7202,6 +7215,34 @@ function renderReading(){
 /* ---------- صفحة المسار ---------- */
 var rdCurPath='grad';
 function openRdPath(pid){ rdCurPath=pid; showView('rpath'); renderRdPath(); }
+/* لوحة تعريفية إنجليزية أصلية لكل مسار — لغير الناطقين بالعربية:
+   ما الطريقة وأصلها، تسلسل وحداتها هنا، كيف تُستخدم خطوة بخطوة، والهدف النهائي.
+   تُفتح تلقائيًا أول مرة يزور فيها المستخدم شاشة المسار (ذاكرة الجلسة فقط). */
+var RD_ABOUT={
+ grad:{what:'A starter path written for this app itself — it follows no printed book. It simply begins where a young child begins: with the familiar words of home, school, animals and nature, all fully voweled so every sound is visible.',
+  seq:'Level 1 — “My First Words”: twelve groups of everyday words. Level 2 — “Short Sentences”: ten complete voweled sentences to hear, read and answer questions about. Level 3 — four short reading stories written for this app, each ending with comprehension questions.',
+  goal:'Your child reads complete short Arabic stories alone — and can answer questions about what they read.'},
+ noorani:{what:'Al-Qaida An-Nooraniah is a classic primer that generations of children have used to learn the sounds of Arabic and the Qur’an. It teaches the alphabet as pure sounds first, so the tongue learns each letter correctly before any real word is attempted.',
+  seq:'Nine units, in the traditional order: the single letters and their names → joined letter shapes → Fatha → Kasra → Damma → Tanween (the doubled endings) → the long vowels (Madd) → Sukoon → Shadda — with spelling practice woven through the later units.',
+  goal:'Your child can sound out any fully voweled Arabic word letter by letter, with clear and correct pronunciation — the traditional doorway to reading the Qur’an.'},
+ bayan:{what:'Noor Al-Bayan is a modern, child-friendly foundation course used widely in kindergartens and Qur’an schools. Its signature idea: each letter appears with all three of its vowel sounds on a single card, so the ear connects the letter to its sounds at once — then it climbs quickly to real words.',
+  seq:'Five units: the letters with their three vowels → words built on Fatha → words mixing Kasra and Damma → short complete sentences with questions → two short reading passages with comprehension questions.',
+  goal:'Your child reads words, full sentences and a short passage smoothly — and understands what they read, not just sounds it out.'},
+ baghdadi:{what:'Al-Baghdadiah is one of the oldest reading methods in the Muslim world, taught for centuries in traditional schools. Reading here is built entirely on syllables: every word is first spelled out sound by sound — Bā · Bū · Bī — until the syllables join and reading flows.',
+  seq:'Four units: the twenty-eight letters and their names → the famous syllable grid (every letter with its long sounds) → words presented already spelled into syllables → short spelled sentences with comprehension questions.',
+  goal:'Your child can meet a brand-new Arabic word, break it into syllables on their own, and read it — true independent reading.'}
+};
+var RD_ABOUT_HOW=['Read the Latin letters printed under each card first — they spell the sound (Bā · Bū · Bī), so you can say it aloud before you can read the Arabic script.','Tap any card to hear a clear recorded voice pronounce it. Listen once, then say it out loud yourself — children learn by echoing.','Train with the two practices in each unit: “Listen & Choose” sharpens the ear, and “Spell It Yourself” builds words syllable by syllable.','Work through the units in order and finish each unit’s practice to earn its stars — the next unit builds exactly on the one before it.'];
+var rdAboutSeen={};
+function rdAboutHTML(p){
+  var a=RD_ABOUT[p.id]; if(!a) return '';
+  var first=!rdAboutSeen[p.id]; rdAboutSeen[p.id]=1;
+  return '<details class="rd-about no-i18n" dir="ltr"'+(first?' open':'')+'><summary><span class="en-badge">EN</span>About this method — for English speakers<span class="rd-about-arrow">▾</span></summary>'
+   +'<p><b>What it is:</b> '+a.what+'</p>'
+   +'<p><b>The journey inside this app:</b> '+a.seq+'</p>'
+   +'<p><b>How to use it, step by step:</b></p><ol>'+RD_ABOUT_HOW.map(function(s){ return '<li>'+s+'</li>'; }).join('')+'</ol>'
+   +'<p><b>Where it leads:</b> '+a.goal+'</p></details>';
+}
 function renderRdPath(){
   var box=$('rpathBox'); if(!box) return;
   var p=rdPathById(rdCurPath);
@@ -7214,6 +7255,7 @@ function renderRdPath(){
    +'<h3>'+rdPathName(p)+'</h3><p>'+rdPathDesc(p)+'</p>'
    +'<div class="world-progress" style="background:rgba(255,255,255,.25);margin:14px 0 4px"><i style="width:'+pct+'%"></i></div>'
    +'<div style="font-weight:800;font-size:.9rem">'+L('تقدّمك: ','Your progress: ')+pr.done+' / '+pr.total+L(' وحدات — ',' units — ')+pr.stars+' ★</div></section>';
+  html+=rdAboutHTML(p);
   html+=us.map(function(u,i){
     var s=rdInit().units[u.id];
     var done=s && s.done;
@@ -8404,6 +8446,12 @@ function renderEnGuide(){
    + feat('ركن القراءة والهجاء','Reading &amp; Spelling Corner','Every letter and word card shows how it sounds in Latin letters — Bā · Bū · Bī — and plays a clear recorded voice when you tap it. Four graded paths, including Al-Qaida An-Noorania, take you from the very first letter to reading full words and sentences.','Open the Reading Corner',"showView('reading')")
    + feat('دروس النحو','Grammar Lessons — with an English panel','Open any of the 54 lessons and look for the “For English Speakers” panel: the rule explained in plain English, with every Arabic example translated, right beside the illustrated Arabic explanation.','Browse the Lessons',"showView('lessons')")
    + feat('قصص الأنبياء والصالحين','Stories — with English summaries','Each of the 15 stories of the prophets and the righteous begins with a short English summary, so you can follow the story and enjoy it while your Arabic grows — then read it in Arabic, part by part.','Open the Stories',"showView('stories')")
+   +'<h4 class="eng-sec-title">The reading methods, by name <span>· طرق تعليم القراءة بأسمائها</span></h4>'
+   +'<p class="eng-intro" style="margin-bottom:12px">The Reading Corner is built on the three most loved Arabic reading methods — plus our own gentle starter path. Each one opens with its own “About this method” panel in English, so you always know where your child is heading.</p>'
+   + feat('القاعدة النورانية','Al-Qaida An-Nooraniah','The classic sound-first primer: the letters and their names, then Fatha, Kasra and Damma, Tanween, the long vowels, Sukoon and Shadda — the traditional doorway to reading the Qur’an with correct pronunciation.','Open Al-Qaida An-Nooraniah',"openRdPath('noorani')")
+   + feat('نور البيان','Noor Al-Bayan','A gentle modern ladder: every letter with its three vowel sounds on one card, then real words, complete sentences and short reading passages with questions.','Open Noor Al-Bayan',"openRdPath('bayan')")
+   + feat('القاعدة البغدادية','Al-Baghdadiah','The centuries-old syllable method: spell every word sound by sound — Bā · Bū · Bī — through the famous syllable grid, spelled words and spelled sentences, until reading flows.','Open Al-Baghdadiah',"openRdPath('baghdadi')")
+   + feat('القراءة المتدرجة','Graded Reading','Our own starter path, written for this app: everyday fully voweled words, then short sentences, then complete little stories your child reads alone.','Open Graded Reading',"openRdPath('grad')")
    +'<h4 class="eng-sec-title">Your learning path <span>· مسارك في التعلّم</span></h4>'
    + step(1,'Step 1 — Learn to read first','Start in the Reading Corner: meet the letters, hear their sounds, and build your first words before any grammar.','Go to the Reading Corner',"showView('reading')")
    + step(2,'Step 2 — Take the Placement Test','Ten quick questions across the eight worlds reveal your level and mark your best starting point on the journey map.','Start the Placement Test',"showView('placement')")
