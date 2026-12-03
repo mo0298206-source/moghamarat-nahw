@@ -509,6 +509,13 @@ html[data-theme="dark"] .dev-mail{color:#7ED3C3}
 /* زر الاستماع */
 .speak-btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#fff;border:none;border-radius:999px;padding:9px 20px;font-weight:900;font-family:"Cairo";font-size:.98rem;margin-bottom:14px}
 .speak-btn.playing{background:var(--red)}
+/* أزرار الاستماع الجديدة (إنجليزي/عربي) — نفس شكل زر الدرس ونفس حالة التشغيل */
+.listen-row{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0 6px}
+.listen-clip-btn{margin-bottom:0}
+.listen-clip-btn.ar{background:var(--gold);color:#3E2723}
+.listen-clip-btn.ar.playing{background:var(--red);color:#fff}
+.rd-listen-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+.story-en-full .listen-row{margin:9px 0 2px}
 /* تقرير الطباعة */
 #printArea{display:none}
 @media print{
@@ -4706,6 +4713,7 @@ function openUnit(id){
     var FE=fullEnOf(u);
     html+='<div class="rule-box" dir="ltr" style="text-align:left"><b>Lesson rule:</b> '+exNameEn(FE.rule)+'</div>'
       + speakBtnHTML()
+      + clipBtnHTML('lessonEnBtn','Listen in English','Stop','playLessonEn('+u.id+')','en')
       + blogBtnHTML('units', u.id)
       +'<div class="more-box" dir="ltr" style="text-align:left">'+FE.m.split('||').map(function(p){ return '<p>'+exNameEn(p)+'</p>'; }).join('')+'</div>'
       +'<h4 class="subhead">'+L('أمثلة مصوَّرة بالإعراب','Examples — Arabic, Meaning & I\u2019rab')+'</h4><div class="ex-list">'
@@ -6251,7 +6259,7 @@ function setSpeakBtnPlaying(on){
   var sp=b.querySelector('span'); if(sp) sp.textContent= on? L('إيقاف القراءة','Stop Reading') : L('استمع للشرح','Listen to the Lesson');
   var svg=b.querySelector('svg'); if(svg) svg.innerHTML= on? STOP_ICON : SPEAK_ICON;
 }
-function stopSpeakUI(){ speaking=false; speakingViaBridge=false; speakingViaAudio=false; setSpeakBtnPlaying(false); }
+function stopSpeakUI(){ speaking=false; speakingViaBridge=false; speakingViaAudio=false; setSpeakBtnPlaying(false); if(typeof resetClipBtns==='function') resetClipBtns(); }
 function stopAllSpeech(){
   stopVoiceAudio();
   if(hasTtsBridge() && typeof window.TtsBridge.stop==='function'){ try{ window.TtsBridge.stop(); }catch(e){} }
@@ -6316,10 +6324,51 @@ function speakViaDevice(text, rate, onState){
     }, 900);
   });
 }
+/* نطق الجهاز بالإنجليزية — نفس سلسلة الرجوع الاحتياطية (الجسر الأصلي ثم speechSynthesis بصوت إنجليزي ثم رسالة عدم الإتاحة) لكن بلغة en-US */
+function pickEnglishVoice(vs){
+  for(var i=0;i<vs.length;i++){ if(vs[i] && /^en/i.test(vs[i].lang||'')) return vs[i]; }
+  return null;
+}
+function speakViaDeviceEn(text, rate, onState){
+  if(hasTtsBridge()){
+    try{
+      if(typeof window.TtsBridge.stop==='function') window.TtsBridge.stop();
+      window.TtsBridge.speak(text);
+      speaking=true; speakingViaBridge=true; speakingViaAudio=false;
+      if(onState) onState(true);
+      return;
+    }catch(e){ /* إن فشل الجسر جرّب مسار المتصفح */ }
+  }
+  if(!hasSynth()){ ttsUnavailable(); return; }
+  loadVoices(function(vs){
+    if(!vs.length){ ttsUnavailable(); return; }
+    try{ speechSynthesis.cancel(); }catch(e){}
+    var utt=new SpeechSynthesisUtterance(text);
+    utt.lang='en-US'; utt.rate=rate||0.98;
+    var v=pickEnglishVoice(vs); if(v) utt.voice=v;
+    utt.onend=function(){ stopSpeakUI(); };
+    utt.onerror=function(ev){
+      if(ev && (ev.error==='interrupted' || ev.error==='canceled')){ stopSpeakUI(); return; }
+      if(speaking) ttsUnavailable(); else stopSpeakUI();
+    };
+    speaking=true; speakingViaBridge=false; speakingViaAudio=false;
+    if(onState) onState(true);
+    try{
+      speechSynthesis.speak(utt);
+      if(speechSynthesis.resume) speechSynthesis.resume();
+    }catch(e){ ttsUnavailable(); return; }
+    setTimeout(function(){
+      if(speaking && !speakingViaBridge && !speakingViaAudio && hasSynth()){
+        var active=false; try{ active=speechSynthesis.speaking||speechSynthesis.pending; }catch(e){}
+        if(!active) ttsUnavailable();
+      }
+    }, 900);
+  });
+}
 /* المسار الأول: مقطع مسجّل في مسار نسبي بجانب الصفحة — أي فشل يسقط بهدوء إلى نطق الجهاز */
-function tryRecordedClip(path, text, rate, onState){
+function tryRecordedClip(path, text, rate, onState, lang){
   var a=getVoiceAudio();
-  if(!a || AUDIO_MISS[path]){ speakViaDevice(text, rate, onState); return; }
+  if(!a || AUDIO_MISS[path]){ if(lang==='en') speakViaDeviceEn(text, rate, onState); else speakViaDevice(text, rate, onState); return; }
   var tk=++voiceToken;
   var started=false, failed=false;
   speaking=true; speakingViaAudio=true; speakingViaBridge=false;
@@ -6339,7 +6388,7 @@ function tryRecordedClip(path, text, rate, onState){
     AUDIO_MISS[path]=1;
     stopVoiceAudio();
     speaking=false; speakingViaAudio=false;
-    speakViaDevice(text, rate, onState);
+    if(lang==='en') speakViaDeviceEn(text, rate, onState); else speakViaDevice(text, rate, onState);
   }
   a.addEventListener('playing', onPlaying);
   a.addEventListener('ended', onEnded);
@@ -6358,10 +6407,11 @@ function tryRecordedClip(path, text, rate, onState){
   }, 5000);
 }
 /* نطق نص: مقطع مسجّل أولًا إن وُجد مساره، وإلا نطق الجهاز — onState(true) عند بدء النطق لتحديث زر الدرس */
-function speakText(text, rate, onState, audioPath){
+function speakText(text, rate, onState, audioPath, lang){
   text=(text||'').replace(/\s+/g,' ').trim();
   if(!text) return;
-  if(audioPath){ tryRecordedClip(audioPath, text, rate, onState); return; }
+  if(audioPath){ tryRecordedClip(audioPath, text, rate, onState, lang); return; }
+  if(lang==='en'){ speakViaDeviceEn(text, rate, onState); return; }
   speakViaDevice(text, rate, onState);
 }
 function toggleSpeak(){
@@ -6384,6 +6434,89 @@ function toggleSpeak(){
 }
 /* تسخين قائمة الأصوات مبكرًا حتى تنجح أول ضغطة على الزر */
 if(hasSynth()){ try{ speechSynthesis.getVoices(); speechSynthesis.addEventListener('voiceschanged', function(){ try{ speechSynthesis.getVoices(); }catch(e){} }); }catch(e){} }
+
+/* ---------- أزرار استماع المقاطع الجديدة (دليل/دروس/طرق/قصص) ----------
+   كلها تمرّ بالمشغّل المشترك نفسه (voiceAudio + tryRecordedClip + AUDIO_MISS):
+   المقطع المسجّل أولًا، وأي فشل يسقط بصمت إلى نطق الجهاز بلغة الزر،
+   والضغط أثناء التشغيل يوقف، والتنقّل يوقف عبر stopAllSpeech في showView. */
+function stripTagsOf(s){ var d=document.createElement('div'); d.innerHTML=String(s==null?'':s); return (d.textContent||'').replace(/\s+/g,' ').trim(); }
+function clipBtnHTML(btnId, label, stopLabel, onclick, cls){
+  return '<button type="button" class="speak-btn listen-clip-btn '+(cls||'')+'" id="'+btnId+'" data-label="'+label+'" data-stop="'+stopLabel+'" onclick="'+onclick+'"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+SPEAK_ICON+'</svg><span>'+label+'</span></button>';
+}
+function setClipBtnPlaying(btnId, on){
+  var b=document.getElementById(btnId); if(!b) return;
+  b.classList.toggle('playing', !!on);
+  var sp=b.querySelector('span');
+  if(sp) sp.textContent= on? (b.getAttribute('data-stop')||'Stop') : (b.getAttribute('data-label')||sp.textContent);
+  var svg=b.querySelector('svg'); if(svg) svg.innerHTML= on? STOP_ICON : SPEAK_ICON;
+}
+function resetClipBtns(){
+  var bs=document.querySelectorAll('.listen-clip-btn.playing');
+  for(var i=0;i<bs.length;i++){ if(bs[i].id) setClipBtnPlaying(bs[i].id, false); }
+}
+function playClip(btnId, path, text, lang){
+  if(speaking){ stopAllSpeech(); return; }
+  text=(text||'').replace(/\s+/g,' ').trim();
+  if(!text && !path){ ttsUnavailable(); return; }
+  speakText(text, lang==='en'? 0.98 : 0.9, function(on){ setClipBtnPlaying(btnId, on); }, path||null, lang);
+}
+/* (١) دليل غير الناطقين: مقطع تعريفي إنجليزي واحد للدليل كله */
+var GUIDE_LISTEN_TEXT='New to Arabic? Start here — this app speaks English too. Grammar Adventures teaches Arabic grammar through pictures, games and stories. You do not need to read Arabic to begin: pronunciation in Latin letters, translations and plain-English explanations are built into every part of the app. In the Reading and Spelling Corner, every letter and word card shows how it sounds in Latin letters — Baa, Boo, Bee — and plays a clear recorded voice when you tap it. Four graded paths, including Al-Qaida An-Nooraniah, take you from the very first letter to reading full words and sentences. In the grammar lessons, open any of the fifty-four lessons and look for the For English Speakers panel: the rule explained in plain English, with every Arabic example translated. Each of the fifteen stories of the prophets and the righteous begins with a short English summary, so you can follow the story while your Arabic grows. Your learning path: step one, learn to read first in the Reading Corner. Step two, take the Placement Test — ten quick questions that reveal your level. Step three, begin World One: Oasis of the Word, the three word types — noun, verb and particle. Tip: you can switch the whole app interface to English at any time with the English button at the top of the screen.';
+function playGuideEn(){ playClip('guideEnBtn', 'audio/en/guide.mp3', GUIDE_LISTEN_TEXT, 'en'); }
+/* (٢) دروس المسار الإنجليزي: نص الرجوع هو نص لوحة LESSON_EN نفسه (القاعدة + الأمثلة المترجمة) */
+function lessonEnText(u){
+  var EN=(typeof LESSON_EN!=='undefined' && u) ? LESSON_EN[u.id] : null;
+  if(!EN) return '';
+  var t=stripTagsOf(EN.r);
+  (EN.x||[]).forEach(function(x){ t+=' '+stripTagsOf(exNameEn(x)); });
+  return t;
+}
+function playLessonEn(uid){
+  var u=(typeof unitById==='function') ? unitById(uid) : currentUnit;
+  if(!u) return;
+  playClip('lessonEnBtn', 'audio/en/lessons/'+u.id+'.mp3', lessonEnText(u), 'en');
+}
+/* (٣) طرق القراءة الأربع — جدول ربط صريح بين مفتاح المسار الداخلي واسم ملف كل لغة:
+   المسار الداخلي | ملف العربية (audio/methods-ar/) | ملف الإنجليزية (audio/en/methods/)
+   grad           | graded                          | grad
+   noorani        | nooraniah                       | noorani
+   bayan          | bayan                           | bayan
+   baghdadi       | baghdadiah                      | baghdadi */
+var METHOD_AUDIO_KEYS={
+  grad:{ar:'graded', en:'grad'},
+  noorani:{ar:'nooraniah', en:'noorani'},
+  bayan:{ar:'bayan', en:'bayan'},
+  baghdadi:{ar:'baghdadiah', en:'baghdadi'}
+};
+function methodArText(pid){
+  var p=(typeof rdPathById==='function') ? rdPathById(pid) : null;
+  return p ? (p.ar+' — '+p.desc) : '';
+}
+function methodEnText(pid){
+  var a=(typeof RD_ABOUT!=='undefined') ? RD_ABOUT[pid] : null;
+  if(!a) return '';
+  var how=(typeof RD_ABOUT_HOW!=='undefined') ? (' How to use it, step by step: '+RD_ABOUT_HOW.join(' ')) : '';
+  return a.what+' '+a.seq+how+' Where it leads: '+a.goal;
+}
+function playMethodAr(pid){
+  var k=METHOD_AUDIO_KEYS[pid]; if(!k) return;
+  playClip('rdMethodArBtn', 'audio/methods-ar/'+k.ar+'.mp3', methodArText(pid), 'ar');
+}
+function playMethodEn(pid){
+  var k=METHOD_AUDIO_KEYS[pid]; if(!k) return;
+  playClip('rdMethodEnBtn', 'audio/en/methods/'+k.en+'.mp3', methodEnText(pid), 'en');
+}
+function methodListenHTML(p){
+  return '<div class="rd-listen-row">'
+   + clipBtnHTML('rdMethodArBtn', 'استمع بالعربية', 'إيقاف', "playMethodAr('"+p.id+"')", 'ar')
+   + clipBtnHTML('rdMethodEnBtn', 'Listen in English', 'Stop', "playMethodEn('"+p.id+"')", 'en')
+   + '</div>';
+}
+/* (٤) قصص الأنبياء والصالحين: نص الرجوع هو الملخص الإنجليزي STORY_EN نفسه */
+function playStoryEn(sid){
+  var txt=(typeof STORY_EN!=='undefined') ? (STORY_EN[sid]||'') : '';
+  playClip('storyEnBtn', 'audio/en/stories/'+sid+'.mp3', txt, 'en');
+}
 
 /* ---------- وضع الواجب (لوحة ولي الأمر) ---------- */
 function renderHomeworkPanel(){
@@ -7354,7 +7487,7 @@ function renderStory(){
   var part=Math.min(ss.part||0, st.parts.length);
   var html='<div class="story-cover" style="height:130px;border-radius:20px;overflow:hidden;position:relative">'+storyCoverSVG(st)+'</div>'
    +'<div class="map-title" style="margin-top:14px"><h3>'+esc(st.t)+'</h3><div class="line"></div><span style="color:var(--muted);font-size:.85rem" class="no-i18n">'+esc(st.tag)+'</span></div>'
-   +(STORY_EN[st.id]? '<div class="story-en-full" dir="ltr"><b>In English \u2014 About this story</b>'+esc(STORY_EN[st.id])+'</div>' : '')
+   +(STORY_EN[st.id]? '<div class="story-en-full" dir="ltr"><b>In English \u2014 About this story</b>'+esc(STORY_EN[st.id])+'<div class="listen-row">'+clipBtnHTML('storyEnBtn','Listen in English','Stop',"playStoryEn('"+st.id+"')",'en')+'</div></div>' : '')
    + blogBtnHTML('stories', st.id);
   if(part<st.parts.length){
     var dots=st.parts.map(function(_,i){ return '<i class="'+(i===part?'on':(i<part?'read':''))+'"></i>'; }).join('');
@@ -8052,7 +8185,7 @@ function rdAboutHTML(p){
    +'<p><b>What it is:</b> '+a.what+'</p>'
    +'<p><b>The journey inside this app:</b> '+a.seq+'</p>'
    +'<p><b>How to use it, step by step:</b></p><ol>'+RD_ABOUT_HOW.map(function(s){ return '<li>'+s+'</li>'; }).join('')+'</ol>'
-   +'<p><b>Where it leads:</b> '+a.goal+'</p></details>';
+   +'<p><b>Where it leads:</b> '+a.goal+'</p>'+methodListenHTML(p)+'</details>';
 }
 function renderRdPath(){
   var box=$('rpathBox'); if(!box) return;
@@ -9253,6 +9386,7 @@ function renderEnGuide(){
    +'<p class="eng-kicker">دليل غير الناطقين بالعربية · Guide for non-Arabic speakers</p>'
    +'<h3 class="eng-title">New to Arabic? Start here — this app speaks English too</h3>'
    +'<p class="eng-intro">Grammar Adventures teaches Arabic grammar through pictures, games and stories. You do not need to read Arabic to begin: pronunciation in Latin letters, translations and plain-English explanations are built into every part of the app.</p>'
+   +'<div class="listen-row">'+clipBtnHTML('guideEnBtn','Listen to the guide','Stop','playGuideEn()','en')+'</div>'
    +'<h4 class="eng-sec-title">What the app gives you <span>· ماذا يقدّم لك التطبيق؟</span></h4>'
    + feat('ركن القراءة والهجاء','Reading &amp; Spelling Corner','Every letter and word card shows how it sounds in Latin letters — Bā · Bū · Bī — and plays a clear recorded voice when you tap it. Four graded paths, including Al-Qaida An-Noorania, take you from the very first letter to reading full words and sentences.','Open the Reading Corner',"showView('reading')")
    + feat('دروس النحو','Grammar Lessons — with an English panel','Open any of the 54 lessons and look for the “For English Speakers” panel: the rule explained in plain English, with every Arabic example translated, right beside the illustrated Arabic explanation.','Browse the Lessons',"showView('lessons')")
