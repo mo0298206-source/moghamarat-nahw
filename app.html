@@ -9803,13 +9803,19 @@ syncGoalUI();
    نصوص خفيفة فقط — بلا أي بيانات أو حفظ إضافي.
    ============================================================ */
 function renderEnEntry(){
+  /* بوابة موحّدة لغير الناطقين بالعربية (sync 47): بطاقة واحدة بزرّين —
+     «ابدأ من الصفر» تفتح مسار من الصفر، و«النحو بالإنجليزية» تفتح دليل
+     غير الناطقين (نفس وجهة بطاقة EN القديمة) ومنه يبدأ المسار الإنجليزي. */
   var box=$('enEntry'); if(!box) return;
-  box.innerHTML='<section class="en-entry no-i18n" aria-label="Learning Arabic as a second language">'
-   +'<div class="comp-entry-head"><span class="en-medal" aria-hidden="true">EN</span>'
-   +'<span class="hmeta"><h3><span class="en-l-ar">تتعلّم العربية كلغة ثانية؟</span><span class="en-l-en">Learning Arabic as a second language?</span></h3>'
-   +'<p><span class="en-l-ar">التطبيق يشرح لك بالإنجليزية أيضًا: القواعد مشروحة ببساطة، وكل الأمثلة مترجمة، ونطق الحروف والكلمات مكتوب بالحروف اللاتينية مع صوت مسموع.</span><span class="en-l-en">This app explains in English too: grammar in plain English, every example translated, and letters &amp; words pronounced in Latin letters with recorded audio.</span></p></span>'
-   +'<button class="big-btn" style="background:var(--gold);color:#3E2723" onclick="showView(\'enguide\')">ابدأ من هنا · Start here</button></div>'
-   +'</section>';
+  box.innerHTML='<section class="nn-gate" aria-label="'+L('للناطقين بغير العربية','For Non-Native Speakers')+'">'
+   +'<div class="nn-gate-head"><span class="en-medal" aria-hidden="true">EN</span>'
+   +'<span class="hmeta"><h3>'+L('للناطقين بغير العربية','For Non-Native Speakers')+'</h3>'
+   +'<p>'+L('مساران مصمَّمان لك: تعلّم العربية من الصفر، أو تابع دروس النحو مشروحةً بالإنجليزية.','Two paths made for you: learn Arabic from zero, or follow the grammar lessons explained in English.')+'</p></span></div>'
+   +'<div class="nn-gate-btns">'
+   +'<button class="big-btn nn-gate-btn gold" onclick="showView(\'fromzero\')">'+L('ابدأ من الصفر','Start from Zero')+'</button>'
+   +'<button class="big-btn nn-gate-btn" onclick="showView(\'enguide\')">'+L('النحو بالإنجليزية','Grammar in English')+'</button>'
+   +'</div></section>';
+  applyLang(box);
 }
 function enGoWorlds(){
   goHome();
@@ -11003,6 +11009,10 @@ function fzDoneCount2(){ var n=0; FROMZERO_L2.forEach(function(l){ if(fzIsDone(l
 function fzNum(id){ var m=String(id).match(/(\d+)$/); return m? parseInt(m[1],10) : id; }
 function renderFromZeroEntry(){
   var box=$('fromZeroEntry'); if(!box) return;
+  /* sync 47: دُمج مدخل «من الصفر» في بطاقة بوابة غير الناطقين الموحّدة
+     (renderEnEntry) — لا بطاقة منفصلة على الرئيسية بعد الآن. */
+  box.innerHTML='';
+  return;
   var done=fzDoneCount();
   box.innerHTML='<section class="fz-entry" aria-label="'+L('تعلّم العربية من الصفر','Learn Arabic from Zero')+'">'
    +'<div class="comp-entry-head"><span class="cic"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg></span>'
@@ -11299,10 +11309,8 @@ function renderCcHome(){
     L('أذكار الصباح والمساء، مسبحة إلكترونية، وحصن المسلم لأدعية كل يوم','Morning &amp; evening adhkar, an electronic tasbih, and Hisn al-Muslim duas for every day'),
     '<span class="cc-meta" style="color:#0e7a6d">'+L('رفيق طفلك اليومي للعبادة','Your child’s daily worship companion')+'</span>'+ccArrow('#e2f2ee','#0e7a6d'),
     "showView('companion')", CC_IC4);
-  html+=ccCard(CC_SCENE5, L('تعلّم العربية من الصفر','Learn Arabic from Zero'), '',
-    L('حوارات ومفردات بصوت مسجّل مع النطق والترجمة لغير الناطقين بالعربية','Dialogues and vocabulary with recorded audio, pronunciation and translation for non-Arabic speakers'),
-    '<span class="cc-chip gold">'+L('جديد','NEW')+'</span><span class="cc-meta" style="color:#1668a8">'+L('المستوى الأول','Level 1')+' · '+ccNum(fzTotal)+' '+L('درسًا','lessons')+(fzDone? ' · '+L('أكملت ','done ')+ccNum(fzDone):'')+'</span>'+ccArrow('#e3f0fb','#1668a8'),
-    "showView('fromzero')", CC_IC5);
+  /* sync 47: بطاقة «من الصفر» المصوّرة حُذفت من الرئيسية — مدخلها الوحيد
+     الآن هو بوابة غير الناطقين الموحّدة (renderEnEntry). */
   cards.innerHTML=html;
   applyLang(cards);
   var more=$('ccMore'); if(!more) return;
@@ -11699,7 +11707,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#7ED3C3;background:#173B35}
    لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
 (function(){
 'use strict';
-var APP_BUILD='20261204-46';
+var APP_BUILD='20261204-47';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
@@ -11952,6 +11960,19 @@ else boot();
 #view-settings .pal-dots{gap:4px;margin-bottom:5px}
 #view-settings .pal-dots i{width:16px;height:16px}
 #view-settings .trust-chip{padding:8px 12px;line-height:1.45}
+</style>
+<style>
+/* ===== بوابة غير الناطقين الموحّدة (sync 47): بطاقة مدمجة بهوية التركوازي والذهبي،
+   تحل محل بطاقة EN القديمة وبطاقة/بطاقة-مصوّرة «من الصفر» على الرئيسية ===== */
+.nn-gate{margin-top:14px;background:linear-gradient(150deg,var(--teal-dark),var(--teal) 60%,#00897B);color:#fff;border:3px solid var(--gold);border-radius:22px;padding:12px 14px;box-shadow:0 12px 28px rgba(0,77,64,.20)}
+.nn-gate-head{display:flex;gap:10px;align-items:flex-start}
+.nn-gate .en-medal{width:42px;height:42px;font-size:.98rem;border-radius:12px;flex-shrink:0}
+.nn-gate .hmeta{flex:1;min-width:0}
+.nn-gate h3{margin:0;font-family:"Cairo";font-size:1.06rem;line-height:1.3}
+.nn-gate p{margin:3px 0 0;font-size:.88rem;line-height:1.45;opacity:.95}
+.nn-gate-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.nn-gate-btn{flex:1 1 128px;margin:0;padding:8px 12px;font-size:.95rem;background:#fff;color:var(--teal-dark);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.nn-gate-btn.gold{background:var(--gold);color:#3E2723}
 </style>
 </body>
 </html>
