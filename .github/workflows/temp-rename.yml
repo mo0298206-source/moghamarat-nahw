@@ -1,0 +1,18 @@
+name: Temp rename APK
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace v1.6 content with v1.10 content
+        run: |
+          rm MoghamaratNahw-v1.6.apk
+          git mv MoghamaratNahw-v1.10.apk MoghamaratNahw-v1.6.apk
+          git config user.name "mo0298206-source"
+          git config user.email "mo0298206-source@users.noreply.github.com"
+          git commit -m "Update APK at the published link to v1.10 content (in-app updater baked in)"
+          git push
