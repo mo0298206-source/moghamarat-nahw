@@ -87,6 +87,8 @@ a{min-height:44px}
 .hero h2{font-size:clamp(1.6rem,5vw,2.4rem);margin:0 0 6px;color:var(--teal-dark);font-weight:900}
 @media (prefers-color-scheme: dark){html:not([data-theme="light"]) .hero h2{color:#7ED3C3}}html[data-theme="dark"] .hero h2{color:#7ED3C3}
 .hero p{max-width:620px;margin:0 auto;color:var(--muted);font-size:1.02rem}
+/* إخفاء بانر البطل القديم في الرئيسية نهائيًا — قاعدة مبكرة عالية الخصوصية لا تعتمد على أي JS */
+#view-home .hero{display:none!important}
 .mascot{display:inline-block;animation:bounce 2.2s ease-in-out infinite}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 .three-types{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:680px;margin:18px auto 4px}
@@ -1681,7 +1683,7 @@ html[data-theme="dark"] .fz-speak{background:#2A2118}
           شارك التطبيق مع أصدقائك
         </button>
         <br>
-        <a class="dl-btn app-dl-link" href="https://mo0298206-source.github.io/moghamarat-nahw/MoghamaratNahw-v1.6.apk" target="_blank" rel="noopener" aria-label="حمّل التطبيق">
+        <a class="dl-btn app-dl-link" href="https://mo0298206-source.github.io/moghamarat-nahw/MoghamaratNahw-v1.7.apk" target="_blank" rel="noopener" aria-label="حمّل التطبيق">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
           حمّل التطبيق
         </a>
@@ -1975,7 +1977,7 @@ html[data-theme="dark"] .fz-speak{background:#2A2118}
       </div>
       <div class="dl-row" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px">
         <b>حمّل التطبيق:</b>
-        <a class="dl-btn dl-btn-sm app-dl-link" href="https://mo0298206-source.github.io/moghamarat-nahw/MoghamaratNahw-v1.6.apk" target="_blank" rel="noopener" aria-label="حمّل التطبيق">
+        <a class="dl-btn dl-btn-sm app-dl-link" href="https://mo0298206-source.github.io/moghamarat-nahw/MoghamaratNahw-v1.7.apk" target="_blank" rel="noopener" aria-label="حمّل التطبيق">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
           حمّل التطبيق
         </a>
@@ -2493,12 +2495,12 @@ var ADMOB_APP_ID = 'ca-app-pub-4011440712193315~7559615060'; /* معرّف تط�
    رابط التحميل الرسمي في مكان واحد فقط: أزرار «حمّل التطبيق» (الرئيسية
    والإعدادات) تأخذ الرابط من هذا الثابت عند الإقلاع، ونصّا المشاركة
    بالعربية والإنجليزية يحملانه، فتغييره هنا يكفي مستقبلًا. */
-var APP_DOWNLOAD_URL = 'https://mo0298206-source.github.io/moghamarat-nahw/MoghamaratNahw-v1.6.apk';
+var APP_DOWNLOAD_URL = 'https://mo0298206-source.github.io/moghamarat-nahw/MoghamaratNahw-v1.7.apk';
 /* نص المشاركة الرسمي (رسالة التوزيع المعتمدة) في مكان واحد فقط،
    فيعمل في كل أزرار المشاركة تلقائيًا. */
 var SHARE_TEXT = {
-  ar: 'مغامرات النحو\nتطبيق مجاني لتعلّم اللغة العربية للأطفال والكبار وغير الناطقين بها: دروس نحو تفاعلية مصوّرة، ومعاه أذكار وسبحة إلكترونية وقصص الأنبياء والصالحين.\nحمّله من هنا: https://mo0298206-source.github.io/moghamarat-nahw/MoghamaratNahw-v1.6.apk\nبعد ما يتحمّل افتح الملف وثبّته، ولو الموبايل حذّرك لأنه من خارج المتجر اختر «التثبيت على أي حال». جرّبه وقول لي رأيك',
-  en: 'Grammar Adventures\nA free app for learning Arabic — for kids, adults and non-native speakers: interactive illustrated grammar lessons, plus adhkar, an electronic tasbih and stories of the prophets and the righteous.\nDownload it here: https://mo0298206-source.github.io/moghamarat-nahw/MoghamaratNahw-v1.6.apk\nOnce it downloads, open the file and install it — and if your phone warns you because it comes from outside the store, choose “Install anyway”. Try it and tell me what you think!'
+  ar: 'مغامرات النحو\nتطبيق مجاني لتعلّم اللغة العربية للأطفال والكبار وغير الناطقين بها: دروس نحو تفاعلية مصوّرة، ومعاه أذكار وسبحة إلكترونية وقصص الأنبياء والصالحين.\nحمّله من هنا: https://mo0298206-source.github.io/moghamarat-nahw/MoghamaratNahw-v1.7.apk\nبعد ما يتحمّل افتح الملف وثبّته، ولو الموبايل حذّرك لأنه من خارج المتجر اختر «التثبيت على أي حال». جرّبه وقول لي رأيك',
+  en: 'Grammar Adventures\nA free app for learning Arabic — for kids, adults and non-native speakers: interactive illustrated grammar lessons, plus adhkar, an electronic tasbih and stories of the prophets and the righteous.\nDownload it here: https://mo0298206-source.github.io/moghamarat-nahw/MoghamaratNahw-v1.7.apk\nOnce it downloads, open the file and install it — and if your phone warns you because it comes from outside the store, choose “Install anyway”. Try it and tell me what you think!'
 };
 function shareText(){ return LANG()==='en' ? SHARE_TEXT.en : SHARE_TEXT.ar; }
 /* رابط دعوة مجموعة الواتساب الرسمية — في مكان واحد فقط: زرّا «انضم إلى مجموعة الواتساب»
@@ -2782,6 +2784,13 @@ function uSub(u){ return LANG()==='en' ? UNITS_EN[u.id-1][1] : u.sub; }
 function uLesson(u){ return LANG()==='en' ? ('Lesson '+u.id) : u.p; }
 function titleFromAr(ar){ if(LANG()!=='en') return ar; for(var i=0;i<UNITS.length;i++) if(UNITS[i].t===ar) return UNITS_EN[i][0]; for(var j=0;j<WORLDS.length;j++) if(WORLDS[j].name===ar) return WORLDS_EN[j][0]; return ar; }
 var I18N={
+'الصف الثالث الابتدائي':'Grade 3 (Primary)',
+'الصف الرابع الابتدائي':'Grade 4 (Primary)',
+'الصف الخامس الابتدائي':'Grade 5 (Primary)',
+'الصف السادس الابتدائي':'Grade 6 (Primary)',
+'الصف الأول الإعدادي':'Grade 7 (Preparatory 1)',
+'الصف الثالث الإعدادي':'Grade 9 (Preparatory 3)',
+'إثرائي — تحدٍّ ومراجعة':'Enrichment — challenge & review',
 'مغامرات النحو':'Grammar Adventures',
 'تعلّم النحو لعبةً ومغامرة!':'Learn Arabic grammar as a game & adventure!',
 'منصة الطالب والمعلم':'Student & Teacher Platform',
@@ -5010,7 +5019,7 @@ function openUnit(id){
   var w=WORLDS[u.w];
   var html=bubbleHTML();
   html+='<div class="station-card"><div class="station-head" style="background:linear-gradient(135deg,'+w.c1+','+w.c2+')">'
-    +'<span class="num">'+u.id+'</span><div><h3>'+uTitle(u)+'</h3><p>'+wName(w,u.w)+' — '+uLesson(u)+' — '+uSub(u)+'</p></div></div>'
+    +'<span class="num">'+u.id+'</span><div><h3>'+uTitle(u)+'</h3><p>'+wName(w,u.w)+' — '+uLesson(u)+' — '+uSub(u)+'</p>'+gradeChipHTML(u.id,'head')+'</div></div>'
     +'<div class="station-body no-select" id="unitBody">'
     +'<div class="lesson-tools"><div class="mode-switch" role="group" aria-label="'+L('طريقة عرض الشرح','How the explanation is shown')+'">'
     +'<button type="button" class="mode-btn on" id="modeFullBtn" onclick="setLessonMode(\'full\')">'+L('العرض الكامل','Full view')+'</button>'
@@ -6163,7 +6172,7 @@ function renderIndex(){
       var done=!!state.done[u.id];
       return '<button class="index-row'+(done?' done':'')+(locked?' locked':'')+'" onclick="openUnit('+u.id+')">'
         +'<span class="n">'+u.id+'</span>'
-        +'<span class="tt"><b>'+uTitle(u)+'</b><small>'+uSub(u)+'</small></span>'
+        +'<span class="tt"><b>'+uTitle(u)+'</b><small>'+uSub(u)+'</small>'+gradeChipHTML(u.id,'sm')+'</span>'
         +'<span class="st">'+(locked?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-2px"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg> ':(done?'✓ ':''))+'★ '+unitStars(u)+'</span></button>';
     }).join('');
   });
@@ -6411,8 +6420,8 @@ function renderHeroCard(){
   var flame='<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2s1 3.5-1.5 6C8 10.5 7 12.6 7 15a5 5 0 0 0 10 0c0-1.8-.8-3.2-1.7-4.5-.4 1-1.1 1.8-2 2.3.3-3-.3-7.3-1.3-10.8Z"/></svg>';
   var html='<div class="hero-card">'
    +'<div class="hero-card-top"><span class="hero-ava" style="background:'+col+'">'+avaHTML(ava,36)+'</span>'
-   +'<span class="hmeta"><b>'+nm+'</b><small>'+L('بطاقة البطل — تحدّي اليوم ودرسك التالي في مكان واحد','Hero Card — today’s challenge and your next lesson in one place')+'</small></span>'
-   +'<span class="hero-streak"><span class="flame">'+flame+'</span>'+(state.dayStreak||0)+' '+L('أيام متتالية','days in a row')+'</span></div>'
+   +'<span class="hmeta"><b>'+nm+'</b><small>'+L('تحدّي اليوم ودرسك التالي في مكان واحد','Your daily challenge and next lesson in one place')+'</small></span>'
+   +'<span class="hero-streak"><span class="flame">'+flame+'</span>'+(state.dayStreak||0)+' '+L('أيام','days')+'</span></div>'
    +'<div class="hero-daily"><div class="hd-row">'
    +'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#FFE082" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><b>'+L('تحدي اليوم','Daily Challenge')+'</b>'
    +(ds==='done'
@@ -7242,9 +7251,9 @@ renderHeroCard=function(){
   var div=document.createElement('div');
   div.className='hero-level';
   div.innerHTML='<div class="hl-row"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFE082" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg><b>'+L('مسار التحديات: ','Challenge Path: ')+lvlName(lv.cur)+'</b>'
-   +'<span style="font-weight:800;font-size:.88rem;opacity:.95">'+lv.stars+' '+L('نجمة تحديات','challenge stars')+'</span>'
+   +'<span class="hl-stars" style="font-weight:800;font-size:.88rem;opacity:.95">'+lv.stars+' '+L('نجمة تحديات','challenge stars')+'</span>'
    +'<span class="hl-bar"><i style="width:'+pct+'%"></i></span>'
-   +'<span style="font-weight:800;font-size:.85rem;opacity:.95">'+(lv.next ? L('بقي ','')+ (lv.next.n-lv.stars) + L(' نجمة للمستوى التالي',' more stars to the next level') : L('أعلى مستوى — بطل ماسي!','Top level — Diamond Champion!'))+'</span></div>'
+   +'<span class="hl-next" style="font-weight:800;font-size:.85rem;opacity:.95">'+(lv.next ? L('بقي ','')+ (lv.next.n-lv.stars) + L(' نجمة للمستوى التالي',' more stars to the next level') : L('أعلى مستوى — بطل ماسي!','Top level — Diamond Champion!'))+'</span></div>'
    +'<div class="lvl-path">'+nodes+'</div>';
   card.appendChild(div);
   applyLang(div);
@@ -8023,7 +8032,7 @@ function worldPathHTML(wi, us, nxt, lockedAll){
      +'<g class="pnode'+(lockedAll?'':' clickable')+'"'+(isCur?' id="wpCur'+wi+'"':'')+(lockedAll?'':' tabindex="0" onclick="openUnit('+u.id+')" role="button" aria-label="'+esc(title)+'"')+'>'
      +(isCur?'<circle class="pulse-ring" cx="'+pt.x+'" cy="'+pt.y+'" r="31"/>':'')
      +'<polygon class="node-star" points="'+starPts(pt.x,pt.y,26,11.5,8,-Math.PI/2)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw2+'"/>'
-     +inner+tip+'<title>'+esc(title)+'</title></g>';
+     +inner+tip+'<title>'+esc(title+' — '+gradeLabel(u.id))+'</title></g>';
     if(done) svg+='<polygon class="tw" style="animation-delay:'+(i*0.3).toFixed(1)+'s" points="'+starPts(pt.x+21,pt.y-21,6,2.5,4,-Math.PI/2)+'" fill="#FFD54F"/>';
     if(isCur) hero=mascotSVG(58,false).replace('<svg ', '<svg x="'+(pt.x-29)+'" y="'+Math.max(0,pt.y-76)+'" ');
   });
@@ -8113,6 +8122,46 @@ function nahhoReact(ok){
 }
 xpWeekSync(); refreshXPUI();
 </script>
+<style>
+/* ===== وسوم الصفوف الدراسية — مطابقة المنهج المصري ===== */
+.grade-chip{display:inline-flex;align-items:center;gap:5px;font-family:"Cairo",sans-serif;font-weight:800;font-size:.72rem;line-height:1.25;padding:4px 10px;border-radius:999px;white-space:nowrap;vertical-align:middle}
+.grade-chip svg{flex-shrink:0;display:block}
+.grade-chip.gp{background:#E0F2F1;color:#00695C;border:1.5px solid #4DB6AC}
+.grade-chip.gi{background:#E8EAF6;color:#283593;border:1.5px solid #9FA8DA}
+.grade-chip.ge{background:#F3E5F5;color:#6A1B9A;border:1.5px solid #CE93D8}
+.grade-chip.sm{font-size:11px;padding:3px 8px;margin-top:5px}
+.grade-chip.head{margin-top:8px;font-size:.74rem;background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.grade-chip.head.gi{background:rgba(40,53,147,.38)}
+.grade-chip.head.ge{background:rgba(106,27,154,.34)}
+html[data-theme="dark"] .grade-chip.gp{background:rgba(0,105,92,.42);color:#80CBC4;border-color:#00897B}
+html[data-theme="dark"] .grade-chip.gi{background:rgba(40,53,147,.5);color:#B3BEF5;border-color:#5C6BC0}
+html[data-theme="dark"] .grade-chip.ge{background:rgba(106,27,154,.42);color:#E1BEE7;border-color:#8E24AA}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .grade-chip.gp{background:rgba(0,105,92,.42);color:#80CBC4;border-color:#00897B}html:not([data-theme="light"]) .grade-chip.gi{background:rgba(40,53,147,.5);color:#B3BEF5;border-color:#5C6BC0}html:not([data-theme="light"]) .grade-chip.ge{background:rgba(106,27,154,.42);color:#E1BEE7;border-color:#8E24AA}}
+@media (max-width:340px){.grade-chip.sm{font-size:10.5px;padding:3px 7px}.grade-chip.head{font-size:.7rem;padding:4px 8px}}
+</style>
+<script>
+/* ============================================================
+   وسوم الصفوف الدراسية — مطابقة دروس التطبيق الـ54 بصفوف المنهج
+   المصري (الصف الأساسي = أول تدريس رسمي مسمّى للموضوع).
+   تظهر الشارة في: ترويسة الدرس (openUnit)، صفوف القائمة النصية
+   (renderIndex)، فقاعة المحطة الحالية وتلميحات محطات خريطة
+   الرحلة (jmHero / jmSVG). النص عبر L() ومدعوم بقاموس I18N.
+   ============================================================ */
+var GRADE_MAP={1:{a:"الصف الرابع الابتدائي",e:"Grade 4 (Primary)",s:"primary"},2:{a:"الصف الرابع الابتدائي",e:"Grade 4 (Primary)",s:"primary"},3:{a:"الصف الرابع الابتدائي",e:"Grade 4 (Primary)",s:"primary"},4:{a:"الصف الرابع الابتدائي",e:"Grade 4 (Primary)",s:"primary"},5:{a:"الصف الرابع الابتدائي",e:"Grade 4 (Primary)",s:"primary"},6:{a:"الصف الرابع الابتدائي",e:"Grade 4 (Primary)",s:"primary"},7:{a:"الصف الرابع الابتدائي",e:"Grade 4 (Primary)",s:"primary"},8:{a:"الصف الرابع الابتدائي",e:"Grade 4 (Primary)",s:"primary"},9:{a:"الصف الرابع الابتدائي",e:"Grade 4 (Primary)",s:"primary"},10:{a:"إثرائي — لا يقتصر على صف",e:"Enrichment — not grade-bound",s:"enrichment"},11:{a:"الصف الرابع الابتدائي",e:"Grade 4 (Primary)",s:"primary"},12:{a:"الصف الخامس الابتدائي",e:"Grade 5 (Primary)",s:"primary"},13:{a:"الصف الرابع الابتدائي",e:"Grade 4 (Primary)",s:"primary"},14:{a:"الصف الخامس الابتدائي",e:"Grade 5 (Primary)",s:"primary"},15:{a:"الصف الرابع الابتدائي",e:"Grade 4 (Primary)",s:"primary"},16:{a:"الصف الرابع الابتدائي",e:"Grade 4 (Primary)",s:"primary"},17:{a:"الصف الخامس الابتدائي",e:"Grade 5 (Primary)",s:"primary"},18:{a:"الصف السادس الابتدائي",e:"Grade 6 (Primary)",s:"primary"},19:{a:"الصف السادس الابتدائي",e:"Grade 6 (Primary)",s:"primary"},20:{a:"الصف السادس الابتدائي",e:"Grade 6 (Primary)",s:"primary"},21:{a:"الصف السادس الابتدائي",e:"Grade 6 (Primary)",s:"primary"},22:{a:"الصف الخامس الابتدائي",e:"Grade 5 (Primary)",s:"primary"},23:{a:"الصف الخامس الابتدائي",e:"Grade 5 (Primary)",s:"primary"},24:{a:"الصف الخامس الابتدائي",e:"Grade 5 (Primary)",s:"primary"},25:{a:"الصف الخامس الابتدائي",e:"Grade 5 (Primary)",s:"primary"},26:{a:"الصف الخامس الابتدائي",e:"Grade 5 (Primary)",s:"primary"},27:{a:"الصف الخامس الابتدائي",e:"Grade 5 (Primary)",s:"primary"},28:{a:"الصف الخامس الابتدائي",e:"Grade 5 (Primary)",s:"primary"},29:{a:"الصف الخامس الابتدائي",e:"Grade 5 (Primary)",s:"primary"},30:{a:"الصف الخامس الابتدائي",e:"Grade 5 (Primary)",s:"primary"},31:{a:"الصف السادس الابتدائي",e:"Grade 6 (Primary)",s:"primary"},32:{a:"الصف السادس الابتدائي",e:"Grade 6 (Primary)",s:"primary"},33:{a:"الصف السادس الابتدائي",e:"Grade 6 (Primary)",s:"primary"},34:{a:"الصف الثالث الابتدائي",e:"Grade 3 (Primary)",s:"primary"},35:{a:"الصف السادس الابتدائي",e:"Grade 6 (Primary)",s:"primary"},36:{a:"الصف السادس الابتدائي",e:"Grade 6 (Primary)",s:"primary"},37:{a:"الصف الخامس الابتدائي",e:"Grade 5 (Primary)",s:"primary"},38:{a:"الصف الخامس الابتدائي",e:"Grade 5 (Primary)",s:"primary"},39:{a:"الصف الخامس الابتدائي",e:"Grade 5 (Primary)",s:"primary"},40:{a:"الصف الرابع الابتدائي",e:"Grade 4 (Primary)",s:"primary"},41:{a:"إثرائي — لا يقتصر على صف",e:"Enrichment — not grade-bound",s:"enrichment"},42:{a:"الصف السادس الابتدائي",e:"Grade 6 (Primary)",s:"primary"},43:{a:"الصف السادس الابتدائي",e:"Grade 6 (Primary)",s:"primary"},44:{a:"الصف الأول الإعدادي",e:"Grade 7 (Preparatory 1)",s:"prep"},45:{a:"الصف الثالث الإعدادي",e:"Grade 9 (Preparatory 3)",s:"prep"},46:{a:"الصف الأول الإعدادي",e:"Grade 7 (Preparatory 1)",s:"prep"},47:{a:"الصف الأول الإعدادي",e:"Grade 7 (Preparatory 1)",s:"prep"},48:{a:"الصف الأول الإعدادي",e:"Grade 7 (Preparatory 1)",s:"prep"},49:{a:"الصف الأول الإعدادي",e:"Grade 7 (Preparatory 1)",s:"prep"},50:{a:"الصف الثالث الإعدادي",e:"Grade 9 (Preparatory 3)",s:"prep"},51:{a:"الصف السادس الابتدائي",e:"Grade 6 (Primary)",s:"primary"},52:{a:"الصف الثالث الإعدادي",e:"Grade 9 (Preparatory 3)",s:"prep"},53:{a:"الصف السادس الابتدائي",e:"Grade 6 (Primary)",s:"primary"},54:{a:"الصف الثالث الإعدادي",e:"Grade 9 (Preparatory 3)",s:"prep"}};
+var GRADE_ICON='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8a5 5 0 0 1 10 0v9a3.5 3.5 0 0 1-3.5 3.5h-3A3.5 3.5 0 0 1 7 17V8Z"/><path d="M10 8V6a2.5 2.5 0 0 1 5 0v2"/><path d="M9.5 13h5v4h-5z"/></svg>';
+function gradeOf(id){ return GRADE_MAP[id]||null; }
+function gradeLabel(id){
+  var g=gradeOf(id); if(!g) return '';
+  if(g.s==='enrichment') return L('إثرائي — تحدٍّ ومراجعة','Enrichment — challenge & review');
+  return L(g.a,g.e);
+}
+function gradeChipHTML(id, variant){
+  var g=gradeOf(id); if(!g) return '';
+  var cls=g.s==='primary'?'gp':(g.s==='prep'?'gi':'ge');
+  return '<span class="grade-chip '+cls+(variant?' '+variant:'')+'">'+GRADE_ICON+'<span>'+gradeLabel(id)+'</span></span>';
+}
+</script>
+
 <script>
 /* ================= التهيئة ================= */
 /* إخفاء شاشة التحميل يُجدوَل أولًا قبل أي خطوة تهيئة، حتى لا يمنع أي خطأ لاحق ظهور التطبيق */
@@ -10143,8 +10192,8 @@ function renderDash(){
    +'<span class="dash-chips"><span class="dchip gold">'+L('العالم الحالي: ','Current world: ')+esc(cw.label)+'</span>'
    +(state.placement?'<span class="dchip">'+L('المستوى: ','Level: ')+esc(placementLevelName(state.placement.score))+'</span>':'')
    +'<span class="dchip">'+doneN+' / '+UNITS.length+' '+L('درسًا مكتملًا','lessons done')+'</span></span></span>'
-   +'<span class="dash-ring">'+progressRingSVG(pct,'#F4A900',92)+'<small>'+L('تقدّم الرحلة','Journey progress')+'</small></span>'
-   +'</div></div>'
+   +'</div>'
+   +'<div class="dash-prog"><span class="dp-label">'+L('تقدّم الرحلة','Journey progress')+'</span><span class="dp-bar"><i style="width:'+pct+'%"></i></span><span class="dp-num">'+doneN+' / '+UNITS.length+' '+L('درسًا','lessons')+' \u00B7 '+pct+'%</span></div></div>'
    +'<div class="kpi-grid">'
    +'<div class="kpi"><span class="ki" style="background:var(--gold);color:#3E2723">'+starIc+'</span><span><span class="kv">'+state.stars+' <span class="unit">★</span></span><small>'+L('مجموع النجوم — ','Total stars — ')+weekStars()+' '+L('هذا الأسبوع','this week')+'</small></span></div>'
    +'<div class="kpi"><span class="ki" style="background:var(--accent2)">'+flameIc+'</span><span><span class="kv">'+(state.dayStreak||0)+' <span class="unit">'+L('يوم','days')+'</span></span><small>'+L('سلسلة الأيام — ','Day streak — ')+(freezeUsed?L('تجميد هذا الأسبوع استُخدم ❄','this week’s freeze used ❄'):L('تجميد متاح هذا الأسبوع ❄','a freeze is available ❄'))+'</small></span></div>'
@@ -10637,19 +10686,30 @@ function jmPathD(a){
 function jmLegendStation(fill, stroke, flagFill, label){
   return '<span class="jm-lg"><svg width="17" height="17" viewBox="0 0 34 34" aria-hidden="true"><rect x="15.6" y="6" width="2.8" height="22" fill="#795548"/><polygon points="18.4,6 29,9.4 18.4,13" fill="'+flagFill+'" stroke="'+stroke+'" stroke-width="1.4" stroke-linejoin="round"/><rect x="6" y="13" width="22" height="12" rx="2" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.8"/><rect x="4" y="27" width="26" height="3.4" rx="1.7" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.2"/></svg>'+label+'</span>';
 }
-function jmHero(pt, z, title, cur, kind, side){
+function jmHero(pt, z, title, cur, kind, side, uid){
   var onFinal=(kind==='final');
   var feetY=pt.y+(onFinal? 34 : 15);
   var hx= side>0 ? pt.x+(onFinal? 46 : 36) : pt.x-(onFinal? 104 : 92);
   var hy=Math.max(z.top+4, feetY-58);
   var hero=mascotSVG(58,false).replace('<svg ', '<svg x="'+hx+'" y="'+hy+'" ');
   var head=(cur && cur.complete) ? L('أكملت الرحلة!','Journey complete!') : L('أنت هنا','You are here');
-  var bw=Math.min(330, Math.max(120, Math.round(Math.max(title.length, head.length)*8.6+38)));
-  var bub='<g transform="translate('+pt.x+' '+(hy-14)+')">'
-   +'<path d="M-7 -2 L7 -2 L0 7 Z" fill="rgba(0,47,40,.95)"/>'
-   +'<rect x="'+(-bw/2)+'" y="-48" width="'+bw+'" height="46" rx="16" fill="rgba(0,47,40,.95)" stroke="#F4A900" stroke-width="1.5"/>'
-   +'<text y="-29" text-anchor="middle" font-size="11" font-weight="800" fill="#FFD54F">'+esc(head)+'</text>'
-   +'<text y="-10" text-anchor="middle" font-size="13.5" font-weight="900" fill="#FFF8E1">'+esc(title)+'</text></g>';
+  var gl=(!onFinal && uid) ? gradeLabel(uid) : '';
+  var bw=Math.min(344, Math.max(120, Math.round(Math.max(title.length, head.length, gl.length)*8.6+38)));
+  var bub;
+  if(gl){
+    bub='<g transform="translate('+pt.x+' '+(hy-14)+')">'
+     +'<path d="M-7 -2 L7 -2 L0 7 Z" fill="rgba(0,47,40,.95)"/>'
+     +'<rect x="'+(-bw/2)+'" y="-66" width="'+bw+'" height="64" rx="16" fill="rgba(0,47,40,.95)" stroke="#F4A900" stroke-width="1.5"/>'
+     +'<text y="-48" text-anchor="middle" font-size="11" font-weight="800" fill="#FFD54F">'+esc(head)+'</text>'
+     +'<text y="-29" text-anchor="middle" font-size="13.5" font-weight="900" fill="#FFF8E1">'+esc(title)+'</text>'
+     +'<text y="-10" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFE082">'+esc(gl)+'</text></g>';
+  } else {
+    bub='<g transform="translate('+pt.x+' '+(hy-14)+')">'
+     +'<path d="M-7 -2 L7 -2 L0 7 Z" fill="rgba(0,47,40,.95)"/>'
+     +'<rect x="'+(-bw/2)+'" y="-48" width="'+bw+'" height="46" rx="16" fill="rgba(0,47,40,.95)" stroke="#F4A900" stroke-width="1.5"/>'
+     +'<text y="-29" text-anchor="middle" font-size="11" font-weight="800" fill="#FFD54F">'+esc(head)+'</text>'
+     +'<text y="-10" text-anchor="middle" font-size="13.5" font-weight="900" fill="#FFF8E1">'+esc(title)+'</text></g>';
+  }
   return bub+hero;
 }
 function jmFinalNode(z, pt, cur){
@@ -10768,7 +10828,7 @@ function jmSVG(lay, cur){
     z.pts.forEach(function(pt){
       if(pt.kind==='final'){
         s+=jmFinalNode(z, pt, cur);
-        if(cur && cur.kind==='final' && cur.wi===wi){ var lp=z.pts[z.pts.length-2]; heroInfo={pt:pt, z:z, title:(cur.complete? L('خط النهاية','The Finish Line') : L('الاختبار النهائي','Final Exam')), kind:'final', side:(lp&&lp.x<pt.x)?1:-1}; }
+        if(cur && cur.kind==='final' && cur.wi===wi){ var lp=z.pts[z.pts.length-2]; heroInfo={pt:pt, z:z, title:(cur.complete? L('خط النهاية','The Finish Line') : L('الاختبار النهائي','Final Exam')), kind:'final', side:(lp&&lp.x<pt.x)?1:-1, uid:0}; }
         return;
       }
       var u=pt.u, title=uTitle(u);
@@ -10787,9 +10847,11 @@ function jmSVG(lay, cur){
       var flagPts= !unlocked
         ? (pt.x+2)+','+(pt.y-56)+' '+(pt.x+2)+','+(pt.y-42)+' '+(pt.x+11)+','+(pt.y-47.5)
         : (pt.x+2)+','+(pt.y-56)+' '+(pt.x+24)+','+(pt.y-51)+' '+(pt.x+2)+','+(pt.y-45);
-      var twpx=Math.min(300, Math.max(96, Math.round(title.length*8.2+30)));
+      var tipText=title+' • '+gradeLabel(u.id);
+      var twpx=Math.min(344, Math.max(96, Math.round(tipText.length*8.2+30)));
+      var tipTL=(tipText.length*8.2>twpx-24) ? ' textLength="'+(twpx-24)+'" lengthAdjust="spacingAndGlyphs"' : '';
       var tipY=isCur? pt.y+64 : pt.y-76;
-      var tip='<g class="node-tip" transform="translate('+pt.x+' '+tipY+')"><rect x="'+(-twpx/2)+'" y="-15" width="'+twpx+'" height="30" rx="15" fill="rgba(0,47,40,.94)" stroke="#F4A900" stroke-width="1.5"/><text y="5.5" text-anchor="middle" font-size="13.5" fill="#FFF8E1">'+esc(title)+'</text></g>';
+      var tip='<g class="node-tip" transform="translate('+pt.x+' '+tipY+')"><rect x="'+(-twpx/2)+'" y="-15" width="'+twpx+'" height="30" rx="15" fill="rgba(0,47,40,.94)" stroke="#F4A900" stroke-width="1.5"/><text y="5.5" text-anchor="middle" font-size="13.5" fill="#FFF8E1"'+tipTL+'>'+esc(tipText)+'</text></g>';
       var platX=isCur? pt.x-100 : pt.x-33, platW=isCur? 134 : 66;
       var titleTL= (title.length*6.4>120) ? ' textLength="120" lengthAdjust="spacingAndGlyphs"' : '';
       s+='<ellipse cx="'+pt.x+'" cy="'+(pt.y+27)+'" rx="'+(isCur?52:30)+'" ry="5" fill="rgba(0,30,24,.16)"/>'
@@ -10801,16 +10863,16 @@ function jmSVG(lay, cur){
        +'<polygon class="node-star" points="'+(pt.x-26)+','+(pt.y-42)+' '+(pt.x+26)+','+(pt.y-42)+' '+(pt.x+26)+','+(pt.y-16)+' '+(pt.x-26)+','+(pt.y-16)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw2+'"/>'
        +'<polygon class="'+flagCls+'" points="'+flagPts+'" fill="'+flagFill+'" stroke="'+flagStroke+'" stroke-width="1.6" stroke-linejoin="round"/>'
        +(done? '<polygon points="'+starPts(pt.x+9.5,pt.y-50.5,3.4,1.5,5,-Math.PI/2)+'" fill="#fff"/>':'')
-       +inner+tip+'<title>'+esc(title)+'</title></g>'
+       +inner+tip+'<title>'+esc(title+' — '+gradeLabel(u.id))+'</title></g>'
        +'<text class="jm-st-title'+(isCur?' cur':'')+(unlocked?'':' locked')+'" x="'+pt.x+'" y="'+(pt.y+42)+'" text-anchor="middle" font-size="11.5"'+titleTL+'>'+esc(title)+'</text>';
       if(done){ var st=unitStars(u);
         if(st>0) s+='<text x="'+pt.x+'" y="'+(pt.y+58)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#B28700">'+'★'.repeat(Math.min(st,4))+'</text>';
         s+='<polygon class="tw" style="animation-delay:'+((u.id*3)%20/10).toFixed(1)+'s" points="'+starPts(pt.x+30,pt.y-34,6,2.5,4,-Math.PI/2)+'" fill="#FFD54F"/>';
       }
-      if(isCur) heroInfo={pt:pt, z:z, title:title, kind:'lesson', side:-1};
+      if(isCur) heroInfo={pt:pt, z:z, title:title, kind:'lesson', side:-1, uid:u.id};
     });
   });
-  if(heroInfo) s+=jmHero(heroInfo.pt, heroInfo.z, heroInfo.title, cur, heroInfo.kind, heroInfo.side);
+  if(heroInfo) s+=jmHero(heroInfo.pt, heroInfo.z, heroInfo.title, cur, heroInfo.kind, heroInfo.side, heroInfo.uid);
   s+='</svg>';
   return s;
 }
@@ -11074,7 +11136,7 @@ renderFromZeroEntry();
 #view-home .wrap,#view-home footer{position:relative;z-index:1}
 @media (prefers-color-scheme: dark){html:not([data-theme="light"]) #view-home{background:linear-gradient(165deg,#07231d 0%,#0a2e27 45%,#0d3b32 100%)}}
 html[data-theme="dark"] #view-home{background:linear-gradient(165deg,#07231d 0%,#0a2e27 45%,#0d3b32 100%)}
-#view-home .hero{display:none}
+#view-home .hero{display:none!important}
 #view-home #companionEntry,#view-home #readingEntry,#view-home #challengeEntry,#view-home #fromZeroEntry,#view-home #dashHeadComp,#view-home #dashHeadRead,#view-home #dashHeadChal{display:none}
 /* --- الترويسة --- */
 .cc-head{display:flex;align-items:center;gap:10px;padding:9px 2px 8px;flex-wrap:wrap;row-gap:4px;border-bottom:1.5px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(198,150,25,.55) 30%,rgba(198,150,25,.55) 70%,transparent) 1;box-shadow:0 12px 14px -14px rgba(120,90,10,.45)}
@@ -11231,6 +11293,8 @@ function ccPlaceAfter(ref, node){ if(ref && node && ref.parentNode && ref.nextSi
 function ccOrganize(){
   var wrap=document.querySelector('#view-home .wrap'); if(!wrap) return;
   var ps=wrap.querySelector('.path-switch'); if(!ps) return;
+  var oldHero=wrap.querySelector('.hero');
+  if(oldHero){ try{ oldHero.style.setProperty('display','none','important'); oldHero.setAttribute('aria-hidden','true'); }catch(e){} }
   function host(id, cls){ var el=document.getElementById(id); if(!el){ el=document.createElement('div'); el.id=id; if(cls) el.className=cls; wrap.appendChild(el); } return el; }
   var head=host('ccHead','cc-head'), share=host('ccShare'), miss=host('ccMissions'), cards=host('ccCards','cc-cards'), more=host('ccMore','cc-more');
   var heroCard=$('heroCard'), en=$('enEntry'), dash=$('dashHead');
@@ -11256,6 +11320,63 @@ setLang=function(l){ _ccSetLangOrig(l); try{ renderCcHome(); }catch(e){} };
 ccOrganize();
 renderCcHome();
 </script>
+
+<style>
+/* ===== جولة التلميع الشاملة: بطاقة البطل مضغوطة + لوحة ترحيب نحيفة + إيقاع موحّد للرئيسية ===== */
+/* --- لوحة الترحيب: بلا حلقة عملاقة، شريط تقدّم نحيف --- */
+#dashHead{margin-top:12px}
+#view-home .dash-panel{padding:14px 16px;border-radius:20px;box-shadow:0 10px 24px rgba(4,56,47,.18)}
+#view-home .dash-top{gap:11px}
+#view-home .dash-ava{width:52px;height:52px;font-size:1.55rem;border-width:2.5px}
+#view-home .dash-hi{font-size:.84rem}
+#view-home .dash-meta{min-width:168px}
+#view-home .dash-meta b{font-size:1.32rem;line-height:1.25}
+#view-home .dash-chips{gap:6px;margin-top:6px}
+#view-home .dchip{padding:2px 11px;font-size:.79rem}
+.dash-prog{position:relative;display:flex;align-items:center;gap:9px;margin-top:11px}
+.dash-prog .dp-label{font-weight:800;font-size:.8rem;opacity:.94;white-space:nowrap}
+.dash-prog .dp-bar{flex:1;height:9px;background:rgba(0,0,0,.28);border-radius:999px;overflow:hidden;min-width:60px}
+.dash-prog .dp-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#FFD54F);border-radius:999px;transition:width .6s}
+.dash-prog .dp-num{font-family:"Cairo";font-weight:900;font-size:.84rem;color:#FFE082;white-space:nowrap}
+@media (prefers-reduced-motion: reduce){.dash-prog .dp-bar i{transition:none}}
+/* --- مؤشرات KPI: عمودان في الهواتف بدل عمود واحد طويل --- */
+#view-home .kpi-grid{gap:10px;margin-top:10px}
+@media(max-width:380px){#view-home .kpi-grid{grid-template-columns:1fr 1fr}#view-home .kpi{padding:10px 11px;gap:9px;border-radius:16px}#view-home .kpi .ki{width:38px;height:38px;border-radius:12px}#view-home .kpi .kv{font-size:1.32rem}#view-home .kpi small{font-size:.73rem;line-height:1.4}}
+/* --- بطاقة البطل: strip مضغوط أنيق بلا فراغ ميت --- */
+#view-home .hero-card{margin-top:12px;padding:13px 14px;border-radius:20px;box-shadow:0 10px 24px rgba(4,56,47,.16)}
+#view-home .hero-card-top{gap:10px}
+#view-home .hero-ava{width:42px;height:42px;font-size:1.28rem;border-width:2px}
+#view-home .hero-card-top .hmeta{min-width:118px}
+#view-home .hero-card-top .hmeta b{font-size:1.12rem;line-height:1.3}
+#view-home .hero-card-top .hmeta small{font-size:.8rem;line-height:1.45;display:block}
+#view-home .hero-streak{font-size:.88rem;padding:4px 12px}
+#view-home .hero-daily{margin-top:10px;padding:9px 12px;border-radius:14px}
+#view-home .hero-daily .hd-row{gap:8px}
+#view-home .hero-daily b{font-size:.98rem}
+#view-home .hero-daily p{font-size:.85rem;line-height:1.5;margin-top:2px}
+#view-home .hero-daily .big-btn{padding:9px 20px;font-size:.97rem}
+#view-home .hero-continue{flex-direction:row;align-items:center;flex-wrap:wrap;margin-top:10px;gap:9px}
+#view-home .hero-continue .cont-btn{width:auto;justify-content:center;font-size:.99rem;padding:10px 20px;border-radius:999px;white-space:nowrap}
+#view-home .hero-continue small{text-align:start;font-size:.83rem;line-height:1.45;flex:1;min-width:128px;opacity:.94}
+#view-home .hero-level{margin-top:10px;padding:9px 12px;border-radius:14px}
+#view-home .hero-level .hl-row{gap:7px}
+#view-home .hero-level b{font-size:.93rem}
+#view-home .hero-level .hl-bar{height:9px;min-width:84px}
+#view-home .hero-level .hl-next{font-size:.78rem;white-space:nowrap}
+#view-home .lvl-path{margin-top:7px}
+#view-home .lvl-node .ld{width:22px;height:22px;margin-bottom:2px}
+#view-home .lvl-node::before{top:11px;height:2.5px}
+#view-home .lvl-node small{font-size:.64rem}
+#view-home .lvl-node.current .ld{box-shadow:0 0 0 4px rgba(244,169,0,.35)}
+/* --- إيقاع موحّد لأقسام الرئيسية وصف المشاركة --- */
+#ccShare .home-share{margin-top:8px;gap:7px}
+#ccShare .home-share .share-btn,#ccShare .home-share .dl-btn{padding:8px 16px;font-size:.92rem}
+#ccShare .home-share p{font-size:.8rem}
+#view-home .cc-cards{margin-top:12px}
+#view-home .cc-more{margin-top:10px}
+#view-home .dash-sec-head{margin:22px 0 4px}
+@media(max-width:480px){#view-home .hero-continue .cont-btn{flex-basis:100%}#view-home .hero-continue small{flex-basis:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+</style>
 
 </body>
 </html>
