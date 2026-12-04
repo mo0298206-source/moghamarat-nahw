@@ -1,0 +1,23 @@
+name: Temporary replace v1.6 APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  replace-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move v1.11 content onto v1.6 filename with git mv
+        run: |
+          git config user.name "mo0298206-source"
+          git config user.email "mo0298206-source@users.noreply.github.com"
+          ls -l MoghamaratNahw-v1.6.apk MoghamaratNahw-v1.11.apk MoghamaratNahw-v1.7.apk
+          git mv -f MoghamaratNahw-v1.11.apk MoghamaratNahw-v1.6.apk
+          git status --short
+          ls -l MoghamaratNahw-v1.6.apk MoghamaratNahw-v1.7.apk
+          git commit -m "Update APK at the published link to v1.11 content (slim build 46 baked in)"
+          git push
