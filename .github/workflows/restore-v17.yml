@@ -1,0 +1,18 @@
+name: Restore original v1.7 APK
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore original MoghamaratNahw-v1.7.apk from 18467e7
+        run: |
+          git checkout 18467e7 -- MoghamaratNahw-v1.7.apk
+          git config user.name "mo0298206-source"
+          git config user.email "mo0298206-source@users.noreply.github.com"
+          git add MoghamaratNahw-v1.7.apk
+          git commit -m "Restore original MoghamaratNahw-v1.7.apk from 18467e7"
+          git push
