@@ -419,10 +419,19 @@ body{font-size:16px}
 .path-card-flag{width:54px;height:54px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:"Cairo";font-weight:900;font-size:1.25rem;border:3px solid var(--gold)}
 .path-card b{font-family:"Cairo";font-size:1.25rem}
 .path-card .pc-desc{color:var(--muted);font-size:.92rem;line-height:1.65}
-.path-switch{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;background:var(--surface);border:2px solid var(--gold);border-radius:18px;padding:12px 16px;margin-top:16px;box-shadow:0 8px 22px rgba(0,77,64,.07)}
-.path-switch .ps-label{font-family:"Cairo";font-weight:900;font-size:1rem;color:var(--teal-dark)}
+.path-switch{display:flex;flex-direction:column;align-items:stretch;gap:4px;background:var(--surface);border:1.5px solid var(--gold);border-radius:16px;padding:8px 12px;margin-top:10px;box-shadow:0 4px 14px rgba(0,77,64,.07)}
+.path-switch .ps-row1{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap}
+.path-switch .ps-label{font-family:"Cairo";font-weight:900;font-size:.92rem;color:var(--teal-dark);white-space:nowrap;line-height:1.25}
 @media (prefers-color-scheme: dark){html:not([data-theme="light"]) .path-switch .ps-label{color:#7ED3C3}}html[data-theme="dark"] .path-switch .ps-label{color:#7ED3C3}
-.path-switch .ps-note{color:var(--muted);font-size:.85rem;flex-basis:100%;line-height:1.6}
+.path-switch .lang-choice{padding:2px;gap:4px}
+.path-switch .lang-choice button{flex:1;padding:4px 13px;font-size:.85rem;min-height:30px;line-height:1.2}
+.path-switch .ps-diff{border:none;background:transparent;color:#b8860b;font-family:"Cairo";font-weight:800;font-size:.78rem;cursor:pointer;padding:2px;white-space:nowrap;line-height:1.25;min-height:28px}
+.path-switch .ps-diff .ps-chev{display:inline-block;transition:transform .2s}
+.path-switch .ps-diff[aria-expanded="true"] .ps-chev{transform:rotate(180deg)}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .path-switch .ps-diff{color:#E9BC3F}}html[data-theme="dark"] .path-switch .ps-diff{color:#E9BC3F}
+.path-switch .ps-note{color:var(--muted);font-size:.78rem;line-height:1.4}
+.path-switch .ps-more{color:var(--muted);font-size:.8rem;line-height:1.65;border-top:1px dashed var(--line);padding-top:7px}
+@media(max-width:380px){.path-switch{padding:7px 10px}.path-switch .ps-note{font-size:.74rem;line-height:1.45}.path-switch .lang-choice button{padding:4px 10px;font-size:.82rem}}
 [dir="ltr"] .bubble::after{transform:rotate(-45deg)}
 [dir="ltr"] body{letter-spacing:0}
 
@@ -1578,12 +1587,16 @@ html[data-theme="dark"] .fz-speak{background:#2A2118}
   <div class="wrap">
     <!-- مفتاح مسار التعلّم: الطريقان ظاهران دائمًا أعلى الرئيسية، والتبديل في أي وقت دون فقدان التقدّم -->
     <div class="path-switch no-i18n" role="group" aria-label="مسار التعلّم · Learning path">
-      <span class="ps-label">مسار التعلّم · <span dir="ltr" lang="en">Learning path</span></span>
+      <div class="ps-row1">
+        <span class="ps-label" id="psLabel">مسار التعلّم</span>
+        <button type="button" class="ps-diff" id="psDiffBtn" aria-expanded="false" aria-controls="psMore" onclick="togglePsDiff()">ما الفرق؟ <span class="ps-chev" aria-hidden="true">▾</span></button>
+      </div>
       <div class="lang-choice">
         <button id="pathAr" class="on" onclick="setPath('ar')">أتحدّث العربية</button>
         <button id="pathEn" onclick="setPath('en')"><span dir="ltr" lang="en">I speak English</span></button>
       </div>
-      <span class="ps-note">اختر مسارك: العربية للناطقين بها، والإنجليزية لمن يتعلّم العربية لغةً ثانية — بدّل في أي وقت وتقدّمك ونجومك وشهاداتك محفوظة كما هي. · <span dir="ltr" lang="en">Pick your path — Arabic speakers, or English speakers learning Arabic. Switch anytime; your progress, stars and certificates stay exactly as they are.</span></span>
+      <span class="ps-note" id="psHint">تقدّمك ونجومك وشهاداتك محفوظة.</span>
+      <div class="ps-more" id="psMore" hidden>اختر مسارك: العربية للناطقين بها، والإنجليزية لمن يتعلّم العربية لغةً ثانية — في مسار الإنجليزية تُشرح القواعد بالإنجليزية مع أمثلة عربية مترجمة. بدّل في أي وقت وتقدّمك ونجومك وشهاداتك محفوظة كما هي. · <span dir="ltr" lang="en">Pick your path: Arabic for native speakers, or English for those learning Arabic as a second language — on the English path the rules are explained in English with translated Arabic examples. Switch anytime; your progress, stars and certificates stay exactly as they are.</span></div>
     </div>
 
     <section class="hero">
@@ -11064,15 +11077,15 @@ html[data-theme="dark"] #view-home{background:linear-gradient(165deg,#07231d 0%,
 #view-home .hero{display:none}
 #view-home #companionEntry,#view-home #readingEntry,#view-home #challengeEntry,#view-home #fromZeroEntry,#view-home #dashHeadComp,#view-home #dashHeadRead,#view-home #dashHeadChal{display:none}
 /* --- الترويسة --- */
-.cc-head{display:flex;align-items:center;gap:10px;padding:14px 2px 2px;flex-wrap:wrap;row-gap:4px}
-.cc-logo{width:52px;height:52px;border-radius:50%;flex:0 0 auto;border:2.5px solid #d9a521;box-shadow:0 3px 10px rgba(160,110,10,.35),inset 0 0 0 2px #fff8e6;overflow:hidden;background:#fff;display:grid;place-items:center}
+.cc-head{display:flex;align-items:center;gap:10px;padding:9px 2px 8px;flex-wrap:wrap;row-gap:4px;border-bottom:1.5px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(198,150,25,.55) 30%,rgba(198,150,25,.55) 70%,transparent) 1;box-shadow:0 12px 14px -14px rgba(120,90,10,.45)}
+.cc-logo{width:44px;height:44px;border-radius:50%;flex:0 0 auto;border:2.5px solid #d9a521;box-shadow:0 3px 10px rgba(160,110,10,.35),inset 0 0 0 2px #fff8e6;overflow:hidden;background:#fff;display:grid;place-items:center}
 .cc-logo svg{display:block}
 .cc-brand{flex:1;min-width:132px}
-.cc-brand h2{margin:0;font-family:"Cairo";font-size:1.24rem;font-weight:900;color:#0a3f3a;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-brand h2{margin:0;font-family:"Cairo";font-size:1.13rem;font-weight:900;color:#0a3f3a;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cc-brand h2 .gold{color:#c08f10}
 .cc-brand p{margin:0;font-size:.7rem;color:#5d7a74;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cc-pills{display:flex;gap:6px;flex:0 0 auto;margin-inline-start:auto}
-.cc-pill{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid #e3ddc8;border-radius:999px;padding:4px 10px;font-size:.82rem;font-weight:800;color:#7a5b06;box-shadow:0 2px 6px rgba(90,80,40,.10);font-family:"Cairo";line-height:1.2}
+.cc-pill{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid #e3ddc8;border-radius:999px;padding:3px 9px;font-size:.8rem;font-weight:800;color:#7a5b06;box-shadow:0 2px 6px rgba(90,80,40,.10);font-family:"Cairo";line-height:1.2}
 .cc-pill.streak{color:#c2530c}
 .cc-pill svg{width:15px;height:15px;flex:0 0 auto}
 @media (prefers-color-scheme: dark){html:not([data-theme="light"]) .cc-brand h2{color:#7ED3C3}html:not([data-theme="light"]) .cc-brand p{color:#A7BDB5}html:not([data-theme="light"]) .cc-pill{background:#162622;border-color:#2A423B}}
@@ -11108,10 +11121,12 @@ html[dir="ltr"] .cc-arrow svg{transform:scaleX(-1)}
 .cc-pct{font-size:.76rem;font-weight:800;color:#a67c0a;font-family:"Cairo";white-space:nowrap}
 @media (prefers-color-scheme: dark){html:not([data-theme="light"]) .cc-card{background:#162622;color:#EAF4F0}html:not([data-theme="light"]) .cc-title{color:#7ED3C3}html:not([data-theme="light"]) .cc-desc{color:#A7BDB5}html:not([data-theme="light"]) .cc-track{background:#2A423B}}
 html[data-theme="dark"] .cc-card{background:#162622;color:#EAF4F0}html[data-theme="dark"] .cc-title{color:#7ED3C3}html[data-theme="dark"] .cc-desc{color:#A7BDB5}html[data-theme="dark"] .cc-track{background:#2A423B}
-@media(max-width:380px){.cc-scene{width:110px}.cc-txt{padding:11px 11px 10px}.cc-title{font-size:1.05rem}.cc-desc{font-size:.77rem}.cc-brand h2{font-size:1.13rem}.cc-pill{padding:4px 8px;font-size:.78rem}}
+@media(max-width:380px){.cc-scene{width:110px}.cc-txt{padding:11px 11px 10px}.cc-title{font-size:1.05rem}.cc-desc{font-size:.77rem}.cc-brand h2{font-size:1.04rem}.cc-pill{padding:3px 7px;font-size:.76rem}.cc-brand{min-width:104px}.cc-logo{width:40px;height:40px}html[dir="ltr"] .cc-brand{min-width:148px}}
 html[dir="ltr"] .cc-brand{min-width:168px}
 html[dir="ltr"] .cc-brand h2{font-size:1.08rem}
 html[dir="ltr"] .cc-brand p{white-space:normal}
+@media(max-width:380px){html[dir="ltr"] .cc-brand{min-width:146px}html[dir="ltr"] .cc-brand h2{font-size:1rem}html[dir="ltr"] .cc-brand p{display:none}}
+@media(max-width:380px){.cc-head{padding-bottom:6px;row-gap:3px}}
 /* --- الشبكة الثانوية --- */
 .cc-more{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
 .cc-tile{background:#fff;border:1px solid rgba(13,59,55,.06);border-radius:16px;box-shadow:0 3px 10px rgba(13,59,55,.07);padding:10px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;font-family:inherit;color:#0d3b37;-webkit-appearance:none;appearance:none;transition:transform .15s}
@@ -11150,7 +11165,10 @@ function ccCard(scene, title, chip, desc, mrow, onclick){
 }
 function renderCcHome(){
   var head=$('ccHead'); if(!head) return;
-  head.innerHTML='<span class="cc-logo" aria-hidden="true">'+mascotSVG(47,false)+'</span>'
+  var hint=$('psHint'); if(hint) hint.textContent=L('تقدّمك ونجومك وشهاداتك محفوظة.','Progress, stars & certificates are kept.');
+  var psLbl=$('psLabel'); if(psLbl) psLbl.textContent=L('مسار التعلّم','Learning path');
+  var psDb=$('psDiffBtn'); if(psDb) psDb.innerHTML=L('ما الفرق؟',"What's the difference?")+' <span class="ps-chev" aria-hidden="true">▾</span>';
+  head.innerHTML='<span class="cc-logo" aria-hidden="true">'+mascotSVG(40,false)+'</span>'
    +'<span class="cc-brand"><h2>'+L('مغامرات <span class="gold">النحو</span>','Grammar <span class="gold">Adventures</span>')+'</h2><p>'+L('تعلّم النحو بالصور واللعب','Learn grammar through pictures and play')+'</p></span>'
    +'<span class="cc-pills"><span class="cc-pill streak" title="'+L('سلسلة الأيام المتتالية','Day streak')+'">'+CC_FLAME+ccNum(state.dayStreak||0)+'</span>'
    +'<span class="cc-pill" title="'+L('نقاط نحّو','Nahho points')+'">'+CC_STAR+ccNum(state.xp||0)+'</span></span>';
@@ -11201,6 +11219,13 @@ function renderCcHome(){
    + tile('#00695C','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 15.2c2.3.3 4.1 1.8 4.7 4.3"/>', L('الطلاب','Students'), 'profiles')
    + tile('#37474F','<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 11l2 2 4-4"/>', L('ولي الأمر','Parents'), 'report');
   applyLang(more);
+}
+function togglePsDiff(){
+  var m=document.getElementById('psMore'), b=document.getElementById('psDiffBtn');
+  if(!m) return;
+  var open=!!m.hidden;
+  m.hidden=!open;
+  if(b) b.setAttribute('aria-expanded', open?'true':'false');
 }
 function ccPlaceAfter(ref, node){ if(ref && node && ref.parentNode && ref.nextSibling!==node) ref.parentNode.insertBefore(node, ref.nextSibling); }
 function ccOrganize(){
