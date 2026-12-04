@@ -8,6 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Restore original MoghamaratNahw-v1.7.apk from 18467e7
         run: |
           git checkout 18467e7 -- MoghamaratNahw-v1.7.apk
