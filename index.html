@@ -57,15 +57,20 @@ h1{font-size:1.65rem;font-weight:900;line-height:1.3}
   <a class="direct" id="direct" href="app.html">فتح التطبيق مباشرة</a>
 </div>
 <script>
-/* ===== مُحمِّل التطبيق الخفيف (sync 45) =====
-   هذه الصفحة الصغيرة هي كل ما يُحمَّل أولًا؛ تجلب النسخة الكاملة (app.html)
-   بلا حد زمني وتخزّنها في Cache Storage، ثم تعرضها على نفس رابط الجذر —
-   فتبقى كل المسارات النسبية (الصوت/الأيقونات) والتخزين المحلي كما هي تمامًا.
+/* ===== مُحمِّل التطبيق الخفيف (sync 48) =====
+   هذه الصفحة الصغيرة هي كل ما يُحمَّل أولًا. إن وُجدت نسخة مخزّنة في
+   Cache Storage تُعرض فورًا بلا أي انتظار (حتى لو وُجدت نسخة أحدث)،
+   ويُجلب التحديث في الخلفية بصمت ويستبدل النسخة المخزّنة — فيظهر عند
+   الفتح التالي. وبلا نسخة مخزّنة (أول تثبيت) يجلب النسخة الكاملة
+   (app.html) بشريط تقدّم ويخزّنها، ثم يعرضها على نفس رابط الجذر —
+   فتبقى كل المسارات النسبية (الصوت/الأيقونات) والتخزين المحلي كما هي.
+   طلب التطبيق الصريح من محدِّث التطبيق الداخلي (?upd=1) يبقى بالمسار
+   الأمامي الكامل كما كان.
    ملاحظة صيانة: يجب أن يطابق APP_BUILD هنا قيمة build في version.json
    وبصمة APP_BUILD داخل app.html دائمًا (يقرأها أيضًا محدِّث النسخ المدمجة). */
 (function(){
 'use strict';
-var APP_BUILD='20261204-47';
+var APP_BUILD='20261204-48';
 var CACHE_NAME='nahw-app-cache-v1';
 var PAGE_KEY='nahw-cache-page', META_KEY='nahw-cache-meta';
 var T={
@@ -130,7 +135,7 @@ function fetchBuild(){
   return r.json();
  }).then(function(j){return (j&&j.build)?String(j.build):null;}).catch(function(){return null;});
 }
-function download(url){
+function download(url,silent){
  var ctl=('AbortController' in window)?new AbortController():null;
  var stallTimer=null;
  function armStall(){
@@ -154,7 +159,7 @@ function download(url){
      for(var i=0;i<chunks.length;i++){all.set(chunks[i],off);off+=chunks[i].length;}
      return new TextDecoder('utf-8').decode(all);
     }
-    chunks.push(p.value);got+=p.value.length;setProgress(got,total);armStall();
+    chunks.push(p.value);got+=p.value.length;if(!silent)setProgress(got,total);armStall();
     return step();
    });
   }
@@ -167,35 +172,59 @@ function showFail(){
  setStatus(S.failed);setProgress(null);fillEl.classList.remove('indet');fillEl.style.width='0%';
  $('retry').style.display='inline-block';$('direct').style.display='inline-block';
 }
-function start(){
- attempts++;
- $('retry').style.display='none';$('direct').style.display='none';
+/* المسار الأمامي الكامل: أول تثبيت (لا نسخة مخزّنة) أو طلب تطبيق صريح
+   من محدِّث التطبيق الداخلي — تحقّق ثم تحميل بشريط تقدّم ثم عرض. */
+function foreground(cached){
  setStatus(S.checking);setProgress(null);
  fetchBuild().then(function(rb){
-  return cacheGet().then(function(cached){
-   if(rb&&cached&&cached.build===rb){render(cached.html);return null;}
-   if(rb){
-    setStatus(S.downloading);
-    return download('app.html?v='+encodeURIComponent(rb)).then(function(html){
-     var m=/APP_BUILD\s*=\s*'([^']+)'/.exec(html);
-     if(!m||m[1]!==rb)throw new Error('verify');
-     cachePut(html,rb);
-     render(html);
-     return null;
-    }).catch(function(e){
-     if(cached){render(cached.html);return null;}
-     throw e;
-    });
-   }
-   if(cached){render(cached.html);return null;}
-   throw new Error('offline-nocache');
-  });
+  if(rb&&cached&&cached.build===rb){render(cached.html);return null;}
+  if(rb){
+   setStatus(S.downloading);
+   return download('app.html?v='+encodeURIComponent(rb)).then(function(html){
+    var m=/APP_BUILD\s*=\s*'([^']+)'/.exec(html);
+    if(!m||m[1]!==rb)throw new Error('verify');
+    cachePut(html,rb);
+    render(html);
+    return null;
+   }).catch(function(e){
+    if(cached){render(cached.html);return null;}
+    throw e;
+   });
+  }
+  if(cached){render(cached.html);return null;}
+  throw new Error('offline-nocache');
  }).catch(function(){
   if(attempts<4){
    setStatus(S.retrying);setProgress(null);
    setTimeout(start,[4000,12000,25000][attempts-1]||25000);
   }else showFail();
  });
+}
+/* تحديث الخلفية الصامت (stale-while-revalidate): يُستدعى قبل عرض النسخة
+   المخزّنة مباشرة؛ يجلب أحدث نسخة ويتحقق من بصمتها ويستبدل المخزّنة —
+   بلا أي واجهة حاجبة. أي فشل يُبقي النسخة القديمة ويُعاد تلقائيًا عند
+   الفتح التالي. */
+function bgRefresh(fromBuild){
+ fetchBuild().then(function(rb){
+  if(!rb||rb===fromBuild)return null;
+  return download('app.html?v='+encodeURIComponent(rb),true).then(function(html){
+   var m=/APP_BUILD\s*=\s*'([^']+)'/.exec(html);
+   if(m&&m[1]===rb)cachePut(html,rb);
+  });
+ }).catch(function(){});
+}
+function start(){
+ attempts++;
+ $('retry').style.display='none';$('direct').style.display='none';
+ var explicit=/[?&](upd=1|v=)/.test(location.search||'');
+ cacheGet().then(function(cached){
+  if(cached&&!explicit){
+   bgRefresh(cached.build);
+   render(cached.html);
+   return;
+  }
+  foreground(cached);
+ },function(){foreground(null);});
 }
 $('retry').addEventListener('click',function(){attempts=0;failed=false;start();});
 setStatus(S.opening);
