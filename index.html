@@ -1874,11 +1874,11 @@ html[data-theme="dark"] .fz-speak{background:#2A2118}
     <div id="xpPanel"></div>
     <div id="badgesPreview"></div>
     <div id="starsWorlds"></div>
-    <section class="ads-panel" aria-label="الإعدادات">
-      <h4>الإعدادات</h4>
-      <p style="margin:0 0 12px;color:var(--muted);font-size:.96rem">اللغة والصوت والمظهر وألوان التطبيق وهدف الأسبوع والتقييم والتواصل — كلها الآن في شاشة إعدادات مستقلة تصل إليها من زر «الإعدادات» في الأعلى أو من شريط التنقل بالأسفل.</p>
-      <button class="big-btn" onclick="showView('settings')">افتح الإعدادات</button>
-    </section>
+    <div class="set-link-row">
+      <span class="slr-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></span>
+      <b>الإعدادات</b>
+      <button class="ghost-btn" onclick="showView('settings')">افتح الإعدادات</button>
+    </div>
   </div>
 </main>
 
@@ -11417,6 +11417,7 @@ renderCcHome();
 #ccShare .home-share .share-btn,#ccShare .home-share .dl-btn{padding:8px 16px;font-size:.92rem}
 #ccShare .home-share p{font-size:.8rem}
 #view-home .cc-cards{margin-top:12px}
+/* --- بطاقة البطل: فحص التناسب أظهر أن أقسامها الأربعة مضغوطة أصلًا من جولة الصقل (هوامش 9-10px) وباقي ارتفاعها محتوى فعلي، فتُركت كما هي --- */
 #view-home .cc-more{margin-top:10px}
 #view-home .dash-sec-head{margin:22px 0 4px}
 @media(max-width:480px){#view-home .hero-continue .cont-btn{flex-basis:100%}#view-home .hero-continue small{flex-basis:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
@@ -11510,6 +11511,76 @@ html[data-theme="dark"] #view-home .cc-head{background-image:var(--v3-arab-gold)
 html[data-theme="dark"] #view-home .cc-card{background-image:var(--v3-arab-gold),linear-gradient(180deg,#182c26 0%,#142620 100%);border-color:rgba(244,169,0,.28)}
 html[data-theme="dark"] #view-home .cc-badge{background:radial-gradient(circle at 32% 28%,#2a4438,#1d2f29 65%,#16261f);border-color:#c99612}
 html[data-theme="dark"] #view-home .dash-sec-head span{color:#c9a83c}
+</style>
+
+<style>
+/* ===== جولة تصغير الترويسة + ملاءمة القوالب: ترويسة مشهدية أصغر بنحو الربع + شدّ خفيف لشريط الأعلى على الجوال + تناسق أحجام ومسافات كتل الرئيسية (مهمات أدمق، بطاقات أخفّ هوامش، إيقاع أقسام موحّد) — CSS فقط، كل الروابط والوظائف كما هي ===== */
+#view-home .cc-head{padding:7px 10px;gap:8px;row-gap:3px;border-radius:17px}
+#view-home .cc-head::before{width:50px;height:50px;top:-11px;inset-inline-end:-6px}
+#view-home .cc-head::after{height:20px;background-size:100% 20px}
+#view-home .cc-logo{width:40px;height:40px;border-width:2.5px}
+#view-home .cc-brand h2{font-size:1.05rem}
+#view-home .cc-brand p{font-size:.68rem}
+#view-home .cc-pill{padding:2px 8px;font-size:.76rem;gap:3px}
+#view-home .cc-pill svg{width:13px;height:13px}
+html[dir="ltr"] #view-home .cc-brand{min-width:140px}
+@media(max-width:380px){
+#view-home .cc-head{padding:6px 9px}
+#view-home .cc-logo{width:37px;height:37px}
+#view-home .cc-brand h2{font-size:.99rem}
+#view-home .cc-brand{min-width:100px}
+html[dir="ltr"] #view-home .cc-brand{min-width:136px}
+#view-home .cc-pill{padding:2px 7px;font-size:.73rem}
+}
+/* --- شريط الأعلى: شدّ خفيف على الجوال فقط --- */
+@media(max-width:560px){
+.topbar-in{padding:7px 12px;gap:8px}
+.brand-badge{width:38px;height:38px;border-radius:12px}
+.brand h1{font-size:1.02rem}
+.brand p{font-size:.72rem}
+.icon-btn{width:38px;height:38px}
+.settings-btn{min-height:38px;padding:4px 14px;font-size:.87rem}
+.stars-box{padding:4px 11px}
+.profile-chip{padding-top:3px;padding-bottom:3px}
+.lang-toggle button{min-height:33px;padding:4px 11px}
+}
+/* --- منطقة الترحيب: هوامش أنسب لنفس المحتوى --- */
+#view-home .dash-panel{padding:12px 15px}
+#view-home .dash-ava{width:54px;height:54px}
+#view-home .hero-card{margin-top:10px;padding:12px 13px}
+#ccShare .home-share{margin-top:8px;gap:7px}
+/* --- المهمات وبطاقات الحزمة: صفوف أرشق بلا فراغ زائد --- */
+#view-home .b1-card{padding:14px 15px}
+#view-home .b1-card p{margin-bottom:8px}
+#view-home .mission-row{padding:8px 10px;margin-bottom:7px;gap:8px}
+#view-home .mission-row .mic{width:34px;height:34px;border-radius:10px}
+#view-home .mission-row .mtxt{min-width:96px}
+#view-home .mission-row .big-btn,#view-home .mission-row .ghost-btn{padding:6px 14px;font-size:.88rem;min-height:37px}
+/* --- إيقاع الأقسام: مسافات موحّدة متناسبة --- */
+#view-home .dash-sec-head{margin:20px 0 8px}
+#view-home .cc-cards{margin-top:12px}
+/* --- صف الإعدادات المدمج في شاشة النجوم (بديل بطاقة العنصر النائب العملاقة) --- */
+#view-stars .set-link-row{display:flex;align-items:center;gap:11px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:10px 14px;margin-top:16px;box-shadow:0 6px 16px rgba(0,77,64,.05)}
+#view-stars .set-link-row .slr-ic{width:36px;height:36px;border-radius:11px;background:var(--teal);color:#fff;display:grid;place-items:center;flex-shrink:0}
+#view-stars .set-link-row b{font-family:"Cairo";font-size:1rem;color:var(--teal-dark);flex:1}
+#view-stars .set-link-row .ghost-btn{margin:0;flex-shrink:0}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) #view-stars .set-link-row b{color:var(--bright)}}
+html[data-theme="dark"] #view-stars .set-link-row b{color:var(--bright)}
+/* --- ترويسة الأذكار: نفس المحتوى بهوامش أنسب --- */
+#view-adhkar .scene{padding:16px 16px 14px}
+#view-adhkar .scene h3{font-size:1.45rem}
+#view-adhkar .scene p{line-height:1.55}
+#view-adhkar .adhkar-tabs{margin-top:10px}
+/* --- بانر القراءة ومن الصفر: هوامش أنسب --- */
+#view-reading .rd-banner,#view-fromzero .rd-banner{padding:16px 16px 15px}
+#view-reading .rd-banner h3,#view-fromzero .rd-banner h3{font-size:1.32rem}
+#view-reading .rd-banner p,#view-fromzero .rd-banner p{line-height:1.55}
+/* --- بطاقة مجموعة الواتساب في الرئيسية: أدمق --- */
+#view-home .wa-group-card{padding:13px 15px;margin-top:12px;gap:11px}
+#view-home .wa-group-card .wa-ic{width:44px;height:44px}
+#view-home .wa-group-card .wa-txt p{line-height:1.55}
+/* --- البطاقات الخمس على الشاشات الضيقة: توازن مشهد/نص أفضل --- */
+@media(max-width:380px){#view-home .cc-scene{width:112px}#view-home .cc-badge{inset-inline-start:94px}}
 </style>
 
 </body>
