@@ -460,7 +460,7 @@ html[data-theme="dark"] .dev-mail{color:#7ED3C3}
 .dl-btn-sm{padding:8px 20px;font-size:.97rem;box-shadow:0 5px 14px rgba(0,105,92,.25)}
 .home-share .dl-btn{margin-top:10px}
 /* داخل التطبيق المثبّت (وسم native-app على html) لا معنى لزرّ «حمّل التطبيق» — يُخفى هو وصفّه في الإعدادات، ويبقيان ظاهرين لزوار نسخة الويب */
-html.native-app .app-dl-link{display:none!important}
+html.native-app .app-dl-link,html.ios-web .app-dl-link{display:none!important}
 html.native-app .dl-row{display:none!important}
 .home-share{margin:16px auto 2px;text-align:center}
 .home-share p{margin:7px auto 0;color:var(--muted);font-size:.9rem;max-width:520px}
@@ -1482,6 +1482,12 @@ img,svg,video,table{max-width:100%}
   html{scroll-behavior:auto}
 }
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مغامرات النحو">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
 
@@ -10790,5 +10796,22 @@ setLang=function(l){
 };
 </script>
 
+
+<script>/* تثبيت الآيفون: كشف iOS وإظهار تلميح «إضافة إلى الشاشة الرئيسية» مرة واحدة */
+(function(){try{
+ var ua=navigator.userAgent||'';var ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(!ios)return;document.documentElement.classList.add('ios-web');
+ var standalone=(window.navigator.standalone===true)||window.matchMedia('(display-mode: standalone)').matches;
+ if(standalone)return;if(localStorage.getItem('mg-ios-hint-off')==='1')return;
+ function show(){if(document.getElementById('iosHint'))return;
+  var d=document.createElement('div');d.id='iosHint';
+  d.setAttribute('style','position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:9999;background:#004D40;color:#fff;border:2px solid #F4A900;border-radius:14px;padding:10px 40px 10px 12px;font-size:14px;line-height:1.7;box-shadow:0 6px 24px rgba(0,0,0,.35);direction:rtl;text-align:right');
+  d.innerHTML='📲 <b>ثبّت «مغامرات النحو» على شاشتك:</b> اضغط زر <b>المشاركة</b> ثم <b>«إضافة إلى الشاشة الرئيسية»</b> — هيفتح بعدها زي أي تطبيق.';
+  var x=document.createElement('button');x.textContent='✕';x.setAttribute('aria-label','إغلاق');
+  x.setAttribute('style','position:absolute;top:4px;inset-inline-start:6px;background:transparent;border:0;color:#F4A900;font-size:18px;cursor:pointer;padding:4px 8px');
+  x.onclick=function(){try{localStorage.setItem('mg-ios-hint-off','1');}catch(e){}d.remove();};
+  d.appendChild(x);document.body.appendChild(d);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show);else show();
+}catch(e){}})();</script>
 </body>
 </html>
