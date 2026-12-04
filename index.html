@@ -11636,5 +11636,43 @@ html[data-theme="dark"] #view-stars .set-link-row b{color:var(--bright)}
 #view-fzlesson .rd-banner,#view-rpath .rd-banner{padding:15px 16px 13px}
 #view-reading .rd-banner,#view-fromzero .rd-banner{padding:13px 14px 12px}
 </style>
+<style>
+/* ===== ضغط شريط الأعلى + ألوان هوية ثابتة للكروم =====
+   ١) الهوية ثابتة: شريط الأعلى وزرّ التنقّل النشط بلوني المنصة (تركوازي/ذهبي)
+      دائمًا — لا يتبعان سمة الألوان التي يختارها الطالب لملفه (تظل السمة
+      تلوّن مناطق المحتوى فقط). القيم المحلية على .topbar تُورَّث لأبنائه فقط. */
+.topbar{--teal:#00695C;--teal-dark:#004D40;--teal-light:#E0F2F1;--teal900:#04382F;--teal500:#00917C;--gold:#F4A900;--gold-light:#FFF8E1;--gold700:#B97E00;background:linear-gradient(120deg,#04382F,#00695C 55%,#00917C);box-shadow:0 2px 12px rgba(4,56,47,.22)}
+.bottom-nav button.on{color:#00695C;background:#E0F2F1}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .bottom-nav button.on{color:#7ED3C3;background:#173B35}}
+html[data-theme="dark"] .bottom-nav button.on{color:#7ED3C3;background:#173B35}
+/* ٢) ضغط الشريط: شعار أصغر، عنوان بسطر واحد، عناصر تحكّم أرشق في صفوف مدمجة،
+      وزرّ الإعدادات مضغوط (أيقونة + نص) داخل صفّ التحكّم لا شريطًا عريضًا وحده */
+.topbar-in{padding:5px 10px;gap:5px 8px}
+.brand{gap:7px;flex:1 1 auto;min-width:0}
+.brand>div{min-width:0}
+.brand-badge{width:34px;height:34px;border-radius:10px}
+.brand h1{font-size:1rem;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand p{font-size:.66rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{gap:5px}
+.profile-chip{padding:2px 9px 2px 3px;gap:6px;max-width:148px;min-height:30px;line-height:1.25}
+[dir="rtl"] .profile-chip{padding:2px 3px 2px 9px}
+.profile-chip .pava{width:24px;height:24px;font-size:.85rem;border-width:1.5px}
+.profile-chip .pname{font-size:.8rem}
+.stars-box{padding:3px 9px;gap:5px;font-size:.9rem;line-height:1.25}
+.stars-box .star-ic{font-size:.98rem}
+.stars-box .xp-ic{font-size:.98rem}
+.stars-box>span:last-child{font-size:.72rem!important}
+.lang-toggle{padding:2px;gap:2px}
+.lang-toggle button{padding:3px 9px;min-height:28px;font-size:.78rem;line-height:1.25}
+.icon-btn{width:34px;height:34px;min-height:34px}
+.icon-btn svg{width:17px;height:17px}
+.settings-btn{min-height:34px;padding:3px 11px;font-size:.8rem;gap:5px;line-height:1.25}
+.settings-btn svg{width:16px;height:16px}
+@media(max-width:340px){.lang-toggle button{padding:3px 7px}.settings-btn{padding:3px 9px}.stars-box{padding:3px 7px}.profile-chip{max-width:126px}}
+/* ٣) تصليب إخفاء الهيرو القديم (طبقة رابعة — الأحدث في التتابع) */
+#view-home .hero{display:none!important}
+/* ٤) بطاقة المسار: حالة «ما الفرق؟» المفتوحة أرشق قليلًا (السلوك كما هو) */
+.path-switch .ps-more{padding-top:5px;line-height:1.5}
+</style>
 </body>
 </html>
