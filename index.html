@@ -11674,5 +11674,230 @@ html[data-theme="dark"] .bottom-nav button.on{color:#7ED3C3;background:#173B35}
 /* ٤) بطاقة المسار: حالة «ما الفرق؟» المفتوحة أرشق قليلًا (السلوك كما هو) */
 .path-switch .ps-more{padding-top:5px;line-height:1.5}
 </style>
+<style>
+/* ===== تقوية وصول التحديثات (sync 44): شريط حالة التحديث ===== */
+#updStrip{position:fixed;top:0;left:0;right:0;z-index:10050;display:none;align-items:center;gap:8px;padding:8px 10px;background:linear-gradient(120deg,#04382F,#00695C 55%,#00917C);color:#fff;box-shadow:0 3px 14px rgba(4,56,47,.35);font-size:.82rem;font-weight:700;line-height:1.35}
+#updStrip.show{display:flex}
+#updStrip .upd-txt{flex:1 1 auto;min-width:0}
+#updStrip .upd-bar{position:absolute;bottom:0;inset-inline-start:0;height:3px;background:#F4A900;width:0%;border-radius:2px;transition:width .25s ease}
+#updStrip.indet .upd-bar{width:38%!important;animation:updSlide 1.15s ease-in-out infinite alternate}
+@keyframes updSlide{from{inset-inline-start:2%}to{inset-inline-start:60%}}
+#updStrip.ok{background:linear-gradient(120deg,#04503F,#00796B 55%,#26A69A)}
+#updStrip.clickable{cursor:pointer}
+#updStrip .upd-x{flex:0 0 auto;width:28px;height:28px;min-height:28px;border-radius:50%;border:1.5px solid rgba(255,255,255,.65);background:transparent;color:#fff;font-size:.78rem;line-height:1;cursor:pointer;padding:0}
+#updStat.ok{color:#2E7D32}
+#updStat.err{color:#C62828}
+</style>
+<script>
+/* ===== تقوية وصول التحديثات عن بُعد (sync 44) =====
+   الغلاف الأصلي يحمّل النسخة المستضافة بمؤقّت ١٢ ثانية ثم يرجع للنسخة المدمجة
+   بصمت — فعلى الاتصالات البطيئة لا يصل التحديث أبدًا ولا يعلم به المستخدم.
+   هذا البلوك يعمل داخل الصفحة نفسها: عند التشغيل من النسخة المدمجة (file:)
+   يفحص ملف version.json الصغير، يعيد المحاولة داخل الجلسة نفسها، يعرض شريط
+   تقدّم، وعند اكتمال تحميل النسخة الجديدة والتحقق من بصمتها يعرض تطبيقها.
+   لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
+(function(){
+'use strict';
+var APP_BUILD='20261204-44';
+var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
+if(!('fetch' in window))return;
+var T={
+ ar:{checking:'جارٍ التحقّق من وجود تحديث…',downloading:'جارٍ تحميل تحديث التطبيق…',retrying:'انقطع الاتصال — ستتم إعادة المحاولة تلقائيًا…',ready:'تم تحميل تحديث جديد ✨ اضغط هنا لتطبيقه الآن',applying:'جارٍ تطبيق التحديث…',updated:'تم تحديث التطبيق ✨ أنت الآن على أحدث نسخة.',latest:'أنت على أحدث نسخة ✓',failed:'تعذّر إكمال التحديث — تحقّق من الاتصال ثم حاول مجددًا.',label:'تحديث التطبيق:',btn:'تحديث التطبيق الآن',busy:'جارٍ التحقّق…',close:'إغلاق'},
+ en:{checking:'Checking for updates…',downloading:'Downloading the app update…',retrying:'Connection interrupted — will retry automatically…',ready:'A new update is ready ✨ Tap here to apply it now',applying:'Applying the update…',updated:'App updated ✨ You are now on the latest version.',latest:'You are on the latest version ✓',failed:'Could not complete the update — check your connection and try again.',label:'App update:',btn:'Update the app now',busy:'Checking…',close:'Close'}
+};
+function L(){try{return (typeof LANG==='function'&&LANG()==='en')?'en':'ar';}catch(e){return 'ar';}}
+function S(k){return T[L()][k];}
+function $(id){return document.getElementById(id);}
+var strip=null,txtEl=null,fillEl=null;
+var upd={busy:false,cancelled:false,readyTarget:null,applyTimer:null,hideTimer:null};
+
+function buildStrip(){
+ if($('updStrip')){strip=$('updStrip');txtEl=$('updTxt');fillEl=$('updFill');return;}
+ strip=document.createElement('div');strip.id='updStrip';strip.className='no-i18n';strip.setAttribute('role','status');
+ var sp=document.createElement('span');sp.className='upd-txt';sp.id='updTxt';
+ var xb=document.createElement('button');xb.className='upd-x';xb.id='updX';xb.type='button';xb.textContent='✕';xb.setAttribute('aria-label','✕');
+ var bar=document.createElement('div');bar.className='upd-bar';bar.id='updFill';
+ strip.appendChild(sp);strip.appendChild(xb);strip.appendChild(bar);
+ document.body.appendChild(strip);
+ txtEl=sp;fillEl=bar;
+ xb.addEventListener('click',function(ev){ev.stopPropagation();dismissStrip();});
+ strip.addEventListener('click',function(){if(upd.readyTarget)doApply(upd.readyTarget);});
+}
+function showStrip(msg,mode){
+ buildStrip();if(!strip)return;
+ clearTimeout(upd.hideTimer);
+ strip.classList.add('show');strip.classList.remove('ok');strip.classList.remove('clickable');
+ strip.classList.toggle('indet',mode==='indet');
+ if(mode==='ok'){strip.classList.add('ok');fillEl.style.width='0%';}
+ if(mode==='ready'){strip.classList.add('clickable');fillEl.style.width='100%';}
+ txtEl.textContent=msg;
+ if(mode==='ok'){upd.hideTimer=setTimeout(hideStrip,6500);}
+}
+function showWork(msg){showStrip(msg,'indet');}
+function setProgress(pct,msg){
+ if(!strip)return;
+ strip.classList.remove('indet');
+ if(pct==null){strip.classList.add('indet');}
+ else fillEl.style.width=pct+'%';
+ if(msg)txtEl.textContent=msg;
+}
+function hideStrip(){if(strip){strip.classList.remove('show');strip.classList.remove('clickable');}}
+function dismissStrip(){
+ upd.cancelled=true;upd.readyTarget=null;
+ if(upd.applyTimer){clearTimeout(upd.applyTimer);upd.applyTimer=null;}
+ hideStrip();
+}
+function refreshTexts(){
+ var lb=$('updLbl');if(lb)lb.textContent=S('label');
+ var b=$('updBtn');if(b&&!upd.busy)b.textContent=S('btn');
+ var x=$('updX');if(x)x.setAttribute('aria-label',S('close'));
+}
+function injectSettings(){
+ var panel=document.querySelector('#view-settings .ads-panel');
+ if(!panel||$('updRow'))return;
+ var row=document.createElement('div');
+ row.id='updRow';row.className='no-i18n';
+ row.style.cssText='display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px';
+ var b=document.createElement('b');b.id='updLbl';
+ var btn=document.createElement('button');btn.id='updBtn';btn.type='button';btn.className='ghost-btn';btn.style.margin='0';
+ var st=document.createElement('span');st.id='updStat';st.style.cssText='font-weight:800;font-size:.88rem';
+ row.appendChild(b);row.appendChild(btn);row.appendChild(st);
+ var dl=panel.querySelector('.dl-row');
+ if(dl)panel.insertBefore(row,dl);else panel.appendChild(row);
+ btn.addEventListener('click',manualUpdate);
+ refreshTexts();
+}
+function fetchWithTimeout(url,ms,opts){
+ return new Promise(function(res,rej){
+  var ctl=('AbortController' in window)?new AbortController():null;
+  var to=setTimeout(function(){if(ctl){try{ctl.abort();}catch(e){}}rej(new Error('timeout'));},ms);
+  var o=opts||{};if(ctl)o.signal=ctl.signal;
+  fetch(url,o).then(function(r){clearTimeout(to);res(r);},function(e){clearTimeout(to);rej(e);});
+ });
+}
+function checkBuild(){
+ return fetchWithTimeout(REMOTE_BASE+'version.json?v='+Date.now(),20000,{cache:'no-store'}).then(function(r){
+  if(!r.ok)throw new Error('http '+r.status);
+  return r.json();
+ }).then(function(j){return (j&&j.build)?String(j.build):null;});
+}
+function downloadBuild(target,onprog){
+ return fetch(target,{cache:'default'}).then(function(r){
+  if(!r.ok)throw new Error('http '+r.status);
+  var total=parseInt(r.headers.get('Content-Length')||'0',10)||0;
+  if(!r.body||typeof r.body.getReader!=='function'||typeof TextDecoder==='undefined')return r.text();
+  var rd=r.body.getReader(),chunks=[],got=0;
+  function readStep(){
+   return new Promise(function(res,rej){
+    var to=setTimeout(function(){try{rd.cancel();}catch(e){}rej(new Error('stall'));},60000);
+    rd.read().then(function(p){clearTimeout(to);res(p);},function(e){clearTimeout(to);rej(e);});
+   }).then(function(p){
+    if(p.done)return chunks;
+    chunks.push(p.value);got+=p.value.length;onprog(got,total);
+    return readStep();
+   });
+  }
+  return readStep().then(function(parts){
+   var all=new Uint8Array(got),off=0;
+   for(var i=0;i<parts.length;i++){all.set(parts[i],off);off+=parts[i].length;}
+   return new TextDecoder('utf-8').decode(all);
+  });
+ });
+}
+/* يفحص ثم يحمّل النسخة الجديدة كاملة ويتحقق من بصمتها قبل أي تطبيق */
+function runUpdate(manual){
+ return checkBuild().then(function(rb){
+  if(!rb)throw new Error('nover');
+  if(rb===APP_BUILD)return 'latest';
+  var target=REMOTE_BASE+'?v='+encodeURIComponent(rb)+'&upd=1';
+  showWork(S('downloading'));
+  return downloadBuild(target,function(got,total){
+   if(total>0)setProgress(Math.min(99,Math.round(got*100/total)),S('downloading')+' '+Math.min(99,Math.round(got*100/total))+'%');
+   else setProgress(null,S('downloading')+' '+Math.max(1,Math.round(got/1024))+' KB');
+  }).then(function(html){
+   var m=/APP_BUILD\s*=\s*'([^']+)'/.exec(html);
+   if(!m||m[1]!==rb)throw new Error('verify');
+   if(manual||onHome()){
+    showWork(S('applying'));
+    doApply(target);
+    return 'applied';
+   }
+   upd.readyTarget=target;
+   showStrip(S('ready'),'ready');
+   return 'ready';
+  });
+ });
+}
+function onHome(){var hv=$('view-home');return !!(hv&&hv.classList.contains('active'));}
+function doApply(target){
+ upd.readyTarget=null;
+ showWork(S('applying'));
+ upd.applyTimer=setTimeout(function(){try{location.assign(target);}catch(e){hideStrip();}},350);
+}
+function autoAttempt(n){
+ if(upd.cancelled){upd.busy=false;return;}
+ runUpdate(false).then(function(outcome){
+  upd.busy=false;
+  if(outcome==='latest')hideStrip();
+ }).catch(function(){
+  if(upd.cancelled){upd.busy=false;return;}
+  if(n<3){
+   showWork(S('retrying'));
+   setTimeout(hideStrip,4000);
+   setTimeout(function(){
+    if(upd.cancelled){upd.busy=false;return;}
+    showWork(S('checking'));
+    autoAttempt(n+1);
+   },[20000,45000,90000][n]);
+  }else{upd.busy=false;hideStrip();}
+ });
+}
+function manualUpdate(){
+ if(upd.busy)return;
+ upd.busy=true;upd.cancelled=false;
+ var b=$('updBtn'),st=$('updStat');
+ if(b){b.disabled=true;b.textContent=S('busy');}
+ if(st){st.textContent='';st.className='';}
+ showWork(S('checking'));
+ runUpdate(true).then(function(outcome){
+  upd.busy=false;
+  if(b){b.disabled=false;b.textContent=S('btn');}
+  if(outcome==='latest'){
+   hideStrip();
+   if(st){st.textContent=S('latest');st.className='ok';}
+  }
+ }).catch(function(){
+  upd.busy=false;hideStrip();
+  if(b){b.disabled=false;b.textContent=S('btn');}
+  if(st){st.textContent=S('failed');st.className='err';}
+ });
+}
+function cleanUpdParam(){
+ try{
+  var u=location.href.replace(/([?&])upd=1&?/,'$1').replace(/\?&/,'?').replace(/[?&]$/,'');
+  if(u!==location.href)history.replaceState(null,'',u);
+ }catch(e){}
+}
+function boot(){
+ buildStrip();injectSettings();refreshTexts();
+ try{
+  new MutationObserver(function(){refreshTexts();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ }catch(e){}
+ if(/[?&]upd=1/.test(location.search)){
+  showStrip(S('updated'),'ok');
+  cleanUpdParam();
+ }
+ if(location.protocol==='file:'){
+  setTimeout(function(){
+   if(upd.busy||upd.cancelled)return;
+   upd.busy=true;showWork(S('checking'));autoAttempt(0);
+  },2500);
+ }
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);
+else boot();
+})();
+</script>
+
 </body>
 </html>
