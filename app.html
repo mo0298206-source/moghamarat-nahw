@@ -11507,7 +11507,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#63B3A2;background:#173B35}
    لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-75';
+var APP_BUILD='20261205-76';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
@@ -13516,7 +13516,7 @@ function startImlaFastGame(st){
 </script>
 
 <style>
-/* ===== بناء 75: لعبة طائرة نحّو — طيران حقيقي مستمر (بوّابات تقترب والطائرة تُوجَّه أثناء الطيران) ===== */
+/* ===== بناء 76: لعبة طائرة نحّو — طيران حقيقي مستمر بواقعية حركة (انحناء، وشاح، اندفاع) ===== */
 .pl-scene{position:relative;border-radius:18px;overflow:hidden;border:1.5px solid var(--line);box-shadow:var(--shadow-card);margin:4px 0 12px;aspect-ratio:6/5;background:linear-gradient(180deg,#5FBFEA 0%,#B9E9F2 60%,#E4F6EC 100%);user-select:none;-webkit-user-select:none}
 html[data-theme="dark"] .pl-scene{background:linear-gradient(180deg,#0E2A33 0%,#123B33 60%,#14453B 100%)}
 .pl-plate{position:absolute;left:0;top:0;width:118%;max-width:none;height:100%;object-fit:cover;z-index:0;pointer-events:none;filter:saturate(1.22) brightness(1.06);animation:plPan 42s ease-in-out infinite alternate}
@@ -13550,22 +13550,35 @@ html[data-theme="dark"] .pl-plate{filter:brightness(.86) saturate(1.18)}
 .pl-pip{width:15px;height:10px;border-radius:50%;background:radial-gradient(ellipse at 50% 35%,#FFFFFF,rgba(255,255,255,.2));opacity:.55;box-shadow:0 1px 3px rgba(10,60,50,.25)}
 .pl-pip.done{background:radial-gradient(ellipse at 50% 35%,#FFE9A8,#FFC531);opacity:1}
 #plFx{position:absolute;inset:0;z-index:6;pointer-events:none}
+.pl-streak{position:absolute;height:3px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.9),rgba(255,255,255,0));pointer-events:none;animation:plStreakFly .5s linear forwards}
+@keyframes plStreakFly{from{transform:translateX(0);opacity:0}18%{opacity:1}to{transform:translateX(-430%);opacity:0}}
+.pl-puffp{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,255,255,.55) 55%,rgba(255,255,255,0) 75%);pointer-events:none;animation:plPuffBurst .7s ease-out forwards}
+.pl-puffp.grey{background:radial-gradient(circle,rgba(208,216,214,.95) 0%,rgba(186,196,194,.5) 55%,rgba(186,196,194,0) 75%)}
+@keyframes plPuffBurst{from{transform:translate(-50%,-50%) scale(.35);opacity:.95}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.5);opacity:0}}
+.pl-scarf{position:absolute;left:1%;top:31%;width:42%;height:15%;z-index:0;transform-origin:100% 50%;pointer-events:none;opacity:.94;will-change:transform}
+.pl-scarf svg{width:100%;height:100%;display:block;overflow:visible;animation:plScarfWave .55s ease-in-out infinite alternate}
+@keyframes plScarfWave{from{transform:rotate(2.6deg) skewX(-5deg)}to{transform:rotate(-3.2deg) skewX(4deg)}}
 .pl-star{position:absolute;transform:translate(-50%,-50%);color:#FFC531;font-size:17px;line-height:1;text-shadow:0 0 7px rgba(255,170,0,.9);pointer-events:none;animation:plStarFly .78s ease-out forwards}
 @keyframes plStarFly{from{transform:translate(-50%,-50%) scale(.55);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.2);opacity:0}}
 .pl-pos{position:absolute;left:17.78%;top:50%;width:29.5%;aspect-ratio:560/395;z-index:5;pointer-events:none;transform:translate(-50%,-50%);will-change:transform}
 .pl-bob{position:relative;width:100%;height:100%;animation:plBob 1.6s ease-in-out infinite alternate}
 @keyframes plBob{from{transform:translateY(-2px)}to{transform:translateY(3px)}}
 .pl-bank{width:100%;height:100%;will-change:transform}
-.pl-plane{width:100%;display:block;filter:drop-shadow(0 7px 9px rgba(10,60,50,.3)) saturate(1.15) brightness(1.04)}
+.pl-plane{position:relative;z-index:1;width:100%;display:block;filter:drop-shadow(0 7px 9px rgba(10,60,50,.3)) saturate(1.15) brightness(1.04)}
 .pl-prop{position:absolute;left:95.8%;top:64.3%;width:10%;height:71%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,226,150,.42) 0%,rgba(212,160,32,.24) 45%,rgba(120,84,0,.08) 68%,rgba(120,84,0,0) 76%);filter:blur(1.2px);animation:plProp .16s linear infinite alternate;pointer-events:none}
 @keyframes plProp{from{transform:translate(-50%,-50%) scaleX(1)}to{transform:translate(-50%,-50%) scaleX(.3)}}
 .pl-word{font-size:1.8rem;font-weight:900;font-family:var(--font-head);color:var(--teal-dark);text-align:center;margin:2px 0 8px}
 .pl-listen{display:flex;justify-content:center;margin-bottom:10px}
 .pl-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-@media (prefers-reduced-motion: reduce){.pl-plate,.pl-bob,.pl-prop,.pl-star,.pl-sungate.now img,.pl-gate.puff .pl-gate-cloud{animation:none}}
+@media (prefers-reduced-motion: reduce){.pl-plate,.pl-bob,.pl-prop,.pl-star,.pl-streak,.pl-puffp,.pl-scarf svg,.pl-sungate.now img,.pl-gate.puff .pl-gate-cloud{animation:none}}
 </style>
 <script>
-/* ================= لعبة: طائرة نحّو (بناء 75 — طيران حقيقي مستمر) =================
+/* ================= لعبة: طائرة نحّو (بناء 76 — طيران حقيقي بواقعية حركة) =================
+   واقعية الطيران (طلب حسين): انحناء يتناسب مع سرعة تغيير المسار، وشاح
+   ينساب ويطول مع السرعة، قرص مروحة يشتدّ ضبابُه مع السرعة، خطوط سرعة
+   وسحابة غبار عند عبور البوابة، وسرعة عالم تتنفّس (اندفاع بعد الصواب
+   ومقاومة بعد الخطأ)، وعمق من أربع طبقات (لوحة، سحب بعيدة، سحب
+   قريبة، خصلات سريعة رفيعة).
    لعبتنا الحصرية من فكرة حسين: الطائرة تطير فعلًا بلا توقّف — السماء
    تنساب تحتها بسحب قريبة وبعيدة، وثلاث بوّابات سحاب تقترب منها في
    ثلاثة مسارات تحمل أشكال الكلمة الثلاثة (تختلف في حركة واحدة)،
@@ -13590,7 +13603,7 @@ function plSceneHTML(){
   +'<div class="pl-route"></div>'
   +'<div class="pl-prog">'+prog+'</div>'
   +'<div id="plFx"></div>'
-  +'<div class="pl-pos" id="plPos"><div class="pl-bank" id="plBank"><div class="pl-bob"><img class="pl-plane" src="'+PL_ART.plane+'" alt=""><div class="pl-prop"></div></div></div></div>'
+  +'<div class="pl-pos" id="plPos"><div class="pl-bank" id="plBank"><div class="pl-bob"><div class="pl-scarf" id="plScarf"><svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M1 11 Q 13 3 26 10 T 51 10 T 76 10 T 99 9 L 99 13 Q 87 19 76 14 T 51 14 T 26 14 T 1 15 Z" fill="#F5B93F" stroke="#D98E1B" stroke-width="1"/></svg></div><img class="pl-plane" src="'+PL_ART.plane+'" alt=""><div class="pl-prop"></div></div></div></div>'
   +'</div>';
 }
 function hubPlanePlay(){ var it=window.hubPlaneItem; if(it) playClip('plListenBtn', it.path||null, it.w, 'ar'); }
@@ -13604,7 +13617,8 @@ function startPlaneGame(st){
    +'<div id="plBody"></div><div class="feedback" id="plFb"></div></div>';
   st.scrollIntoView({behavior:'smooth'});
   var scene=$('plScene'), pos=$('plPos'), bank=$('plBank'), gatesG=$('plGates'),
-      farG=$('plFar'), nearG=$('plNear'), fxG=$('plFx'), sg=$('plSunGate'), fb=$('plFb');
+      farG=$('plFar'), nearG=$('plNear'), fxG=$('plFx'), sg=$('plSunGate'), fb=$('plFb'),
+      scarfEl=$('plScarf'), propEl=pos ? pos.querySelector('.pl-prop') : null;
   if(!scene||!pos) return;
   pos.style.left='0px'; pos.style.top='0px';
   var W=scene.clientWidth||360, H=scene.clientHeight||300, SX=W/360, SY=H/300;
@@ -13612,7 +13626,9 @@ function startPlaneGame(st){
   var SPEED = motionOK() ? 70 : 52;
   var plane={x:64, y:150, tx:64, ty:150, lane:1, dipT:9, wobT:9};
   var idx=0, passes=0, state='fly', gates=null, gateX=PL_SPAWNX, gapT=0, finT=0, resolved=false;
-  var clouds=[], farT=0.3, nearT=1.1, last=0, raf=0;
+  var clouds=[], farT=0.3, nearT=1.1, wispT=0.8, last=0, raf=0;
+  /* world-speed breathing: eases back to 1, surges on a pass, drags on a bump */
+  var spd=1, spdT=1, surgeOff=0, prevY=150;
   function laneY(l){ return PL_LEVELS[l]; }
   function nearestLane(y){ var b=0, bd=1e9; for(var i=0;i<3;i++){ var d=Math.abs(y-PL_LEVELS[i]); if(d<bd){ bd=d; b=i; } } return b; }
   function burst(x, y){
@@ -13626,6 +13642,31 @@ function startPlaneGame(st){
       (function(el){ setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 820); })(s);
     }
   }
+  function streaks(y){
+    if(!fxG||!motionOK()) return;
+    for(var i=0;i<4;i++){
+      var s=document.createElement('span'); s.className='pl-streak';
+      s.style.width=(16+Math.random()*11)+'%';
+      s.style.left=(52+Math.random()*34)+'%';
+      s.style.top=((y+(Math.random()*44-22))/300*100)+'%';
+      s.style.animationDuration=(0.38+Math.random()*0.18)+'s';
+      fxG.appendChild(s);
+      (function(el){ setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 640); })(s);
+    }
+  }
+  function puffBurst(x, y, grey){
+    if(!fxG||!motionOK()) return;
+    for(var i=0;i<5;i++){
+      var s=document.createElement('span'); s.className='pl-puffp'+(grey?' grey':'');
+      var sz=24+Math.random()*22;
+      s.style.width=sz+'px'; s.style.height=sz+'px';
+      s.style.left=(x/360*100)+'%'; s.style.top=(y/300*100)+'%';
+      s.style.setProperty('--dx', (Math.round(Math.random()*76)-38)+'px');
+      s.style.setProperty('--dy', (Math.round(Math.random()*64)-32)+'px');
+      fxG.appendChild(s);
+      (function(el){ setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 760); })(s);
+    }
+  }
   function addCloud(far, atX){
     var el=document.createElement('img'); el.className='pl-fc'; el.src=PL_ART.cloud; el.alt='';
     var wpct = far ? 15+Math.random()*11 : 30+Math.random()*14;
@@ -13633,9 +13674,18 @@ function startPlaneGame(st){
     el.style.opacity= far ? (0.45+Math.random()*0.2).toFixed(2) : (0.8+Math.random()*0.12).toFixed(2);
     (far?farG:nearG).appendChild(el);
     clouds.push({el:el, x:(atX!=null?atX:368), y: far ? 6+Math.random()*100 : 198+Math.random()*84,
-                 v: far ? 14+Math.random()*8 : 30+Math.random()*13, w:wpct*3.6});
+                 v: far ? 14+Math.random()*8 : 30+Math.random()*13, w:wpct*3.6, sx:1, sy:1});
   }
-  addCloud(true, 40); addCloud(true, 190); addCloud(true, 300); addCloud(false, 150);
+  function addWisp(atX){
+    var el=document.createElement('img'); el.className='pl-fc'; el.src=PL_ART.cloud; el.alt='';
+    var wpct=20+Math.random()*11;
+    el.style.width=wpct+'%';
+    el.style.opacity=(0.32+Math.random()*0.18).toFixed(2);
+    nearG.appendChild(el);
+    clouds.push({el:el, x:(atX!=null?atX:368), y:56+Math.random()*180,
+                 v:88+Math.random()*34, w:wpct*3.6*1.7, sx:1.7, sy:0.36});
+  }
+  addCloud(true, 40); addCloud(true, 190); addCloud(true, 300); addCloud(false, 150); addWisp(240);
   function steer(lane){
     if(state!=='fly'||resolved||!gates) return;
     plane.lane=lane; plane.ty=laneY(lane);
@@ -13690,12 +13740,17 @@ function startPlaneGame(st){
       if(fb){ fb.textContent=L('صح! عبرتَ من البوابة الصحيحة!','Yes! Through the correct gate!'); fb.className='feedback good'; }
       sfx('correct'); nahhoReact(true);
       burst(plane.x+40, plane.y-8);
+      puffBurst(gateX, laneY(correct.lane), false);
+      streaks(plane.y);
+      spdT=1.45; surgeOff=16;
     } else {
       if(hit){ hit.el.classList.add('dark'); hit.el.classList.add('puff'); }
       if(correct) correct.el.classList.add('good');
       plane.wobT=0; plane.dipT=0;
       if(fb){ fb.innerHTML=L('أوه! اصطدمتَ بسحابة… الصواب: ','Oh! You bumped a cloud… the correct form: ')+'<b>'+esc(it.w)+'</b>'; fb.className='feedback bad'; }
       sfx('wrong'); nahhoReact(false);
+      puffBurst(gateX, laneY(pl), true);
+      spdT=0.78; surgeOff=-7;
     }
     state='exit';
   }
@@ -13710,28 +13765,40 @@ function startPlaneGame(st){
     if(!last) last=ts;
     var dt=Math.min(0.05, (ts-last)/1000); last=ts;
     if(scene.clientWidth&&scene.clientWidth!==W) measure();
-    /* --- plane physics: smooth glide to the target lane, bank into the turn --- */
+    /* --- world speed breathes: surge after a pass, drag after a bump --- */
+    spdT+=(1-spdT)*Math.min(1, dt*0.8);
+    spd+=(spdT-spd)*Math.min(1, dt*3.2);
+    surgeOff*=Math.pow(0.1, dt);
+    if(state!=='finale'&&state!=='done') plane.tx=64+surgeOff;
+    /* --- plane physics: glide to the lane; roll ∝ climb speed (leans INTO the
+           turn and levels out), slight stretch with world speed --- */
     var ky=1-Math.exp(-dt/0.26), kx=1-Math.exp(-dt/0.55);
     plane.y+=(plane.ty-plane.y)*ky;
     plane.x+=(plane.tx-plane.x)*kx;
+    var vy=dt>0 ? (plane.y-prevY)/dt : 0; prevY=plane.y;
     var dipOff=0;
     if(plane.dipT<0.55){ plane.dipT+=dt; dipOff=Math.sin(Math.min(1,plane.dipT/0.55)*Math.PI)*13; }
     var wobRot=0;
     if(plane.wobT<0.5){ plane.wobT+=dt; var wp=Math.min(1,plane.wobT/0.5); wobRot=Math.sin(wp*Math.PI*3)*7*(1-wp); }
-    var rot=Math.max(-16, Math.min(16, (plane.ty-plane.y)*0.45))+wobRot;
+    var rot=Math.max(-19, Math.min(19, (plane.ty-plane.y)*0.30+vy*0.11))+wobRot;
+    var stretch=1+0.05*(spd-1);
     pos.style.transform='translate('+(plane.x*SX)+'px,'+((plane.y+dipOff)*SY)+'px) translate(-50%,-50%)';
-    bank.style.transform='rotate('+rot.toFixed(2)+'deg)';
-    /* --- parallax clouds: far slow, near fast — the world streams past --- */
-    farT-=dt; if(farT<=0){ farT=2.2+Math.random()*1.6; addCloud(true); }
-    nearT-=dt; if(nearT<=0){ nearT=3.6+Math.random()*2.2; addCloud(false); }
+    bank.style.transform='rotate('+rot.toFixed(2)+'deg) scale('+stretch.toFixed(3)+','+(2-stretch).toFixed(3)+')';
+    /* --- scarf streams longer + prop blur deepens as speed rises --- */
+    if(scarfEl) scarfEl.style.transform='scaleX('+(0.72+0.5*Math.max(0, Math.min(1,(spd-0.72)/0.73))).toFixed(2)+')';
+    if(propEl) propEl.style.opacity=(0.5+0.45*Math.max(0, Math.min(1,(spd-0.7)/0.65))).toFixed(2);
+    /* --- parallax: far sky plate, far clouds, near clouds, fast thin wisps --- */
+    farT-=dt; if(farT<=0){ farT=2.2+Math.random()*1.6; if(clouds.length<10) addCloud(true); }
+    nearT-=dt; if(nearT<=0){ nearT=3.6+Math.random()*2.2; if(clouds.length<10) addCloud(false); }
+    wispT-=dt; if(wispT<=0){ wispT=1.6+Math.random()*1.4; if(clouds.length<10) addWisp(); }
     for(var ci=clouds.length-1; ci>=0; ci--){
-      var c=clouds[ci]; c.x-=c.v*dt;
+      var c=clouds[ci]; c.x-=c.v*spd*dt;
       if(c.x<-(c.w+26)){ if(c.el.parentNode) c.el.parentNode.removeChild(c.el); clouds.splice(ci,1); }
-      else c.el.style.transform='translate('+(c.x*SX)+'px,'+(c.y*SY)+'px)';
+      else c.el.style.transform='translate('+(c.x*SX)+'px,'+(c.y*SY)+'px) scale('+c.sx+','+c.sy+')';
     }
     /* --- gates approach, resolve at the plane's line, then stream past --- */
     if((state==='fly'||state==='exit')&&gates){
-      var sp=(state==='exit')?SPEED*1.6:SPEED;
+      var sp=(state==='exit')?SPEED*1.6*spd:SPEED*spd;
       gateX-=sp*dt;
       var pf=Math.max(0, Math.min(1,(PL_SPAWNX-gateX)/(PL_SPAWNX-PL_RESX)));
       var gs=0.93+0.07*pf;
