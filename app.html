@@ -2265,6 +2265,10 @@ html[data-theme="dark"] .fz-speak{background:#2A2118}
 .prep-next{background:var(--gold-light);border:1.5px solid var(--gold);border-radius:24px;padding:15px 18px;margin-bottom:12px}
 .prep-next h4{margin:0 0 6px;color:#6D4C00}
 .prep-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0 4px}
+.prep-logo{display:block;width:64px;height:64px;border-radius:18px;margin:0 auto 10px;object-fit:cover;background:#fff;box-shadow:0 0 0 2px var(--gold),0 6px 16px rgba(0,0,0,.25)}
+#reportEditor{margin-top:12px;background:var(--surface2);border:1px solid var(--line);border-radius:18px;padding:12px}
+#reportEditor p{margin:0 0 8px;color:var(--muted);font-size:.9rem}
+#reportEditText{width:100%;box-sizing:border-box;min-height:320px;border:1.5px solid var(--line);border-radius:14px;padding:12px;font:inherit;font-size:.95rem;line-height:1.8;background:var(--surface);color:var(--ink);resize:vertical;text-align:start}
 </style>
 <!-- ===== تقرير ولي الأمر ===== -->
 <main class="view" id="view-report">
@@ -2275,7 +2279,8 @@ html[data-theme="dark"] .fz-speak{background:#2A2118}
     <div id="reportBox"></div>
     <div id="certBox"></div>
     <div id="hwPanel"></div>
-    <div class="prep-actions"><button class="share-btn" onclick="copyParentReport()">نسخ التقرير</button><button class="big-btn" onclick="shareParentReport()">مشاركة التقرير</button><button class="big-btn" onclick="printReport()">طباعة التقرير</button><button class="big-btn" onclick="showView('teacher')">وضع المعلم</button></div>
+    <div class="prep-actions"><button class="share-btn" onclick="copyParentReport()">نسخ التقرير</button><button class="big-btn" onclick="openReportEditor()">تعديل التقرير</button><button class="big-btn" onclick="shareParentReport()">مشاركة التقرير</button><button class="big-btn" onclick="printReport()">طباعة التقرير</button><button class="big-btn" onclick="showView('teacher')">وضع المعلم</button></div>
+    <div id="reportEditor" style="display:none"><p>عدّل نص التقرير قبل نسخه — التعديل يخص النص المرسل فقط ولا يغيّر بيانات الطالب.</p><textarea id="reportEditText" dir="auto" aria-label="نص التقرير"></textarea><div class="prep-actions"><button class="share-btn" onclick="copyEditedReport()">نسخ النص المعدّل</button><button class="big-btn" onclick="closeReportEditor()">إلغاء</button></div></div>
 
   </div>
 </main>
@@ -2875,7 +2880,7 @@ var I18N={
 'تحدي اليوم':'Daily Challenge',
 'واجب اليوم':'Today’s Homework',
 'أوسمتي':'My Badges',
-'طباعة التقرير':'Print Report','وضع المعلم':'Teacher Mode','→ عودة إلى تقرير ولي الأمر':'→ Back to Parent Report','أدوات المعلم في مكان واحد: نظرة شاملة على كل الطلاب، مفاتيح إجابات الدروس، تحديات للفصل، شهادات الطلاب، وسجل جوائز الحلقة.':'Teacher tools in one place: an overview of all students, lesson answer keys, class challenges, student certificates, and the circle awards log.','نظرة شاملة على كل الطلاب، مفاتيح إجابات الدروس، تحديات للفصل، شهادات الطلاب، وسجل جوائز الحلقة.':'An overview of all students, lesson answer keys, class challenges, student certificates, and the circle awards log.','فتح وضع المعلم':'Open Teacher Mode','نسخ التقرير':'Copy Report','مشاركة التقرير':'Share Report','تقرير احترافي يلخّص تقدّم الطالب في عوالم النحو — انسخه وشاركه مع ولي الأمر بضغطة واحدة.':'A professional report summarizing the student\u2019s progress in the grammar worlds — copy it and share it with the parent in one tap.',
+'طباعة التقرير':'Print Report','وضع المعلم':'Teacher Mode','تعديل التقرير':'Edit Report','نسخ النص المعدّل':'Copy Edited Text','إلغاء':'Cancel','عدّل نص التقرير قبل نسخه — التعديل يخص النص المرسل فقط ولا يغيّر بيانات الطالب.':'Edit the report text before copying — edits affect only the sent text and never change the student’s data.','→ عودة إلى تقرير ولي الأمر':'→ Back to Parent Report','أدوات المعلم في مكان واحد: نظرة شاملة على كل الطلاب، مفاتيح إجابات الدروس، تحديات للفصل، شهادات الطلاب، وسجل جوائز الحلقة.':'Teacher tools in one place: an overview of all students, lesson answer keys, class challenges, student certificates, and the circle awards log.','نظرة شاملة على كل الطلاب، مفاتيح إجابات الدروس، تحديات للفصل، شهادات الطلاب، وسجل جوائز الحلقة.':'An overview of all students, lesson answer keys, class challenges, student certificates, and the circle awards log.','فتح وضع المعلم':'Open Teacher Mode','نسخ التقرير':'Copy Report','مشاركة التقرير':'Share Report','تقرير احترافي يلخّص تقدّم الطالب في عوالم النحو — انسخه وشاركه مع ولي الأمر بضغطة واحدة.':'A professional report summarizing the student\u2019s progress in the grammar worlds — copy it and share it with the parent in one tap.',
 'وضع الواجب':'Homework Mode',
 'ابدأ / أعد الاختبار':'Start / Retake the Test',
 'عرض معرض الأوسمة':'Open the Badges Gallery',
@@ -6060,7 +6065,7 @@ function reportData(){
 function renderReport(){
   var d=reportData();
   var html='';
-  html+='<div class="prep-head"><span class="hero-ava" style="background:'+d.color+';display:inline-flex">'+avaHTML(d.avatar,44)+'</span>'
+  html+='<div class="prep-head"><img class="prep-logo" src="'+LOGO_B_DATA+'" alt=""/><span class="hero-ava" style="background:'+d.color+';display:inline-flex">'+avaHTML(d.avatar,44)+'</span>'
    +'<p class="prep-plat">'+L('منصة الطالب والمعلم','Student & Teacher Platform')+'</p>'
    +'<h3>'+L('تقرير تقدم الطالب','Student Progress Report')+'</h3>'
    +'<div class="prep-name">'+esc(d.name)+'</div>'
@@ -6148,6 +6153,35 @@ function copyParentReport(){
   else legacy();
 }
 function shareParentReport(){ doShare(parentReportText()); }
+/* ---------- محرّر نص التقرير (بناء 68): تعديل النص الصادر قبل النسخ — لا يمسّ البيانات المخزّنة ---------- */
+function openReportEditor(){
+  var ed=$('reportEditor'), ta=$('reportEditText'); if(!ed||!ta) return;
+  ta.value=parentReportText();
+  ed.style.display='block';
+  ed.scrollIntoView({behavior:'smooth', block:'nearest'});
+  ta.focus();
+}
+function closeReportEditor(){
+  var ed=$('reportEditor'); if(!ed) return false;
+  var was=ed.style.display==='block';
+  ed.style.display='none';
+  return was;
+}
+function copyEditedReport(){
+  var ta=$('reportEditText'); if(!ta) return;
+  var text=ta.value;
+  function done(){ showToast(L('تم نسخ التقرير ✓','Report copied ✓')); sfx('star'); }
+  function legacy(){ ta.focus(); ta.select(); try{ document.execCommand('copy'); }catch(e){} done(); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(function(){ legacy(); }); }
+  else legacy();
+}
+var _reportSwitchProfile68=reportSwitchProfile;
+reportSwitchProfile=function(id){
+  if(typeof PROFILES!=='undefined' && PROFILES && id!==PROFILES.active && closeReportEditor()){
+    showToast(L('أُغلق محرّر التقرير لتبديل الطالب','Report editor closed — student switched'));
+  }
+  _reportSwitchProfile68(id);
+};
 function resetProgress(){
   var b=event.target;
   if(b.getAttribute('data-arm')!=='1'){ b.setAttribute('data-arm','1'); b.textContent=L('متأكد؟ اضغط مرة أخرى لتصفير كل التقدّم','Are you sure? Tap again to reset all progress'); return; }
@@ -6980,7 +7014,7 @@ function printReport(){
     var us=worldUnits(wi); var dc=worldDoneCount(wi); var st=us.reduce(function(sm,u){ return sm+unitStars(u); },0);
     return '<tr><td>'+wName(w,wi)+'</td><td>'+dc+' / '+us.length+'</td><td>'+Math.round(dc/us.length*100)+'%</td><td>★ '+st+'</td></tr>';
   }).join('');
-  pa.innerHTML='<h2>'+(en?'Student Progress Report — Grammar Adventures':'تقرير تقدّم الطالب — مغامرات النحو')+'</h2>'
+  pa.innerHTML='<div style="text-align:center;margin-bottom:8px"><img src="'+LOGO_B_DATA+'" alt="" style="width:72px;height:72px;border-radius:18px"/></div><h2>'+(en?'Student Progress Report — Grammar Adventures':'تقرير تقدّم الطالب — مغامرات النحو')+'</h2>'
    +'<p>'+(en?'Student & Teacher Platform':'منصة الطالب والمعلم')+' — '+(en?'Student: ':'الطالب/ة: ')+'<b>'+(state.childName? esc(state.childName):(en?'—':'—'))+'</b> — '+(en?'Date: ':'التاريخ: ')+todayStr()+'</p>'
    +'<table><tr><th>'+(en?'Total stars':'مجموع النجوم')+'</th><th>'+(en?'Completed lessons':'دروس مكتملة')+'</th><th>'+(en?'Daily streak':'أيام متتالية')+'</th><th>'+(en?'Mastered mistakes':'أخطاء مُتقنة')+'</th><th>'+(en?'Remaining mistakes':'أخطاء متبقية')+'</th></tr>'
    +'<tr><td>★ '+state.stars+'</td><td>'+doneN+' / '+UNITS.length+'</td><td>'+(state.dayStreak||0)+'</td><td>'+state.mastered+'</td><td>'+activeMistakes().length+'</td></tr></table>'
@@ -11440,7 +11474,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#63B3A2;background:#173B35}
    لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-67';
+var APP_BUILD='20261205-68';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
