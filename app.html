@@ -1788,15 +1788,14 @@ html[data-theme="dark"] .fz-speak{background:#2A2118}
   <footer>
     <div class="foot-in">
       <h3>عايز ابنك يتقن النحو خطوة بخطوة؟</h3>
-      <p style="margin:0;line-height:1.75">احجز حصة تجريبية مجانية في القرآن الكريم واللغة العربية.</p>
+      <p class="foot-pitch" style="margin:0">احجز حصة تجريبية مجانية في القرآن الكريم واللغة العربية.</p>
       <a class="book-btn" href="https://wa.me/201122614046" target="_blank" rel="noopener">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.7 1.2 1.6 2 2.8 2.6.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
         احجز حصة تجريبية مجانية
       </a>
       <p class="foot-small">تواصل مع المطوّر: <a class="dev-mail foot-mail" href="mailto:mo0298206@gmail.com">mo0298206@gmail.com</a></p>
-      <p class="foot-small"><a class="foot-link" href="#" onclick="showView('settings');return false;">قيّم التطبيق ★★★★★</a> · <a class="foot-link" href="#" onclick="showView('index');return false;">فهرس الموضوعات</a> · <a class="foot-link" href="#" onclick="shareApp();return false;">شارك التطبيق مع أصدقائك</a> · <a class="foot-link" href="#" onclick="showView('enguide');return false;"><span class="en-badge-ft">EN</span> Guide for English Speakers</a></p>
-      <p class="foot-small">قد تظهر في التطبيق إعلانات مناسبة للأطفال عبر Google AdMob بتصنيف عام (G)</p>
-      <p class="foot-small">محتوى حصري لطلاب منصة الطالب والمعلم — جميع الحقوق محفوظة © منصة الطالب والمعلم</p>
+      <p class="foot-small foot-links"><a class="foot-link" href="#" onclick="showView('settings');return false;">قيّم التطبيق ★★★★★</a> · <a class="foot-link" href="#" onclick="showView('index');return false;">فهرس الموضوعات</a> · <a class="foot-link" href="#" onclick="shareApp();return false;">شارك التطبيق مع أصدقائك</a> · <a class="foot-link" href="#" onclick="showView('enguide');return false;"><span class="en-badge-ft">EN</span> Guide for English Speakers</a></p>
+      <p class="foot-small">قد تظهر في التطبيق إعلانات مناسبة للأطفال عبر Google AdMob بتصنيف عام (G) · محتوى حصري لطلاب منصة الطالب والمعلم — جميع الحقوق محفوظة © منصة الطالب والمعلم</p>
     </div>
   </footer>
 </main>
@@ -11017,7 +11016,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#7ED3C3;background:#173B35}
    لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-58';
+var APP_BUILD='20261205-59';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
@@ -11666,6 +11665,25 @@ html[dir="ltr"] .calm-row .rg{transform:scaleX(-1)}
 #view-hub .weekly-card .lvl-chip{font-size:.72rem;padding:2px 8px}
 #view-challenge .ch-code{min-height:52px}
 #view-stars .ads-panel{padding:11px 12px}
+/* --- جولة 59: فوتر صغير هادئ فعلًا ---
+   التشخيص: روابط الفوتر كانت inline-flex بارتفاع 44px (قاعدة a{min-height:44px})
+   فتكدّست في صفوف عملاقة (فقرة الروابط وحدها 132px)، وكل النصوص rem فتضخّمت
+   مع مقياس خط الهاتف (466px عند 1.0 ← 719px عند 1.5)، والخلفية var(--teal900)
+   تتلوّن بلون الحواف في لوحة «الوردية» فتظهر عنّابية داكنة.
+   الإصلاح: خلفية سطح هادئ، روابط نصية عادية بلا ارتفاع إجباري، زر أنحف،
+   ومسافات قصيرة — بنية أصغر لا مجرد تصغير نسبي. */
+footer{margin-top:26px;background:var(--surface2);color:var(--muted);border-top:1.5px solid var(--line)}
+.foot-in{padding:8px 10px 10px}
+.foot-in h3{color:var(--ink);font-size:.9rem;margin:0;line-height:1.25}
+.foot-in .foot-pitch{font-size:.72rem;line-height:1.4;margin:0}
+.foot-in .book-btn{font-size:.86rem;line-height:1.2;padding:8px 18px;margin:4px 0 2px;min-height:44px;gap:7px;box-shadow:0 3px 10px rgba(4,56,47,.18)}
+.foot-in .book-btn svg{width:17px;height:17px}
+.foot-in .foot-small{font-size:.64rem;line-height:1.38;margin:2px 0;opacity:1}
+.foot-in .foot-link{display:inline;min-height:0;color:var(--teal);padding:0}
+.foot-in .dev-mail{min-height:0}
+.foot-in .foot-links{line-height:1.42}
+html[data-theme="dark"] .foot-in .foot-link,html[data-theme="dark"] .foot-in .dev-mail{color:var(--bright)}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .foot-in .foot-link,html:not([data-theme="light"]) .foot-in .dev-mail{color:var(--bright)}}
 </style>
 <script>
 /* ============================================================
