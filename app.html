@@ -392,7 +392,7 @@ button:active,.unit-node:active,.hub-card:active{transform:scale(.96)}
 @media (prefers-color-scheme: dark){html:not([data-theme="light"]) .cert{background:linear-gradient(160deg,#2A2410,#33290D);color:#FFE9B0}}html[data-theme="dark"] .cert{background:linear-gradient(160deg,#2A2410,#33290D);color:#FFE9B0}
 .cert h3{font-family:"Amiri",serif;font-size:1.9rem;margin:4px 0;color:#8D6E00}
 @media (prefers-color-scheme: dark){html:not([data-theme="light"]) .cert h3{color:var(--gold)}}html[data-theme="dark"] .cert h3{color:var(--gold)}
-.cert .cname{font-family:"Amiri",serif;font-size:1.7rem;border-bottom:2px dashed var(--gold);display:inline-block;padding:2px 26px;margin:8px 0}
+.cert .cname{font-family:var(--font-head);font-size:1.7rem;border-bottom:2px dashed var(--gold);display:inline-block;padding:2px 26px;margin:8px 0}
 .cert-input{width:100%;max-width:340px;padding:11px 14px;border:2px solid var(--line);border-radius:13px;font-size:1.05rem;background:var(--surface);color:var(--ink);margin:8px auto;display:block;text-align:center}
 body{font-size:16px}
 .view{transition:opacity .3s}
@@ -570,11 +570,11 @@ html.native-app .dl-row{display:none!important}
 .honour-row .hmeta b{font-family:"Cairo";display:block;line-height:1.4}
 .honour-row .hmeta small{color:var(--muted)}
 .crown-chip{display:inline-flex;align-items:center;gap:5px;background:var(--gold);color:#3E2723;border-radius:999px;padding:2px 12px;font-weight:900;font-size:.8rem}
-.cert.excellence{background:linear-gradient(160deg,#FDF9EC,#F2E3AC 45%,#FBF3D9);border:5px double #8D6E00;box-shadow:0 18px 44px rgba(178,135,0,.35)}
-.cert.excellence h3{font-size:2.1rem;background:linear-gradient(90deg,#8D6E00,#8D6E00,#8D6E00);-webkit-background-clip:text;background-clip:text;color:#8D6E00}
-.cert.excellence .dist-line{font-weight:800;color:#6D4C00;border:1.5px dashed #8D6E00;border-radius:12px;padding:8px 12px;background:rgba(255,255,255,.55)}
-@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .cert.excellence{background:linear-gradient(160deg,#3A2F08,#54430C 45%,#3A2F08);color:#FFE9B0}html:not([data-theme="light"]) .cert.excellence .dist-line{color:#FFE9B0}}html[data-theme="dark"] .cert.excellence{background:linear-gradient(160deg,#3A2F08,#54430C 45%,#3A2F08);color:#FFE9B0}html[data-theme="dark"] .cert.excellence .dist-line{color:#FFE9B0}
-.xcard{border-color:var(--gold) !important;background:linear-gradient(135deg,var(--gold-light),var(--surface)) !important}
+.cert.excellence{background:linear-gradient(160deg,#083F36,#0A5F52 52%,#0E7C6B);border:6px double #C9973F;box-shadow:0 20px 46px rgba(8,63,54,.38),0 0 0 2px rgba(201,151,63,.35);color:#F7F3E3}
+.cert.excellence h3{font-size:2.1rem;color:#E8D18A}
+.cert.excellence .dist-line{font-weight:800;color:#F3E9C8;border:1.5px dashed #D9B44A;border-radius:12px;padding:8px 12px;background:rgba(255,255,255,.07)}
+.xcard{border:2.5px solid #C9973F !important;background:linear-gradient(135deg,#083F36,#0A5F52) !important;color:#F7F3E3}
+.xcard small{color:#C9D8CE}
 
 /* ===== شهادات متنوعة بحسب العالم ===== */
 .cert-strip{height:12px;border-radius:99px;margin:-16px -4px 14px}
@@ -658,6 +658,34 @@ html.native-app .dl-row{display:none!important}
 .cert-thumb .ct-wm{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%);opacity:.08;pointer-events:none;line-height:0;z-index:0}
 .ct-medal-wrap{display:flex;flex-direction:column;align-items:center;margin-bottom:2px;position:relative;z-index:2}
 .ct-medal{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:2px solid #fff;position:relative;z-index:2}
+/* ===== معرض الشهادات الفاخر — بناء 63: بطاقات جوائز بمعاينة مصغّرة من التصميم الحقيقي ===== */
+.map-title .mt-dm{width:10px;height:10px;transform:rotate(45deg);background:var(--gold);border-radius:2px;flex-shrink:0}
+.cert-gallery{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.gcert{display:block;background:var(--surface);border:1.5px solid var(--line);border-radius:24px;box-shadow:var(--shadow-card);padding:14px 14px 15px;text-align:center;cursor:pointer;font-family:inherit;color:var(--ink);width:100%;transition:transform .18s,box-shadow .18s}
+.gcert:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(8,63,54,.16)}
+.cert-mini{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:1240/960;background:linear-gradient(160deg,#083F36,#0A5F52 55%,#0E7C6B);border:3px double #C9973F;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:12px 10px;color:#F7F3E3;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.cert-mini .cm-frame{position:absolute;inset:5px;border:1px solid rgba(217,180,74,.55);border-radius:6px;pointer-events:none}
+.cert-mini .ct-corner{position:absolute;width:19px;height:19px;pointer-events:none;line-height:0;z-index:2}
+.cert-mini .ct-corner.tl{top:6px;inset-inline-start:6px}.cert-mini .ct-corner.tr{top:6px;inset-inline-end:6px;transform:rotate(90deg)}
+.cert-mini .ct-corner.bl{bottom:6px;inset-inline-start:6px;transform:rotate(270deg)}.cert-mini .ct-corner.br{bottom:6px;inset-inline-end:6px;transform:rotate(180deg)}
+.cert-mini .cm-issuer{font-size:.52rem;font-weight:700;color:#C9D8CE;letter-spacing:.2px}
+.cert-mini .cm-kind{font-family:var(--font-head);font-weight:700;font-size:.92rem;color:#E8D18A;line-height:1.3}
+.cert-mini .cm-motif{line-height:0;opacity:.95}
+.cert-mini .cm-medal{width:42px;height:42px;border-radius:50%;overflow:hidden;position:relative;border:2px solid #D9B44A;box-shadow:0 4px 10px rgba(0,0,0,.3);background:radial-gradient(circle at 34% 30%,#D9B44A,#0A5F52 72%);display:grid;place-items:center}
+.cert-mini .cm-world{font-family:var(--font-head);font-size:.8rem;color:#FFFFFF;line-height:1.3}
+.cert-mini .cm-laurel{display:flex;align-items:center;gap:5px;line-height:0}
+.gcert .gc-name{font-family:var(--font-head);font-size:1.1rem;margin:11px 0 3px;line-height:1.35}
+.gcert .gc-state{display:inline-block;border-radius:999px;padding:3px 14px;font-weight:900;font-size:.8rem}
+.gcert .gc-state.ok{background:linear-gradient(135deg,#C9973F,#8D6E00);color:#FFF7DD;box-shadow:0 4px 10px rgba(141,110,0,.28)}
+.gcert .gc-state.lock{background:var(--surface2);color:var(--muted);border:1.5px solid var(--line)}
+.gcert .gc-sub{display:block;margin-top:6px;color:var(--muted);font-size:.79rem;font-weight:700;line-height:1.5}
+.gcert .gc-act{display:inline-block;margin-top:9px;background:var(--teal);color:#fff;border-radius:999px;padding:7px 19px;font-weight:900;font-size:.85rem;box-shadow:0 6px 14px rgba(14,124,107,.28)}
+.gcert.locked .cert-mini{filter:saturate(.5) brightness(.94)}
+.gcert.locked .gc-act{background:var(--surface2);color:var(--teal-dark);border:1.5px solid var(--line);box-shadow:none}
+.gcert-x{grid-column:1/-1;border:2.5px solid #C9973F;background:linear-gradient(165deg,#FFFDF4,var(--surface) 55%);box-shadow:0 18px 36px rgba(141,110,0,.16)}
+.gcert-x .cert-mini{max-width:430px;margin:2px auto 0;border-width:4px}
+.gcert-x .gc-name{font-size:1.28rem}
+
 
 /* ===== الاختبار النهائي وقفل العوالم ===== */
 .fx-card{margin-top:13px;background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:15px 17px;box-shadow:var(--card-shadow)}
@@ -2257,7 +2285,7 @@ html[data-theme="dark"] .fz-speak{background:#2A2118}
 <!-- ===== شهاداتي ===== -->
 <main class="view" id="view-certs">
   <div class="wrap">
-    <div class="map-title" style="margin-top:20px"><h3>شهاداتي</h3><div class="line"></div><span style="color:var(--muted);font-size:.88rem">شهادة تقدير لكل اختبار تنجح فيه</span></div>
+    <div class="map-title" style="margin-top:20px"><span class="mt-dm"></span><h3>شهاداتي</h3><div class="line"></div><span style="color:var(--muted);font-size:.88rem">شهادة تقدير لكل اختبار تنجح فيه</span></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px">
       <input class="cert-input" style="margin:0;flex:1;min-width:200px" id="childNameInput" placeholder="اسم الطالب/ة يظهر على الشهادات"/>
       <button class="big-btn" onclick="saveChildName()">حفظ الاسم</button>
@@ -5299,10 +5327,19 @@ var CERT_STYLES=[
 ];
 function certStyle(){ var s=state&&state.certStyle; return (s==='emerald'||s==='night')?s:'royal'; }
 function certSV(th,isW){
+  /* نظام الشهادات الفاخر الموحّد (بناء 63): حقل تركوازي عميق وإطار ذهبي عتيق
+     مزدوج لكل شهادات العوالم، ونسخة عاجية أخف لشهادات الدروس — والموتيف
+     والزخرفة الركنية يبقيان هوية كل عالم داخل النظام نفسه. الأنماط الثلاثة
+     درجات من النظام نفسه: الملكية/الزمردية/الليلية. */
   var st=certStyle();
-  if(st==='royal') return {bg:isW?'linear-gradient(160deg,#FBF7E4,#F0E4BC)':'#FDFBF0', frame:'#8D6E00', accent:'#C9973F', title:'#0B4D2A', dark:false, nameGold:true};
-  if(st==='night') return {bg:'linear-gradient(160deg,#171F30,#2C3A5E)', frame:'#C9B458', accent:'#D9B44A', title:'#F2D98C', dark:true, nameGold:true};
-  return {bg:isW?('linear-gradient(160deg,'+th.bg1+','+th.bg2+')'):th.lt, frame:th.p, accent:th.a, title:th.d, dark:!!(th.dark&&isW), nameGold:false};
+  if(!isW){
+    if(st==='night') return {bg:'linear-gradient(160deg,#FDFBF0,#F7F1DC)', frame:'#8D6E00', accent:'#C9973F', title:'#0A5F52', dark:false, nameGold:true};
+    if(st==='emerald') return {bg:'linear-gradient(160deg,#F8FBF1,#EDF4DF)', frame:'#8D6E00', accent:'#C9973F', title:'#0A5F52', dark:false, nameGold:true};
+    return {bg:'linear-gradient(160deg,#FDFBF0,#FAF3DC)', frame:'#8D6E00', accent:'#C9973F', title:'#0A5F52', dark:false, nameGold:true};
+  }
+  if(st==='night') return {bg:'linear-gradient(160deg,#0A1E2E,#14384A 55%,#1B4A5E)', frame:'#C9B458', accent:'#D9B44A', title:'#F2D98C', dark:true, nameGold:true};
+  if(st==='emerald') return {bg:'linear-gradient(160deg,#06382B,#0A5F43 55%,#12805F)', frame:'#C9B458', accent:'#D9B44A', title:'#F2D98C', dark:true, nameGold:true};
+  return {bg:'linear-gradient(160deg,#083F36,#0A5F52 55%,#0E7C6B)', frame:'#C9973F', accent:'#D9B44A', title:'#E8D18A', dark:true, nameGold:true};
 }
 /* نقاط نجمة ثمانية هندسية حول مركز */
 function starPts(cx,cy,ro,ri,n,rot){ var p=''; for(var i=0;i<n*2;i++){ var r=(i%2===0)?ro:ri; var a=Math.PI*i/n+(rot||0); p+=(cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)+' '; } return p; }
@@ -5315,8 +5352,8 @@ function certCornersLgHTML(wi,color){ var rots={tl:'',tr:'transform:rotate(90deg
 function starburstSVG(color,size){ return '<svg class="rburst" width="'+size+'" height="'+size+'" viewBox="0 0 100 100" aria-hidden="true"><polygon points="'+starPts(50,50,49,40,16,-Math.PI/2)+'" fill="'+color+'" opacity=".92"/></svg>'; }
 /* صورة ختم الهدهد الرسمية — تُرسم داخل قرص الميدالية المركزية في كل شهادة */
 var CERT_SEAL_IMG_HTML='<img src="'+SEAL_A_DATA+'" alt="" onerror="this.style.display=\'none\'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;transform:scale(1.16);z-index:2"/>';
-function certMedalHTML(wi,color,accent,label,inner){
-  return '<div class="cert-medal-wrap"><div class="cert-rosette">'+starburstSVG(accent,106)+'<div class="cert-medal" style="width:78px;height:78px;overflow:hidden;background:radial-gradient(circle at 34% 30%,'+accent+','+color+' 70%);box-shadow:0 0 0 3px '+accent+',0 0 0 6px rgba(255,255,255,.65),0 12px 22px rgba(0,0,0,.25)">'+CERT_SEAL_IMG_HTML+(inner||certMotifSVG(wi,40,'#FFFFFF'))+'</div></div><div class="cert-ribbons lg"><i style="background:'+color+'"></i><i style="background:'+accent+'"></i></div><div class="cert-medal-name" style="color:'+color+'">'+label+'</div></div>';
+function certMedalHTML(wi,color,accent,label,inner,nameCol){
+  return '<div class="cert-medal-wrap"><div class="cert-rosette">'+starburstSVG(accent,106)+'<div class="cert-medal" style="width:78px;height:78px;overflow:hidden;background:radial-gradient(circle at 34% 30%,'+accent+','+color+' 70%);box-shadow:0 0 0 3px '+accent+',0 0 0 6px rgba(255,255,255,.65),0 12px 22px rgba(0,0,0,.25)">'+CERT_SEAL_IMG_HTML+(inner||certMotifSVG(wi,40,'#FFFFFF'))+'</div></div><div class="cert-ribbons lg"><i style="background:'+color+'"></i><i style="background:'+accent+'"></i></div><div class="cert-medal-name" style="color:'+(nameCol||color)+'">'+label+'</div></div>';
 }
 /* رقم تسلسلي ثابت للشهادة — يُشتق من اسم الطالب ومفتاح الشهادة وتاريخ إصدارها */
 function certSerial(info){ var seed=(state.childName||'')+'#'+(info.key||'')+'#'+(info.date||''); var h1=0,h2=7; for(var i=0;i<seed.length;i++){ var c=seed.charCodeAt(i); h1=((h1*31)+c)>>>0; h2=((h2*17)+c*(i+3))>>>0; } var s=(h1.toString(36)+h2.toString(36)).toUpperCase().replace(/[^A-Z0-9]/g,''); while(s.length<8) s+='0'; return 'NHW-'+s.slice(0,4)+'-'+s.slice(4,8); }
@@ -5326,30 +5363,30 @@ function certHTML(info, sample){
   var en = LANG()==='en';
   if(info.kind==='excellence'){
     var nm= sample ? '………………' : (state.childName? esc(state.childName) : '………………');
-    var crownWM='<svg width="250" height="250" viewBox="0 0 24 24" fill="#8D6E00" aria-hidden="true"><path d="M3 18h18l-1.6-9.5L14 13l-2-6.5L10 13l-5.4-4.5L3 18Zm0 2.2h18V22H3z"/></svg>';
+    var crownWM='<svg width="250" height="250" viewBox="0 0 24 24" fill="#D9B44A" aria-hidden="true"><path d="M3 18h18l-1.6-9.5L14 13l-2-6.5L10 13l-5.4-4.5L3 18Zm0 2.2h18V22H3z"/></svg>';
     var crownMedal='<svg width="38" height="38" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M3 18h18l-1.6-9.5L14 13l-2-6.5L10 13l-5.4-4.5L3 18Zm0 2.2h18V22H3z"/></svg>';
     var xSerial= sample?'':certSerial(info); var xHij= sample?'':certHijri(info,en);
     return '<div class="cert excellence" id="certEl">'
-     +'<div class="cert-guilloche">'+certGuillocheSVG('#8D6E00')+'</div>'
-     +'<div class="cert-guilloche" style="transform:scaleY(-1);opacity:.04">'+certGuillocheSVG('#8D6E00')+'</div>'
+     +'<div class="cert-guilloche">'+certGuillocheSVG('#C9B458')+'</div>'
+     +'<div class="cert-guilloche" style="transform:scaleY(-1);opacity:.04">'+certGuillocheSVG('#C9B458')+'</div>'
      +'<div class="cert-watermark">'+crownWM+'</div>'
-     + certCornersLgHTML(7,'#8D6E00')
-     +'<div class="cert-inner" style="border-color:rgba(178,135,0,.6)"><div class="cert-content">'
-     +'<div class="cert-issuer" style="color:#8D6E00">'+(en?'Grammar Adventures App — Interactive Illustrated Grammar — Student & Teacher Platform':APP_ISSUER)+'</div>'
-     +'<div class="cert-arch" style="border-color:#8D6E00"><div style="display:flex;align-items:center;justify-content:center;gap:12px">'+laurelSVG('#8D6E00','l')+'<img src="'+LOGO_B_DATA+'" alt="" style="width:70px;height:70px;border-radius:20px;box-shadow:0 8px 18px rgba(141,110,0,.35)"/><span class="noon-badge" style="background:linear-gradient(135deg,#8D6E00,#C99700);border-color:#8D6E00">ن</span>'+laurelSVG('#8D6E00','r')+'</div></div>'
-     +'<div class="cert-stars" style="background-image:'+certStarURI('#8D6E00')+'"></div>'
+     + certCornersLgHTML(7,'#D9B44A')
+     +'<div class="cert-inner" style="border-color:rgba(217,180,74,.55)"><div class="cert-content">'
+     +'<div class="cert-issuer" style="color:#E8D18A">'+(en?'Grammar Adventures App — Interactive Illustrated Grammar — Student & Teacher Platform':APP_ISSUER)+'</div>'
+     +'<div class="cert-arch" style="border-color:#D9B44A"><div style="display:flex;align-items:center;justify-content:center;gap:12px">'+laurelSVG('#D9B44A','l')+'<img src="'+LOGO_B_DATA+'" alt="" style="width:70px;height:70px;border-radius:20px;box-shadow:0 8px 18px rgba(0,0,0,.35)"/><span class="noon-badge" style="background:#0A5F52;border-color:#D9B44A">ن</span>'+laurelSVG('#D9B44A','r')+'</div></div>'
+     +'<div class="cert-stars" style="background-image:'+certStarURI('#D9B44A')+'"></div>'
      +'<h3>'+(en?'Excellence Certificate — Distinguished Student':'شهادة تقدير — الطالب المتميّز')+'</h3>'
-     +'<div class="cert-divider" style="color:#8D6E00"><i></i><span class="dm"></span><i></i></div>'
+     +'<div class="cert-divider" style="color:#D9B44A"><i></i><span class="dm"></span><i></i></div>'
      +'<p style="font-size:1.1rem;line-height:1.9;margin:6px 0 0">'+(en?'This certificate is proudly awarded to the student:':'تُمنح هذه الشهادة بفخرٍ واعتزاز للطالب/ة:')+'</p>'
      +'<div><span class="cname goldname">'+nm+'</span></div>'
      +'<p class="dist-line">'+(en?'For his/her outstanding distinction in completing the full Grammar Adventures journey across all eight worlds — all 54 lessons and the final review — with merit and excellence.':'لتميّزه الاستثنائي وإتمامه رحلة «مغامرات النحو» كاملةً عبر العوالم الثمانية — جميع الدروس الـ٥٤ والمراجعة الختامية — بجدارةٍ واستحقاق.')+'</p>'
-     +(sample ? '<p style="margin:10px 0"><span class="cert-seal" style="background:linear-gradient(135deg,#8D6E00,#8D6E00)">'+(en?'Sample preview — complete all the worlds to unlock the Excellence Certificate':'نموذج للعرض — أكمل كل العوالم لفتح شهادة التميّز')+'</span></p>' : '')
+     +(sample ? '<p style="margin:10px 0"><span class="cert-seal" style="background:#0A5F52;border:1.5px solid #D9B44A">'+(en?'Sample preview — complete all the worlds to unlock the Excellence Certificate':'نموذج للعرض — أكمل كل العوالم لفتح شهادة التميّز')+'</span></p>' : '')
      +'<div class="cert-footrow">'
      +'<div class="cert-meta"><small>'+(en?'Achievement':'الإنجاز')+'</small><b>'+(sample?'—':esc(certScoreTxt(info.score)))+'</b><small>'+(en?'Date':'التاريخ')+'</small><b>'+(sample?'—':esc(info.date||''))+'</b>'+(xHij?'<small>'+(en?'Hijri':'الموافق هجريًا')+'</small><b>'+esc(xHij)+'</b>':'')+(xSerial?'<small>'+(en?'Certificate No.':'رقم الشهادة')+'</small><b class="cert-serial" dir="ltr">'+xSerial+'</b>':'')+'</div>'
-     + certMedalHTML(7,'#8D6E00','#D9B44A',esc(en?'Golden Seal of Excellence':'ختم التميّز الذهبي'), crownMedal)
-     +'<div class="cert-sign"><div class="sig-name">'+(en?'Student & Teacher Platform':'منصة الطالب والمعلم')+'</div><div class="sig-line"></div><small>'+(en?'Signature':'التوقيع')+'</small></div>'
+     + certMedalHTML(7,'#0A5F52','#D9B44A',esc(en?'Golden Seal of Excellence':'ختم التميّز الذهبي'), crownMedal, '#E8D18A')
+     +'<div class="cert-sign"><div class="sig-name" style="color:#E8D18A">'+(en?'Student & Teacher Platform':'منصة الطالب والمعلم')+'</div><div class="sig-line"></div><small>'+(en?'Signature':'التوقيع')+'</small></div>'
      +'</div>'
-     +'<div class="cert-stars" style="background-image:'+certStarURI('#8D6E00')+'"></div>'
+     +'<div class="cert-stars" style="background-image:'+certStarURI('#D9B44A')+'"></div>'
      +'<p style="font-size:.78rem;opacity:.75;margin:12px 0 0">'+(en?'Exclusive content for Student & Teacher Platform students — All rights reserved © Student & Teacher Platform':'محتوى حصري لطلاب منصة الطالب والمعلم — جميع الحقوق محفوظة © منصة الطالب والمعلم')+'</p>'
      +'</div></div></div>';
   }
@@ -5363,27 +5400,27 @@ function certHTML(info, sample){
   var serial= sample?'':certSerial(info); var hij= sample?'':certHijri(info,en);
   var fxGrade=''; if(info.kind==='world' && !sample){ var fr=finalRec(wi); if(fr && typeof fr.best==='number') fxGrade=(en?'Final Exam grade':'درجة الاختبار النهائي')+': '+fr.best+' / 10 ('+(fr.best*10)+(en?'%':'٪')+')'; }
   var accentC = sv.accent;
-  return '<div class="cert themed'+(isW?'':' light')+'" id="certEl" style="background:'+sv.bg+';border:'+(isW?(CERT_FRAMES[wi]+' '+sv.frame+(certStyle()==='emerald'&&CERT_OUTLINE[wi]?';outline:'+CERT_OUTLINE[wi]+';outline-offset:4px':'')):('3px solid '+sv.accent))+(dark?';color:#EAF0FF':'')+'">'
+  return '<div class="cert themed'+(isW?'':' light')+'" id="certEl" style="background:'+sv.bg+';border:'+(isW?('5px double '+sv.frame):('4px double '+sv.frame))+(dark?';color:#F7F3E3':'')+'">'
    +'<div class="cert-guilloche">'+certGuillocheSVG(sv.frame)+'</div>'
    +'<div class="cert-guilloche" style="transform:scaleY(-1);opacity:.04">'+certGuillocheSVG(sv.accent)+'</div>'
-   +'<div class="cert-watermark">'+certMotifSVG(wi, isW?250:170, th.p)+'</div>'
+   +'<div class="cert-watermark">'+certMotifSVG(wi, isW?250:170, isW?'#D9B44A':'#0A5F52')+'</div>'
    + certCornersLgHTML(wi, accentC)
    +'<div class="cert-inner" style="border-color:'+accentC+'"><div class="cert-content">'
-   +'<div class="cert-strip" style="background:linear-gradient(90deg,'+th.p+','+th.a+','+th.p+');margin:-8px 0 12px"></div>'
+   +'<div class="cert-strip" style="background:linear-gradient(90deg,#8D6E00,'+(isW?'#D9B44A':'#C9973F')+',#8D6E00);margin:-8px 0 12px"></div>'
    +'<div class="cert-stars" style="background-image:'+certStarURI(sv.accent)+'"></div>'
-   +'<div class="cert-issuer" style="color:'+(dark?'#C9D4FF':(certStyle()==='royal'?'#0B4D2A':th.p))+'">'+(en?'Grammar Adventures App — Interactive Illustrated Grammar — Student & Teacher Platform':APP_ISSUER)+'</div>'
-   +'<div class="cert-arch" style="border-color:'+sv.accent+'"><div class="cert-logorow"><img src="'+LOGO_B_DATA+'" alt="" style="width:58px;height:58px;border-radius:16px;box-shadow:0 6px 14px rgba(0,0,0,.22)"/><span class="noon-badge" style="background:'+th.p+'">ن</span></div></div>'
+   +'<div class="cert-issuer" style="color:'+(dark?'#E8D18A':'#0A5F52')+'">'+(en?'Grammar Adventures App — Interactive Illustrated Grammar — Student & Teacher Platform':APP_ISSUER)+'</div>'
+   +'<div class="cert-arch" style="border-color:'+sv.accent+'"><div class="cert-logorow"><img src="'+LOGO_B_DATA+'" alt="" style="width:58px;height:58px;border-radius:16px;box-shadow:0 6px 14px rgba(0,0,0,.22)"/><span class="noon-badge" style="background:#0A5F52">ن</span></div></div>'
    +'<h3 style="color:'+sv.title+'">'+(info.kind==='unit' ? (en?'Certificate of Appreciation':'شهادة تقدير') : (en?'World Completion Certificate':'شهادة إتمام عالم'))+'</h3>'
-   +'<div class="cert-divider" style="color:'+th.a+'"><i></i><span class="dm"></span><i></i></div>'
+   +'<div class="cert-divider" style="color:'+sv.accent+'"><i></i><span class="dm"></span><i></i></div>'
    +'<p style="font-size:1.08rem;line-height:1.9;margin:6px 0 0">'+(en?'This certificate is awarded to the student:':'تُمنح هذه الشهادة للطالب/ة:')+'</p>'
-   +'<div><span class="cname'+(sv.nameGold?' goldname':'')+'" style="border-color:'+sv.accent+(dark&&!sv.nameGold?';color:#E3C565':'')+'">'+name+'</span></div>'
+   +'<div><span class="cname goldname" style="border-color:'+sv.accent+'">'+name+'</span></div>'
    +'<p style="font-size:1.08rem;line-height:1.9;margin:4px 0 0">'+main+'</p>'
    +(sample
-     ? '<p style="margin:10px 0"><span class="cert-seal" style="background:'+th.p+'">'+(en?'Sample preview — complete the world to unlock your certificate':'نموذج للعرض — أكمل العالم لفتح شهادتك')+'</span></p>'
+     ? '<p style="margin:10px 0"><span class="cert-seal" style="background:#0A5F52">'+(en?'Sample preview — complete the world to unlock your certificate':'نموذج للعرض — أكمل العالم لفتح شهادتك')+'</span></p>'
      : '')
    +'<div class="cert-footrow">'
    +'<div class="cert-meta"><small>'+(en?'Score':'النتيجة')+'</small><b>'+(sample?'—':esc(certScoreTxt(info.score)))+'</b>'+(fxGrade?'<small>'+esc(fxGrade)+'</small>':'')+'<small>'+(en?'Date':'التاريخ')+'</small><b>'+(sample?'—':esc(info.date||''))+'</b>'+(hij?'<small>'+(en?'Hijri':'الموافق هجريًا')+'</small><b>'+esc(hij)+'</b>':'')+(serial?'<small>'+(en?'Certificate No.':'رقم الشهادة')+'</small><b class="cert-serial" dir="ltr">'+serial+'</b>':'')+'</div>'
-   + certMedalHTML(wi, th.p, th.a, esc(wName(WORLDS[wi],wi)))
+   + certMedalHTML(wi, '#0A5F52', isW?'#D9B44A':'#C9973F', esc(wName(WORLDS[wi],wi)), null, dark?'#E8D18A':'#0A5F52')
    +'<div class="cert-sign"><div class="sig-name" style="color:'+sv.title+'">'+(en?'Student & Teacher Platform':'منصة الطالب والمعلم')+'</div><div class="sig-line"></div><small>'+(en?'Signature':'التوقيع')+'</small></div>'
    +'</div>'
    +'<div class="cert-stars" style="background-image:'+certStarURI(sv.accent)+'"></div>'
@@ -5465,32 +5502,33 @@ function drawCertPNG(){
   var info=certInfo(currentCertKey); if(!info) return;
   if(info.kind==='excellence'){ drawExcellencePNG(info); return; }
   var wi=(typeof info.wi==='number')?info.wi:0; var th=CERT_THEMES[wi]; var isW=info.kind==='world'; var sv=certSV(th,isW); var dark=sv.dark;
-  var ink=dark?'#EAF0FF':'#2A3438'; var mute=dark?'#B9C4F2':'#5A6D66'; var en = LANG()==='en';
+  var ink=dark?'#F7F3E3':'#2A3438'; var mute=dark?'#BFD3C8':'#5A6D66'; var en = LANG()==='en';
   var serial=certSerial(info); var hij=certHijri(info,en);
   withCertLogo(function(img){
   /* دقة طباعة عالية: لوحة منطقية 1240×960 مرسومة بمقياس ×3 = 3720×2880 بكسل */
   var cv=document.createElement('canvas'); cv.width=3720; cv.height=2880; var x=cv.getContext('2d'); x.scale(3,3);
   var stId=certStyle();
-  if(stId==='night'){ var grd=x.createLinearGradient(0,0,1240,960); grd.addColorStop(0,'#171F30'); grd.addColorStop(1,'#2C3A5E'); x.fillStyle=grd; }
-  else if(stId==='royal'){ var grd2=x.createLinearGradient(0,0,1240,960); grd2.addColorStop(0,'#FBF7E4'); grd2.addColorStop(1,'#F0E4BC'); x.fillStyle=grd2; }
-  else if(isW){ var grd3=x.createLinearGradient(0,0,1240,960); grd3.addColorStop(0,th.bg1); grd3.addColorStop(1,th.bg2); x.fillStyle=grd3; } else { x.fillStyle=th.lt; }
+  if(!isW){ var grdU=x.createLinearGradient(0,0,1240,960); grdU.addColorStop(0,'#FDFBF0'); grdU.addColorStop(1,'#FAF3DC'); x.fillStyle=grdU; }
+  else if(stId==='night'){ var grd=x.createLinearGradient(0,0,1240,960); grd.addColorStop(0,'#0A1E2E'); grd.addColorStop(.55,'#14384A'); grd.addColorStop(1,'#1B4A5E'); x.fillStyle=grd; }
+  else if(stId==='emerald'){ var grd3=x.createLinearGradient(0,0,1240,960); grd3.addColorStop(0,'#06382B'); grd3.addColorStop(.55,'#0A5F43'); grd3.addColorStop(1,'#12805F'); x.fillStyle=grd3; }
+  else { var grd2=x.createLinearGradient(0,0,1240,960); grd2.addColorStop(0,'#083F36'); grd2.addColorStop(.55,'#0A5F52'); grd2.addColorStop(1,'#0E7C6B'); x.fillStyle=grd2; }
   x.fillRect(0,0,1240,960);
   drawGuillocheCanvas(x,1240,960,sv.frame);
-  x.save(); x.globalAlpha=dark?0.10:0.06; drawCertMotif(x,wi,620,470,isW?3.1:2.2,th.p,th.a); x.restore();
-  drawCertFrameCanvas(x,1240,960, sv.frame, sv.accent, isW?9:6);
+  x.save(); x.globalAlpha=isW?0.10:0.06; drawCertMotif(x,wi,620,470,isW?3.1:2.2,isW?'#D9B44A':th.p,isW?'#D9B44A':th.a); x.restore();
+  drawCertFrameCanvas(x,1240,960, '#8D6E00', sv.accent, isW?9:6);
   x.textAlign='center'; x.direction= en?'ltr':'rtl';
-  x.fillStyle=dark?'#C9D4FF':(stId==='royal'?'#0B4D2A':th.p); x.font='700 27px Tajawal, sans-serif';
+  x.fillStyle=dark?'#E8D18A':'#0A5F52'; x.font='700 27px Tajawal, sans-serif';
   x.fillText(en?'Grammar Adventures App — Interactive Illustrated Grammar — Student & Teacher Platform':'تطبيق مغامرات النحو — تعلّم النحو بالصور واللعب — منصة الطالب والمعلم', 620, 104);
   drawArchCanvas(x,620,150,158, sv.accent);
-  drawLogoBadge(x,img,576,152,84, th.p);
-  drawNoonBadge(x,690,152,34, th.p);
+  drawLogoBadge(x,img,576,152,84, isW?'#D9B44A':'#0A5F52');
+  drawNoonBadge(x,690,152,34, '#0A5F52');
   x.fillStyle=sv.title; x.font='700 72px Amiri, serif';
   x.fillText(info.kind==='unit' ? (en?'Certificate of Appreciation':'شهادة تقدير') : (en?'World Completion Certificate':'شهادة إتمام عالم'), 620, 272);
   drawCertDividerCanvas(x,296,sv.accent);
   x.fillStyle=ink; x.font='500 33px Tajawal, sans-serif';
   x.fillText(en?'This certificate is awarded to the student:':'تُمنح هذه الشهادة للطالب/ة:', 620, 352);
   if(sv.nameGold){ var ng=x.createLinearGradient(360,0,880,0); ng.addColorStop(0,'#8D6E00'); ng.addColorStop(.32,'#C9973F'); ng.addColorStop(.5,'#DCC26E'); ng.addColorStop(.68,'#C9973F'); ng.addColorStop(1,'#8D6E00'); x.fillStyle=ng; } else { x.fillStyle=sv.title; }
-  x.font='700 68px Amiri, serif';
+  x.font='700 64px "Baloo Bhaijaan 2", Amiri, serif';
   x.fillText(state.childName||'——————', 620, 440);
   x.strokeStyle=sv.accent; x.lineWidth=3; x.beginPath(); x.moveTo(360,466); x.lineTo(880,466); x.stroke();
   x.fillStyle=ink; x.font='500 33px Tajawal, sans-serif';
@@ -5507,7 +5545,7 @@ function drawCertPNG(){
   x.fillStyle=ink; x.font='700 22px Tajawal, sans-serif';
   x.fillText((en?'Certificate No.: ':'رقم الشهادة: ')+serial, 945, 708);
   drawSignCanvas(x,295,668, sv.title, en);
-  drawMedalCanvas(x,620,642,52,wi,th.p,th.a, wName(WORLDS[wi],wi), sv.title);
+  drawMedalCanvas(x,620,642,52,wi,'#0A5F52', isW?'#D9B44A':'#C9973F', wName(WORLDS[wi],wi), dark?'#E8D18A':'#0A5F52');
   x.fillStyle=mute; x.font='22px Tajawal, sans-serif';
   x.fillText(en?'Exclusive content for Student & Teacher Platform students — All rights reserved © Student & Teacher Platform':'محتوى حصري لطلاب منصة الطالب والمعلم — جميع الحقوق محفوظة © منصة الطالب والمعلم', 620, 872);
   x.direction='rtl'; x.fillStyle=sv.title; x.font='700 22px Tajawal, sans-serif';
@@ -5529,9 +5567,9 @@ function renderCerts(){
   box.innerHTML=excellenceCardHTML()+keys.map(function(k){
     var info=certInfo(k); if(!info) return '';
     var th=CERT_THEMES[info.wi||0];
-    return '<button class="hub-card" style="border-top:5px solid '+th.p+'" onclick="openCertModal(\''+k+'\')"><span class="hic" style="background:linear-gradient(135deg,'+th.p+','+th.a+')">'
-     +certMotifSVG(info.wi||0,28,'#FFFFFF')+'</span>'
-     +'<b>'+(info.kind==='unit'?L('شهادة تقدير','Certificate of Appreciation'):L('شهادة إتمام عالم','World Completion Certificate'))+'</b><small>'+esc(info.title)+'<br/><span class="cert-wchip" style="background:'+th.p+'">'+esc(wName(WORLDS[info.wi||0], info.wi||0))+'</span><br/>'+esc(info.date||'')+' — '+esc(certScoreTxt(info.score))+'</small></button>';
+    return '<button class="hub-card" style="border-top:5px solid #C9973F" onclick="openCertModal(\''+k+'\')"><span class="hic" style="background:linear-gradient(135deg,#0A5F52,#0E7C6B)">'
+     +certMotifSVG(info.wi||0,28,'#FFC531')+'</span>'
+     +'<b>'+(info.kind==='unit'?L('شهادة تقدير','Certificate of Appreciation'):L('شهادة إتمام عالم','World Completion Certificate'))+'</b><small>'+esc(info.title)+'<br/><span class="cert-wchip" style="background:#0A5F52">'+esc(wName(WORLDS[info.wi||0], info.wi||0))+'</span> <span class="cert-wchip" style="background:linear-gradient(135deg,#C9973F,#8D6E00)">'+L('محققة ✓','Earned ✓')+'</span><br/>'+esc(info.date||'')+' — '+esc(certScoreTxt(info.score))+'</small></button>';
   }).join('');
   renderCertGallery();
 }
@@ -5540,47 +5578,52 @@ function renderCerts(){
    كل قوالب العوالم الثمانية ظاهرة دائمًا كمصغّرات مميزة الشكل واللون والختم؛
    المقفول يُعاين كنموذج بلا اسم طالب، والمفتوح يُفتح كاملًا للتحميل. */
 function certThumbHTML(w, wi){
-  var th=CERT_THEMES[wi]; var sv=certSV(th,true); var dark=sv.dark; var un=!!state.certs['w'+wi];
+  var un=!!state.certs['w'+wi];
   var f=finalRec(wi); var dc=worldDoneCount(wi); var total=worldUnits(wi).length;
   var fxLine = (f&&f.passed) ? L('الاختبار النهائي: ناجح ✓ — ','Final Exam: Passed ✓ — ')+f.best+' / 10'
     : (dc===total ? L('أكملت الدروس — اجتز الاختبار النهائي ٧٠٪ لفتح الشهادة','Lessons done — pass the Final Exam 70% to unlock')
     : L('الاختبار النهائي: لم يُجتز بعد — ','Final Exam: not passed yet — ')+dc+' / '+total+' '+L('دروس','lessons'));
-  return '<button class="cert-thumb'+(un?'':' locked')+'" style="background:'+sv.bg+';border:'+CERT_FRAMES[wi]+' '+sv.frame+';border-radius:'+CERT_RADII[wi]+'px'+(certStyle()==='emerald'&&CERT_OUTLINE[wi]?';outline:'+CERT_OUTLINE[wi]+';outline-offset:3px':'')+(dark?';color:#EAF0FF':'')+'" onclick="'+(un?('openCertModal(\'w'+wi+'\')'):('openCertPreview('+wi+')'))+'">'
-   + certCornersHTML(wi, sv.accent)
-   +'<span class="ct-frame" style="border-color:'+sv.frame+';border-radius:'+Math.max(6,CERT_RADII[wi]-5)+'px"></span>'
-   +'<span class="ct-wm">'+certMotifSVG(wi, 120, dark?'#E3C565':th.p)+'</span>'
-   +'<div class="ct-strip" style="background:linear-gradient(90deg,'+th.p+','+th.a+','+th.p+')"></div>'
-   +'<div class="ct-medal-wrap"><div class="ct-medal" style="overflow:hidden;background:radial-gradient(circle at 34% 30%,'+th.a+','+th.p+' 70%);box-shadow:0 0 0 2.5px '+th.a+',0 6px 12px rgba(0,0,0,.18)">'+CERT_SEAL_IMG_HTML+certMotifSVG(wi, 23, '#FFFFFF')+'</div><div class="cert-ribbons sm"><i style="background:'+th.p+'"></i><i style="background:'+th.a+'"></i></div></div>'
-   +'<div class="ct-kind" style="color:'+sv.title+'">'+L('شهادة إتمام عالم','World Completion Certificate')+'</div>'
-   +'<div class="ct-world">'+esc(wName(w,wi))+'</div>'
-   +'<div><span class="cert-seal" style="background:'+th.p+';font-size:.8rem;padding:3px 13px">'+(LANG()==='en'?'Seal: ':'ختم: ')+esc(wName(w,wi))+'</span></div>'
+  return '<button class="gcert'+(un?'':' locked')+'" onclick="'+(un?('openCertModal(\'w'+wi+'\')'):('openCertPreview('+wi+')'))+'">'
+   +'<div class="cert-mini">'
+   + certCornersHTML(wi, '#D9B44A')
+   +'<span class="cm-frame"></span>'
+   +'<div class="cm-issuer">'+L('تطبيق مغامرات النحو — منصة الطالب والمعلم','Grammar Adventures App — Student & Teacher Platform')+'</div>'
+   +'<div class="cm-kind">'+L('شهادة إتمام عالم','World Completion Certificate')+'</div>'
+   +'<div class="cm-motif">'+certMotifSVG(wi, 38, '#D9B44A')+'</div>'
+   +'<div class="cm-medal">'+CERT_SEAL_IMG_HTML+certMotifSVG(wi, 20, '#FFFFFF')+'</div>'
+   +'<div class="cm-world">'+esc(wName(w,wi))+'</div>'
+   +'</div>'
+   +'<div class="gc-name">'+esc(wName(w,wi))+'</div>'
    +(un
-     ? '<div style="margin-top:9px"><span class="ct-badge" style="background:#2E7D32">'+L('مفتوحة ✓ — اضغط للعرض والتحميل','Unlocked ✓ — tap to view & download')+'</span></div>'
-     : '<div style="margin-top:9px"><span class="ct-badge lock">'+L('أكمل العالم لفتح شهادتك','Complete the world to unlock your certificate')+'</span></div>')
-   +'<span class="ct-fx">'+fxLine+'</span></button>';
+     ? '<span class="gc-state ok">'+L('محققة ✓','Earned ✓')+'</span><span class="gc-sub">'+L('جاهزة للطباعة','Ready to print')+'</span>'
+     : '<span class="gc-state lock">'+L('مقفلة 🔒','Locked 🔒')+'</span><span class="gc-sub">'+fxLine+'</span>')
+   +'<span class="gc-act">'+(un?L('عرض / طباعة','View / Print'):L('معاينة النموذج','Preview template'))+'</span>'
+   +'</button>';
 }
 function excellenceThumbHTML(){
   var un=excellenceUnlocked();
-  var crownIc='<svg width="23" height="23" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M3 18h18l-1.6-9.5L14 13l-2-6.5L10 13l-5.4-4.5L3 18Zm0 2.2h18V22H3z"/></svg>';
-  return '<button class="cert-thumb xthumb" onclick="'+(un?"openCertModal('x')":"openExcellencePreview()")+'">'
-   + certCornersHTML(7,'#8D6E00')
-   +'<span class="ct-frame" style="border-color:#8D6E00;border-radius:10px"></span>'
-   +'<span class="ct-wm"><svg width="120" height="120" viewBox="0 0 24 24" fill="#8D6E00" aria-hidden="true"><path d="M3 18h18l-1.6-9.5L14 13l-2-6.5L10 13l-5.4-4.5L3 18Zm0 2.2h18V22H3z"/></svg></span>'
-   +'<div class="ct-strip" style="background:linear-gradient(90deg,#8D6E00,#C99700,#8D6E00)"></div>'
-   +'<div class="ct-medal-wrap"><div class="ct-medal" style="overflow:hidden;background:radial-gradient(circle at 34% 30%,#D9B44A,#8D6E00 70%);box-shadow:0 0 0 2.5px #D9B44A,0 6px 12px rgba(0,0,0,.18)">'+CERT_SEAL_IMG_HTML+crownIc+'</div><div class="cert-ribbons sm"><i style="background:#8D6E00"></i><i style="background:#D9B44A"></i></div></div>'
-   +'<div style="display:flex;align-items:center;justify-content:center;gap:7px">'+laurelSVG('#8D6E00','l')+'<svg width="34" height="34" viewBox="0 0 24 24" fill="#8D6E00" aria-hidden="true"><path d="M3 18h18l-1.6-9.5L14 13l-2-6.5L10 13l-5.4-4.5L3 18Zm0 2.2h18V22H3z"/></svg>'+laurelSVG('#8D6E00','r')+'</div>'
-   +'<div class="ct-kind">'+L('شهادة التميّز','Excellence Certificate')+'</div>'
-   +'<div class="ct-world">'+L('الطالب المتميّز','Distinguished Student')+'</div>'
-   +'<div><span class="cert-seal" style="background:linear-gradient(135deg,#8D6E00,#8D6E00);font-size:.8rem;padding:3px 13px">'+L('الختم الذهبي','The Golden Seal')+'</span></div>'
+  var crownIc='<svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M3 18h18l-1.6-9.5L14 13l-2-6.5L10 13l-5.4-4.5L3 18Zm0 2.2h18V22H3z"/></svg>';
+  return '<button class="gcert gcert-x'+(un?'':' locked')+'" onclick="'+(un?"openCertModal('x')":"openExcellencePreview()")+'">'
+   +'<div class="cert-mini">'
+   + certCornersHTML(7, '#D9B44A')
+   +'<span class="cm-frame"></span>'
+   +'<div class="cm-issuer">'+L('تطبيق مغامرات النحو — منصة الطالب والمعلم','Grammar Adventures App — Student & Teacher Platform')+'</div>'
+   +'<div class="cm-kind">'+L('شهادة التميّز','Excellence Certificate')+'</div>'
+   +'<div class="cm-laurel">'+laurelSVG('#D9B44A','l')+'<svg width="40" height="40" viewBox="0 0 24 24" fill="#D9B44A" aria-hidden="true"><path d="M3 18h18l-1.6-9.5L14 13l-2-6.5L10 13l-5.4-4.5L3 18Zm0 2.2h18V22H3z"/></svg>'+laurelSVG('#D9B44A','r')+'</div>'
+   +'<div class="cm-medal">'+CERT_SEAL_IMG_HTML+crownIc+'</div>'
+   +'<div class="cm-world">'+L('الطالب المتميّز','Distinguished Student')+'</div>'
+   +'</div>'
+   +'<div class="gc-name">'+L('شهادة التميّز — الطالب المتميّز','Excellence Certificate — Distinguished Student')+'</div>'
    +(un
-     ? '<div style="margin-top:9px"><span class="ct-badge" style="background:#2E7D32">'+L('مفتوحة ✓ — اضغط للعرض والتحميل','Unlocked ✓ — tap to view & download')+'</span></div>'
-     : '<div style="margin-top:9px"><span class="ct-badge lock">'+L('أكمل كل العوالم لفتح شهادة التميّز','Complete all the worlds to unlock the Excellence Certificate')+'</span></div>')
-   +'<span class="ct-fx">'+L('أفخم شهادات الرحلة — ذهبية كاملة بغار الشرف','The grandest certificate of the journey — full gold with a laurel wreath')+'</span></button>';
+     ? '<span class="gc-state ok">'+L('محققة ✓','Earned ✓')+'</span><span class="gc-sub">'+L('جاهزة للطباعة','Ready to print')+'</span>'
+     : '<span class="gc-state lock">'+L('مقفلة 🔒','Locked 🔒')+'</span><span class="gc-sub">'+L('أكمل كل العوالم لفتح شهادة التميّز','Complete all the worlds to unlock the Excellence Certificate')+'</span>')
+   +'<span class="gc-act">'+(un?L('عرض / طباعة','View / Print'):L('معاينة النموذج','Preview template'))+'</span>'
+   +'</button>';
 }
 function renderCertGallery(){
   var box=$('certGalleryBox'); if(!box) return;
   var earned=Object.keys(state.certs).length;
-  box.innerHTML='<div class="map-title" style="margin-top:28px"><h3>'+L('نماذج الشهادات','Certificate Templates')+'</h3><div class="line"></div><span style="color:var(--muted);font-size:.88rem">'+L('لكل عالم شكل ولون وختم خاص به','Each world has its own shape, colour and seal')+'</span></div>'
+  box.innerHTML='<div class="map-title" style="margin-top:28px"><span class="mt-dm"></span><h3>'+L('نماذج الشهادات','Certificate Templates')+'</h3><div class="line"></div><span style="color:var(--muted);font-size:.88rem">'+L('لكل عالم شكل ولون وختم خاص به','Each world has its own shape, colour and seal')+'</span></div>'
    +'<p style="color:var(--muted);margin:0 0 4px">'+L('نماذج شهادات العوالم الثمانية وشهادة التميّز — اضغط أي نموذج لمعاينته كاملًا أو تحميله إن كان مفتوحًا، واختر نمطه: الذهبية، الزمردية، الليلية. شهاداتك المفتوحة: ','Templates of the eight world certificates and the Excellence Certificate — tap to preview full-size or download if unlocked, and pick a style: Royal Gold, Emerald or Midnight. Yours unlocked: ')+earned+' / '+(WORLDS.length+1)+'</p>'
    +'<div class="cert-gallery">'+WORLDS.map(function(w,wi){ return certThumbHTML(w,wi); }).join('')+excellenceThumbHTML()+'</div>';
 }
@@ -7015,43 +7058,43 @@ function drawExcellencePNG(info){
   withCertLogo(function(img){
   /* دقة طباعة عالية: لوحة منطقية 1240×960 مرسومة بمقياس ×3 = 3720×2880 بكسل */
   var cv=document.createElement('canvas'); cv.width=3720; cv.height=2880; var x=cv.getContext('2d'); x.scale(3,3);
-  var grd=x.createLinearGradient(0,0,1240,960); grd.addColorStop(0,'#FDF9EC'); grd.addColorStop(.5,'#F2E3AC'); grd.addColorStop(1,'#FBF3D9');
+  var grd=x.createLinearGradient(0,0,1240,960); grd.addColorStop(0,'#083F36'); grd.addColorStop(.52,'#0A5F52'); grd.addColorStop(1,'#0E7C6B');
   x.fillStyle=grd; x.fillRect(0,0,1240,960);
-  drawGuillocheCanvas(x,1240,960,'#8D6E00');
-  x.save(); x.globalAlpha=.06; drawCertMotif(x,7,620,470,3.1,'#8D6E00','#8D6E00'); x.restore();
-  drawCertFrameCanvas(x,1240,960,'#8D6E00','#8D6E00',11);
+  drawGuillocheCanvas(x,1240,960,'#C9B458');
+  x.save(); x.globalAlpha=.08; drawCertMotif(x,7,620,470,3.1,'#D9B44A','#D9B44A'); x.restore();
+  drawCertFrameCanvas(x,1240,960,'#8D6E00','#D9B44A',11);
   x.textAlign='center'; x.direction= en?'ltr':'rtl';
-  x.fillStyle='#8D6E00'; x.font='700 27px Tajawal, sans-serif';
+  x.fillStyle='#E8D18A'; x.font='700 27px Tajawal, sans-serif';
   x.fillText(en?'Grammar Adventures App — Interactive Illustrated Grammar — Student & Teacher Platform':'تطبيق مغامرات النحو — تعلّم النحو بالصور واللعب — منصة الطالب والمعلم', 620, 104);
-  drawArchCanvas(x,620,150,158,'#8D6E00');
-  drawLaurelCanvas(x,576,152,72,'#8D6E00');
-  drawLogoBadge(x,img,576,152,84,'#8D6E00');
-  drawNoonBadge(x,690,152,34,'#8D6E00');
-  x.fillStyle='#8D6E00'; x.font='700 70px Amiri, serif';
+  drawArchCanvas(x,620,150,158,'#D9B44A');
+  drawLaurelCanvas(x,576,152,72,'#D9B44A');
+  drawLogoBadge(x,img,576,152,84,'#D9B44A');
+  drawNoonBadge(x,690,152,34,'#0A5F52');
+  x.fillStyle='#E8D18A'; x.font='700 70px Amiri, serif';
   x.fillText(en?'Excellence Certificate':'شهادة تقدير', 620, 272);
   x.font='700 44px Amiri, serif';
   x.fillText(en?'Distinguished Student':'الطالب المتميّز', 620, 330);
-  drawCertDividerCanvas(x,354,'#8D6E00');
-  x.fillStyle='#4E342E'; x.font='500 33px Tajawal, sans-serif';
+  drawCertDividerCanvas(x,354,'#D9B44A');
+  x.fillStyle='#F7F3E3'; x.font='500 33px Tajawal, sans-serif';
   x.fillText(en?'This certificate is proudly awarded to the student:':'تُمنح هذه الشهادة بفخرٍ واعتزاز للطالب/ة:', 620, 410);
-  var ng2=x.createLinearGradient(360,0,880,0); ng2.addColorStop(0,'#8D6E00'); ng2.addColorStop(.32,'#C9973F'); ng2.addColorStop(.5,'#DCC26E'); ng2.addColorStop(.68,'#C9973F'); ng2.addColorStop(1,'#8D6E00'); x.fillStyle=ng2; x.font='700 68px Amiri, serif';
+  var ng2=x.createLinearGradient(360,0,880,0); ng2.addColorStop(0,'#8D6E00'); ng2.addColorStop(.32,'#C9973F'); ng2.addColorStop(.5,'#DCC26E'); ng2.addColorStop(.68,'#C9973F'); ng2.addColorStop(1,'#8D6E00'); x.fillStyle=ng2; x.font='700 64px "Baloo Bhaijaan 2", Amiri, serif';
   x.fillText(state.childName||'——————', 620, 496);
-  x.strokeStyle='#8D6E00'; x.lineWidth=3; x.beginPath(); x.moveTo(360,522); x.lineTo(880,522); x.stroke();
-  x.fillStyle='#4E342E'; x.font='500 30px Tajawal, sans-serif';
-  x.fillText(en?'For outstanding distinction in completing the full Grammar Adventures journey':'لتميّزه الاستثنائي وإتمامه رحلة «مغامرات النحو» كاملةً عبر العوالم الثمانية', 620, 574);
-  x.fillText(en?'— all 54 lessons and the final review — with merit and excellence.':'— جميع الدروس الـ٥٤ والمراجعة الختامية — بجدارةٍ واستحقاق.', 620, 618);
-  x.fillStyle='#4E342E'; x.font='700 25px Tajawal, sans-serif';
-  x.fillText((en?'Achievement: ':'الإنجاز: ')+certScoreTxt(info.score), 945, 622);
+  x.strokeStyle='#D9B44A'; x.lineWidth=3; x.beginPath(); x.moveTo(360,522); x.lineTo(880,522); x.stroke();
+  x.fillStyle='#F7F3E3'; x.font='500 30px Tajawal, sans-serif';
+  x.fillText(en?'For outstanding distinction in completing the full Grammar Adventures journey':'لتميّزه الاستثنائي وإتمامه رحلة «مغامرات النحو» كاملةً عبر العوالم الثمانية', 620, 568);
+  x.fillText(en?'— all 54 lessons and the final review — with merit and excellence.':'— جميع الدروس الـ٥٤ والمراجعة الختامية — بجدارةٍ واستحقاق.', 620, 606);
+  x.fillStyle='#F7F3E3'; x.font='700 25px Tajawal, sans-serif';
+  x.fillText((en?'Achievement: ':'الإنجاز: ')+certScoreTxt(info.score), 945, 668);
   x.font='500 23px Tajawal, sans-serif';
-  x.fillText((en?'Date: ':'التاريخ: ')+(info.date||''), 945, 656);
-  if(hij) x.fillText((en?'Hijri: ':'الموافق هجريًا: ')+hij, 945, 690);
+  x.fillText((en?'Date: ':'التاريخ: ')+(info.date||''), 945, 700);
+  if(hij) x.fillText((en?'Hijri: ':'الموافق هجريًا: ')+hij, 945, 730);
   x.font='700 22px Tajawal, sans-serif';
-  x.fillText((en?'Certificate No.: ':'رقم الشهادة: ')+serial, 945, 724);
-  drawSignCanvas(x,295,656,'#8D6E00',en);
-  drawMedalCanvas(x,620,632,54,7,'#8D6E00','#D9B44A', en?'Golden Seal of Excellence':'ختم التميّز الذهبي','#8D6E00');
-  x.fillStyle='#6D4C00'; x.font='22px Tajawal, sans-serif';
+  x.fillText((en?'Certificate No.: ':'رقم الشهادة: ')+serial, 945, 760);
+  drawSignCanvas(x,295,692,'#E8D18A',en);
+  drawMedalCanvas(x,620,688,48,7,'#0A5F52','#D9B44A', en?'Golden Seal of Excellence':'ختم التميّز الذهبي','#E8D18A');
+  x.fillStyle='#BFD3C8'; x.font='22px Tajawal, sans-serif';
   x.fillText(en?'Exclusive content for Student & Teacher Platform students — All rights reserved © Student & Teacher Platform':'محتوى حصري لطلاب منصة الطالب والمعلم — جميع الحقوق محفوظة © منصة الطالب والمعلم', 620, 872);
-  x.direction='rtl'; x.fillStyle='#8D6E00'; x.font='700 22px Tajawal, sans-serif';
+  x.direction='rtl'; x.fillStyle='#E8D18A'; x.font='700 22px Tajawal, sans-serif';
   x.fillText('حمّل تطبيق «مغامرات النحو» — منصة الطالب والمعلم', 620, 908);
   var a=document.createElement('a'); a.download='shahada-excellence.png'; a.href=cv.toDataURL('image/png'); a.click();
   });
@@ -9308,7 +9351,7 @@ function paintSocialCert(x, W, H, img, topY, en){
   x.strokeStyle=sv.accent; x.lineWidth=2.5; rr(x,panelX+16,panelY+16,panelW-32,panelH-32,20); x.stroke();
   var y=panelY;
   x.textAlign='center'; x.direction=en?'ltr':'rtl';
-  x.fillStyle=sv.title; x.font='700 '+(story?60:56)+'px Amiri, serif';
+  x.fillStyle=dark?sv.title:'#0A5F52'; x.font='700 '+(story?60:56)+'px Amiri, serif';
   var kindT=isX?(en?'Excellence Certificate':'شهادة التميّز'):(info.kind==='unit'?(en?'Certificate of Appreciation':'شهادة تقدير'):(en?'World Completion Certificate':'شهادة إتمام عالم'));
   x.fillText(kindT, cx, y+(story?98:86));
   x.strokeStyle=sv.accent; x.lineWidth=2.5;
@@ -11035,7 +11078,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#63B3A2;background:#173B35}
    لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-62';
+var APP_BUILD='20261205-63';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
