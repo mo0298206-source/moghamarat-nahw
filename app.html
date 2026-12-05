@@ -2447,8 +2447,8 @@ var APP_DOWNLOAD_URL = 'https://mo0298206-source.github.io/moghamarat-nahw/Mogha
 /* نص المشاركة الرسمي (رسالة التوزيع المعتمدة) في مكان واحد فقط،
    فيعمل في كل أزرار المشاركة تلقائيًا. */
 var SHARE_TEXT = {
-  ar: 'مغامرات النحو\nتطبيق مجاني لتعلّم اللغة العربية للأطفال والكبار وغير الناطقين بها: دروس نحو تفاعلية مصوّرة، ومعاه أذكار وسبحة إلكترونية وقصص الأنبياء والصالحين.\nحمّله من هنا: https://mo0298206-source.github.io/moghamarat-nahw/MoghamaratNahw-v1.6.apk\nبعد ما يتحمّل افتح الملف وثبّته، ولو الموبايل حذّرك لأنه من خارج المتجر اختر «التثبيت على أي حال». جرّبه وقول لي رأيك',
-  en: 'Grammar Adventures\nA free app for learning Arabic — for kids, adults and non-native speakers: interactive illustrated grammar lessons, plus adhkar, an electronic tasbih and stories of the prophets and the righteous.\nDownload it here: https://mo0298206-source.github.io/moghamarat-nahw/MoghamaratNahw-v1.6.apk\nOnce it downloads, open the file and install it — and if your phone warns you because it comes from outside the store, choose “Install anyway”. Try it and tell me what you think!'
+  ar: 'مغامرات النحو\nتطبيق مجاني لتعلّم اللغة العربية للأطفال والكبار وغير الناطقين بها: ٥٤ درس نحو تفاعلي مصوّر بالعربية والإنجليزية، وركن قراءة وهجاء بصوت مسجّل، وقسم «العربية من الصفر» لغير الناطقين، وألعاب وتحدّيات وشهادات تقدير.\nحمّله من هنا: https://mo0298206-source.github.io/moghamarat-nahw/MoghamaratNahw-v1.6.apk\nبعد ما يتحمّل افتح الملف وثبّته، ولو الموبايل حذّرك لأنه من خارج المتجر اختر «التثبيت على أي حال». جرّبه وقول لي رأيك',
+  en: 'Grammar Adventures\nA free app for learning Arabic — for kids, adults and non-native speakers: 54 interactive illustrated grammar lessons in Arabic and English, a reading and spelling corner with recorded voice, an “Arabic from Zero” track for non-native speakers, plus games, challenges and certificates.\nDownload it here: https://mo0298206-source.github.io/moghamarat-nahw/MoghamaratNahw-v1.6.apk\nOnce it downloads, open the file and install it — and if your phone warns you because it comes from outside the store, choose “Install anyway”. Try it and tell me what you think!'
 };
 function shareText(){ return LANG()==='en' ? SHARE_TEXT.en : SHARE_TEXT.ar; }
 /* رابط دعوة مجموعة الواتساب الرسمية — في مكان واحد فقط: زرّا «انضم إلى مجموعة الواتساب»
@@ -2545,7 +2545,8 @@ var NahwAds = (function(){
   }
   function init(){
     fillSlots();
-    document.body.classList.add('has-banner');
+    /* داخل التطبيق يرسم الغلاف بانره الحقيقي أسفل الشاشة، فلا حشوة سفلية إضافية */
+    if(!document.documentElement.classList.contains('native-app')) document.body.classList.add('has-banner');
     var cb=$('adCloseBtn'); if(cb) cb.onclick = closeOverlay;
     emit('init', ADMOB_CONFIG.appIdAndroid);
     emit('loadBanner', ADMOB_CONFIG.units.banner);
@@ -7551,6 +7552,16 @@ function rdUnitState(id){
   if(!r.units[id]) r.units[id]={done:false,stars:0};
   return r.units[id];
 }
+/* جسر نطق بطاقات القراءة: المقطع المسجّل أولًا ثم نطق الجهاز (أُعيد في بناء 54 بعد فقده في جولة سابقة) */
+function speakArText(text, audioPath){
+  if(!text) return;
+  if(typeof speakText==='function'){
+    if(speaking && typeof stopAllSpeech==='function') stopAllSpeech();
+    speakText(text, 0.88, null, audioPath||null);
+    return;
+  }
+  showToast(L('الصوت غير متاح على هذا الجهاز','Voice is not available on this device'));
+}
 function rdSpeak(text, itemId){ if(text) speakArText(text, itemId? ('audio/reading/'+itemId+'.mp3') : null); }
 /* معرّفات عناصر القراءة من مواضعها داخل وحدتها — تطابق أسماء ملفات المقاطع المسجّلة */
 function rdCardItemId(gi, ii){ return rdCur? (rdCur.id+'-c'+gi+'-'+ii) : null; }
@@ -11059,7 +11070,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#7ED3C3;background:#173B35}
    لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-53';
+var APP_BUILD='20261205-54';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
@@ -11516,5 +11527,37 @@ var _s53Lang=setLang;
 setLang=function(l){ _s53Lang(l); try{ simplifyHome(); }catch(e){} };
 try{ simplifyHome(); }catch(e){}
 </script>
+<style>
+/* ============================================================
+   جولة راحة العين + إخفاء صناديق الإعلانات (بناء 54)
+   ١) صناديق معاينة الإعلانات (.ad-slot) لا تمتلئ أبدًا في الوضع الحالي
+      (وحدات أصلية اختبارية وبلا تنفيذ في الغلاف)، فتُخفى نهائيًا في كل
+      النسخ — والبانر الحقيقي يرسمه الغلاف أسفل الشاشة داخل التطبيق.
+   ٢) راحة العين: تدرّجات أهدأ على الأسطح الكبيرة، أسطح قراءة عاجية
+      ناعمة بدل الأبيض الصارخ، ارتفاع سطر أرحم في النصوص الطويلة،
+      وظلال موحّدة هادئة — بلا أي تغيير في الهوية أو التخطيط أو المحتوى.
+   ============================================================ */
+/* stylelint-disable */
+.ad-slot{display:none!important}
+body.has-banner{padding-bottom:86px}
+/* جذع الصفحة بلون الخلفية نفسه: لا وميض أبيض عند الإقلاع أو تبديل الشاشات */
+html{background-color:var(--bg)}
+/* تدرّجات أهدأ: ذيل أفتح أقلّ تشبّعًا وحضورًا على البطل الرئيسي وبطاقات الأبطال */
+#view-home .hero{background:linear-gradient(155deg,var(--teal900),var(--teal) 74%,color-mix(in srgb,var(--teal500) 68%,var(--teal-dark)));box-shadow:0 10px 24px rgba(4,56,47,.14)}
+.hero-card{background:linear-gradient(150deg,var(--teal-dark),var(--teal) 72%,color-mix(in srgb,var(--teal500) 60%,var(--teal)));box-shadow:0 10px 24px rgba(4,56,47,.14)}
+.parent-card{background:linear-gradient(150deg,var(--teal-dark),var(--teal) 72%,color-mix(in srgb,var(--teal500) 60%,var(--teal)));box-shadow:0 10px 24px rgba(4,56,47,.14)}
+.topbar{background:linear-gradient(120deg,var(--teal900),var(--teal) 60%,color-mix(in srgb,var(--teal500) 68%,var(--teal-dark)));box-shadow:0 2px 10px rgba(4,56,47,.18)}
+/* بطاقة ركن القراءة: نفس الطابع الدافئ المميّز بتشبّع أخفّ وظلّ أنعم */
+.rd-entry{background:linear-gradient(150deg,#5E2444 0%,#8F3D63 45%,#BC6642 85%,#D9A03C 118%);box-shadow:0 12px 26px rgba(94,36,68,.22)}
+/* أسطح القراءة الطويلة في الدروس: عاجي ناعم بدل الأبيض الصارخ (النص #173F39 يبقى بتباين أعلى من AA) */
+.station-body .ex-row,.station-body .passage-box,.station-body .rule-box{background:#FDFCF8}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .station-body .ex-row,html:not([data-theme="light"]) .station-body .passage-box,html:not([data-theme="light"]) .station-body .rule-box{background:var(--surface)}}
+html[data-theme="dark"] .station-body .ex-row,html[data-theme="dark"] .station-body .passage-box,html[data-theme="dark"] .station-body .rule-box{background:var(--surface)}
+/* ارتفاع سطر أرحم في النصوص الطويلة */
+.rule-box{line-height:1.95}
+.note-box{line-height:1.85}
+.fz-msg{line-height:1.9}
+.blog-card p{line-height:1.85}
+</style>
 </body>
 </html>
