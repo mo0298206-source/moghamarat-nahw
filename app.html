@@ -11059,7 +11059,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#7ED3C3;background:#173B35}
    لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-52';
+var APP_BUILD='20261205-53';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
@@ -11414,5 +11414,107 @@ else boot();
 .result-card{padding:15px}
 #view-hub .reward-card{padding:11px 13px;gap:10px}
 </style>
+<style>
+/* ===== جولة التبسيط (بناء 53): بطاقات هادئة موحّدة + منطقة «المزيد» =====
+   نمط واحد بسيط لبطاقات الرئيسية: سطح مستوٍ، حدّ رفيع بلون الهوية،
+   ومستوى ظل واحد — بلا تدرّجات متنافسة ولا توهّجات متزاحمة. */
+/* stylelint-disable */
+#view-home .hc-card, #view-home .b1-card, #view-home .blog-card,
+#view-home .dash-panel, #view-home .kpi{
+  background:var(--surface); border:1px solid var(--line);
+  box-shadow:0 4px 14px rgba(0,77,64,.06);
+}
+#view-home .wa-group-card{border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,77,64,.06)}
+#view-home .trust-chip{border:1px solid var(--line);box-shadow:none}
+#view-home .trust-chip.gold{background:var(--surface)}
+#view-home .motiv-strip{background:var(--teal-dark);box-shadow:none;border-radius:16px}
+#ccShare .home-share{margin-top:6px}
+#ccShare .home-share p{margin:2px 0 0}
+/* منطقة «المزيد»: زرّ هادئ بهوية التطبيق وجسم مطوي افتراضيًا */
+#homeExtras{margin-top:16px}
+.extras-toggle{width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;border-radius:18px;background:var(--surface);border:1.5px solid var(--gold);color:var(--teal-dark);font-family:"Cairo";font-weight:900;font-size:1.02rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,77,64,.06)}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .extras-toggle{color:#7ED3C3}}
+html[data-theme="dark"] .extras-toggle{color:#7ED3C3}
+.extras-toggle .ex-chev{transition:transform .25s}
+.extras-toggle[aria-expanded="true"] .ex-chev{transform:rotate(180deg)}
+.extras-body{margin-top:12px}
+.extras-body[hidden]{display:none}
+.extras-body>*{margin-top:12px}
+.extras-body>*:first-child{margin-top:0}
+/* شريط مسار التحديات بعد نقله إلى غرفة التحديات: بطاقة تيل مسطّحة مقروءة */
+#view-hub .hero-level{background:var(--teal-dark);color:#fff;border:none;margin-top:14px;box-shadow:0 4px 14px rgba(0,77,64,.10)}
+/* تمريرة هدوء خفيفة لبطاقات القوائم الرئيسة في بقية الشاشات */
+.hub-card, .stat-card, .badge-card, .mistake-card, .index-row, .pf-row, .honour-row, .report-row{
+  box-shadow:0 4px 14px rgba(0,77,64,.06);
+}
+.weekly-card{background:var(--surface)}
+</style>
+<script>
+/* ============================================================
+   جولة التبسيط (بناء 53): رئيسية أهدأ وأقصر —
+   تُجمَّع الكتل الثانوية (شريط رحلتك، لوحة المؤشرات، مدخلا القراءة
+   والتحديات السفليان، بطاقة اختبار المستوى، المدونة، بطاقة واتساب،
+   شريط الثقة) في منطقة «المزيد» واحدة مطوية قبل الفوتر، ويُنقَل
+   شريط مسار التحديات إلى غرفة التحديات بجوار تحدي الأسبوع.
+   تنظيم وعرض فقط: لا حذف لأي محتوى أو وظيفة، وكل كتلة تبقى
+   قابلة للوصول من مكانها الجديد. تعمل بعد كل إعادة رسم للرئيسية.
+   ============================================================ */
+function toggleHomeExtras(btn){
+  var body=$('extrasBody'); if(!body) return;
+  var open=body.hidden;
+  body.hidden=!open;
+  if(btn) btn.setAttribute('aria-expanded', open?'true':'false');
+}
+function s53Move(node, parent){ if(node && parent && node.parentNode!==parent) parent.appendChild(node); }
+function simplifyHome(){
+  var wrap=document.querySelector('#view-home .wrap'); if(!wrap) return;
+  var ex=$('homeExtras');
+  if(!ex){
+    ex=document.createElement('div'); ex.id='homeExtras';
+    ex.innerHTML='<button type="button" class="extras-toggle" id="extrasToggle" aria-expanded="false" onclick="toggleHomeExtras(this)"><span class="ex-label"></span><span class="ex-chev" aria-hidden="true">▾</span></button><div class="extras-body" id="extrasBody" hidden></div>';
+    wrap.appendChild(ex);
+  }
+  var body=$('extrasBody'); if(!body) return;
+  var lbl=ex.querySelector('.ex-label');
+  if(lbl) lbl.textContent=L('المزيد','More')+' — '+L('المدونة والمجتمع وملخّص رحلتك','Blog, community & your journey summary');
+  /* البوابة بعد بطاقتَي الدروس والقراءة (ترتيب الواجهة المتفق عليه) */
+  var cc=$('ccCards'), en=$('enEntry');
+  if(cc && en && en.parentNode===wrap && cc.nextSibling!==en) wrap.insertBefore(en, cc.nextSibling);
+  /* تجميع الكتل الثانوية في «المزيد» */
+  s53Move(document.querySelector('#worldsBox .motiv-strip'), body);
+  s53Move($('dashHead'), body);
+  s53Move($('dashHeadMissions'), body);
+  var pc=null, hcs=document.querySelectorAll('#homeCards .hc-card');
+  for(var i=0;i<hcs.length;i++){ if(hcs[i].innerHTML.indexOf("showView('placement')")>-1){ pc=hcs[i]; break; } }
+  s53Move(pc, body);
+  s53Move($('dashHeadRead'), body);
+  s53Move($('readingEntry'), body);
+  s53Move($('dashHeadChal'), body);
+  s53Move($('challengeEntry'), body);
+  s53Move($('blog'), body);
+  s53Move(document.querySelector('#view-home .wa-group-card'), body);
+  s53Move(document.querySelector('#view-home .trust-strip'), body);
+  /* شريط مسار التحديات إلى غرفة التحديات (بعد بطاقة تحدي الأسبوع) */
+  var hl=document.querySelector('#heroCard .hero-level');
+  if(hl){
+    var hub=document.querySelector('#view-hub .wrap');
+    if(hub){
+      var olds=hub.querySelectorAll('.hero-level');
+      for(var j=0;j<olds.length;j++){ if(olds[j]!==hl) olds[j].remove(); }
+      var wb=$('weeklyBox');
+      if(wb && wb.parentNode===hub) hub.insertBefore(hl, wb.nextSibling); else hub.appendChild(hl);
+    }
+  }
+}
+var _s53HomeCards=renderHomeCards;
+renderHomeCards=function(){ _s53HomeCards(); try{ simplifyHome(); }catch(e){} };
+var _s53Worlds=renderWorlds;
+renderWorlds=function(){ _s53Worlds(); try{ simplifyHome(); }catch(e){} };
+var _s53Hero=renderHeroCard;
+renderHeroCard=function(){ _s53Hero(); try{ simplifyHome(); }catch(e){} };
+var _s53Lang=setLang;
+setLang=function(l){ _s53Lang(l); try{ simplifyHome(); }catch(e){} };
+try{ simplifyHome(); }catch(e){}
+</script>
 </body>
 </html>
