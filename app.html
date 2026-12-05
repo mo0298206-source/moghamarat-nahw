@@ -18,14 +18,17 @@
      يُلصق كما هو في AndroidManifest.xml عند التغليف، وانشر ملف app-ads.txt (محتواه جاهز في تقرير ولي الأمر وفي assets/app-ads.txt).
      نسخة الويب لا تُحمّل أي سكربتات إعلانات خارجية: المواضع محفوظة فارغة كبيانات وصفية للغلاف الأصلي فقط. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Baloo+Bhaijaan+2:wght@600;700;800&family=Cairo:wght@600;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --teal:#00695C; --teal-dark:#004D40; --teal-light:#E0F2F1; --gold:#C99700; --gold-light:#FAF3DC;
-  --bg:#F7FAF9; --surface:#FFFFFF; --surface2:#EFF6F4; --ink:#132620; --muted:#5A6D66; --line:#D9E6E1;
-  --noun:#00695C; --verb:#B23A30; --harf:#6A5AA8; --green:#2E7D32; --red:#B23A30;
+  --teal:#0E7C6B; --teal-dark:#0A5F52; --teal-light:#E2F2EE; --gold:#FFC531; --gold-deep:#8F6A00; --gold-light:#FFF3D1;
+  --bg:#F6F8F9; --surface:#FFFFFF; --surface2:#EDF3F1; --ink:#17332E; --muted:#5D7370; --line:#E3EDEC;
+  --noun:#0E7C6B; --verb:#B23A30; --harf:#6A5AA8; --green:#2E7D46; --red:#B23A30;
+  --font-head:"Baloo Bhaijaan 2","Cairo","Tajawal",sans-serif;
+  --shadow-card:0 10px 24px rgba(14,124,107,.10),0 3px 8px rgba(14,124,107,.06);
+  --shadow-hero:0 16px 32px rgba(10,95,82,.28),0 4px 10px rgba(10,95,82,.18);
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0E1A17; --surface:#162622; --surface2:#1B2F2A; --ink:#EAF4F0; --muted:#A7BDB5; --line:#2A423B; --teal-light:#173B35; --gold-light:#2E270F; --noun:#5FB3A2; --verb:#D98A80; --harf:#A99BD8; --green:#7FB98E; --red:#D98A80;}}:root[data-theme="dark"]{--bg:#0E1A17; --surface:#162622; --surface2:#1B2F2A; --ink:#EAF4F0; --muted:#A7BDB5; --line:#2A423B; --teal-light:#173B35; --gold-light:#2E270F; --noun:#5FB3A2; --verb:#D98A80; --harf:#A99BD8; --green:#7FB98E; --red:#D98A80;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0C1F1B; --surface:#14302A; --surface2:#1A3A33; --ink:#EDF6F2; --muted:#A9C2BA; --line:#27473F; --teal-light:#173F37; --gold-light:#2E2A10; --noun:#5FB3A2; --verb:#D98A80; --harf:#A99BD8; --green:#7FB98E; --red:#D98A80;}}:root[data-theme="dark"]{--bg:#0C1F1B; --surface:#14302A; --surface2:#1A3A33; --ink:#EDF6F2; --muted:#A9C2BA; --line:#27473F; --teal-light:#173F37; --gold-light:#2E2A10; --noun:#5FB3A2; --verb:#D98A80; --harf:#A99BD8; --green:#7FB98E; --red:#D98A80;}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:"Tajawal",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;padding-bottom:86px}
@@ -765,10 +768,10 @@ body.seasonal #view-home .hero::after{content:"✦ ✦ ✦";position:absolute;to
    ولونا تحكّم فقط: الأخضر المزرقّ والذهبي. مظهر فقط — بلا أي تغيير محتوى.
    ============================================================ */
 :root{
-  --teal900:#04382F; --teal500:#0B7A6D; --gold700:#8F6200;
-  --paper:#FAF5E9; --ink:#173F39; --muted:#5A7A72; --line:#DCE9E5;
-  --bg:#F7FAF8; --green:#2E7D46; --red:#C0453E;
-  --card-shadow:0 2px 10px rgba(4,56,47,.06);
+  --teal900:#083F36; --teal500:#11937E; --gold700:#8F6200;
+  --paper:#FAF5E9; --ink:#17332E; --muted:#5D7370; --line:#E3EDEC;
+  --bg:#F6F8F9; --green:#2E7D46; --red:#B23A30;
+  --card-shadow:0 10px 24px rgba(14,124,107,.10),0 3px 8px rgba(14,124,107,.06);
   --star-pattern:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='72'%20height='72'%20viewBox='0%200%2072%2072'%3E%3Cg%20fill='none'%20stroke='%2300695C'%20stroke-opacity='.05'%20stroke-width='1.4'%3E%3Cpath%20d='M36%2010l7.3%2018.7L62%2036l-18.7%207.3L36%2062l-7.3-18.7L10%2036l18.7-7.3z'/%3E%3Ccircle%20cx='36'%20cy='36'%20r='4'/%3E%3C/g%3E%3C/svg%3E");
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#1E2B26;--star-pattern:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='72'%20height='72'%20viewBox='0%200%2072%2072'%3E%3Cg%20fill='none'%20stroke='%2363B3A2'%20stroke-opacity='.06'%20stroke-width='1.4'%3E%3Cpath%20d='M36%2010l7.3%2018.7L62%2036l-18.7%207.3L36%2062l-7.3-18.7L10%2036l18.7-7.3z'/%3E%3Ccircle%20cx='36'%20cy='36'%20r='4'/%3E%3C/g%3E%3C/svg%3E")}}
@@ -1287,15 +1290,15 @@ footer{background:var(--teal900)}
    المميزة (بانرات العوالم، الشهادات، المسبحة، مشاهد الأذكار، مسارات
    القراءة، غرفة التحديات) هويات ثابتة لا يمسّها الثيم.
    ============================================================ */
-:root{--bright:#63B3A2;--bright2:#9CCABD;--hero-title:#DFAF37;--splash-glow:#0B7A6D;--grad-3:#0B7A6D;--accent2:#A8502A;--hero-grad:linear-gradient(155deg,#04382F 0%,#065A4A 42%,#7A5F00 84%,#B8860B 118%)}
+:root{--bright:#63B3A2;--bright2:#9CCABD;--hero-title:#FFC531;--splash-glow:#11937E;--grad-3:#11937E;--accent2:#C05F2A;--hero-grad:linear-gradient(155deg,#083F36 0%,#0A5F52 42%,#0E7C6B 84%,#11937E 118%)}
 /* --- ٢) أزرق المحيط (مضبوطة): أزرق ملكي أعمق وأهدأ + سماوي ناعم + ذهبي دافئ ثانوي ولمسة مرجانية خفيفة --- */
 :root[data-palette="ocean"]{--teal:#2E5A85;--teal-dark:#22486B;--teal-light:#E4EFF8;--gold:#C9973F;--gold-light:#FBF1DC;--bg:#F4F7F9;--surface2:#E8EEF3;--ink:#152C44;--muted:#54687C;--line:#C9D6E0;--teal900:#0B2D52;--teal500:#4A7298;--gold700:#8F6200;--paper:#EFF3F6;--hero-title:#D9A93F;--splash-glow:#4A7298;--grad-3:#4A7298;--accent2:#C47A5E;--hero-grad:linear-gradient(155deg,#0B2D52 0%,#22486B 42%,#2E5A85 84%,#4A7298 118%);--star-pattern:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='72'%20height='72'%20viewBox='0%200%2072%2072'%3E%3Cg%20fill='none'%20stroke='%232E5A85'%20stroke-opacity='.05'%20stroke-width='1.4'%3E%3Cpath%20d='M36%2010l7.3%2018.7L62%2036l-18.7%207.3L36%2062l-7.3-18.7L10%2036l18.7-7.3z'/%3E%3Ccircle%20cx='36'%20cy='36'%20r='4'/%3E%3C/g%3E%3C/svg%3E")}
 /* --- ٣) غروب برتقالي: برتقالي دافئ + أحمر مرجاني + أصفر شمسي --- */
 :root[data-palette="sunset"]{--teal:#A8502A;--teal-dark:#9C4A28;--teal-light:#F7EADD;--gold:#C99700;--gold-light:#FFF6E0;--bg:#FAF6F1;--surface2:#F3EAE0;--ink:#33231A;--muted:#77644F;--line:#E4D5C2;--teal900:#4A2E1D;--teal500:#AA5E2E;--gold700:#7A5200;--paper:#F8F1E4;--hero-title:#EBD48A;--splash-glow:#CC8552;--grad-3:#AA5E2E;--accent2:#B4552D;--hero-grad:linear-gradient(155deg,#4A2E1D 0%,#9C4A28 42%,#7A5200 84%,#C99700 118%);--star-pattern:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='72'%20height='72'%20viewBox='0%200%2072%2072'%3E%3Cg%20fill='none'%20stroke='%23B65A30'%20stroke-opacity='.05'%20stroke-width='1.4'%3E%3Cpath%20d='M36%2010l7.3%2018.7L62%2036l-18.7%207.3L36%2062l-7.3-18.7L10%2036l18.7-7.3z'/%3E%3Ccircle%20cx='36'%20cy='36'%20r='4'/%3E%3C/g%3E%3C/svg%3E")}
 /* --- ٤) بنفسجي المجرّة: بنفسجي عميق + وردي + نجوم ذهبية --- */
-:root[data-palette="galaxy"]{--teal:#5D5490;--teal-dark:#4A4276;--teal-light:#EAE7F0;--gold:#CE87A4;--gold-light:#F6E9EE;--bg:#F6F5F8;--surface2:#ECEAF0;--ink:#251B3D;--muted:#6A6480;--line:#D8D3E0;--teal900:#2A2440;--teal500:#7A6FA6;--gold700:#9C5570;--paper:#F1EFF4;--hero-title:#E3C565;--splash-glow:#7A6FA6;--grad-3:#7A6FA6;--accent2:#CE87A4;--hero-grad:linear-gradient(155deg,#1B1830 0%,#4A4276 42%,#9C5570 84%,#CE87A4 118%);--star-pattern:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='72'%20height='72'%20viewBox='0%200%2072%2072'%3E%3Cg%20fill='none'%20stroke='%235D5490'%20stroke-opacity='.05'%20stroke-width='1.4'%3E%3Cpath%20d='M36%2010l7.3%2018.7L62%2036l-18.7%207.3L36%2062l-7.3-18.7L10%2036l18.7-7.3z'/%3E%3Ccircle%20cx='36'%20cy='36'%20r='4'/%3E%3C/g%3E%3C/svg%3E")}
+:root[data-palette="galaxy"]{--teal:#5D5490;--teal-dark:#4A4276;--teal-light:#EAE7F0;--gold:#D9A441;--gold-light:#FBF1DC;--bg:#F6F5F8;--surface2:#ECEAF0;--ink:#251B3D;--muted:#6A6480;--line:#D8D3E0;--teal900:#2A2440;--teal500:#7A6FA6;--gold700:#9C5570;--paper:#F1EFF4;--hero-title:#E3C565;--splash-glow:#7A6FA6;--grad-3:#7A6FA6;--accent2:#D9A441;--hero-grad:linear-gradient(155deg,#1B1830 0%,#4A4276 42%,#9C5570 84%,#D9A441 118%);--star-pattern:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='72'%20height='72'%20viewBox='0%200%2072%2072'%3E%3Cg%20fill='none'%20stroke='%235D5490'%20stroke-opacity='.05'%20stroke-width='1.4'%3E%3Cpath%20d='M36%2010l7.3%2018.7L62%2036l-18.7%207.3L36%2062l-7.3-18.7L10%2036l18.7-7.3z'/%3E%3Ccircle%20cx='36'%20cy='36'%20r='4'/%3E%3C/g%3E%3C/svg%3E")}
 /* --- ٥) حديقة الورد: وردي دافئ + أخضر نعناعي --- */
-:root[data-palette="rose"]{--teal:#A2546D;--teal-dark:#7E4258;--teal-light:#F6E7EA;--gold:#5FA88D;--gold-light:#E0F4EC;--bg:#FAF6F6;--surface2:#F3E9EA;--ink:#33202A;--muted:#77616A;--line:#E3D3D6;--teal900:#3E2731;--teal500:#A8546F;--gold700:#2F7260;--paper:#F8F1EC;--hero-title:#A8D8C2;--splash-glow:#CE87A4;--grad-3:#CE87A4;--accent2:#5FA88D;--hero-grad:linear-gradient(155deg,#3E2731 0%,#7E4258 42%,#2F7260 84%,#2E8C7E 118%);--star-pattern:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='72'%20height='72'%20viewBox='0%200%2072%2072'%3E%3Cg%20fill='none'%20stroke='%23A85A72'%20stroke-opacity='.05'%20stroke-width='1.4'%3E%3Cpath%20d='M36%2010l7.3%2018.7L62%2036l-18.7%207.3L36%2062l-7.3-18.7L10%2036l18.7-7.3z'/%3E%3Ccircle%20cx='36'%20cy='36'%20r='4'/%3E%3C/g%3E%3C/svg%3E")}
+:root[data-palette="rose"]{--teal:#A2546D;--teal-dark:#7E4258;--teal-light:#F6E7EA;--gold:#5FA88D;--gold-light:#E0F4EC;--bg:#FAF6F6;--surface2:#F3E9EA;--ink:#33202A;--muted:#77616A;--line:#E3D3D6;--teal900:#3E2731;--teal500:#A8546F;--gold700:#2F7260;--paper:#F8F1EC;--hero-title:#A8D8C2;--splash-glow:#D59AAC;--grad-3:#B76E79;--accent2:#5FA88D;--hero-grad:linear-gradient(155deg,#3E2731 0%,#7E4258 42%,#2F7260 84%,#2E8C7E 118%);--star-pattern:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='72'%20height='72'%20viewBox='0%200%2072%2072'%3E%3Cg%20fill='none'%20stroke='%23A85A72'%20stroke-opacity='.05'%20stroke-width='1.4'%3E%3Cpath%20d='M36%2010l7.3%2018.7L62%2036l-18.7%207.3L36%2062l-7.3-18.7L10%2036l18.7-7.3z'/%3E%3Ccircle%20cx='36'%20cy='36'%20r='4'/%3E%3C/g%3E%3C/svg%3E")}
 /* --- الوضع الليلي لكل لوحة --- */
 @media (prefers-color-scheme: dark){
 :root:not([data-theme="light"])[data-palette="ocean"]{--bg:#0B1826;--surface:#152631;--surface2:#1C303D;--ink:#EAF4FC;--muted:#ACC6DB;--line:#2E4356;--teal-light:#17385C;--gold-light:#33270F;--paper:#14222F;--bright:#8FB0CC;--bright2:#C3D5E4;--star-pattern:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='72'%20height='72'%20viewBox='0%200%2072%2072'%3E%3Cg%20fill='none'%20stroke='%237FA8CC'%20stroke-opacity='.06'%20stroke-width='1.4'%3E%3Cpath%20d='M36%2010l7.3%2018.7L62%2036l-18.7%207.3L36%2062l-7.3-18.7L10%2036l18.7-7.3z'/%3E%3Ccircle%20cx='36'%20cy='36'%20r='4'/%3E%3C/g%3E%3C/svg%3E")}
@@ -3036,7 +3039,7 @@ function confetti(n){
   if(!motionOK()) return;
   cvs=$('confettiCanvas'); ctx2=cvs.getContext('2d');
   cvs.width=innerWidth; cvs.height=innerHeight;
-  var colors=(typeof paletteDef==='function') ? paletteDef().confetti : ['#C99700','#00695C','#B23A30','#6A5AA8','#2E8C7E','#CC8552'];
+  var colors=(typeof paletteDef==='function') ? paletteDef().confetti : ['#FFC531','#0E7C6B','#B23A30','#6A5AA8','#11937E','#C05F2A'];
   var parts=[]; n=n||70;
   for(var i=0;i<n;i++){ parts.push({x:Math.random()*cvs.width, y:-20-Math.random()*cvs.height*0.35, w:6+Math.random()*7, h:8+Math.random()*8, c:colors[i%colors.length], vy:2.2+Math.random()*3.2, vx:-1.4+Math.random()*2.8, r:Math.random()*Math.PI, vr:-0.12+Math.random()*0.24}); }
   var t0=performance.now();
@@ -5974,10 +5977,10 @@ function toggleTheme(){ setTheme(effectiveTheme()==='dark' ? 'light' : 'dark'); 
    ثم غروب برتقالي، ثم بنفسجي المجرّة، ثم حديقة الورد.
    الثيم يُحفظ في ملف الطالب الحالي (state.palette) ويُطبَّق بمتغيرات CSS فقط. */
 var PALETTES=[
- {id:'teal', ar:'التيل والذهبي', en:'Teal & Gold', desc:'هوية التطبيق الأصلية — الأفضل والأكثر راحة للعين', den:'The app\u2019s original identity — the best, easiest on the eyes', dots:['#00695C','#C99700','#2E8C7E'], confetti:['#C99700','#00695C','#B23A30','#6A5AA8','#2E8C7E','#CC8552'], meta:'#00695C'},
+ {id:'teal', ar:'التيل والذهبي', en:'Teal & Gold', desc:'هوية التطبيق الأصلية — الأفضل والأكثر راحة للعين', den:'The app\u2019s original identity — the best, easiest on the eyes', dots:['#0E7C6B','#FFC531','#11937E'], confetti:['#FFC531','#0E7C6B','#B23A30','#6A5AA8','#11937E','#C05F2A'], meta:'#0E7C6B'},
  {id:'ocean', ar:'أزرق المحيط', en:'Ocean Blue', desc:'أزرق ملكي هادئ وسماوي ناعم بلمسة ذهبية دافئة', den:'Calm royal blue and soft sky with a warm golden touch', dots:['#2E5A85','#8FB0CC','#C9973F'], confetti:['#2E5A85','#8FB0CC','#C9973F','#E3C565','#4A7298','#C47A5E'], meta:'#2E5A85'},
  {id:'sunset', ar:'غروب برتقالي', en:'Orange Sunset', desc:'برتقالي دافئ وأحمر مرجاني وأصفر شمسي مشرق', den:'Warm orange, coral red and bright sunny yellow', dots:['#A8502A','#C47A5E','#C99700'], confetti:['#A8502A','#CC8552','#C99700','#C47A5E','#E3C565','#9C4A28'], meta:'#A8502A'},
- {id:'galaxy', ar:'بنفسجي المجرّة', en:'Galaxy Violet', desc:'بنفسجي عميق وردي مع نجوم ذهبية', den:'Deep violet and pink with golden stars', dots:['#5D5490','#CE87A4','#E3C565'], confetti:['#5D5490','#CE87A4','#E3C565','#7A6FA6','#D59AAC','#C99700'], meta:'#5D5490'},
+ {id:'galaxy', ar:'بنفسجي المجرّة', en:'Galaxy Violet', desc:'بنفسجي عميق وردي مع نجوم ذهبية', den:'Deep violet and pink with golden stars', dots:['#5D5490','#D9A441','#E3C565'], confetti:['#5D5490','#D9A441','#E3C565','#7A6FA6','#B76E79','#C99700'], meta:'#5D5490'},
  {id:'rose', ar:'حديقة الورد', en:'Rose Garden', desc:'وردي دافئ مع أخضر نعناعي منعش', den:'Warm rose pink with refreshing mint green', dots:['#A2546D','#D59AAC','#5FA88D'], confetti:['#A2546D','#D59AAC','#5FA88D','#DFBEC8','#7FB5A8','#E3C565'], meta:'#A2546D'}
 ];
 function paletteDef(){
@@ -6283,10 +6286,26 @@ function renderHeroCard(){
   var col = p ? p.color : '#00695C';
   var ds=dailyState();
   var flame='<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2s1 3.5-1.5 6C8 10.5 7 12.6 7 15a5 5 0 0 0 10 0c0-1.8-.8-3.2-1.7-4.5-.4 1-1.1 1.8-2 2.3.3-3-.3-7.3-1.3-10.8Z"/></svg>';
+  /* تحية شخصية واعية بالوقت + حلقة هدف اليوم — عرض مشتق من مهمات اليوم الحالية فقط، بلا أي مفاتيح تخزين جديدة */
+  var hasName=!!(state.childName || (p && p.name));
+  var greet=(new Date().getHours()<12) ? L('صباح الخير','Good morning') : L('مساء الخير','Good evening');
+  var headTxt=greet+(LANG()==='en' ? ', ' : ' يا ')+nm;
+  var subParts=[];
+  if(hasName) subParts.push(L('يا بطل النحو','Our grammar champion'));
+  try{ var dstr=new Date().toLocaleDateString(LANG()==='en'?'en-GB':'ar-EG',{weekday:'long',day:'numeric',month:'long'}); if(dstr) subParts.push(dstr); }catch(e){}
+  if((state.dayStreak||0)>0) subParts.push(L('سلسلة ','Streak: ')+(state.dayStreak||0)+L(' أيام',' days'));
+  var subTxt=subParts.join(' · ');
+  var dTot=0,dDone=0;
+  try{ if(typeof b1Missions==='function' && typeof b1MissionProg==='function'){ var ms=b1Missions(); dTot=ms.length; for(var mi=0;mi<ms.length;mi++){ if(b1MissionProg(ms[mi])>=ms[mi].tgt) dDone++; } } }catch(e){}
+  var dPct=dTot?Math.round(dDone/dTot*100):0;
+  var rC=(2*Math.PI*24).toFixed(1), rOff=(rC*(1-dPct/100)).toFixed(1);
+  var ring='<button type="button" class="hero-ring" onclick="heroRingGo()" aria-label="'+L('هدف اليوم','Daily goal')+': '+dDone+' / '+dTot+'">'
+   +'<span class="hr-wrap"><svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="24" fill="none" stroke="rgba(255,255,255,.30)" stroke-width="5.5"/><circle cx="27" cy="27" r="24" fill="none" stroke="#FFC531" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="'+rC+'" stroke-dashoffset="'+rOff+'" transform="rotate(-90 27 27)"/></svg>'
+   +'<span class="hr-pct">'+dPct+'%</span></span><small>'+L('هدف اليوم','Daily goal')+'</small></button>';
   var html='<div class="hero-card">'
    +'<div class="hero-card-top"><span class="hero-ava" style="background:'+col+'">'+avaHTML(ava,36)+'</span>'
-   +'<span class="hmeta"><b>'+nm+'</b><small>'+L('تحدّي اليوم ودرسك التالي في مكان واحد','Your daily challenge and next lesson in one place')+'</small></span>'
-   +'<span class="hero-streak"><span class="flame">'+flame+'</span>'+(state.dayStreak||0)+' '+L('أيام','days')+'</span></div>'
+   +'<span class="hmeta"><b>'+headTxt+'</b><small>'+subTxt+'</small></span>'
+   +'<span class="hero-streak"><span class="flame">'+flame+'</span>'+(state.dayStreak||0)+' '+L('أيام','days')+'</span>'+ring+'</div>'
    +'<div class="hero-daily"><div class="hd-row">'
    +'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#EBD48A" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><b>'+L('تحدي اليوم','Daily Challenge')+'</b>'
    +(ds==='done'
@@ -6306,6 +6325,13 @@ function renderHeroCard(){
   html+='</div></div>';
   box.innerHTML=html;
   applyLang(box);
+}
+function heroRingGo(){
+  var dTot=0,dDone=0;
+  try{ if(typeof b1Missions==='function' && typeof b1MissionProg==='function'){ var ms=b1Missions(); dTot=ms.length; for(var i=0;i<ms.length;i++){ if(b1MissionProg(ms[i])>=ms[i].tgt) dDone++; } } }catch(e){}
+  var b=$('bundle1Box');
+  if(b && b.offsetHeight){ b.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  showToast(L('هدف اليوم: أكملت '+dDone+' من '+dTot+' مهمات','Daily goal: you finished '+dDone+' of '+dTot+' missions'));
 }
 
 /* ---------- تحدي اليوم ---------- */
@@ -6842,7 +6868,7 @@ function startExtractGame(st){
 </script>
 <script>
 /* ================= ملفات الطلاب: الواجهة والتبديل ولوحة الشرف ================= */
-var PF_COLORS=['#00695C','#2E5A85','#6A5AA8','#B23A30','#A8502A','#2E7D32','#9C5570','#3D4F57'];
+var PF_COLORS=['#0E7C6B','#2E5A85','#6A5AA8','#B23A30','#A8502A','#2E7D32','#9C5570','#3D4F57'];
 var PF_ANIMALS=['\uD83E\uDD89','\uD83E\uDD81','\uD83D\uDC30','\uD83E\uDD8A','\uD83D\uDC3C','\uD83D\uDC2F','\uD83D\uDC22','\uD83E\uDD93'];
 var PF_FORM={id:null, color:'#00695C', avatar:'\uD83E\uDD89'};
 function renderProfileChip(){
@@ -10952,8 +10978,8 @@ html[data-theme="dark"] #view-stars .set-link-row b{color:var(--bright)}
    ١) الهوية ثابتة: شريط الأعلى وزرّ التنقّل النشط بلوني المنصة (تركوازي/ذهبي)
       دائمًا — لا يتبعان سمة الألوان التي يختارها الطالب لملفه (تظل السمة
       تلوّن مناطق المحتوى فقط). القيم المحلية على .topbar تُورَّث لأبنائه فقط. */
-.topbar{--teal:#00695C;--teal-dark:#004D40;--teal-light:#E0F2F1;--teal900:#04382F;--teal500:#0B7A6D;--gold:#C99700;--gold-light:#FAF3DC;--gold700:#8F6200;background:linear-gradient(120deg,#04382F,#00695C 55%,#0B7A6D);box-shadow:0 2px 12px rgba(4,56,47,.22)}
-.bottom-nav button.on{color:#00695C;background:#E0F2F1}
+.topbar{--teal:#0E7C6B;--teal-dark:#0A5F52;--teal-light:#E2F2EE;--teal900:#083F36;--teal500:#11937E;--gold:#FFC531;--gold-light:#FFF3D1;--gold700:#8F6200;background:linear-gradient(120deg,#083F36,#0A5F52 55%,#0E7C6B);box-shadow:0 2px 12px rgba(8,63,54,.22)}
+.bottom-nav button.on{color:#0E7C6B;background:#E2F2EE}
 @media (prefers-color-scheme: dark){html:not([data-theme="light"]) .bottom-nav button.on{color:#63B3A2;background:#173B35}}
 html[data-theme="dark"] .bottom-nav button.on{color:#63B3A2;background:#173B35}
 /* ٢) ضغط الشريط: شعار أصغر، عنوان بسطر واحد، عناصر تحكّم أرشق في صفوف مدمجة،
@@ -10987,10 +11013,10 @@ html[data-theme="dark"] .bottom-nav button.on{color:#63B3A2;background:#173B35}
 </style>
 <style>
 /* ===== تقوية وصول التحديثات (sync 44): شريط حالة التحديث ===== */
-#updStrip{position:fixed;top:0;left:0;right:0;z-index:10050;display:none;align-items:center;gap:8px;padding:8px 10px;background:linear-gradient(120deg,#04382F,#00695C 55%,#0B7A6D);color:#fff;box-shadow:0 3px 14px rgba(4,56,47,.35);font-size:.82rem;font-weight:700;line-height:1.35}
+#updStrip{position:fixed;top:0;left:0;right:0;z-index:10050;display:none;align-items:center;gap:8px;padding:8px 10px;background:linear-gradient(120deg,#083F36,#0A5F52 55%,#0E7C6B);color:#fff;box-shadow:0 3px 14px rgba(8,63,54,.35);font-size:.82rem;font-weight:700;line-height:1.35}
 #updStrip.show{display:flex}
 #updStrip .upd-txt{flex:1 1 auto;min-width:0}
-#updStrip .upd-bar{position:absolute;bottom:0;inset-inline-start:0;height:3px;background:#C99700;width:0%;border-radius:2px;transition:width .25s ease}
+#updStrip .upd-bar{position:absolute;bottom:0;inset-inline-start:0;height:3px;background:#FFC531;width:0%;border-radius:2px;transition:width .25s ease}
 #updStrip.indet .upd-bar{width:38%!important;animation:updSlide 1.15s ease-in-out infinite alternate}
 @keyframes updSlide{from{inset-inline-start:2%}to{inset-inline-start:60%}}
 #updStrip.ok{background:linear-gradient(120deg,#04503F,#00796B 55%,#2E8C7E)}
@@ -11009,7 +11035,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#63B3A2;background:#173B35}
    لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-61';
+var APP_BUILD='20261205-62';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
@@ -11660,6 +11686,90 @@ footer{margin-top:26px;background:var(--surface2);color:var(--muted);border-top:
 .foot-in .foot-links{line-height:1.42}
 html[data-theme="dark"] .foot-in .foot-link,html[data-theme="dark"] .foot-in .dev-mail{color:var(--bright)}
 @media (prefers-color-scheme: dark){html:not([data-theme="light"]) .foot-in .foot-link,html:not([data-theme="light"]) .foot-in .dev-mail{color:var(--bright)}}
+</style>
+<style>
+/* ============================================================
+   جولة 62: لغة «حديث ومرح» (Concept B) — جلد بصري فقط فوق بنية
+   الهدوء (58) والفوتر (59): أسطح بيضاء/رمادية دافئة، بطاقات
+   24px بظلال ناعمة ملوّنة بالتيل، أزرار حبّية، ميداليات ممتلئة،
+   عناوين دائرية عريضة (Baloo Bhaijaan 2 بسلسلة احتياطية محلية)،
+   ولمسة ذهبية رفيعة (خط + معينة) في عناوين الأقسام من Concept A.
+   لا تغيير في البنية أو النصوص أو المنطق — مظهر فقط.
+   ============================================================ */
+/* --- ظلال الليل --- */
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]){--shadow-card:0 10px 24px rgba(0,0,0,.38),0 3px 8px rgba(0,0,0,.28);--shadow-hero:0 16px 32px rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.30)}}
+html[data-theme="dark"]{--shadow-card:0 10px 24px rgba(0,0,0,.38),0 3px 8px rgba(0,0,0,.28);--shadow-hero:0 16px 32px rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.30)}
+/* --- العناوين: خط دائري عريض --- */
+h1,h2,h3,.font-head{font-family:var(--font-head)}
+.brand h1,.hero-card-top .hmeta b,.world-head h3,.subhead,.station-head h3,.hub-card b,.blog-card h4,.b1-card h4,.calm-row .rt,.calm-rhead h4,.stat-card .n,.result-card h4,.ads-panel h4,.map-title h3,.index-row b,.lock-card h2,.path-chooser-card h2,.rd-banner h3,.eng-feat h4,.eng-step h4,.pal-card b,.play-box h4,.quiz-box h4,.world-banner h3{font-family:var(--font-head)}
+/* --- البطاقات: سطح واحد، 24px، ظل ناعم، حدّ شعري --- */
+.unit-node,.hub-card,.blog-card,.stat-card,.badge-card,.mistake-card,.hc-card,.trust-chip,.ads-panel,.pf-row,.honour-row,.report-row,.index-row,.station-card,.b1-card,.rd-path-card,.pal-card,.xp-panel,.soc-promo,.calm-rows,.fz-lesson,.eng-feat,.eng-step,.path-card,.weekly-card,.fx-card,.mission-row{border-radius:24px;box-shadow:var(--shadow-card)}
+.unit-node,.hub-card,.blog-card,.stat-card,.badge-card,.mistake-card,.hc-card,.ads-panel,.pf-row,.honour-row,.report-row,.index-row,.b1-card,.rd-path-card,.pal-card,.fz-lesson,.eng-feat,.eng-step,.weekly-card,.fx-card{border:1px solid var(--line)}
+.result-card{border-radius:24px;box-shadow:var(--shadow-card)}
+#view-home .dash-panel{border-radius:24px;box-shadow:var(--shadow-card)}
+.play-box,.quiz-box{border-radius:24px;box-shadow:var(--shadow-card)}
+.world-banner{border-radius:24px;box-shadow:var(--shadow-card)}
+.rd-banner{border-radius:24px;box-shadow:var(--shadow-card)}
+/* --- البطاقات الملوّنة (بطل/دخول): بلا إطار، ظل البطل --- */
+.hero-card{background:linear-gradient(150deg,var(--teal500) 0%,var(--teal) 55%,var(--teal-dark) 100%);border:none;border-radius:28px;box-shadow:var(--shadow-hero)}
+.nn-gate,.fz-entry,.comp-entry{border:none;border-radius:24px;box-shadow:var(--shadow-hero)}
+.jm-prog{border:none;border-radius:24px;box-shadow:var(--shadow-hero)}
+.parent-card{border:none;border-radius:24px;box-shadow:var(--shadow-hero)}
+.celebrate-in{border:none;border-radius:24px}
+/* --- الأزرار --- */
+.big-btn,.lock-btn{border-radius:999px;box-shadow:0 8px 18px rgba(10,95,82,.22)}
+.ghost-btn{border-radius:999px}
+.cont-btn{background:var(--gold);color:#083F36;box-shadow:0 8px 18px rgba(0,0,0,.16)}
+.cont-btn:hover{background:var(--gold-light);color:#083F36}
+.settings-btn{background:var(--gold);border-color:#E3C565;color:#083F36}
+.share-btn{background:var(--gold);color:#083F36}
+.soc-btn,.soc-btn:hover{background:linear-gradient(135deg,var(--gold-deep),var(--gold));color:#083F36}
+.hero-daily .big-btn{color:#083F36}
+.wbtn,.opt-btn,.mbtn,.bucket,.tf-btn{border-radius:18px}
+.cert-input,.lock-input{border-radius:18px}
+/* --- الميداليات والأيقونات الممتلئة --- */
+.node-num{border:none;box-shadow:0 4px 10px rgba(10,95,82,.25)}
+.unit-node.done .node-num{background:var(--gold);color:#083F36}
+.index-row .n{box-shadow:0 4px 10px rgba(10,95,82,.22)}
+.index-row.done .n{background:var(--gold);color:#083F36}
+.fz-num{border:none}
+.world-ic{border-radius:16px}
+.hub-card .hic{border-radius:16px}
+.brand-badge{border-radius:16px}
+.station-head .num{border-radius:16px}
+.calm-row .ric{border-radius:12px}
+/* --- شريط الأعلى والتنقّل السفلي --- */
+.topbar{box-shadow:0 4px 18px rgba(8,63,54,.18)}
+.bottom-nav{background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(14,124,107,.08)}
+.bottom-nav button{position:relative}
+.bottom-nav button.on{color:var(--teal);background:transparent}
+.bottom-nav button.on::after{content:"";position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--gold)}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .bottom-nav button.on{color:var(--bright)}}
+html[data-theme="dark"] .bottom-nav button.on{color:var(--bright)}
+/* --- عناوين الأقسام: معينة ذهبية + خط رفيع (لمسة Concept A) --- */
+.subhead::before{width:9px;height:9px;border-radius:2px;transform:rotate(45deg)}
+.subhead::after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold),transparent);opacity:.45}
+.map-title .line{background:linear-gradient(90deg,var(--gold),var(--line));opacity:.75}
+.calm-rhead .line{background:linear-gradient(90deg,var(--gold),var(--line));opacity:.75}
+/* --- بطاقة البطل: صف علوي بلا التفاف + حلقة هدف اليوم --- */
+.hero-card-top{flex-wrap:nowrap}
+.hero-card-top .hmeta{min-width:0}
+.hero-card-top .hmeta b{line-height:1.3}
+.hero-ava,.hero-streak{flex-shrink:0}
+.hero-ring{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:none;color:#fff;padding:0;min-height:0;cursor:pointer;font-family:inherit;flex-shrink:0}
+.hero-ring .hr-wrap{position:relative;width:54px;height:54px;display:block}
+.hero-ring .hr-pct{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-head);font-weight:800;font-size:.8rem;color:#fff;line-height:1}
+.hero-ring small{font-size:.62rem;font-weight:700;color:rgba(255,255,255,.94);line-height:1.25}
+.hero-ring:active{transform:scale(.96)}
+/* ضغط صف البطل العلوي حتى تتّسع التحية والحلقة في كل العروض */
+.hero-card-top{gap:8px}
+#view-home .hero-ava{width:46px;height:46px}
+.hero-streak{padding:4px 9px;font-size:.78rem}
+.hero-ring .hr-wrap{width:46px;height:46px}
+.hero-ring svg{width:46px;height:46px}
+.hero-ring .hr-pct{font-size:.72rem}
+.hero-ring small{font-size:.58rem}
+@media (max-width:380px){.hero-card-top .hero-streak{display:none}}
 </style>
 <script>
 /* ============================================================
