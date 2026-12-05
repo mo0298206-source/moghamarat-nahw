@@ -9952,19 +9952,20 @@ function scrollToBox(id){
 .jm-sub{color:var(--muted);margin:0 0 10px;line-height:1.7}
 .jm-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 10px}
 .jm-chip{display:inline-flex;align-items:center;gap:5px;background:var(--surface2);border:1.5px solid var(--line);color:var(--ink);font-weight:800;font-size:.85rem;border-radius:99px;padding:5px 13px}
-.jm-chip.gold{background:linear-gradient(135deg,#FFD54F,#F4A900);color:#3E2723;border-color:#B28700}
-.jm-prog{margin:0 0 12px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:9px 13px 11px}
-.jm-prog-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800;font-size:.88rem;color:var(--ink);margin:0 0 7px}
-.jm-prog-hd .jm-prog-fin{font-size:.78rem;color:var(--muted);font-weight:700}
-.jm-prog-hd b{color:#B28700;font-size:1rem}
-.jm-prog-track{height:11px;border-radius:99px;background:#E0F2F1;border:1.5px solid #00897B;overflow:hidden}
-.jm-prog-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#FFD54F,#F4A900);transition:width .5s ease}
+.jm-chip.gold{background:linear-gradient(135deg,#FFD54F,#F4A900);color:#3E2723;border-color:#B28700;box-shadow:0 4px 10px rgba(179,135,0,.28),inset 0 1px 0 rgba(255,255,255,.55)}
+.jm-prog{position:relative;margin:0 0 14px;background:linear-gradient(155deg,#00917C 0%,#00695C 46%,#004D40 100%);border:2px solid #F4A900;border-radius:18px;padding:13px 16px 15px;box-shadow:0 12px 26px rgba(0,77,64,.30),inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,213,79,.14);overflow:hidden}
+.jm-prog::before{content:"";position:absolute;inset:0;background:radial-gradient(340px 120px at 85% -30px,rgba(255,213,79,.28),rgba(255,213,79,0) 70%),radial-gradient(260px 130px at 8% 130%,rgba(255,255,255,.10),rgba(255,255,255,0) 70%);pointer-events:none}
+.jm-prog-hd{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:900;font-size:.92rem;color:#fff;margin:0 0 9px;text-shadow:0 1px 2px rgba(0,30,24,.35)}
+.jm-prog-hd .jm-prog-fin{font-size:.78rem;color:rgba(224,242,241,.88);font-weight:700}
+.jm-prog-hd b{color:#FFD54F;font-size:1.5rem;font-weight:900;line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.30),0 0 14px rgba(255,213,79,.35);letter-spacing:.02em}
+.jm-prog-track{position:relative;height:13px;border-radius:99px;background:rgba(0,30,24,.38);border:1px solid rgba(255,213,79,.55);box-shadow:inset 0 2px 4px rgba(0,0,0,.40),inset 0 -1px 0 rgba(255,255,255,.08);overflow:hidden}
+.jm-prog-fill{height:100%;border-radius:99px;background:linear-gradient(115deg,rgba(255,255,255,.40) 0%,rgba(255,255,255,0) 30%),linear-gradient(90deg,#FFE082 0%,#FFC107 55%,#F4A900 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.65),inset 0 -2px 3px rgba(146,104,0,.35),0 0 10px rgba(244,169,0,.45);transition:width .5s ease}
 .jm-go{margin-inline-start:auto;background:linear-gradient(135deg,var(--teal),#004D40);color:#fff;border:2px solid var(--gold);border-radius:99px;padding:8px 18px;font-family:"Cairo";font-weight:900;font-size:.95rem;cursor:pointer;box-shadow:0 6px 16px rgba(0,77,64,.25)}
 .jm-go:hover{filter:brightness(1.08)}
 .jm-legend{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 12px}
-.jm-lg{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1.5px solid var(--line);border-radius:99px;padding:4px 11px;font-size:.8rem;font-weight:800;color:var(--ink)}
+.jm-lg{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1.5px solid var(--line);border-radius:99px;padding:4px 11px;font-size:.8rem;font-weight:800;color:var(--ink);box-shadow:0 2px 6px rgba(0,77,64,.06)}
 .jm-lg svg{display:block;flex-shrink:0}
-.jm-frame{background:var(--surface);border:2px solid var(--gold);border-radius:20px;padding:10px 4px 2px;box-shadow:0 8px 22px rgba(0,77,64,.07)}
+.jm-frame{background:var(--surface);border:2px solid var(--gold);border-radius:22px;padding:12px 4px 4px;box-shadow:0 16px 36px rgba(0,77,64,.14),inset 0 1px 0 rgba(255,255,255,.7)}
 .jm-frame svg{width:100%;height:auto;display:block}
 .jm-frame text{font-family:"Cairo"}
 .jm-frame .jm-wname{font-family:"Amiri",serif}
@@ -10026,7 +10027,7 @@ function jmLayout(){
     var finY=firstY+Math.max(us.length-1,0)*rowH+84;
     pts.push({kind:'final', wi:wi, x:Math.round(W/2+JM_SWAY[us.length%8]), y:finY});
     zones.push({wi:wi, w:w, us:us, top:y, bannerH:bannerH, pts:pts, bottom:finY+98});
-    y=finY+98+20;
+    y=finY+98+28;
   });
   return {W:W, H:y+6, zones:zones};
 }
@@ -10087,6 +10088,7 @@ function jmFinalNode(z, pt, cur){
     : (pt.x+1)+','+(pt.y-62)+' '+(pt.x+23)+','+(pt.y-57)+' '+(pt.x+1)+','+(pt.y-51);
   var s='<ellipse cx="'+pt.x+'" cy="'+(pt.y+36)+'" rx="46" ry="6" fill="rgba(0,30,24,.16)"/>'
    +'<g class="pnode clickable"'+(isCur?' id="jmCur"':'')+' tabindex="0" onclick="openFinalExam('+wi+')" role="button" aria-label="'+esc(L('الاختبار النهائي لعالم ','Final Exam of ')+wName(w,wi))+'">'
+   +(isCur? '<circle cx="'+pt.x+'" cy="'+(pt.y-4)+'" r="52" fill="url(#jmHalo)"/>':'')
    +((isCur||ready)?'<circle class="pulse-ring" cx="'+pt.x+'" cy="'+(pt.y-4)+'" r="54"/>':'')
    +'<rect x="'+(pt.x-1.8)+'" y="'+(pt.y-62)+'" width="3.6" height="20" fill="'+(unlocked?'#795548':'#90A4AE')+'"/>'
    +'<polygon class="'+flagCls+'" points="'+flagPts+'" fill="'+flagFill+'" stroke="'+flagStroke+'" stroke-width="1.6" stroke-linejoin="round"/>'
@@ -10101,10 +10103,10 @@ function jmFinalNode(z, pt, cur){
    +(passed? '<g transform="translate('+(pt.x+33)+' '+(pt.y-33)+')"><circle r="9.5" fill="#2E7D32" stroke="#fff" stroke-width="2"/><path d="M-4.5 0 L-1.5 3.5 L5 -3.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>':'')
    +'<g class="node-tip" transform="translate('+pt.x+' '+(pt.y-86)+')"><rect x="'+(-twpx/2)+'" y="-14" width="'+twpx+'" height="28" rx="14" fill="rgba(0,47,40,.94)" stroke="#F4A900" stroke-width="1.5"/><text y="5" text-anchor="middle" font-size="13" fill="#FFF8E1">'+esc(wName(w,wi))+'</text></g>'
    +'<title>'+esc(L('الاختبار النهائي','Final Exam'))+'</title></g>'
-   +'<g transform="translate('+pt.x+' '+(pt.y+52)+')"><rect x="'+(-lw/2)+'" y="-13" width="'+lw+'" height="26" rx="13" fill="'+(passed?'#B28700':(ready?'#004D40':(unlocked?'#00695C':'#78909C')))+'"/><text y="4.5" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFF8E1">'+esc(label)+'</text></g>';
+   +'<g transform="translate('+pt.x+' '+(pt.y+52)+')"><rect x="'+(-lw/2)+'" y="-11.5" width="'+lw+'" height="26" rx="13" fill="rgba(0,38,30,.18)"/><rect x="'+(-lw/2)+'" y="-13" width="'+lw+'" height="26" rx="13" fill="'+(passed?'#B28700':(ready?'#004D40':(unlocked?'#00695C':'#78909C')))+'"/><text y="4.5" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFF8E1">'+esc(label)+'</text></g>';
   var ftag=L('اختبار','Test');
   var ftagW=Math.max(46, Math.round(ftag.length*8+22));
-  s+='<g transform="translate('+pt.x+' '+(pt.y+80)+')"><rect x="'+(-ftagW/2)+'" y="-9" width="'+ftagW+'" height="18" rx="9" fill="'+(unlocked?'url(#jmGold)':'#CFD8DC')+'" stroke="'+(unlocked?'#B28700':'#90A4AE')+'" stroke-width="1.2"/><text y="4" text-anchor="middle" font-size="11" font-weight="800" fill="'+(unlocked?'#3E2723':'#607D8B')+'">'+esc(ftag)+'</text></g>';
+  s+='<g transform="translate('+pt.x+' '+(pt.y+80)+')"><rect x="'+(-ftagW/2)+'" y="-7.5" width="'+ftagW+'" height="20" rx="10" fill="rgba(0,38,30,.18)"/><rect x="'+(-ftagW/2)+'" y="-10" width="'+ftagW+'" height="20" rx="10" fill="'+(unlocked?'url(#jmGold)':'#CFD8DC')+'" stroke="'+(unlocked?'#B28700':'#90A4AE')+'" stroke-width="1.4"/><text y="4.5" text-anchor="middle" font-size="11.5" font-weight="800" fill="'+(unlocked?'#3E2723':'#607D8B')+'">'+esc(ftag)+'</text></g>';
   return s;
 }
 function jmSVG(lay, cur){
@@ -10113,7 +10115,10 @@ function jmSVG(lay, cur){
    +'<defs>'
    +'<linearGradient id="jmGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD54F"/><stop offset=".5" stop-color="#F4A900"/><stop offset="1" stop-color="#FFCA28"/></linearGradient>'
    +'<radialGradient id="jmNode" cx=".38" cy=".34" r=".85"><stop offset="0" stop-color="#FFECB3"/><stop offset=".55" stop-color="#FFC107"/><stop offset="1" stop-color="#F4A900"/></radialGradient>'
-   +'<linearGradient id="jmSkyLocked" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#90A4AE"/><stop offset="1" stop-color="#607D8B"/></linearGradient>';
+   +'<linearGradient id="jmSkyLocked" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#90A4AE"/><stop offset="1" stop-color="#607D8B"/></linearGradient>'
+   +'<linearGradient id="jmBannerGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".20"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity=".05"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>'
+   +'<linearGradient id="jmChipTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8F6F3"/><stop offset="1" stop-color="#A7D8CF"/></linearGradient>'
+   +'<radialGradient id="jmHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD54F" stop-opacity=".55"/><stop offset=".6" stop-color="#FFD54F" stop-opacity=".18"/><stop offset="1" stop-color="#FFD54F" stop-opacity="0"/></radialGradient>';
   lay.zones.forEach(function(z){
     s+='<linearGradient id="jmSky'+z.wi+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+z.w.c2+'"/><stop offset="1" stop-color="'+z.w.c1+'"/></linearGradient>';
   });
@@ -10165,16 +10170,17 @@ function jmSVG(lay, cur){
   lay.zones.forEach(function(z){
     var wi=z.wi, w=z.w, unlocked=worldUnlocked(wi), dc=worldDoneCount(wi), wpct=z.us.length? Math.round(dc/z.us.length*100):0;
     s+='<g>'
-     +'<rect x="6" y="'+z.top+'" width="'+(W-12)+'" height="'+z.bannerH+'" rx="18" fill="'+(unlocked? 'url(#jmSky'+wi+')':'url(#jmSkyLocked)')+'"/>'
+     +'<rect x="6" y="'+z.top+'" width="'+(W-12)+'" height="'+z.bannerH+'" rx="18" fill="'+(unlocked? 'url(#jmSky'+wi+')':'url(#jmSkyLocked)')+'" stroke="#F4A900" stroke-opacity="'+(unlocked?'.5':'.18')+'" stroke-width="1.2"/>'
+     +'<rect x="6" y="'+z.top+'" width="'+(W-12)+'" height="'+z.bannerH+'" rx="18" fill="url(#jmBannerGloss)"/>'
      +'<circle cx="'+(W-52)+'" cy="'+(z.top+25)+'" r="14" fill="rgba(255,244,180,.9)"/>'
      +'<g class="cloud" fill="rgba(255,255,255,.7)"><ellipse cx="86" cy="'+(z.top+24)+'" rx="27" ry="9"/><ellipse cx="106" cy="'+(z.top+18)+'" rx="18" ry="7"/></g>'
      +'<g class="cloud c2" fill="rgba(255,255,255,.45)"><ellipse cx="300" cy="'+(z.top+15)+'" rx="22" ry="7.5"/><ellipse cx="317" cy="'+(z.top+10)+'" rx="14" ry="5.5"/></g>'
      +'<g transform="translate(446 '+(z.top+20)+') scale(0.34)" opacity=".8">'+landmark(w.land)+'</g>'
-     +'<text class="jm-wname" x="'+(W/2)+'" y="'+(z.top+38)+'" text-anchor="middle" font-size="27" font-weight="700" fill="#fff">'+esc(wName(w,wi))+'</text>'
-     +'<text x="'+(W/2)+'" y="'+(z.top+62)+'" text-anchor="middle" font-size="14" fill="rgba(255,255,255,.94)">'+esc(wDesc(w,wi))+'</text>'
-     +'<rect x="150" y="'+(z.top+70)+'" width="320" height="8" rx="4" fill="rgba(255,255,255,.35)"/>'
-     +(wpct>0? '<rect x="150" y="'+(z.top+70)+'" width="'+Math.round(320*wpct/100)+'" height="8" rx="4" fill="url(#jmGold)"/>':'')
-     +'<text x="'+(W/2)+'" y="'+(z.top+95)+'" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">'+wpct+'%</text>'
+     +'<text class="jm-wname" x="'+(W/2)+'" y="'+(z.top+38)+'" text-anchor="middle" font-size="27" font-weight="700" fill="#fff" stroke="rgba(0,38,30,.30)" stroke-width="3.5" paint-order="stroke">'+esc(wName(w,wi))+'</text>'
+     +'<text x="'+(W/2)+'" y="'+(z.top+62)+'" text-anchor="middle" font-size="14" fill="rgba(255,255,255,.94)" stroke="rgba(0,38,30,.20)" stroke-width="2.5" paint-order="stroke">'+esc(wDesc(w,wi))+'</text>'
+     +'<rect x="150" y="'+(z.top+70)+'" width="320" height="8" rx="4" fill="rgba(0,38,30,.28)" stroke="rgba(255,255,255,.45)" stroke-width=".8"/>'
+     +(wpct>0? '<rect x="150" y="'+(z.top+70)+'" width="'+Math.round(320*wpct/100)+'" height="8" rx="4" fill="url(#jmGold)" stroke="rgba(146,104,0,.4)" stroke-width=".6"/>':'')
+     +'<text x="'+(W/2)+'" y="'+(z.top+95)+'" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" stroke="rgba(0,38,30,.25)" stroke-width="3" paint-order="stroke">'+wpct+'%</text>'
      +(unlocked
         ? '<text x="'+(W-20)+'" y="'+(z.top+z.bannerH-10)+'" text-anchor="end" font-size="12.5" font-weight="800" fill="#FFE082">★ '+dc+' / '+z.us.length+'</text>'
         : '<g transform="translate(18 '+(z.top+z.bannerH-31)+') scale(0.85)" fill="#fff"><rect x="2.5" y="10.5" width="19" height="13.5" rx="3"/><path d="M7 10.5V7.5a5 5 0 0 1 10 0v3" fill="none" stroke="#fff" stroke-width="3"/></g>'
@@ -10214,20 +10220,22 @@ function jmSVG(lay, cur){
       var tip='<g class="node-tip" transform="translate('+pt.x+' '+tipY+')"><rect x="'+(-twpx/2)+'" y="-15" width="'+twpx+'" height="30" rx="15" fill="rgba(0,47,40,.94)" stroke="#F4A900" stroke-width="1.5"/><text y="5.5" text-anchor="middle" font-size="13.5" fill="#FFF8E1"'+tipTL+'>'+esc(tipText)+'</text></g>';
       var platX=isCur? pt.x-100 : pt.x-33, platW=isCur? 134 : 66;
       var titleTL= (title.length*6.4>120) ? ' textLength="120" lengthAdjust="spacingAndGlyphs"' : '';
-      s+='<ellipse cx="'+pt.x+'" cy="'+(pt.y+27)+'" rx="'+(isCur?52:30)+'" ry="5" fill="rgba(0,30,24,.16)"/>'
+      s+=(isCur? '<circle cx="'+pt.x+'" cy="'+(pt.y-14)+'" r="42" fill="url(#jmHalo)"/>':'')
+       +'<ellipse cx="'+pt.x+'" cy="'+(pt.y+27)+'" rx="'+(isCur?52:30)+'" ry="5" fill="rgba(0,30,24,.16)"/>'
        +'<g class="pnode clickable"'+(isCur?' id="jmCur"':'')+' tabindex="0" onclick="openUnit('+u.id+')" role="button" aria-label="'+esc(title)+'">'
        +(isCur?'<circle class="pulse-ring" cx="'+pt.x+'" cy="'+(pt.y-14)+'" r="46"/>':'')
        +'<rect x="'+(pt.x-2)+'" y="'+(pt.y-56)+'" width="4" height="72" fill="'+poleFill+'"/>'
        +'<rect x="'+platX+'" y="'+(pt.y+15)+'" width="'+platW+'" height="7" rx="3.5" fill="'+platFill+'" stroke="'+platStroke+'" stroke-width="1.4"/>'
        +'<rect x="'+(pt.x-22)+'" y="'+(pt.y+22)+'" width="5" height="6" fill="'+poleFill+'"/><rect x="'+(pt.x+17)+'" y="'+(pt.y+22)+'" width="5" height="6" fill="'+poleFill+'"/>'
        +'<polygon class="node-star" points="'+(pt.x-26)+','+(pt.y-42)+' '+(pt.x+26)+','+(pt.y-42)+' '+(pt.x+26)+','+(pt.y-16)+' '+(pt.x-26)+','+(pt.y-16)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw2+'"/>'
+       +'<polygon points="'+(pt.x-26)+','+(pt.y-42)+' '+(pt.x+26)+','+(pt.y-42)+' '+(pt.x+26)+','+(pt.y-30)+' '+(pt.x-26)+','+(pt.y-30)+'" fill="#FFFFFF" opacity=".13"/>'
        +'<polygon class="'+flagCls+'" points="'+flagPts+'" fill="'+flagFill+'" stroke="'+flagStroke+'" stroke-width="1.6" stroke-linejoin="round"/>'
        +(done? '<polygon points="'+starPts(pt.x+9.5,pt.y-50.5,3.4,1.5,5,-Math.PI/2)+'" fill="#fff"/>':'')
        +inner+tip+'<title>'+esc(title+' — '+gradeLabel(u.id))+'</title></g>'
        +'<text class="jm-st-title'+(isCur?' cur':'')+(unlocked?'':' locked')+'" x="'+pt.x+'" y="'+(pt.y+42)+'" text-anchor="middle" font-size="11.5"'+titleTL+'>'+esc(title)+'</text>';
       var tagTxt=L('درس','Lesson');
-      var tagW=Math.max(38, Math.round(tagTxt.length*8+20));
-      s+='<g><rect x="'+(pt.x-tagW/2)+'" y="'+(pt.y+50)+'" width="'+tagW+'" height="17" rx="8.5" fill="'+(unlocked?'#E0F2F1':'#ECEFF1')+'" stroke="'+(unlocked?'#00897B':'#90A4AE')+'" stroke-width="1.2"/><text x="'+pt.x+'" y="'+(pt.y+62.5)+'" text-anchor="middle" font-size="10.5" font-weight="800" fill="'+(unlocked?'#004D40':'#607D8B')+'">'+esc(tagTxt)+'</text></g>';
+      var tagW=Math.max(40, Math.round(tagTxt.length*8+20));
+      s+='<g><rect x="'+(pt.x-tagW/2)+'" y="'+(pt.y+51.5)+'" width="'+tagW+'" height="19" rx="9.5" fill="rgba(0,38,30,.16)"/><rect x="'+(pt.x-tagW/2)+'" y="'+(pt.y+50)+'" width="'+tagW+'" height="19" rx="9.5" fill="'+(unlocked?'url(#jmChipTeal)':'#ECEFF1')+'" stroke="'+(unlocked?'#00897B':'#90A4AE')+'" stroke-width="1.2"/><text x="'+pt.x+'" y="'+(pt.y+63.5)+'" text-anchor="middle" font-size="11" font-weight="800" fill="'+(unlocked?'#004D40':'#607D8B')+'">'+esc(tagTxt)+'</text></g>';
       if(done){ var st=unitStars(u);
         if(st>0) s+='<text x="'+pt.x+'" y="'+(pt.y+80)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#B28700">'+'★'.repeat(Math.min(st,4))+'</text>';
         s+='<polygon class="tw" style="animation-delay:'+((u.id*3)%20/10).toFixed(1)+'s" points="'+starPts(pt.x+30,pt.y-34,6,2.5,4,-Math.PI/2)+'" fill="#FFD54F"/>';
@@ -11051,7 +11059,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#7ED3C3;background:#173B35}
    لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-50';
+var APP_BUILD='20261205-51';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
