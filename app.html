@@ -2237,16 +2237,40 @@ html[data-theme="dark"] .fz-speak{background:#2A2118}
   </div>
 </main>
 
+<style>
+/* ===== تقرير ولي الأمر الاحترافي — بناء 66 ===== */
+.prep-head{background:linear-gradient(150deg,var(--teal-dark),var(--teal) 65%,var(--grad-3));color:#fff;border-radius:24px;padding:20px;margin-bottom:14px;box-shadow:0 0 0 2px var(--gold),inset 0 0 0 5px rgba(255,197,49,.28),0 14px 30px rgba(4,56,47,.20);text-align:center}
+.prep-head .prep-plat{font-size:.82rem;font-weight:800;letter-spacing:.4px;color:var(--gold-light);margin:0 0 2px}
+.prep-head h3{margin:0;font-size:1.45rem;font-weight:900;font-family:"Baloo Bhaijaan 2","Cairo",sans-serif}
+.prep-head .prep-name{font-size:1.3rem;font-weight:900;margin-top:8px}
+.prep-head .prep-date{color:rgba(255,255,255,.85);font-size:.9rem;margin-top:2px}
+.prep-prog{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow-card)}
+.prep-prog-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.prep-pct{font-size:1.7rem;font-weight:900;color:var(--teal-dark)}
+.prep-track{height:14px;border-radius:99px;background:var(--teal-light);overflow:hidden;margin-top:8px}
+.prep-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.prep-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.prep-chip{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:2px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 14px;font-family:"Cairo";font-weight:800;font-size:.95rem;cursor:pointer}
+.prep-chip.on{border-color:var(--gold);background:var(--gold-light);color:#3E2723}
+.prep-sec{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:15px 18px;margin-bottom:12px;box-shadow:var(--shadow-card)}
+.prep-sec h4{margin:0 0 9px;font-size:1.08rem;color:var(--teal-dark)}
+.prep-sec ul{margin:0;padding:0;list-style:none}
+.prep-sec li{padding:4px 0;display:flex;gap:8px;align-items:flex-start}
+.prep-tick{color:var(--gold-deep);font-weight:900}
+.prep-next{background:var(--gold-light);border:1.5px solid var(--gold);border-radius:24px;padding:15px 18px;margin-bottom:12px}
+.prep-next h4{margin:0 0 6px;color:#6D4C00}
+.prep-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0 4px}
+</style>
 <!-- ===== تقرير ولي الأمر ===== -->
 <main class="view" id="view-report">
   <div class="wrap">
     <button class="back-btn" onclick="showView('stars')">→ عودة إلى نجومي</button>
     <div class="map-title"><h3>تقرير ولي الأمر</h3><div class="line"></div></div>
-    <p style="color:var(--muted);margin:0 0 12px">ملخص تقدّم الطالب في كل عالم من عوالم النحو، وشهادات الإتمام الجاهزة للطباعة من المتصفح.</p>
+    <p style="color:var(--muted);margin:0 0 12px">تقرير احترافي يلخّص تقدّم الطالب في عوالم النحو — انسخه وشاركه مع ولي الأمر بضغطة واحدة.</p>
     <div id="reportBox"></div>
     <div id="certBox"></div>
     <div id="hwPanel"></div>
-    <div style="text-align:center;margin:16px 0 4px"><button class="big-btn" onclick="printReport()">طباعة التقرير</button></div>
+    <div class="prep-actions"><button class="share-btn" onclick="copyParentReport()">نسخ التقرير</button><button class="big-btn" onclick="shareParentReport()">مشاركة التقرير</button><button class="big-btn" onclick="printReport()">طباعة التقرير</button></div>
 
   </div>
 </main>
@@ -2810,7 +2834,7 @@ var I18N={
 'تحدي اليوم':'Daily Challenge',
 'واجب اليوم':'Today’s Homework',
 'أوسمتي':'My Badges',
-'طباعة التقرير':'Print Report',
+'طباعة التقرير':'Print Report','نسخ التقرير':'Copy Report','مشاركة التقرير':'Share Report','تقرير احترافي يلخّص تقدّم الطالب في عوالم النحو — انسخه وشاركه مع ولي الأمر بضغطة واحدة.':'A professional report summarizing the student\u2019s progress in the grammar worlds — copy it and share it with the parent in one tap.',
 'وضع الواجب':'Homework Mode',
 'ابدأ / أعد الاختبار':'Start / Retake the Test',
 'عرض معرض الأوسمة':'Open the Badges Gallery',
@@ -5932,18 +5956,144 @@ function parentCardHTML(){
    +'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6 15.4 6.4M8.6 13.4l6.8 4.2"/></svg>'
    +L('شارك بطاقة التقدّم','Share Progress Card')+'</button></div></div>';
 }
+/* ================= تقرير ولي الأمر الاحترافي — بناء 66 =================
+   كل رقم في التقرير محسوب من حالة الطالب المحدّد حاليًا فقط — لا يُخترع أي رقم. */
+function reportData(){
+  var en = LANG()==='en';
+  var p = (typeof activeProfile==='function') ? activeProfile() : null;
+  var name = state.childName ? state.childName : (p ? p.name : (en?'The Student':'الطالب'));
+  var doneUnits = UNITS.filter(function(u){ return !!state.done[u.id]; });
+  var doneN = doneUnits.length;
+  var pct = Math.round(doneN/UNITS.length*100);
+  var lastDone = doneN ? doneUnits[doneUnits.length-1] : null;
+  var worldsDone=[], worldsProg=[];
+  WORLDS.forEach(function(w,wi){
+    var us=worldUnits(wi), dc=worldDoneCount(wi);
+    if(dc===us.length) worldsDone.push(wName(w,wi));
+    else if(dc>0) worldsProg.push({name:wName(w,wi), dc:dc, total:us.length, pct:Math.round(dc/us.length*100)});
+  });
+  var certKeys = state.certs ? Object.keys(state.certs) : [];
+  var certWorldNames=[];
+  WORLDS.forEach(function(w,wi){ if(state.certs && state.certs['w'+wi]) certWorldNames.push(wName(w,wi)); });
+  var excellence = !!(state.certs && state.certs['x']);
+  var bestFinal=null;
+  WORLDS.forEach(function(w,wi){ var f=finalRec(wi); if(f && f.tries && typeof f.best==='number'){ if(!bestFinal || f.best>bestFinal.best) bestFinal={best:f.best, world:wName(w,wi), passed:!!f.passed}; } });
+  var activeWorld=null;
+  WORLDS.forEach(function(w,wi){ var dc=worldDoneCount(wi); if(dc>0 && (!activeWorld || dc>activeWorld.dc)) activeWorld={name:wName(w,wi), dc:dc}; });
+  var badgeN=(typeof BADGE_DEFS!=='undefined'?BADGE_DEFS:[]).filter(function(b){ return state.badges && state.badges[b.id]; }).length;
+  var strengths=[];
+  if(doneN===0){
+    strengths.push(en?'At the very start of the grammar journey — no lessons completed yet, and every step ahead is an achievement worth celebrating.':'في بداية رحلته مع النحو — لم تُكمل أي دروس بعد، وكل خطوة قادمة إنجاز يُحتفى به.');
+  } else {
+    if(bestFinal && bestFinal.passed) strengths.push(en?('Passed the final exam of “'+bestFinal.world+'” with '+bestFinal.best+' / 10.'):('اجتاز الاختبار النهائي لعالم «'+bestFinal.world+'» بدرجة '+bestFinal.best+' / 10.'));
+    if(activeWorld && doneN>=3) strengths.push(en?('Most active in “'+activeWorld.name+'” — completed '+activeWorld.dc+' lessons there.'):('أكثر نشاطًا في عالم «'+activeWorld.name+'» — أكمل فيه '+activeWorld.dc+' دروس.'));
+    if(badgeN>0) strengths.push(en?('Earned '+badgeN+' achievement badges.'):('حصل على '+badgeN+' من أوسمة الإنجاز.'));
+    if((state.bestStreak||0)>=5) strengths.push(en?('Longest streak of correct answers in a row: '+state.bestStreak+'.'):('أطول سلسلة إجابات صحيحة متتالية: '+state.bestStreak+'.'));
+    if((state.mastered||0)>0) strengths.push(en?('Mastered '+state.mastered+' of his earlier mistakes.'):('أتقن '+state.mastered+' من أخطائه السابقة فأخرجها من دفتر الأخطاء.'));
+    if((state.dayStreak||0)>=3) strengths.push(en?('Keeps an unbroken learning streak of '+state.dayStreak+' days.'):('يحافظ على سلسلة تعلّم متواصلة منذ '+state.dayStreak+' أيام.'));
+    if(!strengths.length) strengths.push(en?('Progressing steadily — '+doneN+' lessons completed so far.'):('يتقدّم بثبات — أكمل '+doneN+' دروس حتى الآن.'));
+  }
+  var nextStep;
+  var pendFinal=-1;
+  WORLDS.forEach(function(w,wi){ if(pendFinal<0 && worldUnits(wi).length && worldDoneCount(wi)===worldUnits(wi).length && !finalPassed(wi)) pendFinal=wi; });
+  if(doneN===0){
+    var u0=UNITS[0];
+    nextStep = en?('Begin with the first lesson: “'+uTitle(u0)+'” in the world “'+wName(WORLDS[u0.w],u0.w)+'”.'):('البدء بالدرس الأول: «'+uTitle(u0)+'» في عالم «'+wName(WORLDS[u0.w],u0.w)+'».');
+  } else if(pendFinal>=0){
+    nextStep = en?('Take the final exam of “'+wName(WORLDS[pendFinal],pendFinal)+'” to earn its certificate and unlock the next world.'):('خوض الاختبار النهائي لعالم «'+wName(WORLDS[pendFinal],pendFinal)+'» للحصول على شهادته وفتح العالم التالي.');
+  } else {
+    var nu=nextUnitId();
+    if(nu){ var un=unitById(nu); nextStep = en?('Next lesson: “'+uTitle(un)+'” in the world “'+wName(WORLDS[un.w],un.w)+'”.'):('الدرس التالي: «'+uTitle(un)+'» في عالم «'+wName(WORLDS[un.w],un.w)+'».'); }
+    else nextStep = en?'Every lesson and final exam is complete — a true Grammar Hero!':'أُكملت كل الدروس والاختبارات النهائية — بطل نحو حقيقي!';
+  }
+  return {en:en, name:name, avatar:(p?p.avatar:'🦉'), color:(p?p.color:'#00695C'), date:todayStr(),
+    doneN:doneN, total:UNITS.length, pct:pct,
+    lastDoneTitle: lastDone ? uTitle(lastDone) : null,
+    worldsDone:worldsDone, worldsProg:worldsProg, worldsTotal:WORLDS.length,
+    stars:state.stars||0, xp:state.xp||0, rank:xpRankName(state.xp||0), dayStreak:state.dayStreak||0,
+    certCount:certKeys.length, certWorldNames:certWorldNames, excellence:excellence,
+    strengths:strengths, nextStep:nextStep};
+}
 function renderReport(){
-  var doneN=UNITS.filter(function(u){ return state.done[u.id]; }).length;
-  $('reportBox').innerHTML=parentCardHTML()+'<div class="stat-cards" style="margin-top:0">'
-   +'<div class="stat-card"><div class="n">'+state.stars+'</div><small>مجموع النجوم ★</small></div>'
-   +'<div class="stat-card"><div class="n">'+doneN+' / '+UNITS.length+'</div><small>دروس مكتملة</small></div>'
-   +'<div class="stat-card"><div class="n">'+state.mastered+'</div><small>أخطاء تم إتقانها</small></div></div>'
-   +'<h4 class="subhead">التقدّم بحسب العالم</h4>'
-   + WORLDS.map(function(w,wi){ return worldRow(w,wi,true); }).join('')
-   +'<p style="color:var(--muted)">'+L('الطالب/ة: ','Student: ')+'<b>'+(state.childName? esc(state.childName):L('لم يُسجّل الاسم بعد — سجّله من صفحة «شهاداتي»','Name not registered yet — add it on the “My Certificates” page'))+'</b>'+L(' — أطول سلسلة إجابات صحيحة: ',' — longest correct-answer streak: ')+'<b>'+state.bestStreak+'</b>'+L(' — أسئلة متبقية في دفتر الأخطاء: ',' — questions remaining in the Mistakes Notebook: ')+'<b>'+activeMistakes().length+'</b></p>'
-   +'<p style="color:var(--muted)">'+L('يمكن تحميل أي شهادة صورة (PNG) من صفحة «شهاداتي» ثم طباعتها من أي جهاز.','Any certificate can be downloaded as a PNG image from the “My Certificates” page and printed from any device.')+'</p>';
+  var d=reportData();
+  var html='';
+  html+='<div class="prep-head"><span class="hero-ava" style="background:'+d.color+';display:inline-flex">'+avaHTML(d.avatar,44)+'</span>'
+   +'<p class="prep-plat">'+L('منصة الطالب والمعلم','Student & Teacher Platform')+'</p>'
+   +'<h3>'+L('تقرير تقدم الطالب','Student Progress Report')+'</h3>'
+   +'<div class="prep-name">'+esc(d.name)+'</div>'
+   +'<div class="prep-date">'+d.date+'</div></div>';
+  if(typeof PROFILES!=='undefined' && PROFILES && PROFILES.list.length>1){
+    html+='<div class="prep-chips" role="group" aria-label="'+L('اختر الطالب','Choose the student')+'">'
+     + PROFILES.list.map(function(pf){ var act=pf.id===PROFILES.active; return '<button class="prep-chip'+(act?' on':'')+'" onclick="reportSwitchProfile(\''+pf.id+'\')"><span class="pava" style="background:'+pf.color+'">'+avaHTML(pf.avatar,20)+'</span>'+esc(pf.name)+'</button>'; }).join('')+'</div>';
+  }
+  html+='<div class="prep-prog"><div class="prep-prog-top"><b>'+L('التقدم العام','Overall Progress')+'</b><span class="prep-pct">'+d.pct+'%</span></div>'
+   +'<div class="prep-track"><i style="width:'+d.pct+'%"></i></div>'
+   +'<p style="color:var(--muted);margin:8px 0 0">'+L('أُكمل ','Completed ')+'<b>'+d.doneN+'</b>'+L(' من ',' of ')+'<b>'+d.total+'</b>'+L(' درسًا',' lessons')+(d.lastDoneTitle? L(' — آخر درس أُكمل: ',' — last completed lesson: ')+'<b>'+esc(d.lastDoneTitle)+'</b>':'')+'</p></div>';
+  html+='<div class="stat-cards" style="margin-top:0">'
+   +'<div class="stat-card"><div class="n">'+d.stars+'</div><small>'+L('مجموع النجوم ★','Total stars ★')+'</small></div>'
+   +'<div class="stat-card"><div class="n">'+d.xp+'</div><small>'+L('نقاط نحّو — ','Nahho XP — ')+esc(d.rank)+'</small></div>'
+   +'<div class="stat-card"><div class="n">'+d.dayStreak+'</div><small>'+L('أيام تعلّم متتالية','Day learning streak')+'</small></div></div>';
+  html+='<div class="prep-sec"><h4>'+L('العوالم','Worlds')+'</h4>'
+   +'<p style="margin:0 0 6px">'+L('عوالم مكتملة: ','Completed worlds: ')+'<b>'+d.worldsDone.length+' / '+d.worldsTotal+'</b>'+(d.worldsDone.length? ' — '+d.worldsDone.map(function(x){ return esc(x); }).join('، '):'')+'</p>'
+   +(d.worldsProg.length? '<p style="margin:0;color:var(--muted)">'+L('قيد التقدم: ','In progress: ')+d.worldsProg.map(function(w){ return esc(w.name)+' ('+w.pct+'%)'; }).join('، ')+'</p>' : '')
+   +'</div>';
+  html+='<div class="prep-sec"><h4>'+L('الشهادات المحققة','Certificates Earned')+'</h4><p style="margin:0">'
+   +(d.certCount? L('حصل على ','Earned ')+'<b>'+d.certCount+'</b>'+L(' شهادة',' certificates')+(d.certWorldNames.length? L(' — منها شهادات عوالم: ',' — including world certificates: ')+d.certWorldNames.map(function(x){ return esc(x); }).join('، '):'')+(d.excellence? L(' — وشهادة التميّز 🏆',' — plus the Excellence Certificate 🏆'):'')+'.'
+     : L('لا شهادات بعد — أول شهادة مع اجتياز أول اختبار وحدة.','No certificates yet — the first one comes with passing the first unit quiz.'))
+   +'</p></div>';
+  html+='<div class="prep-sec"><h4>'+L('نقاط القوة','Strengths')+'</h4><ul>'
+   + d.strengths.map(function(s){ return '<li><span class="prep-tick">✓</span><span>'+esc(s)+'</span></li>'; }).join('')+'</ul></div>';
+  html+='<div class="prep-next"><h4>'+L('الخطوة التالية المقترحة','Suggested Next Step')+'</h4><p style="margin:0">'+esc(d.nextStep)+'</p></div>';
+  html+='<h4 class="subhead">'+L('التقدّم بحسب العالم','Progress by World')+'</h4>'
+   + WORLDS.map(function(w,wi){ return worldRow(w,wi,true); }).join('');
+  $('reportBox').innerHTML=html;
   renderHomeworkPanel();
 }
+function reportSwitchProfile(id){
+  if(typeof PROFILES==='undefined' || !PROFILES || id===PROFILES.active) return;
+  pfSwitch(id);
+  showView('report');
+}
+/* نص التقرير النصي — جاهز للنسخ والمشاركة عبر واتساب */
+function parentReportText(){
+  var d=reportData();
+  function T(ar,en){ return d.en?en:ar; }
+  var lines=[];
+  lines.push(T('*تقرير تقدم الطالب — مغامرات النحو* 📚','*Student Progress Report — Grammar Adventures* 📚'));
+  lines.push(T('تقرير تقدم الطالب: *'+d.name+'*','Student progress report for: *'+d.name+'*'));
+  lines.push(T('التاريخ: '+d.date,'Date: '+d.date));
+  lines.push('');
+  lines.push(T('*التقدم العام:* '+d.doneN+' من '+d.total+' درسًا ('+d.pct+'٪)','*Overall progress:* '+d.doneN+' of '+d.total+' lessons ('+d.pct+'%)'));
+  if(d.lastDoneTitle) lines.push(T('*آخر درس أُكمل:* '+d.lastDoneTitle,'*Last completed lesson:* '+d.lastDoneTitle));
+  lines.push(T('*مجموع النجوم:* '+d.stars+' ⭐','*Total stars:* '+d.stars+' ⭐'));
+  lines.push(T('*نقاط نحّو:* '+d.xp+' — الرتبة: '+d.rank,'*Nahho XP:* '+d.xp+' — Rank: '+d.rank));
+  lines.push(T('*أيام التعلم المتتالية:* '+d.dayStreak,'*Learning streak:* '+d.dayStreak+' days'));
+  lines.push(T('*العوالم المكتملة:* '+d.worldsDone.length+' من '+d.worldsTotal+(d.worldsDone.length?' ('+d.worldsDone.join('، ')+')':''),'*Worlds completed:* '+d.worldsDone.length+' of '+d.worldsTotal+(d.worldsDone.length?' ('+d.worldsDone.join(', ')+')':'')));
+  if(d.worldsProg.length) lines.push(T('*عوالم قيد التقدم:* '+d.worldsProg.map(function(w){ return w.name+' ('+w.pct+'٪)'; }).join('، '),'*Worlds in progress:* '+d.worldsProg.map(function(w){ return w.name+' ('+w.pct+'%)'; }).join(', ')));
+  lines.push(T('*الشهادات المحققة:* '+d.certCount,'*Certificates earned:* '+d.certCount));
+  lines.push('');
+  lines.push(T('*نقاط القوة:*','*Strengths:*'));
+  d.strengths.forEach(function(s){ lines.push('• '+s); });
+  lines.push('');
+  lines.push(T('*الخطوة التالية:* '+d.nextStep,'*Next step:* '+d.nextStep));
+  lines.push('');
+  lines.push(T('مع أطيب التمنيات بالتوفيق والنجاح 🌟','With best wishes for continued success 🌟'));
+  lines.push(T('— منصة الطالب والمعلم','— Student & Teacher Platform'));
+  return lines.join('\n');
+}
+function copyParentReport(){
+  var text=parentReportText();
+  function done(){ showToast(L('تم نسخ التقرير ✓','Report copied ✓')); sfx('star'); }
+  function legacy(){
+    var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    ta.remove(); done();
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(function(){ legacy(); }); }
+  else legacy();
+}
+function shareParentReport(){ doShare(parentReportText()); }
 function resetProgress(){
   var b=event.target;
   if(b.getAttribute('data-arm')!=='1'){ b.setAttribute('data-arm','1'); b.textContent=L('متأكد؟ اضغط مرة أخرى لتصفير كل التقدّم','Are you sure? Tap again to reset all progress'); return; }
@@ -11236,7 +11386,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#63B3A2;background:#173B35}
    لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-65';
+var APP_BUILD='20261205-66';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
