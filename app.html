@@ -2727,7 +2727,10 @@ var HUB_EN={
  listen:['Listen & Choose','Listen carefully and choose the word you heard'],
  sprint:['Parsing Sprint','60 seconds of fast parsing… how many words can you parse?'],
  complete:['Complete the Sentence','A missing word awaits… choose what completes the sentence'],
- harakat:['Harakat Crossing','Hear the word and pick its correct vowelled form so Nahho can cross']};
+ harakat:['Harakat Crossing','Hear the word and pick its correct vowelled form so Nahho can cross'],
+ mizan:['Balance of Parsing','Balance the sentence with the correct parsing weight'],
+ sayyad:['Word Fisher','Words swim in the river… catch only the type asked for'],
+ imlaFast:['Speed Spelling','Hear the word and type it before the sun sets']};
 var PRAISE_EN=['Wonderful! Correct answer, hero','Well done! Your mind shines like the stars','Excellent! Keep going','Bravo! You are progressing fast','Exactly right! Proud of you','Nahho raises his crest for you! Correct!','That is how language heroes advance — steady steps!','Your answer shines like a golden star on your path','A sharp mind and a brave heart — well done!','Spot on! As if you read the rule from an open book'];
 var ENCOURAGE_EN=['It\u2019s okay, hero — mistakes are the first step of learning','Try again, I believe in you','Close! Focus a little and you\u2019ll get it','Don\u2019t give up — heroes always try again','Think calmly… the answer is near','The hoopoe never gives up — try once more!','Every attempt brings you closer to the top, hero','Picture the rule for a moment… and the answer will shine','I am with you step by step — no rush','Today\u2019s mistake… tomorrow\u2019s star!'];
 function praise(){ return pick(LANG()==='en' ? PRAISE_EN : PRAISE); }
@@ -5685,6 +5688,9 @@ var HUB_MODES=[
  {id:'sprint', name:'سباق الإعراب', desc:'٦٠ ثانية من الإعراب السريع… كم كلمة تُعرب؟', c:'#8D6E00', ic:'<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/>'},
  {id:'complete', name:'أكمل الجملة', desc:'كلمة ناقصة تنتظرك… اختر ما يُكمل الجملة', c:'#6A5AA8', ic:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/>'},
  {id:'harakat', name:'مِعبر الحركات', desc:'اسمع الكلمة واختر شكلها الصحيح بالحركات', c:'#A86A00', ic:'<path d="M4 19c5-1.5 4.5-5 8-6.5S17 9 20 5"/><circle cx="4.5" cy="19.5" r="1.8" fill="#fff" stroke="none"/><circle cx="19.5" cy="4.5" r="1.8" fill="#fff" stroke="none"/>'},
+ {id:'mizan', name:'ميزان الإعراب', desc:'وازِن الجملة بوزن الإعراب الصحيح', c:'#4E5D94', ic:'<path d="M12 4v16M8.5 20.5h7M12 6.5H5.5M12 6.5h6.5"/><path d="M5.5 6.5 3.4 12a3.1 3.1 0 0 0 4.2 0L5.5 6.5ZM18.5 6.5 16.4 12a3.1 3.1 0 0 0 4.2 0l-2.1-5.5Z"/><circle cx="12" cy="3.4" r="1.5" fill="#fff" stroke="none"/>'},
+ {id:'sayyad', name:'صيّاد الكلمات', desc:'كلمات تسبح في النهر… اصطد النوع المطلوب فقط', c:'#1F6F8B', ic:'<path d="M3 12c2.8-4.2 6.5-6 9.8-6C17 6 20 8.6 21 12c-1 3.4-4 6-8.2 6C9.5 18 5.8 16.2 3 12Z"/><circle cx="16.8" cy="10.4" r="1.1" fill="#fff" stroke="none"/>'},
+ {id:'imlaFast', name:'إملاء سريع', desc:'اسمع الكلمة واكتبها قبل أن تغرب الشمس', c:'#AD1457', ic:'<circle cx="16.5" cy="5.5" r="2.6"/><path d="M16.5 1v1.6M16.5 8.4V10M12 5.5h1.6M19.4 5.5H21M13.3 2.3l1.1 1.1M20.8 2.3l-1.1 1.1"/><path d="M4 20l1.2-4.2L15.5 5.5a2.05 2.05 0 0 1 2.9 2.9L8.2 18.8 4 20Z"/>'},
  {id:'speed', name:'تحدي السرعة', desc:'٦٠ ثانية… أجب عن أكبر عدد من الأسئلة', c:'#B23A30', ic:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'},
  {id:'streak', name:'سلسلة النجوم', desc:'إجابات صحيحة متتالية… وخطأ واحد ينهي الجولة', c:'#A8502A', ic:'<path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7L12 3Z"/>'},
  {id:'build', name:'بنّاء الجمل', desc:'رتّب الكلمات المبعثرة لتكوّن جملًا صحيحة', c:'#00695C', ic:'<rect x="3" y="5" width="8" height="6" rx="1.5"/><rect x="13" y="5" width="8" height="6" rx="1.5"/><rect x="8" y="14" width="8" height="6" rx="1.5"/>'},
@@ -5785,6 +5791,9 @@ function startHubMode(id){
   if(id==='sprint'){ startSprintGame(st); return; }
   if(id==='complete'){ startCompleteGame(st); return; }
   if(id==='harakat'){ startHarakatGame(st); return; }
+  if(id==='mizan'){ startMizanGame(st); return; }
+  if(id==='sayyad'){ startSayyadGame(st); return; }
+  if(id==='imlaFast'){ startImlaFastGame(st); return; }
   var bank=shuffle(qBank());
   if(id==='speed'){
     var score=0, left=60, qi=0;
@@ -11489,7 +11498,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#63B3A2;background:#173B35}
    لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-70';
+var APP_BUILD='20261205-71';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
@@ -13199,6 +13208,299 @@ function startHarakatGame(st){
       'عبرتَ المِعبر — أول مرة: '+firstTry+' / '+rounds.length, 'Crossed it — first-try: '+firstTry+' / '+rounds.length);
     hubResult(L('عبر نحّو المِعبر!','Nahho Crossed the Path!'), [L('أكملتَ <b>'+rounds.length+' محطات</b> على الطريق وأصبت من أول مرة في <b>'+firstTry+'</b>','You completed <b>'+rounds.length+' stations</b> on the path and hit first-try in <b>'+firstTry+'</b>')], 2, 'harakat');
   }
+  render();
+  applyLang(st);
+}
+</script>
+
+<style>
+/* ===== بناء 71: ميزان الإعراب ===== */
+.mz-tablet{background:var(--surface);border:2px solid var(--gold);border-radius:16px;padding:12px 14px;text-align:center;box-shadow:var(--shadow-card);margin:4px 0 6px}
+.mz-sent{font-size:1.45rem;font-weight:900;font-family:var(--font-head);color:var(--teal-dark);line-height:1.9}
+.mz-hl{color:#B23A30;background:#FFE9A8;border-radius:7px;padding:0 5px}
+html[data-theme="dark"] .mz-hl{color:#FFD9D2;background:#5A3423}
+.mz-prompt{text-align:center;font-weight:800;color:var(--muted);margin:2px 0 4px}
+.mz-scale{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+.mz-beam{transition:transform .85s cubic-bezier(.34,1.35,.44,1);transform-box:view-box;transform-origin:180px 48px}
+.mz-weight-opts{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:8px}
+.mz-weight{border:2px solid #C99700;background:linear-gradient(180deg,#FFE9A8,#FFC531);color:#5A4300;font-family:var(--font-head);font-weight:900;font-size:1.12rem;border-radius:14px 14px 18px 18px;padding:11px 16px;cursor:pointer;min-height:48px;box-shadow:0 3px 0 #C99700}
+.mz-weight:active{transform:translateY(2px);box-shadow:0 1px 0 #C99700}
+.mz-weight.correct{background:linear-gradient(180deg,#BFE8CF,#57A773);border-color:#2E7D5B;color:#0E3D24;box-shadow:0 3px 0 #2E7D5B}
+.mz-weight.wrong{opacity:.45;background:var(--surface2);border-color:var(--line);color:var(--muted);box-shadow:none}
+.mz-weight:disabled{cursor:default}
+.mz-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+/* ===== بناء 71: صيّاد الكلمات ===== */
+.sy-target{text-align:center;font-size:1.15rem;font-weight:900;font-family:var(--font-head);color:var(--teal-dark);background:var(--teal-light);border:2px dashed var(--teal);border-radius:14px;padding:8px 10px;margin:4px 0 10px}
+.sy-river{position:relative;height:280px;border-radius:18px;overflow:hidden;border:1.5px solid var(--line);box-shadow:var(--shadow-card);background:linear-gradient(180deg,#DFF3EE 0%,#BEE6F2 34%,#7FC4DC 62%,#4E9BB8 100%);margin:4px 0 10px}
+html[data-theme="dark"] .sy-river{background:linear-gradient(180deg,#123B33 0%,#14424E 34%,#175263 62%,#1B6076 100%)}
+.sy-river>svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:64px;display:block}
+.sy-chip{position:absolute;min-height:44px;padding:8px 15px;border-radius:999px;border:2px solid #fff;background:rgba(255,255,255,.94);color:#17332E;font-family:var(--font-head);font-weight:900;font-size:1.12rem;cursor:pointer;box-shadow:0 3px 8px rgba(14,60,80,.25);white-space:nowrap;z-index:2}
+html[data-theme="dark"] .sy-chip{background:rgba(16,42,50,.92);color:#EAF7F0;border-color:#7FC4DC}
+.sy-chip.wob{animation:syWob .4s ease-in-out;border-color:#B23A30}
+@keyframes syWob{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.sy-chip.caught{animation:syPop .3s ease-out forwards;border-color:#FFC531;background:#FFF3D1}
+@keyframes syPop{to{transform:scale(1.35);opacity:0}}
+/* ===== بناء 71: إملاء سريع ===== */
+.imf-sun-track{position:relative;height:30px;border-radius:999px;background:linear-gradient(90deg,#FFE9A8,#FFC531 55%,#E2707A);overflow:hidden;margin:6px 0 10px;border:1.5px solid var(--line)}
+.imf-sun{position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:#FFF3D1;border:3px solid #C99700;box-shadow:0 0 10px #FFC531;transition:left .12s linear}
+.imf-listen{display:flex;justify-content:center;margin:4px 0 10px}
+.imf-row{display:flex;gap:9px;align-items:stretch;justify-content:center;flex-wrap:wrap}
+.imf-input{flex:1 1 180px;max-width:320px;min-height:50px;padding:10px 14px;border:2px solid var(--line);border-radius:13px;font-size:16px;background:var(--surface);color:var(--ink);text-align:center;font-weight:800}
+.imf-input:focus{border-color:var(--teal);outline:none}
+@media (prefers-reduced-motion: reduce){.mz-beam{transition:none}.sy-chip.wob,.sy-chip.caught{animation:none}.imf-sun{transition:none}}
+</style>
+<script>
+/* ================= ألعاب بناء 71: ميزان الإعراب + صيّاد الكلمات + إملاء سريع =================
+   ثلاث ألعاب حصرية من بيانات التطبيق نفسها، مُراجَعة برمجيًا مقابل مصدرها:
+   الميزان من أسئلة الإعراب في الدروس، والصيّاد من كلمات مصنّفة في بيانات
+   التطبيق، والإملاء السريع من كلمات الإملاء وركن القراءة ومن الصفر. */
+var MIZAN_BANK=[{"s": "عدتُ من المدرسةِ", "w": "المدرسةِ", "opts": ["فاعل مرفوع", "اسم مجرور بالكسرة", "مفعول به منصوب"], "a": 1}, {"s": "كافأَ المعلّمُ الطالبَ", "w": "الطالبَ", "opts": ["فاعل", "مفعول به", "مبتدأ"], "a": 1}, {"s": "ضحكَ الطفلُ ضحكًا", "w": "ضحكًا", "opts": ["مفعول به", "مفعول مطلق", "فاعل"], "a": 1}, {"s": "جئتُ إلى المدرسةِ تعلّمًا", "w": "تعلّمًا", "opts": ["مفعول به", "مفعول لأجله", "ظرف زمان"], "a": 1}, {"s": "وقفَ التلاميذُ احترامًا للمعلّمِ", "w": "احترامًا", "opts": ["مفعول مطلق", "مفعول لأجله", "حال"], "a": 1}, {"s": "تسبحُ السمكةُ", "w": null, "opts": ["منصوب", "مجزوم", "مرفوع"], "a": 2}, {"s": "لمْ يكتبِ الطالبُ الدرسَ", "w": "يكتبِ", "opts": ["منصوب", "مجزوم", "مرفوع"], "a": 1}, {"s": "لنْ أهملَ دروسي", "w": "أهملَ", "opts": ["مجزوم", "منصوب", "مرفوع"], "a": 1}, {"s": "لا تلعبْ بالنارِ", "w": "تلعبْ", "opts": ["مرفوع", "منصوب", "مجزوم"], "a": 2}, {"s": "جاءَ الطالبُ فرحًا", "w": "فرحًا", "opts": ["نعت", "حال", "مفعول مطلق"], "a": 1}, {"s": "لمْ أتأخرْ", "w": "أتأخرْ", "opts": ["مرفوع", "منصوب", "مجزوم"], "a": 2}, {"s": "نجحَ هذا الطالبُ", "w": "هذا", "opts": ["مبتدأ مرفوع بالضمة", "اسم إشارة مبني في محل رفع مبتدأ", "منصوبة بالفتحة"], "a": 1}, {"s": "تعلّمتُ في مدارسَ كثيرةٍ", "w": "مدارسَ", "opts": ["مبنية", "ممنوعة من الصرف (منتهى الجموع)", "مفعول به"], "a": 1}, {"s": "ازدادَ نحّو علمًا ونشاطًا", "w": "علمًا", "opts": ["مفعول به", "تمييز", "حال"], "a": 1}, {"s": "حضرَ الأصدقاءُ إلا سعيدًا", "w": "سعيدًا", "opts": ["فاعل", "مستثنى منصوب", "نائب فاعل"], "a": 1}, {"s": "ما تأخرَ إلا طالبٌ", "w": "طالبٌ", "opts": ["مستثنى منصوب", "فاعل في كلام منفي", "مبتدأ"], "a": 1}, {"s": "حضرَ المديرُ نفسُه", "w": "نفسُه", "opts": ["بدل", "توكيد معنوي", "نعت"], "a": 1}, {"s": "أكلتُ الرغيفَ ثلثَه", "w": "ثلثَه", "opts": ["توكيد لفظي", "بدل بعض من كل", "مفعول به ثانٍ"], "a": 1}, {"s": "في الحديقةِ مئةُ شجرةٍ", "w": "شجرةٍ", "opts": ["مفعول به", "تمييز عدد (مئة) مفرد مجرور", "نعت"], "a": 1}, {"s": "المبتدأ والخبر دائمًا…", "w": null, "opts": ["منصوبان", "مجروران", "مرفوعان"], "a": 2}, {"s": "الفاعل دائمًا…", "w": null, "opts": ["منصوب", "مجرور", "مرفوع"], "a": 2}, {"s": "المفعول به دائمًا…", "w": null, "opts": ["مرفوع", "منصوب", "مجرور"], "a": 1}, {"s": "المضاف إليه دائمًا…", "w": null, "opts": ["مرفوع", "منصوب", "مجرور"], "a": 2}, {"s": "ظرف المكان يكون دائمًا…", "w": null, "opts": ["مرفوعًا", "منصوبًا", "مجرورًا"], "a": 1}, {"s": "المفعول المطلق يكون دائمًا…", "w": null, "opts": ["مرفوعًا", "منصوبًا", "مجرورًا"], "a": 1}, {"s": "المفعول لأجله يكون دائمًا…", "w": null, "opts": ["منصوبًا", "مرفوعًا", "مجرورًا"], "a": 0}, {"s": "الخبر المفرد دائمًا…", "w": null, "opts": ["منصوب", "مرفوع", "مجرور"], "a": 1}, {"s": "نائب الفاعل يكون دائمًا…", "w": null, "opts": ["منصوبًا", "مرفوعًا", "مجرورًا"], "a": 1}];
+var SAYYAD_POOL={"الاسم": ["كتاب", "شجرة", "معلّم", "نهر", "قلم", "حديقة", "أسد", "مدرسة", "الولدُ", "البنتُ", "العصفورُ"], "الفعل": ["كتبَ", "يلعبُ", "يقرأُ", "شربَ", "يرسمُ", "نامَ", "يسبحُ", "جرى"], "حرف الجر": ["في", "من", "إلى", "على", "عن", "بـ", "لـ", "كـ"], "الضمير": ["هو", "أنتِ", "هما", "أنا", "نحن", "أنتنّ"], "اسم الإشارة": ["هذا", "هذه", "هذان"]};
+var SAYYAD_TYPES=['الاسم','الفعل','حرف الجر','الضمير','اسم الإشارة'];
+var SAYYAD_EN={'الاسم':'nouns','الفعل':'verbs','حرف الجر':'prepositions','الضمير':'pronouns','اسم الإشارة':'demonstratives'};
+var IMLAFAST_BANK=[{"w": "أَبِي", "path": "audio/reading/g1-c0-0.mp3"}, {"w": "أُمِّي", "path": "audio/reading/g1-c0-1.mp3"}, {"w": "أَخِي", "path": "audio/reading/g1-c0-2.mp3"}, {"w": "أُخْتِي", "path": "audio/reading/g1-c0-3.mp3"}, {"w": "قِطٌّ", "path": "audio/reading/g1-c1-0.mp3"}, {"w": "كَلْبٌ", "path": "audio/reading/g1-c1-1.mp3"}, {"w": "أَرْنَبٌ", "path": "audio/reading/g1-c1-2.mp3"}, {"w": "حِصَانٌ", "path": "audio/reading/g1-c1-3.mp3"}, {"w": "عُصْفُورٌ", "path": "audio/reading/g1-c2-0.mp3"}, {"w": "بَطَّةٌ", "path": "audio/reading/g1-c2-1.mp3"}, {"w": "دَجَاجَةٌ", "path": "audio/reading/g1-c2-2.mp3"}, {"w": "حَمَامَةٌ", "path": "audio/reading/g1-c2-3.mp3"}, {"w": "تُفَّاحٌ", "path": "audio/reading/g1-c3-0.mp3"}, {"w": "مَوْزٌ", "path": "audio/reading/g1-c3-1.mp3"}, {"w": "بُرْتُقَالٌ", "path": "audio/reading/g1-c3-2.mp3"}, {"w": "عِنَبٌ", "path": "audio/reading/g1-c3-3.mp3"}, {"w": "جَزَرٌ", "path": "audio/reading/g1-c4-0.mp3"}, {"w": "خِيَارٌ", "path": "audio/reading/g1-c4-1.mp3"}, {"w": "طَمَاطِمُ", "path": "audio/reading/g1-c4-2.mp3"}, {"w": "بَصَلٌ", "path": "audio/reading/g1-c4-3.mp3"}, {"w": "كِتَابٌ", "path": "audio/reading/g1-c5-0.mp3"}, {"w": "قَلَمٌ", "path": "audio/reading/g1-c5-1.mp3"}, {"w": "دَفْتَرٌ", "path": "audio/reading/g1-c5-2.mp3"}, {"w": "حَقِيبَةٌ", "path": "audio/reading/g1-c5-3.mp3"}, {"w": "أَحْمَرُ", "path": "audio/reading/g1-c6-0.mp3"}, {"w": "أَزْرَقُ", "path": "audio/reading/g1-c6-1.mp3"}, {"w": "أَخْضَرُ", "path": "audio/reading/g1-c6-2.mp3"}, {"w": "أَصْفَرُ", "path": "audio/reading/g1-c6-3.mp3"}, {"w": "شَمْسٌ", "path": "audio/reading/g1-c7-0.mp3"}, {"w": "قَمَرٌ", "path": "audio/reading/g1-c7-1.mp3"}, {"w": "نَجْمٌ", "path": "audio/reading/g1-c7-2.mp3"}, {"w": "سَحَابٌ", "path": "audio/reading/g1-c7-3.mp3"}, {"w": "عَيْنٌ", "path": "audio/reading/g1-c8-0.mp3"}, {"w": "أَنْفٌ", "path": "audio/reading/g1-c8-1.mp3"}, {"w": "يَدٌ", "path": "audio/reading/g1-c8-2.mp3"}, {"w": "قَدَمٌ", "path": "audio/reading/g1-c8-3.mp3"}, {"w": "بَابٌ", "path": "audio/reading/g1-c9-0.mp3"}, {"w": "نَافِذَةٌ", "path": "audio/reading/g1-c9-1.mp3"}, {"w": "سَرِيرٌ", "path": "audio/reading/g1-c9-2.mp3"}, {"w": "كُرْسِيٌّ", "path": "audio/reading/g1-c9-3.mp3"}, {"w": "خُبْزٌ", "path": "audio/reading/g1-c10-0.mp3"}, {"w": "لَبَنٌ", "path": "audio/reading/g1-c10-1.mp3"}, {"w": "بَيْضٌ", "path": "audio/reading/g1-c10-2.mp3"}, {"w": "عَسَلٌ", "path": "audio/reading/g1-c10-3.mp3"}, {"w": "كُرَةٌ", "path": "audio/reading/g1-c11-0.mp3"}, {"w": "سَيَّارَةٌ", "path": "audio/reading/g1-c11-1.mp3"}, {"w": "دَرَّاجَةٌ", "path": "audio/reading/g1-c11-2.mp3"}, {"w": "أُرْجُوحَةٌ", "path": "audio/reading/g1-c11-3.mp3"}, {"w": "أَكَلَ", "path": null}, {"w": "أُحِبُّ", "path": null}, {"w": "إِيمانُ", "path": null}, {"w": "الإِبريقِ", "path": null}, {"w": "أَسَدًا", "path": null}, {"w": "ابنُ", "path": null}, {"w": "المدرسةِ", "path": null}, {"w": "الأستاذُ", "path": null}, {"w": "اكتبِ", "path": null}, {"w": "اسمُ", "path": null}, {"w": "استمعَ", "path": null}, {"w": "سَأَلَ", "path": null}, {"w": "المُؤْمِنُ", "path": null}, {"w": "البِئْرِ", "path": null}, {"w": "القارِئُ", "path": null}, {"w": "المُؤَذِّنُ", "path": null}, {"w": "قَرَأَ", "path": null}, {"w": "البَطِيءُ", "path": null}, {"w": "السَّمَاءِ", "path": null}, {"w": "الضَّوْءُ", "path": null}, {"w": "بَدَأَ", "path": null}, {"w": "البنتُ", "path": null}, {"w": "الحديقةِ", "path": null}, {"w": "كتبتُ", "path": null}, {"w": "بيوتُ", "path": null}, {"w": "الشجرةِ", "path": null}, {"w": "الفتى", "path": null}, {"w": "رمى", "path": null}, {"w": "دعا", "path": null}, {"w": "عصاهُ", "path": null}, {"w": "الشمسُ", "path": null}, {"w": "القمرُ", "path": null}, {"w": "الكتابَ", "path": null}, {"w": "النورُ", "path": null}, {"w": "الطائرُ", "path": null}, {"w": "كبيرٌ", "path": null}, {"w": "جميلٌ", "path": null}, {"w": "نورُ", "path": null}, {"w": "العصفورُ", "path": null}, {"w": "كتابًا", "path": null}, {"w": "سعيدٌ", "path": null}, {"w": "قمرًا", "path": null}, {"w": "مدرسةٌ", "path": null}, {"w": "شجرةً", "path": null}, {"w": "ردَّ", "path": null}, {"w": "علَّمَ", "path": null}, {"w": "حبًّا", "path": null}, {"w": "شدَّ", "path": null}, {"w": "الدرسُ", "path": null}, {"w": "هذا", "path": null}, {"w": "ذلكَ", "path": null}, {"w": "هؤلاءِ", "path": null}, {"w": "لكنَّ", "path": null}, {"w": "الرحمنِ", "path": null}, {"w": "بِخَيْرٍ", "path": null}, {"w": "شُكْرًا", "path": null}, {"w": "أُسْتَاذٌ", "path": null}, {"w": "أُخْتٌ", "path": null}, {"w": "وَاحِدٌ", "path": null}, {"w": "اثْنَانِ", "path": null}, {"w": "ثَلَاثَةٌ", "path": null}, {"w": "خَمْسَةٌ", "path": null}, {"w": "عَشَرَةٌ", "path": null}, {"w": "عِشْرُونَ", "path": null}, {"w": "يَوْمٌ", "path": null}, {"w": "أُسْبُوعٌ", "path": null}, {"w": "السَّبْتُ", "path": null}, {"w": "الْجُمُعَةُ", "path": null}, {"w": "عَائِلَةٌ", "path": null}, {"w": "جَدَّةٌ", "path": null}, {"w": "صُورَةٌ", "path": null}, {"w": "رَجُلٌ", "path": null}, {"w": "اِمْرَأَةٌ", "path": null}, {"w": "صَغِيرٌ", "path": null}, {"w": "بَيْتٌ", "path": null}, {"w": "غُرْفَةٌ", "path": null}, {"w": "مَطْبَخٌ", "path": null}, {"w": "حَمَّامٌ", "path": null}, {"w": "حَدِيقَةٌ", "path": null}, {"w": "طَاوِلَةٌ", "path": null}];
+window.__g71={sy:0, imf:0};
+function g71Kill(){ window.__g71.sy++; window.__g71.imf++; }
+
+/* ---------- ١) ميزان الإعراب ---------- */
+function mzSentenceHTML(it){
+  if(!it.w) return esc(it.s);
+  if(typeof imMarkSpan==='function'){
+    var sp=imMarkSpan(it.s, it.w);
+    if(sp) return esc(it.s.slice(0,sp[0]))+'<span class="mz-hl">'+esc(it.s.slice(sp[0],sp[1]))+'</span>'+esc(it.s.slice(sp[1]));
+  }
+  return esc(it.s);
+}
+function mzScaleHTML(){
+  return '<svg class="mz-scale" viewBox="0 0 360 168" aria-hidden="true">'
+   +'<path d="M138 160 L222 160 L202 144 L158 144 Z" fill="#0E7C6B"/>'
+   +'<rect x="172" y="66" width="16" height="80" rx="5" fill="#0A5F52"/>'
+   +'<circle cx="180" cy="40" r="8" fill="#FFC531" stroke="#C99700" stroke-width="2.5"/>'
+   +'<g class="mz-beam" id="mzBeam">'
+   +'<rect x="58" y="44" width="244" height="9" rx="4.5" fill="#C99700"/>'
+   +'<path d="M76 53 L56 98 M76 53 L96 98" stroke="#8A6D1F" stroke-width="2.5"/>'
+   +'<path d="M40 98 h72 a36 15 0 0 1 -72 0 Z" fill="#FFC531" stroke="#C99700" stroke-width="2.5"/>'
+   +'<ellipse cx="76" cy="93" rx="17" ry="8" fill="#0E7C6B"/>'
+   +'<path d="M284 53 L264 98 M284 53 L304 98" stroke="#8A6D1F" stroke-width="2.5"/>'
+   +'<path d="M248 98 h72 a36 15 0 0 1 -72 0 Z" fill="#FFC531" stroke="#C99700" stroke-width="2.5"/>'
+   +'<g id="mzWeightShape" opacity="0"><path d="M270 92 L298 92 L292 72 L276 72 Z" fill="#FFF3D1" stroke="#C99700" stroke-width="2.5"/><path d="M276 72 a8 7 0 0 1 16 0" fill="none" stroke="#C99700" stroke-width="2.5"/></g>'
+   +'</g></svg>';
+}
+function startMizanGame(st){
+  clearHubTimer(); g71Kill();
+  var rounds=shuffle(MIZAN_BANK.slice()).slice(0,8);
+  st.innerHTML='<div class="play-box"><h4>'+L('ميزان الإعراب','Balance of Parsing')+'</h4>'
+   +'<p class="hint">'+L('الجملة جالسة في كفّة الميزان… اختر وزن الإعراب الصحيح حتى يتوازن الميزان!','The sentence sits on one pan of the scale… pick the correct parsing weight to balance it!')+'</p>'
+   +'<div class="mz-meta"><span class="find-count" id="mzCount"></span></div>'
+   +'<div id="mzBody"></div><div class="feedback" id="mzFb"></div></div>';
+  st.scrollIntoView({behavior:'smooth'});
+  var idx=0, firstTry=0, busy=false;
+  function render(){
+    var body=$('mzBody'); if(!body) return; body.innerHTML='';
+    var cnt=$('mzCount'); if(cnt) cnt.textContent=L('الجولة ','Round ')+Math.min(idx+1,8)+' / 8';
+    if(idx>=rounds.length) return;
+    var it=rounds[idx]; var missed=false;
+    var tab=document.createElement('div'); tab.className='mz-tablet no-i18n';
+    tab.innerHTML='<div class="mz-sent">'+mzSentenceHTML(it)+'</div>';
+    body.appendChild(tab);
+    var pr=document.createElement('p'); pr.className='mz-prompt';
+    pr.textContent = it.w ? (LANG()==='en' ? 'What is the parsing (iʿrāb) of the highlighted word?' : 'ما إعراب الكلمة الملوّنة؟')
+                          : L('اختر الوزن الذي يُكمل القاعدة:','Pick the weight that completes the rule:');
+    body.appendChild(pr);
+    var sc=document.createElement('div'); sc.innerHTML=mzScaleHTML(); body.appendChild(sc);
+    var beam=body.querySelector('#mzBeam');
+    if(beam) beam.style.transform='rotate(-7deg)';
+    var row=document.createElement('div'); row.className='mz-weight-opts'; body.appendChild(row);
+    shuffle(it.opts.map(function(o,i){ return {t:o, ok:(i===it.a)}; })).forEach(function(o){
+      var b=document.createElement('button'); b.className='mz-weight no-i18n'; b.textContent=o.t;
+      b.onclick=function(){
+        if(busy||b.disabled) return;
+        var fb=$('mzFb');
+        if(o.ok){
+          busy=true; b.classList.add('correct');
+          row.querySelectorAll('.mz-weight').forEach(function(x){ x.disabled=true; });
+          var ws=body.querySelector('#mzWeightShape'); if(ws) ws.setAttribute('opacity','1');
+          if(beam) beam.style.transform='rotate(0deg)';
+          if(fb){ fb.textContent=L('توازن الميزان! إعراب صحيح','The scale balances! Correct parsing'); fb.className='feedback good'; }
+          sfx('correct'); sparkle(b); nahhoReact(true);
+          if(!missed) firstTry++;
+          setTimeout(function(){ idx++; busy=false; if(fb) fb.textContent=''; if(idx>=rounds.length){ finish(); } else render(); },1250);
+        } else {
+          missed=true; b.classList.add('wrong'); b.disabled=true;
+          sfx('wrong'); nahhoReact(false);
+          if(fb){ fb.textContent=L('هذا الوزن لا يناسب… ','That weight does not fit… ')+encourage(); fb.className='feedback bad'; }
+          if(beam){ beam.style.transform='rotate(-13deg)'; setTimeout(function(){ if(beam) beam.style.transform='rotate(-7deg)'; },480); }
+        }
+      };
+      row.appendChild(b);
+    });
+    applyLang(body);
+  }
+  function finish(){
+    addStars(2, st); addXP(XP_VAL.quiz, st); if(firstTry>=6) confetti(80); sfx('level');
+    gameBestSet('mizan', Math.round(firstTry/rounds.length*100),
+      'وازنتَ من أول مرة: '+firstTry+' / '+rounds.length, 'Balanced first-try: '+firstTry+' / '+rounds.length);
+    hubResult(L('ميزان مضبوط!','A Perfectly Balanced Scale!'), [L('وازنتَ <b>'+rounds.length+' جمل</b> وأصبت من أول مرة في <b>'+firstTry+'</b>','You balanced <b>'+rounds.length+' sentences</b> and hit first-try in <b>'+firstTry+'</b>')], 2, 'mizan');
+  }
+  render();
+  applyLang(st);
+}
+
+/* ---------- ٢) صيّاد الكلمات ---------- */
+function startSayyadGame(st){
+  clearHubTimer(); g71Kill();
+  var my=window.__g71.sy;
+  var target=SAYYAD_TYPES[Math.floor(Math.random()*SAYYAD_TYPES.length)];
+  var score=0, left=60, over=false;
+  st.innerHTML='<div class="play-box"><h4>'+L('صيّاد الكلمات','Word Fisher')+'</h4>'
+   +'<div class="sy-target">'+L('اصطد فقط: ','Catch only: ')+'<b>'+(LANG()==='en'?SAYYAD_EN[target]:target)+'</b></div>'
+   +'<div class="timer-track"><div class="timer-fill" id="tfill"></div></div>'
+   +'<div class="score-line">'+L('الوقت: ','Time: ')+'<span id="tleft">60</span>'+L(' ث — صيدك: ','s — your catch: ')+'<span id="tscore">0</span></div>'
+   +'<div class="sy-river" id="syRiver"><svg viewBox="0 0 360 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 Q30 8 60 22 T120 22 T180 22 T240 22 T300 22 T360 22 V64 H0 Z" fill="#fff" opacity=".28"/><path d="M0 40 Q30 28 60 40 T120 40 T180 40 T240 40 T300 40 T360 40 V64 H0 Z" fill="#fff" opacity=".22"/></svg></div>'
+   +'<div class="feedback" id="syFb"></div></div>';
+  st.scrollIntoView({behavior:'smooth'});
+  var river=$('syRiver'); if(!river) return;
+  var chips=[], lastSpawn=0;
+  function spawn(now){
+    if(chips.length>=7) return;
+    var isT=Math.random()<0.45;
+    var type= isT ? target : SAYYAD_TYPES[Math.floor(Math.random()*SAYYAD_TYPES.length)];
+    var words=SAYYAD_POOL[type]; if(!words||!words.length) return;
+    var w=words[Math.floor(Math.random()*words.length)];
+    if(chips.some(function(c){ return c.w===w; })) return;
+    var b=document.createElement('button'); b.className='sy-chip no-i18n'; b.textContent=w;
+    var lane=Math.floor(Math.random()*5);
+    b.style.top=(10+lane*52)+'px'; b.style.right='-90px';
+    b.setAttribute('data-t', type);
+    river.appendChild(b);
+    var chip={el:b, w:w, t:type, x:-90, sp:44+Math.random()*34, dead:false};
+    b.onclick=function(){
+      if(over||chip.dead) return;
+      if(chip.t===target){
+        chip.dead=true; score++; var ts=$('tscore'); if(ts) ts.textContent=score;
+        sfx('correct'); sparkle(b); b.classList.add('caught');
+        var fb=$('syFb'); if(fb){ fb.textContent=L('صيد صحيح!','A right catch!'); fb.className='feedback good'; }
+        setTimeout(function(){ if(b.parentNode) b.parentNode.removeChild(b); },300);
+        chips=chips.filter(function(c){ return c!==chip; });
+      } else {
+        sfx('wrong'); b.classList.remove('wob'); void b.getBoundingClientRect(); b.classList.add('wob');
+        var fb2=$('syFb'); if(fb2){ fb2.textContent=L('ليست من النوع المطلوب… ركّز في الهدف!','Not the type asked for… focus on the target!'); fb2.className='feedback bad'; }
+      }
+    };
+    chips.push(chip);
+  }
+  var lastT=null;
+  function loop(ts){
+    if(over||my!==window.__g71.sy||!document.body.contains(river)) return;
+    if(lastT==null) lastT=ts;
+    var dt=Math.min(0.06,(ts-lastT)/1000); lastT=ts;
+    if(!lastSpawn||ts-lastSpawn>800){ spawn(ts); lastSpawn=ts; }
+    var W=river.clientWidth||320;
+    chips.slice().forEach(function(c){
+      c.x+=c.sp*dt; c.el.style.right=c.x+'px';
+      if(c.x>W+100){ c.dead=true; if(c.el.parentNode) c.el.parentNode.removeChild(c.el); chips=chips.filter(function(x){ return x!==c; }); }
+    });
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  hubTimer=setInterval(function(){
+    left--; var tl=$('tleft'); if(!tl){ clearHubTimer(); return; }
+    tl.textContent=left; var tf=$('tfill'); if(tf){ tf.style.width=(left/60*100)+'%'; if(left<=10) tf.classList.add('low'); }
+    if(left===10) sfx('tick');
+    if(left<=0){
+      over=true; g71Kill();
+      var earned=Math.floor(score/5); if(earned>0) addStars(earned, st); if(score>=5) addXP(XP_VAL.quiz, st); if(score>=15) confetti(80);
+      if(score>0) gameBestSet('sayyad', Math.min(100, score*4), 'أفضل صيد: '+score+' كلمة صحيحة', 'Best catch: '+score+' correct words');
+      hubResult(L('انتهى الصيد!','Fishing Time Is Over!'), [L('اصطدت <b>'+score+'</b> كلمة من نوع «'+target+'» في ٦٠ ثانية','You caught <b>'+score+'</b> words of the type “'+(LANG()==='en'?SAYYAD_EN[target]:target)+'” in 60 seconds')], earned, 'sayyad');
+    }
+  },1000);
+  applyLang(st);
+}
+
+/* ---------- ٣) إملاء سريع ---------- */
+function imfPlay(){ var it=window.imfItem; if(it) playClip('imfListenBtn', it.path||null, it.w, 'ar'); }
+function startImlaFastGame(st){
+  clearHubTimer(); g71Kill();
+  var my=window.__g71.imf;
+  var rounds=shuffle(IMLAFAST_BANK.slice()).slice(0,8);
+  st.innerHTML='<div class="play-box"><h4>'+L('إملاء سريع','Speed Spelling')+'</h4>'
+   +'<p class="hint">'+L('اسمع الكلمة واكتبها صحيحة قبل أن تغرب الشمس!','Hear the word and type it correctly before the sun sets!')+'</p>'
+   +'<div class="mz-meta"><span class="find-count" id="imfCount"></span></div>'
+   +'<div class="imf-sun-track"><div class="imf-sun" id="imfSun"></div></div>'
+   +'<div class="imf-listen" id="imfListenRow"></div>'
+   +'<div class="imf-row"><input class="imf-input" id="imfIn" type="text" autocomplete="off" dir="rtl" placeholder="'+L('اكتب الكلمة هنا…','Type the word here…')+'">'
+   +'<button class="big-btn" id="imfCheck">'+L('تحقّق','Check')+'</button></div>'
+   +'<div class="feedback" id="imfFb"></div></div>';
+  st.scrollIntoView({behavior:'smooth'});
+  var idx=0, done=0, firstTry=0, tries=0, busy=false, sunTimer=null, remain=0;
+  function stopSun(){ if(sunTimer){ clearInterval(sunTimer); sunTimer=null; } }
+  function paintSun(){ var s=$('imfSun'); if(s) s.style.left='calc('+(4+(1-remain/20000)*88)+'% - 12px)'; }
+  function startSun(){
+    stopSun(); remain=20000; paintSun();
+    sunTimer=setInterval(function(){
+      if(my!==window.__g71.imf||!document.body.contains(st)){ stopSun(); return; }
+      remain-=100; paintSun();
+      if(remain<=0){ stopSun(); timeUp(); }
+    },100);
+  }
+  function timeUp(){
+    if(busy) return; busy=true;
+    var it=rounds[idx]; var fb=$('imfFb');
+    if(fb){ fb.innerHTML=L('غربت الشمس! الكلمة الصحيحة: ','The sun has set! The correct word is: ')+'<b class="no-i18n">'+esc(it.w)+'</b>'; fb.className='feedback bad'; }
+    sfx('wrong'); nahhoReact(false);
+    setTimeout(next,1600);
+  }
+  function next(){
+    idx++; busy=false;
+    if(idx>=rounds.length){ stopSun(); finish(); } else render();
+  }
+  function render(){
+    var it=rounds[idx]; window.imfItem=it; tries=0;
+    var cnt=$('imfCount'); if(cnt) cnt.textContent=L('الكلمة ','Word ')+(idx+1)+' / 8';
+    var lr=$('imfListenRow'); if(lr) lr.innerHTML=clipBtnHTML('imfListenBtn', L('استمع للكلمة','Hear the word'), L('إيقاف','Stop'), 'imfPlay()', '');
+    var inp=$('imfIn'); if(inp){ inp.value=''; inp.disabled=false; }
+    var fb=$('imfFb'); if(fb){ fb.textContent=''; fb.className='feedback'; }
+    var cb=$('imfCheck'); if(cb) cb.disabled=false;
+    startSun();
+    applyLang(st);
+  }
+  function finish(){
+    stopSun();
+    var earned= done>=6?2:(done>=3?1:0);
+    if(earned>0) addStars(earned, st); if(done>0) addXP(XP_VAL.quiz, st); if(firstTry>=6) confetti(80); sfx('level');
+    gameBestSet('imlaFast', Math.round(firstTry/rounds.length*100),
+      'أصبت من أول مرة: '+firstTry+' / '+rounds.length, 'First-try hits: '+firstTry+' / '+rounds.length);
+    hubResult(L('إملاء سريع رائع!','Great Speed Spelling!'), [L('كتبتَ <b>'+done+'</b> من '+rounds.length+' كلمات بشكل صحيح قبل الغروب','You typed <b>'+done+'</b> of '+rounds.length+' words correctly before sunset')], earned, 'imlaFast');
+  }
+  function check(){
+    if(busy) return;
+    var inp=$('imfIn'), fb=$('imfFb'); if(!inp||!fb) return;
+    var typed=inp.value||'';
+    if(!typed.trim()){ fb.textContent=L('اكتب الكلمة أولًا ثم اضغط «تحقّق».','Type the word first, then tap “Check”.'); fb.className='feedback bad'; return; }
+    var it=rounds[idx];
+    var r=(typeof imCompare==='function') ? imCompare(typed, it.w) : {kind:'wrong'};
+    if(r.kind==='exact'||r.kind==='near'){
+      busy=true; stopSun(); done++; if(tries===0) firstTry++;
+      inp.disabled=true; var cb=$('imfCheck'); if(cb) cb.disabled=true;
+      if(r.kind==='exact'){ fb.textContent=L('صحيحة تمامًا! كتبتها قبل الغروب ⭐','Perfect! You typed it before sunset ⭐'); }
+      else { fb.innerHTML=L('قريب جدًا! انتبه: كتبتَ «','Very close! Watch out: you typed “')+'<b class="no-i18n">'+esc(r.got||typed)+'</b>'+L('» والصحيحة «','” and the correct one is “')+'<b class="no-i18n">'+esc(r.want||it.w)+'</b>'+L('»','”'); }
+      fb.className='feedback good'; sfx('correct'); sparkle(inp); nahhoReact(true);
+      setTimeout(next,1400);
+    } else {
+      tries++; sfx('wrong'); nahhoReact(false);
+      if(tries>=2){
+        busy=true; stopSun();
+        fb.innerHTML=L('الكلمة الصحيحة: ','The correct word is: ')+'<b class="no-i18n">'+esc(it.w)+'</b>'+L(' — اسمعها مرة أخرى وتذكّرها!',' — hear it once more and remember it!');
+        fb.className='feedback bad';
+        setTimeout(next,1600);
+      } else {
+        fb.textContent=L('ليست مطابقة بعد… اسمع الكلمة مرة أخرى وحاول من جديد!','Not matching yet… hear the word again and try once more!');
+        fb.className='feedback bad';
+      }
+    }
+  }
+  var cb=$('imfCheck'); if(cb) cb.onclick=check;
+  var inp0=$('imfIn'); if(inp0) inp0.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); check(); } });
   render();
   applyLang(st);
 }
