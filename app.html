@@ -132,12 +132,6 @@ a{min-height:44px}
 .ad-banner{position:fixed;right:0;left:0;bottom:68px;z-index:55;height:52px;border:none;border-top:1.5px solid var(--line);border-radius:0;background:var(--surface);flex-direction:row;gap:8px;padding:4px 12px}
 .ad-banner .ad-label{position:static}
 body.has-banner{padding-bottom:152px}
-.reward-card{display:flex;align-items:center;gap:13px;flex-wrap:wrap;background:linear-gradient(135deg,var(--gold-light),var(--surface));border:2px solid var(--gold);border-radius:20px;padding:16px 18px;margin-top:18px}
-.reward-card .ric{width:50px;height:50px;border-radius:15px;background:var(--gold);display:grid;place-items:center;color:#3E2723;flex-shrink:0}
-.reward-card b{font-family:"Cairo";font-size:1.08rem;display:block}
-.reward-card small{color:var(--muted);font-size:.86rem;line-height:1.55;display:block}
-.reward-card .big-btn{margin-inline-start:auto}
-.reward-card .big-btn:disabled{opacity:.55;cursor:default}
 .ad-overlay{display:none;position:fixed;inset:0;z-index:190;background:rgba(0,26,21,.78);align-items:center;justify-content:center;padding:16px}
 .ad-overlay.show{display:flex}
 .ad-overlay-card{background:var(--surface);border-radius:22px;max-width:440px;width:100%;padding:16px;box-shadow:0 24px 60px rgba(0,0,0,.4);border:3px solid var(--gold)}
@@ -792,7 +786,7 @@ body{background-color:var(--bg);background-image:var(--star-pattern);background-
 .unit-node,.hub-card,.blog-card,.stat-card,.badge-card,.mistake-card,.hc-card,.trust-chip,.ads-panel,.pf-row,.honour-row,.report-row,.index-row{background:var(--surface)}
 .unit-node:hover,.hub-card:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 6px 18px rgba(4,56,47,.09)}
 /* بلاطات الأيقونات: انحناء موحّد 14px */
-.world-ic,.hub-card .hic,.trust-chip .tic,.reward-card .ric,.lock-badge,.station-head .num{border-radius:14px}
+.world-ic,.hub-card .hic,.trust-chip .tic,.lock-badge,.station-head .num{border-radius:14px}
 /* عناصر داخلية وأزرار ثانوية: 16px */
 .ex-row,.opt-btn,.wbtn,.mbtn,.mem-card,.hw-item,.hero-daily,.pc-stat,.ad-slot,.note-box,.rule-box,.passage-box,.hint-box,.mistake-card .ex-row{border-radius:16px}
 .opt-btn,.wbtn,.mbtn,.index-row{border-width:1.5px;border-color:var(--line)}
@@ -1847,14 +1841,6 @@ html[data-theme="dark"] .fz-speak{background:#2A2118}
     <div id="weeklyBox"></div>
     <div class="hub-grid" id="hubGrid"></div>
     <div class="hub-stage" id="hubStage"></div>
-    <div class="reward-card">
-      <span class="ric" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.4l-6.1 3.4 1.4-6.8L2.2 9.3l6.9-.8L12 2.2Z"/></svg></span>
-      <div style="flex:1;min-width:200px">
-        <b>مكافأة نحّو</b>
-        <small>إعلان بمكافأة (Rewarded) اختياري تمامًا: شاهد إعلانًا قصيرًا مناسبًا للأطفال واحصل على نجمتين إضافيتين ★★ — اللعب كله متاح من غيره.</small>
-      </div>
-      <button class="big-btn" id="rewardBtn" onclick="claimReward()">احصل على المكافأة</button>
-    </div>
     <!-- إعلان أصلي داخل مركز التمارين — وحدة AdMob: native_hub_feed -->
     <div class="ad-slot ad-native" data-ad-slot="native-hub-feed" data-ad-format="native" data-ad-unit="ca-app-pub-3940256099942544/2247696110"></div>
   </div>
@@ -2272,7 +2258,6 @@ html[data-theme="dark"] .fz-speak{background:#2A2118}
         <tr><td>شريط سفلي مثبّت في كل الشاشات</td><td>بانر تكيّفي</td><td><code>ca-app-pub-4011440712193315/5089152367</code></td></tr>
         <tr><td>بعد إكمال درس أو جولة تحديات</td><td>بيني (بقواعد تكرار)</td><td><code>ca-app-pub-4011440712193315/6166642345</code></td></tr>
         <tr><td>بين العوالم في الرئيسية + مركز التمارين + نهاية الدرس</td><td>أصلي (Native)</td><td><code>ca-app-pub-3940256099942544/2247696110</code></td></tr>
-        <tr><td>زر «مكافأة نحّو» الاختياري في مركز التمارين</td><td>بمكافأة (Rewarded)</td><td><code>ca-app-pub-3940256099942544/5224354917</code></td></tr>
       </table>
       <p style="color:var(--muted);font-size:.86rem;margin:10px 0 0">ملحوظة: إعلانات AdMob الحقيقية تظهر داخل نسخة الأندرويد بعد التغليف والنشر؛ أما نسخة الويب فتُدرّ الدخل عبر حساب AdSense نفسه بعد اعتماد الموقع، وتظهر فيها هنا مؤشرات المواضع فقط.</p>
     </section>
@@ -2459,12 +2444,11 @@ var ADMOB_CONFIG = {
   publisherId: 'pub-4011440712193315',
   adsenseClient: 'ca-pub-4011440712193315',
   appIdAndroid: ADMOB_APP_ID,
-  testMode: false, /* البانر والبيني بمعرّفات حقيقية؛ الأصلي وبالمكافأة ما زالا بوحدات جوجل الاختبارية حتى إنشائهما في AdMob */
+  testMode: false, /* البانر والبيني بمعرّفات حقيقية؛ الأصلي ما زال بوحدة جوجل الاختبارية حتى إنشائها في AdMob */
   units: {
     banner:       'ca-app-pub-4011440712193315/5089152367', /* حقيقي */
     interstitial: 'ca-app-pub-4011440712193315/6166642345', /* حقيقي */
-    native:       'ca-app-pub-3940256099942544/2247696110', /* اختباري — لم تُنشأ وحدة أصلية بعد */
-    rewarded:     'ca-app-pub-3940256099942544/5224354917'  /* اختباري — لم تُنشأ وحدة بمكافأة بعد */
+    native:       'ca-app-pub-3940256099942544/2247696110'  /* اختباري — لم تُنشأ وحدة أصلية بعد */
   },
   /* سياسات العائلات والأطفال */
   childDirected: true,          /* المحتوى موجّه للأطفال */
@@ -2474,13 +2458,11 @@ var ADMOB_CONFIG = {
   interstitialEveryNBrakes: 3,  /* عند كل ٣ فواصل طبيعية كحد أقصى */
   interstitialMinIntervalMs: 120000, /* ودقيقتان على الأقل بين إعلان وآخر */
   interstitialNoShowBeforeMs: 60000, /* ولا إعلان في أول دقيقة من الجلسة */
-  rewardedCooldownMs: 60000,
-  rewardedStars: 2,
   overlaySeconds: 5
 };
 var NahwAds = (function(){
   var startedAt = Date.now();
-  var breaks = 0, lastInterAt = 0, rewardReadyAt = 0, overlayTimer = null, pendingReward = null;
+  var breaks = 0, lastInterAt = 0, overlayTimer = null;
   function hasNativeBridge(){
     return !!(window.NahwAndroid || (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.nahwAds) || window.cordova || window.Capacitor);
   }
@@ -2512,14 +2494,11 @@ var NahwAds = (function(){
       }
     });
   }
-  function showOverlay(kind, onReward){
+  function showOverlay(kind){
     var ov=$('adOverlay'), body=$('adOverlayBody'), cnt=$('adCount'), closeBtn=$('adCloseBtn');
-    if(!ov) { if(onReward) onReward(false); return; }
-    pendingReward = (kind==='rewarded') ? onReward : null;
+    if(!ov) return;
     var en = (typeof LANG==='function' && LANG()==='en');
-    body.innerHTML = kind==='rewarded'
-      ? (en ? '<b>Rewarded Ad</b><span>The short AdMob video ad plays here…</span><span>Watch it to the end to earn two stars ★★</span>' : '<b>إعلان بمكافأة</b><span>هنا يُعرض إعلان الفيديو القصير من AdMob…</span><span>أكمل مشاهدته حتى النهاية لتحصل على نجمتين ★★</span>')
-      : (en ? '<b>Interstitial Ad</b><span>The AdMob interstitial plays here at natural breaks…</span><span>It never appears during play or quizzes</span>' : '<b>إعلان بيني</b><span>هنا يُعرض الإعلان البيني من AdMob عند الفواصل الطبيعية…</span><span>لن يظهر أبدًا أثناء اللعب أو الاختبار</span>');
+    body.innerHTML = (en ? '<b>Interstitial Ad</b><span>The AdMob interstitial plays here at natural breaks…</span><span>It never appears during play or quizzes</span>' : '<b>إعلان بيني</b><span>هنا يُعرض الإعلان البيني من AdMob عند الفواصل الطبيعية…</span><span>لن يظهر أبدًا أثناء اللعب أو الاختبار</span>');
     ov.classList.add('show');
     var left = ADMOB_CONFIG.overlaySeconds;
     closeBtn.disabled = true;
@@ -2529,7 +2508,7 @@ var NahwAds = (function(){
       left--;
       if(left<=0){
         clearInterval(overlayTimer); overlayTimer=null;
-        cnt.textContent = kind==='rewarded' ? (en?'Finished — close to claim your reward':'اكتملت المشاهدة — أغلق لتحصل على مكافأتك') : (en?'You can close the ad now':'يمكنك إغلاق الإعلان الآن');
+        cnt.textContent = (en?'You can close the ad now':'يمكنك إغلاق الإعلان الآن');
         closeBtn.disabled = false;
       } else {
         cnt.textContent = en ? ('You can close in '+left+' seconds') : ('يمكن الإغلاق بعد '+left+' ثوانٍ');
@@ -2540,8 +2519,6 @@ var NahwAds = (function(){
     var ov=$('adOverlay'); if(!ov) return;
     ov.classList.remove('show');
     clearInterval(overlayTimer); overlayTimer=null;
-    var cb = pendingReward; pendingReward = null;
-    if(cb) cb(true);
   }
   function init(){
     fillSlots();
@@ -2551,7 +2528,6 @@ var NahwAds = (function(){
     emit('init', ADMOB_CONFIG.appIdAndroid);
     emit('loadBanner', ADMOB_CONFIG.units.banner);
     emit('loadInterstitial', ADMOB_CONFIG.units.interstitial);
-    emit('loadRewarded', ADMOB_CONFIG.units.rewarded);
   }
   /* يُستدعى عند الفواصل الطبيعية فقط: إكمال درس، أو نتيجة جولة تحديات */
   function onNaturalBreak(){
@@ -2561,40 +2537,11 @@ var NahwAds = (function(){
     if(breaks < ADMOB_CONFIG.interstitialEveryNBrakes) return;
     if(now-lastInterAt < ADMOB_CONFIG.interstitialMinIntervalMs) return;
     breaks = 0; lastInterAt = now;
-    if(!emit('showInterstitial', ADMOB_CONFIG.units.interstitial)) showOverlay('interstitial', null);
+    if(!emit('showInterstitial', ADMOB_CONFIG.units.interstitial)) showOverlay('interstitial');
   }
-  function showRewarded(cb){
-    var now = Date.now();
-    if(now < rewardReadyAt){ if(cb) cb(false); return false; }
-    rewardReadyAt = now + ADMOB_CONFIG.rewardedCooldownMs;
-    if(!emit('showRewarded', ADMOB_CONFIG.units.rewarded)){ showOverlay('rewarded', cb); return true; }
-    /* مع الغلاف الأصلي: تصل المكافأة عبر حدث nahw-ad-reward من الغلاف */
-    var done=false;
-    function onReward(){ if(done) return; done=true; document.removeEventListener('nahw-ad-reward', onReward); if(cb) cb(true); }
-    document.addEventListener('nahw-ad-reward', onReward);
-    setTimeout(function(){ if(!done){ done=true; document.removeEventListener('nahw-ad-reward', onReward); if(cb) cb(false); } }, 60000);
-    return true;
-  }
-  return {init:init, refresh:fillSlots, onNaturalBreak:onNaturalBreak, showRewarded:showRewarded, config:ADMOB_CONFIG};
+  return {init:init, refresh:fillSlots, onNaturalBreak:onNaturalBreak, config:ADMOB_CONFIG};
 })();
 window.NahwAds = NahwAds;
-function claimReward(){
-  var btn=$('rewardBtn'); if(!btn || btn.disabled) return;
-  var en = (typeof LANG==='function' && LANG()==='en');
-  var claimTxt = en ? 'Claim the Reward' : 'احصل على المكافأة';
-  var started = NahwAds.showRewarded(function(earned){
-    if(earned){
-      addStars(ADMOB_CONFIG.rewardedStars, btn);
-      confetti(60); sfx('level');
-      btn.disabled = true; btn.textContent = en ? 'You earned two stars ★★ — come back in a minute for a new reward' : 'حصلت على نجمتين ★★ — عد بعد دقيقة لمكافأة جديدة';
-      setTimeout(function(){ btn.disabled=false; btn.textContent=claimTxt; }, ADMOB_CONFIG.rewardedCooldownMs);
-    } else {
-      btn.textContent = en ? 'Reward not available now — try again shortly' : 'المكافأة غير متاحة الآن — جرّب بعد قليل';
-      setTimeout(function(){ if(!btn.disabled) btn.textContent=claimTxt; }, 3000);
-    }
-  });
-  if(!started){ btn.textContent= en ? 'Reward not available now — try again shortly' : 'المكافأة غير متاحة الآن — جرّب بعد قليل'; setTimeout(function(){ btn.textContent=claimTxt; }, 3000); }
-}
 function copyAppAdsTxt(btn){
   var txt = $('appAdsTxt').textContent.trim();
   function done(){ var old=btn.textContent; btn.textContent='تم النسخ ✓'; setTimeout(function(){ btn.textContent=old; },1800); }
@@ -2779,9 +2726,6 @@ var I18N={
 'تمارين وتحديات':'Practice & Challenges',
 'سبعة أوضاع لعب من كل الدروس':'Seven game modes from all the lessons',
 'اختر وضعًا والعب! الأسئلة تأتي من الدروس التي فتحتها، وكل فوز يضيف نجومًا إلى رصيدك.':'Pick a mode and play! Questions come from the lessons you opened, and every win adds stars to your balance.',
-'مكافأة نحّو':'Nahho\u2019s Reward',
-'إعلان بمكافأة (Rewarded) اختياري تمامًا: شاهد إعلانًا قصيرًا مناسبًا للأطفال واحصل على نجمتين إضافيتين ★★ — اللعب كله متاح من غيره.':'A completely optional rewarded ad: watch a short child-friendly ad and earn two extra stars ★★ — the whole game is available without it.',
-'احصل على المكافأة':'Claim the Reward',
 'نجومي وتقدّمي':'My Stars & Progress',
 'مجموع النجوم ★':'Total stars ★',
 'دروس مكتملة':'Completed lessons',
@@ -2869,7 +2813,7 @@ var I18N={
 'شريط سفلي مثبّت في كل الشاشات':'Anchored bottom bar on all screens','بانر تكيّفي':'Adaptive banner',
 'بعد إكمال درس أو جولة تحديات':'After finishing a lesson or a challenge round','بيني (بقواعد تكرار)':'Interstitial (with frequency rules)',
 'بين العوالم في الرئيسية + مركز التمارين + نهاية الدرس':'Between worlds on Home + in the Practice Center + at lesson end','أصلي (Native)':'Native',
-'زر «مكافأة نحّو» الاختياري في مركز التمارين':'The optional \u201CNahho\u2019s Reward\u201D button in the Practice Center','بمكافأة (Rewarded)':'Rewarded',
+
 'تحدي السرعة — ٦٠ ثانية':'Speed Challenge — 60 Seconds',
 ' ث — صيدك: ':' s — your catch: ',
 'صيدك: ':'Your catch: ',
@@ -11001,7 +10945,6 @@ html[data-theme="dark"] #view-stars .set-link-row b{color:var(--bright)}
 .try-box{padding:12px 14px}
 .play-box,.quiz-box{padding:14px}
 .parent-card{padding:15px}
-.reward-card{padding:13px 15px}
 .stat-card{padding:12px 8px}
 .xp-panel{padding:12px 14px}
 .fz-lesson{padding:11px 13px}
@@ -11070,7 +11013,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#7ED3C3;background:#173B35}
    لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-54';
+var APP_BUILD='20261205-55';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
@@ -11423,7 +11366,6 @@ else boot();
 .parent-card{padding:13px 14px}
 .cert-thumb{padding:13px 11px 11px}
 .result-card{padding:15px}
-#view-hub .reward-card{padding:11px 13px;gap:10px}
 </style>
 <style>
 /* ===== جولة التبسيط (بناء 53): بطاقات هادئة موحّدة + منطقة «المزيد» =====
