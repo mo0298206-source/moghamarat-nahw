@@ -11017,7 +11017,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#7ED3C3;background:#173B35}
    لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-57';
+var APP_BUILD='20261205-58';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
@@ -11538,5 +11538,312 @@ html[data-theme="dark"] .station-body .ex-row,html[data-theme="dark"] .station-b
 html[data-theme="dark"] .hc-card,html[data-theme="dark"] .b1-card,html[data-theme="dark"] .blog-card,html[data-theme="dark"] .hub-card,html[data-theme="dark"] .stat-card,html[data-theme="dark"] .result-card,html[data-theme="dark"] .mistake-card,html[data-theme="dark"] .ads-panel,html[data-theme="dark"] .pal-card,html[data-theme="dark"] .xp-panel,html[data-theme="dark"] .soc-promo,html[data-theme="dark"] .rd-path-card{box-shadow:0 6px 18px rgba(0,0,0,.35)}
 html[data-theme="dark"] .ads-more summary{color:#7ED3C3}
 </style>
+<style>
+/* ============================================================
+   جولة الهدوء الجذري (بناء 58) — بأمر المالك: زحمة أقلّ، كتابة
+   مرئية أقلّ، قوالب أقلّ وأصغر. شريط العلامة المكرّر يختفي،
+   والبطاقات الثانوية تتحوّل إلى قائمة صفوف سريعة واحدة، والمهام
+   والمشاركة وبطاقة النحّو تنتقل إلى «المزيد»، وخريطة SVG المكرّرة
+   في العوالم تُخفى من الرئيسية (خريطة الرحلة الكاملة مكانها)،
+   والفقرات المطوّلة تُخفى أو تُطوى — بلا حذف أي وظيفة أو محتوى.
+   ============================================================ */
+/* stylelint-disable */
+/* --- الرئيسية: شريط العلامة المكرّر (الشريط العلوي يحمل الاسم والنجوم والنقاط) --- */
+#ccHead{display:none!important}
+/* مفتاح المسار أنحف */
+#view-home .path-switch{padding:6px 10px;margin-top:8px;gap:2px}
+#view-home .path-switch .ps-note{font-size:.78rem;line-height:1.4}
+/* بطاقة البطل: قسم التحدي المكرّر مخفي — بطاقة «تحدي اليوم» أسفلها هي المدخل الوحيد */
+#view-home .hero-card{margin-top:10px;padding:11px 12px}
+#view-home .hero-card .hero-daily{display:none!important}
+#view-home .hero-card .hero-continue{margin-top:9px}
+/* بوابة غير الناطقين: نحيفة بلا سطر وصف */
+#view-home .nn-gate{margin-top:10px;padding:10px 12px;border-width:2px}
+#view-home .nn-gate .hmeta p{display:none}
+#view-home .nn-gate .hmeta h3{font-size:1.05rem}
+#view-home .nn-gate .en-medal{width:40px;height:40px;font-size:.92rem}
+#view-home .nn-gate-btns{display:flex;gap:8px;margin-top:9px}
+#view-home .nn-gate-btn{flex:1;margin:0;padding:9px 4px;font-size:.93rem;min-height:44px}
+/* البطاقات المستبدَلة بقائمة الصفوف السريعة */
+#ccCards,#ccMore{display:none!important}
+#view-home .jm-entry{display:none!important}
+/* --- قائمة الصفوف السريعة --- */
+.calm-rhead{display:flex;align-items:center;gap:10px;margin:16px 2px 8px}
+.calm-rhead h4{font-family:"Cairo";font-size:1.02rem;color:var(--teal-dark);margin:0}
+.calm-rhead .line{flex:1;height:1.5px;background:var(--line);border-radius:2px}
+.calm-rows{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;box-shadow:0 4px 14px rgba(0,77,64,.06);overflow:hidden}
+.calm-row{display:flex;align-items:center;gap:11px;width:100%;padding:9px 12px;min-height:56px;background:none;border:none;border-bottom:1px solid var(--line);cursor:pointer;font-family:inherit;text-align:start;color:var(--ink)}
+.calm-row:last-child{border-bottom:none}
+.calm-row:active{background:var(--surface2)}
+.calm-row .ric{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;flex-shrink:0}
+.calm-row .ric svg{width:20px;height:20px}
+.calm-row .rt{flex:1;min-width:0;font-family:"Cairo";font-weight:800;font-size:.99rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.calm-row .rm{font-size:.78rem;color:var(--muted);font-weight:700;white-space:nowrap}
+.calm-row .rg{color:var(--muted);font-size:1.15rem;font-weight:900;flex-shrink:0}
+html[dir="ltr"] .calm-row .rg{transform:scaleX(-1)}
+/* بطاقتا تحدي اليوم والواجب أنحف */
+#view-home .hc-card{padding:11px 13px}
+#view-home .home-cards{gap:10px}
+/* داخل «المزيد»: فقرات مطوّلة مخفية وبطاقات دخول نحيفة */
+#extrasBody .b1-card{padding:12px 13px}
+#extrasBody .b1-card>p{display:none}
+#extrasBody .goal-flex p{display:none}
+#extrasBody .goal-ring-wrap svg{width:74px;height:74px}
+#extrasBody .hc-card>p{display:none}
+#extrasBody .wa-group-card p{display:none}
+#extrasBody .rd-entry,#extrasBody .ch-entry{padding:12px 13px}
+#extrasBody .rd-entry .comp-entry-head p,#extrasBody .ch-entry .comp-entry-head p{display:none}
+#extrasBody .rd-entry .comp-mini-grid,#extrasBody .rd-entry .comp-summary{display:none}
+#extrasBody .ch-entry .ch-modes,#extrasBody .ch-entry .ch-summary{display:none}
+/* --- عوالم الرئيسية: بلا خريطة SVG مكرّرة ولا فقرات مطوّلة --- */
+#worldsBox .wpath{display:none!important}
+#worldsBox .world{margin-top:18px}
+#worldsBox .world-banner{min-height:74px;margin-bottom:8px}
+#worldsBox .world-banner .wb-in{padding:10px 14px}
+#worldsBox .world-banner p{display:none}
+#worldsBox .world-banner h3{font-size:1.12rem}
+#worldsBox .path-meta{margin:4px 0 8px;gap:6px}
+#worldsBox .world-lock-panel{padding:11px 13px;gap:7px}
+#worldsBox .world-lock-panel p{display:none}
+#worldsBox .world-lock-panel svg{width:27px;height:27px}
+#worldsBox .fx-card{padding:10px 12px;margin-top:9px}
+#worldsBox .fx-card p{display:none}
+#worldsBox .fx-card h4{font-size:1rem}
+#worldsBox .unit-node{padding:8px 9px;gap:2px}
+#worldsBox .unit-node small{display:none}
+#worldsBox .unit-node .unit-stars{font-size:.8rem}
+#worldsBox .world.calm-collapsed .units-grid,#worldsBox .world.calm-collapsed .world-progress,#worldsBox .world.calm-collapsed .fx-card,#worldsBox .world.calm-collapsed .done-banner{display:none!important}
+#worldsBox .world.calm-collapsed .world-banner{cursor:pointer}
+/* فوتر أنحف */
+.foot-in{padding:19px 14px 22px}
+.foot-in h3{font-size:1.13rem}
+.foot-in .foot-small{margin:4px 0;line-height:1.55}
+/* --- ركن القراءة ومن الصفر: بانر أنحف وبطاقات مسارات أصغر --- */
+.rd-banner{padding:13px 15px}
+.rd-banner p{display:none}
+.rd-banner .rd-art-big svg{width:50px!important;height:50px!important}
+.rd-banner h3{font-size:1.15rem}
+.bk-stage{padding:8px 12px 0}
+.bk-book{width:56px;height:66px}
+.bk-book .bk-art svg{width:24px;height:24px}
+.bk-title{font-size:.72rem}
+.bk-letter{font-size:1.6rem}
+.rd-meta{padding:6px 12px 8px}
+.rd-meta small{display:block;max-height:1.3em;overflow:hidden}
+.fz-lv-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* --- خريطة الرحلة: بلا فقرات مطوّلة --- */
+#view-journey .jm-sub,#view-journey .jm-foot{display:none}
+#view-journey .jm-prog{padding:9px 12px}
+#view-journey .jm-legend{gap:5px;font-size:.79rem;margin-top:8px}
+/* --- مركز التمارين --- */
+#view-hub .hub-card{padding:11px 9px}
+#view-hub .hub-card small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+#view-hub .weekly-card{padding:11px 13px}
+/* --- الدليل الإنجليزي --- */
+.eng-feat,.eng-step{padding:11px 12px}
+.eng-feat h4,.eng-step h4{font-size:1.03rem;line-height:1.35}
+.eng-feat p,.eng-step p{margin:3px 0 8px}
+.eng-feat .big-btn{padding:8px 14px;font-size:.92rem;min-height:44px}
+.eng-step .ghost-btn{padding:7px 13px;font-size:.9rem;min-height:44px}
+/* --- اختبار المستوى: الزرّان في صفّ واحد --- */
+#view-placement .result-card{padding:14px 15px}
+#view-placement .result-card>div{display:flex;gap:8px;flex-wrap:wrap}
+#view-placement .result-card>div .big-btn,#view-placement .result-card>div .ghost-btn{flex:1;margin:0}
+/* --- النجوم والشهادات والتقارير والتحديات --- */
+#view-stars .xp-panel{padding:11px 13px}
+#view-stars .xp-panel p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.soc-promo{padding:13px 14px}
+.soc-promo-txt p{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.soc-promo-ic{width:44px;height:44px}
+.parent-card{padding:13px 14px}
+#view-challenge .ads-panel{padding:13px 14px}
+/* --- جولة 58 (تتمة): عناوين/بطاقات أخيرة فوق الحدّ + إخفاء عنوان العوالم المكرّر --- */
+#dashHeadWorlds{display:none!important}
+#view-placement .result-card h4{font-size:1.08rem;line-height:1.4}
+#view-lessons .result-card{padding:13px 14px}
+#view-lessons .result-card p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.6}
+#view-hub .weekly-card h4{font-size:1rem;line-height:1.4}
+#view-hub .weekly-card .lvl-chip{font-size:.72rem;padding:2px 8px}
+#view-challenge .ch-code{min-height:52px}
+#view-stars .ads-panel{padding:11px 12px}
+</style>
+<script>
+/* ============================================================
+   جولة الهدوء الجذري (بناء 58): إعادة تنظيم عرض فقط —
+   قائمة صفوف سريعة واحدة بدل بطاقات الدخول الثانوية، ونقل
+   المشاركة والمهمات وبطاقة النحّو إلى «المزيد»، وطيّ العوالم
+   المكتملة المختومة في الرئيسية، وتقصير فقرات إرشادية إلى
+   جملتها الأولى في شاشات فرعية. لا حذف لأي وظيفة أو محتوى.
+   ============================================================ */
+function calm58FirstSentence(el){
+  if(!el) return;
+  var t=(el.textContent||'').trim(); if(!t) return;
+  var m=t.match(/^[\s\S]{8,}?[.!؟?](?=\s|$)/);
+  if(m && m[0].length<t.length) el.textContent=m[0];
+}
+function calm58Row(bg, path, title, meta, onclick){
+  return '<button type="button" class="calm-row" onclick="'+onclick+'">'
+   +'<span class="ric" style="background:'+bg+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg></span>'
+   +'<span class="rt">'+title+'</span>'
+   +(meta? '<span class="rm">'+meta+'</span>' : '')
+   +'<span class="rg" aria-hidden="true">‹</span></button>';
+}
+function calm58RowsHTML(){
+  var doneN=UNITS.filter(function(u){ return state.done[u.id]; }).length;
+  var pct=UNITS.length? Math.round(doneN/UNITS.length*100):0;
+  var tp={done:0,total:0}; try{ tp=rdTotalProgress(); }catch(e){}
+  var IC={
+    journey:'<circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.4 13.4 8.5 15.5 10.6 10.6" fill="currentColor" stroke="none"/>',
+    book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+    play:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/>',
+    swords:'<path d="M4 4l11 11M20 4 9 15M14.5 3.5 20 4l-.5 5.5M3.5 14.5 4 20l5.5-.5"/>',
+    target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/>',
+    star:'<path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7L12 3Z"/>',
+    badge:'<circle cx="12" cy="10" r="6"/><path d="M12 7l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 13l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4zM8.5 15 7 22l5-2.5L17 22l-1.5-7"/>',
+    cert:'<circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.5 7 21l5-2.6L17 21l-1.8-7.5"/>',
+    check:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="m9.5 9 1.8 1.8 3.2-3.3"/>',
+    cup:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 5M17 6h2.5a2.5 2.5 0 0 1-2.6 5"/>',
+    users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 15.2c2.3.3 4.1 1.8 4.7 4.3"/>',
+    report:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 11l2 2 4-4"/>'
+  };
+  var h='<div class="calm-rhead"><h4>'+L('أقسام التعلّم','Learning Sections')+'</h4><div class="line"></div></div>'
+   +'<div class="calm-rows">'
+   + calm58Row('#0E7A6D', IC.journey, L('رحلتي والدروس','My Journey & Lessons'), pct+L('٪','%'), "showView('journey')")
+   + calm58Row('#B8860B', IC.book, L('ركن القراءة والهجاء','Reading & Spelling Corner'), tp.done+' / '+tp.total+' '+L('وحدة','units'), "showView('reading')")
+   + calm58Row('#6A1B9A', IC.play, L('الألعاب والتمارين','Games & Practice'), '', "showView('hub')")
+   + calm58Row('#283593', IC.swords, L('غرفة التحديات','Challenge Room'), '', "showView('challenge')")
+   +'</div>'
+   +'<div class="calm-rhead"><h4>'+L('تقدّمي وحسابي','My Progress & Account')+'</h4><div class="line"></div></div>'
+   +'<div class="calm-rows">'
+   + calm58Row('#00838F', IC.target, L('اختبار تحديد المستوى','Placement Test'), '', "showView('placement')")
+   + calm58Row('#F4A900', IC.star, L('نجومي ونقاطي','My Stars & Points'), (state.stars||0)+' ★ · '+(state.xp||0)+' ✦', "showView('stars')")
+   + calm58Row('#AD1457', IC.badge, L('أوسمتي','My Badges'), '', "showView('badges')")
+   + calm58Row('#B97E00', IC.cert, L('شهاداتي','My Certificates'), '', "showView('certs')")
+   + calm58Row('#795548', IC.check, L('أخطائي','My Mistakes'), '', "showView('mistakes')")
+   + calm58Row('#455A64', IC.cup, L('لوحة الشرف','Honour Board'), '', "showView('honour')")
+   + calm58Row('#00695C', IC.users, L('ملفات الطلاب','Student Profiles'), '', "showView('profiles')")
+   + calm58Row('#37474F', IC.report, L('تقرير ولي الأمر','Parent Report'), '', "showView('report')")
+   +'</div>';
+  return h;
+}
+function calm58Home(){
+  var wrap=document.querySelector('#view-home .wrap'); if(!wrap) return;
+  /* قائمة الصفوف بعد بوابة غير الناطقين */
+  var en=$('enEntry'), rows=$('calmRows');
+  if(!rows){ rows=document.createElement('div'); rows.id='calmRows'; }
+  rows.innerHTML=calm58RowsHTML();
+  if(en && en.parentNode===wrap){ if(en.nextSibling!==rows) wrap.insertBefore(rows, en.nextSibling); }
+  else if(rows.parentNode!==wrap) wrap.appendChild(rows);
+  applyLang(rows);
+  /* نقل المشاركة والمهمات وبطاقة النحّو إلى «المزيد» */
+  var body=$('extrasBody');
+  if(body){
+    var sh=$('ccShare'); if(sh && sh.parentNode!==body) body.appendChild(sh);
+    var ms=$('ccMissions'); if(ms && ms.parentNode!==body) body.appendChild(ms);
+    var kids=Array.prototype.slice.call(wrap.children);
+    for(var i=0;i<kids.length;i++){
+      var t=kids[i].textContent||'';
+      if((t.indexOf('نحّو يقول')>-1 || t.indexOf('Nahho says')>-1) && kids[i].id!=='calmRows' && kids[i].id!=='homeExtras' && !kids[i].querySelector('#extrasBody')){ body.appendChild(kids[i]); break; }
+    }
+    var lbl=document.querySelector('#homeExtras .ex-label');
+    if(lbl) lbl.textContent=L('المزيد','More')+' — '+L('المهمات والمشاركة والمدونة والمجتمع','Missions, sharing, blog & community');
+  }
+  /* بطاقة تحدي اليوم: سطر قصير واحد */
+  var dc=document.querySelector('#homeCards .hc-card p');
+  if(dc){
+    var doneBtn=document.querySelector('#homeCards .hc-card button[disabled]');
+    dc.textContent = doneBtn
+      ? L('أكملت تحدي اليوم ✓ — عد غدًا لتحدٍّ جديد.','Daily challenge done ✓ — come back tomorrow.')
+      : L('٥ أسئلة مختلطة من دروسك — أكملها اليوم لنجوم إضافية.','5 mixed questions from your lessons — finish today for bonus stars.');
+  }
+  /* العوالم: نجوم مضغوطة في عقد الدروس + طيّ العوالم المختومة */
+  var wb=$('worldsBox');
+  if(wb){
+    var stars=wb.querySelectorAll('.unit-node .unit-stars');
+    for(var s=0;s<stars.length;s++){
+      var tx=stars[s].textContent||''; var n=(tx.match(/★/g)||[]).length;
+      stars[s].textContent = tx.indexOf('✓')>-1 ? ('✓'+(n? ' '+'★'.repeat(n):'')) : (n? '★'.repeat(n):'');
+    }
+    var secs=wb.querySelectorAll('section.world');
+    for(var w=0;w<secs.length;w++){
+      (function(sec, wi){
+        if(sec.classList.contains('world-complete') && typeof finalPassed==='function' && finalPassed(wi)){
+          if(!sec.classList.contains('calm-collapsed') && !sec.dataset.calmOpen) sec.classList.add('calm-collapsed');
+          var bn=sec.querySelector('.world-banner');
+          if(bn && !bn.dataset.calm58){
+            bn.dataset.calm58='1';
+            bn.addEventListener('click', function(){
+              var closed=sec.classList.toggle('calm-collapsed');
+              sec.dataset.calmOpen = closed? '' : '1';
+            });
+          }
+          var meta=sec.querySelector('.path-meta');
+          if(meta && !meta.querySelector('.calm-peek')){
+            var pk=document.createElement('span'); pk.className='path-chip calm-peek';
+            pk.textContent=L('اضغط البانر لعرض الدروس','Tap the banner to show lessons');
+            meta.appendChild(pk);
+          }
+        }
+      })(secs[w], w);
+    }
+  }
+}
+var _c58HomeCards=renderHomeCards;
+renderHomeCards=function(){ _c58HomeCards(); try{ calm58Home(); }catch(e){} };
+var _c58Worlds=renderWorlds;
+renderWorlds=function(){ _c58Worlds(); try{ calm58Home(); }catch(e){} };
+var _c58Hero=renderHeroCard;
+renderHeroCard=function(){ _c58Hero(); try{ calm58Home(); }catch(e){} };
+var _c58Lang=setLang;
+setLang=function(l){ _c58Lang(l); try{ calm58Home(); }catch(e){} };
+/* تقصير فقرات إرشادية في شاشات فرعية إلى جملتها الأولى */
+var _c58Weekly=renderWeekly;
+renderWeekly=function(){ _c58Weekly(); try{ calm58FirstSentence(document.querySelector('#weeklyBox .weekly-card p')); }catch(e){} };
+function calm58CapWords(el, max){
+  if(!el) return;
+  var words=(el.textContent||'').trim().split(/\s+/).filter(Boolean);
+  if(words.length>max) el.textContent=words.slice(0, max).join(' ')+'\u2026';
+}
+var _c58EnGuide=renderEnGuide;
+renderEnGuide=function(){
+  _c58EnGuide();
+  try{
+    document.querySelectorAll('#enguideBox .eng-feat p').forEach(function(el){ calm58FirstSentence(el); calm58CapWords(el, 11); });
+    document.querySelectorAll('#enguideBox .eng-step p').forEach(function(el){ calm58FirstSentence(el); calm58CapWords(el, 10); });
+    var intros=document.querySelectorAll('#enguideBox .eng-intro');
+    if(intros.length>1) calm58FirstSentence(intros[1]);
+  }catch(e){}
+};
+var _c58Challenge=renderChallenge;
+renderChallenge=function(){ _c58Challenge(); try{ calm58FirstSentence(document.querySelector('#view-challenge .ads-panel p')); }catch(e){} };
+var _c58Placement=renderPlacement;
+renderPlacement=function(){ _c58Placement(); try{ document.querySelectorAll('#placementBox .result-card p').forEach(calm58FirstSentence); }catch(e){} };
+var _c58Lessons=renderLessons;
+renderLessons=function(){ _c58Lessons(); try{ calm58FirstSentence(document.querySelector('#view-lessons .result-card p')); }catch(e){} };
+/* «عن التطبيق»: التفاصيل الطويلة تُطوى خلف «عرض التفاصيل» */
+function calm58Settings(){
+  var pn=document.querySelector('#view-settings .ads-panel[aria-label="عن التطبيق"], #view-settings .ads-panel[aria-label="About the App"]');
+  if(!pn || pn.dataset.calm58) return;
+  pn.dataset.calm58='1';
+  var det=document.createElement('details'); det.className='ads-more';
+  var sum=document.createElement('summary'); sum.textContent=L('عرض التفاصيل','Show details');
+  det.appendChild(sum);
+  var move=[];
+  for(var i=0;i<pn.children.length;i++){
+    var c=pn.children[i];
+    if(c.classList && (c.classList.contains('trust-strip') || c.tagName==='P')) move.push(c);
+  }
+  /* يُبقى أول فقرة ظاهرة وتُطوى البقية */
+  var firstP=true;
+  move.forEach(function(c){
+    if(c.tagName==='P' && firstP){ firstP=false; return; }
+    det.appendChild(c);
+  });
+  if(det.children.length>1) pn.appendChild(det);
+}
+try{ calm58Settings(); }catch(e){}
+try{ calm58Home(); }catch(e){}
+</script>
+
 </body>
 </html>
