@@ -910,7 +910,7 @@ footer{background:var(--teal900)}
 .comp-mini small{font-family:"Tajawal";font-weight:700;font-size:.72rem;opacity:.9;line-height:1.4;text-align:center}
 .comp-summary{margin-top:12px;font-size:.88rem;opacity:.95;display:flex;gap:8px;flex-wrap:wrap}
 .comp-summary span{background:rgba(0,0,0,.18);border-radius:999px;padding:3px 13px;font-weight:800}
-/* بطاقة «رفيقي المسلم» في الرئيسية: أول بطاقة بعد البطل — ذهبية مميزة لا تُفوَّت */
+/* بطاقة الدخول الذهبية المميزة في الرئيسية — أول بطاقة بعد البطل */
 .comp-entry-hero{margin-top:16px;padding:22px 20px 20px;position:relative;overflow:hidden;background:linear-gradient(155deg,#04382F 0%,#065A4A 42%,#7A5F00 84%,#B8860B 118%);border:3px solid #FFC531;box-shadow:0 18px 40px rgba(90,64,0,.35),inset 0 0 0 1.5px rgba(255,224,130,.35)}
 .comp-entry-hero .comp-crescent-big{position:absolute;top:-26px;inset-inline-end:-18px;color:#FFC531;opacity:.22;pointer-events:none;line-height:0}
 .comp-entry-hero .comp-entry-head{position:relative;z-index:1}
@@ -1701,10 +1701,7 @@ html[data-theme="dark"] .fz-speak{background:#2A2118}
 
     <div id="heroCard"></div>
 
-    <!-- مدخل «رفيقي المسلم»: أول بطاقة بعد بطاقة البطل مباشرة -->
-    <div id="companionEntry"></div>
-
-    <!-- مدخل «ركن القراءة والهجاء»: بطاقة بارزة بجانب بطاقة «رفيقي المسلم» -->
+    <!-- مدخل «ركن القراءة والهجاء» -->
     <div id="readingEntry"></div>
 
     <!-- مدخل «غرفة التحديات»: تحديات بين الطلاب بلا سيرفر -->
@@ -2072,60 +2069,6 @@ html[data-theme="dark"] .fz-speak{background:#2A2118}
     <div id="honourBox"></div>
   </div>
 </main>
-
-<!-- ===== الرفيق الإسلامي: المركز ===== -->
-<main class="view" id="view-companion">
-  <div class="wrap">
-    <button class="back-btn" onclick="goHome()">→ عودة إلى الرئيسية</button>
-    <div id="companionBox"></div>
-  </div>
-</main>
-
-<!-- ===== الرفيق الإسلامي: الأذكار ===== -->
-<main class="view" id="view-adhkar">
-  <div class="wrap">
-    <button class="back-btn" onclick="showView('companion')">→ عودة إلى رفيقي المسلم</button>
-    <div id="adhkarBox"></div>
-  </div>
-</main>
-
-<!-- ===== الرفيق الإسلامي: المسبحة ===== -->
-<main class="view" id="view-tasbih">
-  <div class="wrap">
-    <button class="back-btn" onclick="showView('companion')">→ عودة إلى رفيقي المسلم</button>
-    <div class="map-title"><h3>المسبحة الإلكترونية</h3><div class="line"></div></div>
-    <div id="tasbihBox"></div>
-  </div>
-</main>
-
-<!-- ===== الرفيق الإسلامي: حصن المسلم ===== -->
-<main class="view" id="view-hisn">
-  <div class="wrap">
-    <button class="back-btn" onclick="showView('companion')">→ عودة إلى رفيقي المسلم</button>
-    <div class="map-title"><h3>حصن المسلم للأطفال</h3><div class="line"></div></div>
-    <p style="color:var(--muted);margin:0">أدعية قصيرة صحيحة لمناسبات يومك — احفظها وردّدها في وقتها، ولكل دعاء مصدره من كتب السنة.</p>
-    <div id="hisnBox"></div>
-  </div>
-</main>
-
-<!-- ===== الرفيق الإسلامي: مكتبة القصص ===== -->
-<main class="view" id="view-stories">
-  <div class="wrap">
-    <button class="back-btn" onclick="showView('companion')">→ عودة إلى رفيقي المسلم</button>
-    <div class="map-title"><h3>قصص الأنبياء والصالحين</h3><div class="line"></div></div>
-    <p style="color:var(--muted);margin:0">قصص من القرآن الكريم والسنة وكتب قصص الأنبياء، مكتوبة للأطفال بأسلوب مبسّط مشوّق — اقرأ كل قصة جزءًا جزءًا، وأجب عن سؤالها الأخير لتجمع النجوم.</p>
-    <div id="storiesBox"></div>
-  </div>
-</main>
-
-<!-- ===== الرفيق الإسلامي: قارئ القصة ===== -->
-<main class="view" id="view-story">
-  <div class="wrap">
-    <button class="back-btn" onclick="showView('stories')">→ عودة إلى مكتبة القصص</button>
-    <div id="storyBox"></div>
-  </div>
-</main>
-
 
 <!-- ===== ركن القراءة والهجاء: المركز ===== -->
 <main class="view" id="view-reading">
@@ -4179,8 +4122,6 @@ function handleDeepLink(){
   if(!p) return;
   var u=parseInt(p.get('u'),10);
   if(u && unitById(u)){ openUnit(u); return; }
-  var s=p.get('story');
-  if(s && typeof storyById==='function' && storyById(s)){ openStory(s); }
 }
 
 /* ================= إثراء الدروس: شرح موسّع وأمثلة إضافية و«جرّب بنفسك» =================
@@ -6836,12 +6777,6 @@ function methodListenHTML(p){
    + clipBtnHTML('rdMethodEnBtn', 'Listen in English', 'Stop', "playMethodEn('"+p.id+"')", 'en')
    + '</div>';
 }
-/* (٤) قصص الأنبياء والصالحين: نص الرجوع هو الملخص الإنجليزي STORY_EN نفسه */
-function playStoryEn(sid){
-  var txt=(typeof STORY_EN!=='undefined') ? (STORY_EN[sid]||'') : '';
-  playClip('storyEnBtn', 'audio/en/stories/'+sid+'.mp3', txt, 'en');
-}
-
 /* ---------- وضع الواجب (لوحة ولي الأمر) ---------- */
 function renderHomeworkPanel(){
   var box=$('hwPanel'); if(!box) return;
@@ -7223,24 +7158,15 @@ function chalLevel(){
 }
 function lvlName(lv){ return LANG()==='en' ? lv.en : lv.ar; }
 
-/* ---------- ربط الشاشات الجديدة بالتنقّل الحالي ---------- */
-var COMP_VIEWS=['companion','adhkar','tasbih','hisn','stories','story'];
+/* ---------- ربط الشاشات المضافة بالتنقّل الحالي ---------- */
+var COMP_VIEWS=['journey','fromzero','fzlesson'];
 var _showViewOrig=showView;
 showView=function(name){
   _showViewOrig(name);
   COMP_VIEWS.forEach(function(v){ var el=$('view-'+v); if(el) el.classList.toggle('active', v===name); });
   if(COMP_VIEWS.indexOf(name)>-1){ var nb=$('nav-home'); if(nb) nb.classList.add('on'); }
-  try{
-    if(name==='companion') renderCompanion();
-    if(name==='adhkar') renderAdhkar(adhkarMode);
-    if(name==='tasbih') renderTasbih();
-    if(name==='hisn') renderHisn();
-    if(name==='stories') renderStories();
-    if(name==='hub') renderWeekly();
-  }catch(e){}
+  try{ if(name==='hub') renderWeekly(); }catch(e){}
 };
-var _renderHomeCardsOrig=renderHomeCards;
-renderHomeCards=function(){ _renderHomeCardsOrig(); try{ renderCompanionEntry(); }catch(e){} };
 var _renderHeroCardOrig=renderHeroCard;
 renderHeroCard=function(){
   _renderHeroCardOrig();
@@ -7278,585 +7204,6 @@ function compIcon(name, size){
   return '<svg width="'+(size||26)+'" height="'+(size||26)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+COMP_ICONS[name]+'</svg>';
 }
 
-/* ---------- مدخل «رفيقي المسلم» في الرئيسية ---------- */
-function renderCompanionEntry(){
-  var box=$('companionEntry'); if(!box) return;
-  var c=C();
-  var mD=adhkarDoneCount('morning'), eD=adhkarDoneCount('evening');
-  var sDone=STORIES.filter(function(s){ return c.stories[s.id] && c.stories[s.id].done; }).length;
-  function mini(icon, label, sub, onclick){
-    return '<button class="comp-mini" onclick="'+onclick+'"><span class="mic">'+compIcon(icon,22)+'</span>'+label+'<small>'+sub+'</small></button>';
-  }
-  box.innerHTML='<section class="comp-entry comp-entry-hero" aria-label="'+L('رفيقي المسلم','My Muslim Companion')+'">'
-   +'<span class="comp-crescent-big" aria-hidden="true">'+compIcon('crescent',150)+'</span>'
-   +'<div class="comp-entry-head"><span class="cic">'+compIcon('crescent',38)+'</span>'
-   +'<span class="hmeta"><h3>'+L('رفيقي المسلم','My Muslim Companion')+'</h3><p>'+L('رفيقك اليومي: أذكار الصباح والمساء، مسبحة إلكترونية ملوّنة، أدعية حصن المسلم، وقصص الأنبياء والصالحين — عبادة ومتعة كل يوم.','Your daily companion: morning and evening adhkar, a colorful electronic tasbih, Hisn Al-Muslim duas, and stories of the prophets and the righteous — worship and joy every day.')+'</p></span>'
-   +'<button class="big-btn" style="background:var(--gold);color:#3E2723" onclick="showView(\'companion\')">'+L('افتح المركز','Open the Center')+'</button></div>'
-   +'<div class="comp-mini-grid">'
-   + mini('sun', L('الأذكار','Adhkar'), L('الصباح والمساء','Morning & Evening'), "openAdhkar('morning')")
-   + mini('beads', L('المسبحة','Tasbih'), L('سبّح واجمع الأجر','Count your dhikr'), "showView('tasbih')")
-   + mini('shield', L('حصن المسلم','Hisn Al-Muslim'), L('أدعية يومك','Duas for your day'), "showView('hisn')")
-   + mini('book', L('القصص','Stories'), L('أنبياء وصالحون','Prophets & Righteous'), "showView('stories')")
-   + mini('target', L('التحديات','Challenges'), L('يومي وأسبوعي','Daily & Weekly'), "showView('hub')")
-   +'</div>'
-   +'<div class="comp-summary"><span>'+L('أذكار الصباح: ','Morning adhkar: ')+mD+' / '+ADHKAR.morning.length+'</span><span>'+L('أذكار المساء: ','Evening adhkar: ')+eD+' / '+ADHKAR.evening.length+'</span><span>'+L('تسبيح اليوم: ','Tasbih today: ')+(c.tasbih.today||0)+'</span><span>'+L('قصص مكتملة: ','Stories finished: ')+sDone+' / '+STORIES.length+'</span></div>'
-   +'</section>';
-  applyLang(box);
-}
-
-/* ---------- مركز الرفيق ---------- */
-function renderCompanion(){
-  var box=$('companionBox'); if(!box) return;
-  var c=C();
-  var mD=adhkarDoneCount('morning'), eD=adhkarDoneCount('evening');
-  var sDone=STORIES.filter(function(s){ return c.stories[s.id] && c.stories[s.id].done; }).length;
-  var lv=chalLevel();
-  function card(icon, color, title, desc, onclick){
-    return '<button class="hub-card" onclick="'+onclick+'"><span class="hic" style="background:'+color+'">'+compIcon(icon,27)+'</span><b>'+title+'</b><small>'+desc+'</small></button>';
-  }
-  box.innerHTML='<div class="comp-entry" style="margin-top:16px"><div class="comp-entry-head"><span class="cic">'+compIcon('crescent',28)+'</span>'
-   +'<span class="hmeta"><h3>'+L('رفيقي المسلم','My Muslim Companion')+'</h3><p>'+L('أقسام يومية تقرّبك من الله وتملأ يومك بالنور: اذكر الله صباحًا ومساءً، وسبّح، وتحصّن بالأدعية، واقرأ قصص الأنبياء والصالحين.','Daily sections that bring you closer to Allah and fill your day with light: remember Allah morning and evening, glorify Him, fortify yourself with duas, and read the stories of the prophets and the righteous.')+'</p></span></div>'
-   +'<div class="comp-summary"><span>'+lvlName(lv.cur)+' — '+lv.stars+' '+L('نجمة تحديات','challenge stars')+'</span><span>'+L('تسبيح اليوم: ','Tasbih today: ')+(c.tasbih.today||0)+'</span></div></div>'
-   +'<div class="hub-grid">'
-   + card('sun', '#D99A16', L('أذكار الصباح','Morning Adhkar'), L('ابدأ يومك بذكر الله — أنجزت ','Start your day with Allah’s remembrance — done ')+mD+' / '+ADHKAR.morning.length, "openAdhkar('morning')")
-   + card('moon', '#2A3A6E', L('أذكار المساء','Evening Adhkar'), L('اختم يومك بذكر الله — أنجزت ','End your day with Allah’s remembrance — done ')+eD+' / '+ADHKAR.evening.length, "openAdhkar('evening')")
-   + card('beads', '#00695C', L('المسبحة الإلكترونية','Electronic Tasbih'), L('أربعة أشكال ملوّنة وأهداف ٣٣ و١٠٠ و١٠٠٠ — مجموعك الكلي: ','Four colorful themes and goals of 33, 100 and 1000 — your total: ')+(c.tasbih.total||0), "showView('tasbih')")
-   + card('shield', '#004D40', L('حصن المسلم للأطفال','Hisn Al-Muslim for Kids'), L('أدعية الاستيقاظ والنوم والأكل والخروج والمطر… ولكل دعاء مصدره','Duas for waking, sleeping, eating, leaving, rain… each with its source'), "showView('hisn')")
-   + card('book', '#8D6E00', L('قصص الأنبياء والصالحين','Stories of Prophets & Righteous'), L('يوسف ويونس ونوح وآدم وإبراهيم وموسى وأيوب وسليمان وصالح وإسماعيل ويعقوب وداود وزكريا ويحيى وهود وأصحاب الكهف — أكملت ','Yusuf, Yunus, Nuh, Adam, Ibrahim, Musa, Ayyub, Sulayman, Salih, Ismail, Yaqub, Dawud, Zakariya & Yahya, Hud and the Cave Youth — finished ')+sDone+' / '+STORIES.length, "showView('stories')")
-   + card('target', '#B97E00', L('التحديات','Challenges'), L('تحدي اليوم وتحدي الأسبوع بجوائز مضاعفة، ومسار مستويات حتى الماسي','Daily challenge and a double-reward weekly challenge, on a level path up to Diamond'), "showView('hub')")
-   +'</div>';
-  applyLang(box);
-}
-
-/* ================= الأذكار: النصوص الصحيحة من حصن المسلم ================= */
-var KURSI='اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ، لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ، لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ، مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ، يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ، وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ، وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ، وَلَا يَئُودُهُ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيمُ';
-var IKHLAS='قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ';
-var FALAQ='قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ';
-var NAS='قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ';
-var SAYYID='اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ';
-var BISMILLAH_DHIKR='بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ';
-var RADIIT='رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا';
-var ADHKAR={
- morning:[
-  {t:'آية الكرسي', src:'سورة البقرة — الآية ٢٥٥', n:1, x:KURSI},
-  {t:'سورة الإخلاص', src:'تكفيك من كل شيء — رواه أبو داود والترمذي', n:3, x:IKHLAS},
-  {t:'سورة الفلق', src:'تكفيك من كل شيء — رواه أبو داود والترمذي', n:3, x:FALAQ},
-  {t:'سورة الناس', src:'تكفيك من كل شيء — رواه أبو داود والترمذي', n:3, x:NAS},
-  {t:'أصبحنا وأصبح الملك لله', src:'رواه مسلم', n:1, x:'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ'},
-  {t:'اللهم بك أصبحنا', src:'رواه الترمذي', n:1, x:'اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ'},
-  {t:'سيد الاستغفار', src:'رواه البخاري', n:1, x:SAYYID},
-  {t:'يا حي يا قيوم', src:'رواه الحاكم', n:1, x:'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ'},
-  {t:'رضيت بالله ربًا', src:'رواه أبو داود', n:3, x:RADIIT},
-  {t:'حسبي الله', src:'رواه أبو داود', n:7, x:'حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ'},
-  {t:'بسم الله الذي لا يضر', src:'رواه أبو داود والترمذي', n:3, x:BISMILLAH_DHIKR},
-  {t:'سبحان الله وبحمده', src:'متفق عليه', n:100, x:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ'},
-  {t:'لا إله إلا الله وحده', src:'متفق عليه', n:10, x:'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ'},
-  {t:'دعاء طلب العلم والرزق', src:'رواه ابن ماجه', n:1, x:'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا'},
-  {t:'الصلاة على النبي ﷺ', src:'رواه مسلم', n:10, x:'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ'}
- ],
- evening:[
-  {t:'آية الكرسي', src:'سورة البقرة — الآية ٢٥٥', n:1, x:KURSI},
-  {t:'خواتيم سورة البقرة', src:'من قرأهما في ليلة كفتاه — متفق عليه', n:1, x:'آمَنَ الرَّسُولُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَ، كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ، لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِنْ رُسُلِهِ، وَقَالُوا سَمِعْنَا وَأَطَعْنَا، غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ۝ لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا، لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ، رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا، رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِنْ قَبْلِنَا، رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ، وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا، أَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ'},
-  {t:'سورة الإخلاص', src:'تكفيك من كل شيء — رواه أبو داود والترمذي', n:3, x:IKHLAS},
-  {t:'سورة الفلق', src:'تكفيك من كل شيء — رواه أبو داود والترمذي', n:3, x:FALAQ},
-  {t:'سورة الناس', src:'تكفيك من كل شيء — رواه أبو داود والترمذي', n:3, x:NAS},
-  {t:'أمسينا وأمسى الملك لله', src:'رواه مسلم', n:1, x:'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ'},
-  {t:'اللهم بك أمسينا', src:'رواه الترمذي', n:1, x:'اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ'},
-  {t:'سيد الاستغفار', src:'رواه البخاري', n:1, x:SAYYID},
-  {t:'أعوذ بكلمات الله التامات', src:'رواه مسلم', n:3, x:'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ'},
-  {t:'بسم الله الذي لا يضر', src:'رواه أبو داود والترمذي', n:3, x:BISMILLAH_DHIKR},
-  {t:'رضيت بالله ربًا', src:'رواه أبو داود', n:3, x:RADIIT},
-  {t:'سبحان الله وبحمده', src:'متفق عليه', n:100, x:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ'},
-  {t:'الصلاة على النبي ﷺ', src:'رواه مسلم', n:10, x:'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ'}
- ]
-};
-var adhkarMode='morning';
-function openAdhkar(mode){ adhkarMode=mode; showView('adhkar'); }
-function adhkarDoneCount(mode){
-  var c=C(), list=ADHKAR[mode], d=0;
-  list.forEach(function(z,i){ if((c.adhkar[mode][i]||0)>=z.n) d++; });
-  return d;
-}
-function speakArText(text, audioPath){
-  if(!text) return;
-  if(typeof speakText==='function'){
-    if(speaking && typeof stopAllSpeech==='function') stopAllSpeech();
-    speakText(text, 0.88, null, audioPath||null);
-    return;
-  }
-  showToast(L('الصوت غير متاح على هذا الجهاز','Voice is not available on this device'));
-}
-function renderAdhkar(mode){
-  adhkarMode=mode||adhkarMode;
-  var box=$('adhkarBox'); if(!box) return;
-  var c=C(), list=ADHKAR[adhkarMode];
-  var doneN=adhkarDoneCount(adhkarMode);
-  var pct=Math.round(doneN/list.length*100);
-  var morning=adhkarMode==='morning';
-  var art= morning
-    ? '<svg class="scene-art" width="86" height="86" viewBox="0 0 24 24" fill="none" stroke="#FFD54F" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="13" r="4.6" fill="#FFC531" stroke="none"/><path d="M12 3v2.4M4.2 13H6.6M17.4 13h2.4M6 6.4l1.7 1.7M16.3 6.4 14.6 8.1M3 20h18" stroke="#FFE082"/></svg>'
-    : '<div class="scene-stars"></div><svg class="scene-art" width="80" height="80" viewBox="0 0 24 24"><path d="M20 13.6A8.6 8.6 0 1 1 10.4 4 7 7 0 0 0 20 13.6Z" fill="#FFD54F"/></svg>';
-  var html='<section class="scene '+(morning?'scene-morning':'scene-night')+'">'+art
-   +'<h3>'+(morning? L('أذكار الصباح','Morning Adhkar') : L('أذكار المساء','Evening Adhkar'))+'</h3>'
-   +'<p>'+(morning? L('أذكار تُقال بعد صلاة الفجر حتى طلوع الشمس — اضغط زر العدّاد بعد كل مرة تردّد فيها الذكر حتى يكتمل عدده.','Adhkar said after Fajr until sunrise — tap the counter button after each repetition until the count is complete.') : L('أذكار تُقال بعد العصر حتى غروب الشمس — اضغط زر العدّاد بعد كل مرة تردّد فيها الذكر حتى يكتمل عدده.','Adhkar said after Asr until sunset — tap the counter button after each repetition until the count is complete.'))+'</p>'
-   +'<div class="adhkar-tabs"><button class="'+(morning?'on':'')+'" onclick="renderAdhkar(\'morning\')">'+L('أذكار الصباح','Morning')+'</button><button class="'+(!morning?'on':'')+'" onclick="renderAdhkar(\'evening\')">'+L('أذكار المساء','Evening')+'</button></div>'
-   +'<div class="world-progress"><i id="adhkarBar" style="width:'+pct+'%"></i></div>'
-   +'<div class="prog-line" id="adhkarProg">'+L('أنجزت ','Completed ')+doneN+' / '+list.length+L(' من الأذكار',' adhkar')+'</div>'
-   +'</section>';
-  html+=list.map(function(z,i){
-    var cur=Math.min(c.adhkar[adhkarMode][i]||0, z.n);
-    var done=cur>=z.n;
-    var rem=z.n-cur;
-    return '<div class="dhikr-card'+(done?' done':'')+'" id="dz'+i+'">'
-     +'<div class="dhikr-top"><b>'+esc(z.t)+'</b><span class="dhikr-src no-i18n">'+esc(z.src)+'</span><span class="dhikr-done-badge">✓ '+L('أُكمل','Done')+'</span></div>'
-     +'<p class="dhikr-text no-i18n">'+esc(z.x)+'</p>'
-     +'<div class="dhikr-foot"><button class="count-btn" onclick="tapDhikr('+i+',this)" aria-label="'+L('عدّاد الذكر','Dhikr counter')+'"><span class="cn" id="dzc'+i+'">'+(done?'✓':rem)+'</span><small>'+(done? L('تمّ بحمد الله','Complete') : L('تبقّى — اضغط','left — tap'))+'</small></button>'
-     +'<div class="dhikr-prog"><div class="world-progress"><i id="dzb'+i+'" style="width:'+Math.round(cur/z.n*100)+'%"></i></div><span id="dzl'+i+'">'+L('أنجزت ','Done ')+cur+' / '+z.n+'</span></div>'
-     +'</div></div>';
-  }).join('');
-  if(doneN===list.length){
-    html+='<div class="result-card" style="margin-top:16px"><h4>'+(morning? L('صباحك نور وبركة!','Your morning is light and blessing!') : L('ليلة هانئة بذكر الله!','A peaceful night with Allah’s remembrance!'))+'</h4><p>'+L('أكملت جميع الأذكار — تقبّل الله منك وحفظك بحفظه. عد غدًا لأذكار جديدة.','You completed all the adhkar — may Allah accept it from you and protect you. Come back tomorrow for a new round.')+'</p></div>';
-  }
-  html+='<div style="text-align:center;margin-top:14px"><button class="reset-btn" onclick="resetAdhkar()">'+L('إعادة عدّ هذه الأذكار','Reset this adhkar list')+'</button></div>';
-  box.innerHTML=html;
-  applyLang(box);
-}
-function updateAdhkarHead(){
-  var list=ADHKAR[adhkarMode], doneN=adhkarDoneCount(adhkarMode);
-  var bar=$('adhkarBar'); if(bar) bar.style.width=Math.round(doneN/list.length*100)+'%';
-  var pr=$('adhkarProg'); if(pr) pr.textContent=L('أنجزت ','Completed ')+doneN+' / '+list.length+L(' من الأذكار',' adhkar');
-}
-function tapDhikr(i, btn){
-  var c=C(), z=ADHKAR[adhkarMode][i];
-  var cur=c.adhkar[adhkarMode][i]||0;
-  if(cur>=z.n) return;
-  cur++; c.adhkar[adhkarMode][i]=cur; save();
-  var rem=z.n-cur;
-  var cntEl=$('dzc'+i); if(cntEl) cntEl.textContent= rem>0 ? rem : '✓';
-  var barEl=$('dzb'+i); if(barEl) barEl.style.width=Math.round(cur/z.n*100)+'%';
-  var lbl=$('dzl'+i); if(lbl) lbl.textContent=L('أنجزت ','Done ')+cur+' / '+z.n;
-  if(cur>=z.n){
-    var card=$('dz'+i); if(card) card.classList.add('done');
-    var small=btn ? btn.querySelector('small') : null; if(small) small.textContent=L('تمّ بحمد الله','Complete');
-    sfx('correct'); sparkle(btn);
-    updateAdhkarHead();
-    if(adhkarDoneCount(adhkarMode)===ADHKAR[adhkarMode].length){
-      confetti(100); sfx('level');
-      showToast(L('أكملت الأذكار كلها — تقبّل الله منك!','You completed all the adhkar — may Allah accept it!'));
-      setTimeout(function(){ renderAdhkar(adhkarMode); },700);
-    }
-  } else { sfx('bead'); updateAdhkarHead(); markFullBars(); }
-}
-function resetAdhkar(){ C().adhkar[adhkarMode]={}; save(); renderAdhkar(adhkarMode); }
-
-/* ================= المسبحة الإلكترونية ================= */
-var TASBIH_ADHKAR=['سُبْحَانَ الله','الْحَمْدُ لِلَّه','اللهُ أَكْبَر','لَا إِلَهَ إِلَّا الله','سُبْحَانَ اللهِ وَبِحَمْدِهِ','أَسْتَغْفِرُ الله','اللَّهُمَّ صَلِّ عَلَى مُحَمَّد'];
-var TASBIH_THEMES=[
- {id:'emerald', ar:'الزمردي', en:'Emerald', dot:'linear-gradient(135deg,#00695C,#26A69A)'},
- {id:'royal', ar:'الذهبي الملكي', en:'Royal Gold', dot:'linear-gradient(135deg,#8D6E00,#FFC531)'},
- {id:'rose', ar:'حديقة الورد', en:'Rose Garden', dot:'linear-gradient(135deg,#A4133C,#F06595)'},
- {id:'night', ar:'سماء الليل', en:'Night Sky', dot:'linear-gradient(135deg,#1B2A52,#4C6FFF)'}
-];
-function beadsSVG(t){
-  var total=33, filled=t.count>=t.goal ? total : Math.round(t.count/t.goal*total);
-  var s='';
-  for(var i=0;i<total;i++){
-    var ang=(i/total)*Math.PI*2-Math.PI/2;
-    var x=132+Math.cos(ang)*112, y=132+Math.sin(ang)*112, on=i<filled;
-    s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(on?8.6:7.2)+'" fill="'+(on?'#FFC531':'rgba(255,255,255,.16)')+'" stroke="'+(on?'#B28700':'rgba(255,255,255,.55)')+'" stroke-width="1.6"/>';
-  }
-  return '<svg class="ring" width="264" height="264" viewBox="0 0 264 264" aria-hidden="true">'+s+'</svg>';
-}
-function renderTasbih(){
-  var box=$('tasbihBox'); if(!box) return;
-  var t=C().tasbih;
-  var done=t.count>=t.goal;
-  var html='<div class="tasbih-stage tb-'+t.theme+'">'
-   +'<div class="tasbih-dhikr-name no-i18n">'+TASBIH_ADHKAR[t.dhikr]+'</div>'
-   +'<div style="font-weight:800;opacity:.95">'+L('الهدف: ','Goal: ')+t.goal+'</div>'
-   +'<div class="tasbih-wrap">'+beadsSVG(t)
-   +'<button class="tasbih-btn" onclick="tasbihTap(this)" aria-label="'+L('زر التسبيح','Tasbih button')+'"><span class="tn">'+(done?'✓':t.count)+'</span><small>'+(done? L('اكتمل الهدف!','Goal reached!') : L('اضغط للتسبيح','Tap to glorify'))+'</small></button></div>'
-   +'<div class="tasbih-stats"><span>'+L('تسبيح اليوم: ','Today: ')+(t.today||0)+'</span><span>'+L('المجموع الكلي: ','All-time total: ')+(t.total||0)+'</span><span>'+L('المتبقي: ','Left: ')+Math.max(0,t.goal-t.count)+'</span></div>'
-   +(done? '<div style="margin-top:12px"><div class="done-banner show" style="margin-top:0">'+L('ما شاء الله! أكملت هدف التسبيح — تقبّل الله منك.','MashaAllah! You reached your tasbih goal — may Allah accept it.')+'</div><button class="big-btn" style="background:var(--gold);color:#3E2723;margin-top:12px" onclick="resetTasbihRound()">'+L('ابدأ جولة جديدة','Start a New Round')+'</button></div>' : '')
-   +'</div>'
-   +'<div class="sel-row"><span class="sel-label">'+L('الذكر:','Dhikr:')+'</span>'+TASBIH_ADHKAR.map(function(d,i){ return '<button class="sel-chip no-i18n'+(t.dhikr===i?' on':'')+'" onclick="setTasbihDhikr('+i+')">'+d+'</button>'; }).join('')+'</div>'
-   +'<div class="sel-row"><span class="sel-label">'+L('الهدف:','Goal:')+'</span>'+[33,100,1000].map(function(g){ return '<button class="sel-chip'+(t.goal===g?' on':'')+'" onclick="setTasbihGoal('+g+')">'+g+'</button>'; }).join('')+'</div>'
-   +'<div class="sel-row"><span class="sel-label">'+L('الشكل:','Theme:')+'</span>'+TASBIH_THEMES.map(function(th){ return '<button class="sel-chip theme-chip'+(t.theme===th.id?' on':'')+'" onclick="setTasbihTheme(\''+th.id+'\')"><span class="tdot" style="background:'+th.dot+'"></span>'+(LANG()==='en'?th.en:th.ar)+'</button>'; }).join('')+'</div>'
-   +'<div style="margin-top:12px"><button class="reset-btn" onclick="resetTasbihRound()">'+L('تصفير الجولة الحالية','Reset Current Round')+'</button></div>';
-  box.innerHTML=html;
-  applyLang(box);
-}
-function tasbihTap(btn){
-  var t=C().tasbih;
-  if(t.count>=t.goal) return;
-  t.count++; t.today=(t.today||0)+1; t.total=(t.total||0)+1; save();
-  if(t.count>=t.goal){
-    if(navigator.vibrate){ try{ navigator.vibrate(140); }catch(e){} }
-    sfx('level'); confetti(80);
-    showToast(L('أكملت هدف التسبيح: ','Tasbih goal reached: ')+t.goal+' — '+TASBIH_ADHKAR[t.dhikr]);
-  } else { sfx('bead'); sparkle(btn); }
-  renderTasbih();
-}
-function setTasbihDhikr(i){ var t=C().tasbih; t.dhikr=i; t.count=0; save(); renderTasbih(); }
-function setTasbihGoal(g){ var t=C().tasbih; t.goal=g; if(t.count>g) t.count=g; save(); renderTasbih(); }
-function setTasbihTheme(id){ var t=C().tasbih; t.theme=id; save(); renderTasbih(); }
-function resetTasbihRound(){ var t=C().tasbih; t.count=0; save(); renderTasbih(); }
-
-/* ================= حصن المسلم للأطفال ================= */
-var HISN=[
- {occ:'الاستيقاظ من النوم', ic:'<circle cx="12" cy="13" r="3.6"/><path d="M12 5.5v2M5.6 13H8M16 13h2.4M7 7.6l1.5 1.5M17 7.6l-1.5 1.5M4 20h16"/>', duas:[
-   {x:'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ', src:'متفق عليه'}]},
- {occ:'قبل النوم', ic:'<path d="M20 13.6A8.6 8.6 0 1 1 10.4 4 7 7 0 0 0 20 13.6Z"/>', duas:[
-   {x:'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا', src:'رواه البخاري'},
-   {x:'اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ', src:'رواه الترمذي'}]},
- {occ:'قبل الأكل', ic:'<path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M2.5 12h19M9 8.5c0-1.8 3-1.8 3-3.6M14 8.5c0-1.8 3-1.8 3-3.6"/>', duas:[
-   {x:'بِسْمِ اللَّهِ', src:'رواه مسلم'},
-   {x:'فَإِنْ نَسِيتَ فِي أَوَّلِهِ فَقُلْ: بِسْمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ', src:'رواه أبو داود والترمذي'}]},
- {occ:'بعد الأكل', ic:'<path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M9.5 17.5 11.5 19.5 15 15.5"/>', duas:[
-   {x:'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ', src:'رواه أبو داود والترمذي'}]},
- {occ:'دخول البيت', ic:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5h4v5"/>', duas:[
-   {x:'بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى رَبِّنَا تَوَكَّلْنَا', src:'رواه أبو داود'}]},
- {occ:'الخروج من البيت', ic:'<path d="M14 4h5v16h-5"/><path d="M3 12h11M10.5 6.5 15 12l-4.5 5.5"/>', duas:[
-   {x:'بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', src:'رواه أبو داود والترمذي'}]},
- {occ:'دخول المسجد', ic:'<path d="M12 3c2.6 2.2 4 4 4 6.5H8C8 7 9.4 5.2 12 3Z"/><path d="M4 21v-8h16v8M4 21h16M10 21v-4.5a2 2 0 0 1 4 0V21M6.5 13V8.5M17.5 13V8.5"/>', duas:[
-   {x:'اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ', src:'رواه مسلم'}]},
- {occ:'الخروج من المسجد', ic:'<path d="M12 3c2.6 2.2 4 4 4 6.5H8C8 7 9.4 5.2 12 3Z"/><path d="M4 21v-8h16v8M4 21h16M9 17.5h7M13.5 14.8 16.2 17.5l-2.7 2.7"/>', duas:[
-   {x:'اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ', src:'رواه مسلم'}]},
- {occ:'عند نزول المطر', ic:'<path d="M7 15a4.5 4.5 0 1 1 .8-8.9A5.5 5.5 0 0 1 18.5 8 3.8 3.8 0 0 1 17.5 15H7Z"/><path d="M8.5 18l-.8 2M12.5 18l-.8 2M16.5 18l-.8 2"/>', duas:[
-   {x:'اللَّهُمَّ صَيِّبًا نَافِعًا', src:'رواه البخاري'}]},
- {occ:'ركوب السيارة والسفر', ic:'<path d="M4 15.5 5.6 9.8A2 2 0 0 1 7.5 8.3h9a2 2 0 0 1 1.9 1.5L20 15.5"/><path d="M3.5 15.5h17V19h-17zM7 19a1.8 1.8 0 1 0 0 .01M17 19a1.8 1.8 0 1 0 0 .01"/>', duas:[
-   {x:'سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ', src:'رواه مسلم'}]},
- {occ:'قبل المذاكرة والتعلم', ic:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>', duas:[
-   {x:'رَبِّ زِدْنِي عِلْمًا', src:'سورة طه — الآية ١١٤'},
-   {x:'اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا', src:'رواه ابن حبان'}]},
- {occ:'عند الغضب', ic:'<path d="M12 3l7 2.4v5.8c0 4.4-2.9 7.5-7 9.3-4.1-1.8-7-4.9-7-9.3V5.4L12 3Z"/><path d="M9 9.5c1 1.2 2 1.8 3 1.8s2-.6 3-1.8"/>', duas:[
-   {x:'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ', src:'متفق عليه'}]},
- {occ:'زيارة المريض', ic:'<path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.6c0 3.7-3.5 6.9-8.5 10.9Z"/><path d="M12 9.8v5M9.5 12.3h5"/>', duas:[
-   {x:'لَا بَأْسَ، طَهُورٌ إِنْ شَاءَ اللَّهُ', src:'رواه البخاري'},
-   {x:'أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ', src:'رواه الترمذي وأبو داود — يُقال سبع مرات'}]},
- {occ:'عند العطاس وشكر النعمة', ic:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/>', duas:[
-   {x:'إِذَا عَطَسْتَ فَقُلْ: الْحَمْدُ لِلَّهِ، وَيُقَالُ لَكَ: يَرْحَمُكَ اللَّهُ، فَقُلْ: يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ', src:'متفق عليه'}]}
-];
-function renderHisn(){
-  var box=$('hisnBox'); if(!box) return;
-  box.innerHTML='<div class="hisn-grid">'+HISN.map(function(h){
-    return '<div class="dua-card"><div class="dua-head"><span class="dic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+h.ic+'</svg></span><b>'+esc(h.occ)+'</b></div>'
-     + h.duas.map(function(d){
-         return '<p class="dua-text no-i18n">'+esc(d.x)+'</p><div class="dua-src no-i18n">'+L('المصدر: ','Source: ')+esc(d.src)+'</div>';
-       }).join('')
-     +'</div>';
-  }).join('')+'</div>';
-  applyLang(box);
-}
-
-/* ================= قصص الأنبياء والصالحين ================= */
-/* ملخصات إنجليزية قصيرة للقصص — لغير الناطقين بالعربية (تظهر دائمًا مهما كانت لغة الواجهة) */
-var STORY_EN={
- yusuf:'Prophet Yusuf (Joseph) is thrown into a well by his brothers, yet with patience and trust in Allah he rises to become Egypt\u2019s treasurer \u2014 and forgives his brothers in the end. Lesson: patience and forgiveness are always rewarded.',
- yunus:'Prophet Yunus (Jonah) is swallowed by a great whale and calls upon Allah from the darkness with his famous prayer, so Allah saves him. Lesson: sincere prayer and repentance rescue us from every distress.',
- nuh:'Prophet Nuh (Noah) calls his people to Allah for 950 years, builds the Ark, and is saved with the believers from the great Flood. Lesson: steadfast patience in doing good is never wasted.',
- adam:'Adam, the first prophet and father of mankind, is created by Allah and honoured before the angels; after his mistake he repents and Allah forgives him. Lesson: Allah loves those who repent and return to Him.',
- kahf:'Young believers flee a tyrant king to protect their faith and sleep in a cave for 309 years under Allah\u2019s care. Lesson: Allah protects those who hold firmly to their faith.',
- ibrahim:'Prophet Ibrahim (Abraham) searches for the truth, smashes the idols, survives the great fire unharmed, and builds the Kaaba with his son Ismail. Lesson: trust in Allah makes the impossible possible.',
- musa:'Prophet Musa (Moses) is saved as a baby from Pharaoh, grows up, receives Allah\u2019s call, and leads his people safely across the parted sea. Lesson: Allah is with the patient and the truthful.',
- ayyub:'Prophet Ayyub (Job) loses his wealth, his children and his health, yet never stops thanking Allah \u2014 so Allah restores everything to him. Lesson: beautiful patience brings a beautiful reward.',
- sulayman:'Prophet Sulayman (Solomon), who understands the speech of birds and animals, rules with wisdom and invites Queen Bilqis to believe in Allah. Lesson: knowledge and power are gifts to be used with gratitude.',
- salih:'Prophet Salih is sent to the people of Thamud with Allah\u2019s she-camel as a sign, but the arrogant kill her and are punished, while Salih and the believers are saved. Lesson: arrogance and disobedience lead to ruin.',
- ismail:'Prophet Ismail (Ishmael), always true to his promise, patiently obeys Allah\u2019s command and is ransomed, then helps his father Ibrahim raise the Kaaba. Lesson: obedience and patience are beloved to Allah.',
- yaqub:'Prophet Yaqub (Jacob) loses his beloved son Yusuf and even his eyesight from grief, yet never loses hope in Allah \u2014 and in the end he is reunited with Yusuf and sees again. Lesson: never despair of Allah\u2019s mercy.',
- dawud:'Prophet Dawud (David), the brave youth who defeated Goliath, receives the Zabur (Psalms), a beautiful voice, and iron softened in his hands. Lesson: strength, honest work and worship go together.',
- zakariya:'Prophet Zakariya prays in his old age for a child, and Allah blesses him with Yahya (John), a pure and righteous prophet. Lesson: no sincere prayer is ever too late for Allah to answer.',
- hud:'Prophet Hud is sent to the mighty people of \u02bf\u0100d, who boast of their strength and reject him, so a fierce wind destroys them while Hud and the believers are saved. Lesson: true strength is faith, not pride.'
-};
-var STORIES=[
- {id:'yusuf', t:'سيدنا يوسف عليه السلام', tag:'من أنبياء الله', scene:'yusuf', c1:'#16224D', c2:'#31437A',
-  parts:[
-   'رَأَى يُوسُفُ وَهُوَ صَبِيٌّ صَغِيرٌ حُلْمًا عَجِيبًا: أَحَدَ عَشَرَ كَوْكَبًا وَالشَّمْسَ وَالْقَمَرَ يَسْجُدُونَ لَهُ. فَأَخْبَرَ أَبَاهُ يَعْقُوبَ عَلَيْهِ السَّلَامُ، فَقَالَ لَهُ أَبُوهُ الْمُحِبُّ: يَا بُنَيَّ، لَا تَقْصُصْ رُؤْيَاكَ عَلَى إِخْوَتِكَ فَيَكِيدُوا لَكَ كَيْدًا. وَكَانَ يَعْقُوبُ يُحِبُّ يُوسُفَ وَأَخَاهُ بِنْيَامِينَ حُبًّا كَبِيرًا.',
-   'كَبِرَ الْإِخْوَةُ وَحَسَدُوا يُوسُفَ عَلَى مَحَبَّةِ أَبِيهِمْ لَهُ، فَاتَّفَقُوا أَنْ يُبْعِدُوهُ عَنْهُ. أَخَذُوهُ يَوْمًا لِيَلْعَبَ مَعَهُمْ، فَأَلْقَوْهُ فِي قَعْرِ بِئْرٍ عَمِيقَةٍ، ثُمَّ عَادُوا إِلَى أَبِيهِمْ يَبْكُونَ وَيَقُولُونَ: أَكَلَهُ الذِّئْبُ. حَزِنَ يَعْقُوبُ حُزْنًا شَدِيدًا، لَكِنَّهُ صَبَرَ صَبْرًا جَمِيلًا وَقَالَ: بَلْ سَوَّلَتْ لَكُمْ أَنْفُسُكُمْ أَمْرًا، فَصَبْرٌ جَمِيلٌ وَاللَّهُ الْمُسْتَعَانُ.',
-   'مَرَّتْ قَافِلَةٌ مِنَ التُّجَّارِ بِالْبِئْرِ، فَوَجَدُوا يُوسُفَ فَأَخَذُوهُ وَبَاعُوهُ فِي مِصْرَ بِثَمَنٍ قَلِيلٍ. اشْتَرَاهُ عَزِيزُ مِصْرَ وَرَبَّاهُ فِي بَيْتِهِ وَأَكْرَمَهُ. كَبِرَ يُوسُفُ شَابًّا قَوِيًّا حَكِيمًا، آتَاهُ اللَّهُ الْعِلْمَ وَالْحِكْمَةَ، وَعَلَّمَهُ تَفْسِيرَ الْأَحْلَامِ.',
-   'دَخَلَ يُوسُفُ السِّجْنَ ظُلْمًا وَهُوَ بَرِيءٌ، فَصَبَرَ وَدَعَا السُّجَنَاءَ إِلَى عِبَادَةِ اللَّهِ وَحْدَهُ، وَفَسَّرَ لَهُمْ أَحْلَامَهُمْ. ثُمَّ رَأَى الْمَلِكُ حُلْمًا عَجِيبًا: سَبْعَ بَقَرَاتٍ سِمَانٍ يَأْكُلُهُنَّ سَبْعٌ عِجَافٌ، وَسَبْعَ سُنْبُلَاتٍ خُضْرٍ وَأُخَرَ يَابِسَاتٍ. فَفَسَّرَهُ يُوسُفُ: سَبْعُ سِنِينَ خِصْبٍ ثُمَّ سَبْعُ سِنِينَ جَدْبٍ، فَأُعْجِبَ الْمَلِكُ بِحِكْمَتِهِ وَأَخْرَجَهُ مِنَ السِّجْنِ وَجَعَلَهُ أَمِينًا عَلَى خَزَائِنِ الْأَرْضِ.',
-   'جَاءَتْ سَنَوَاتُ الْجُوعِ، وَجَاءَ إِخْوَةُ يُوسُفَ إِلَى مِصْرَ يَطْلُبُونَ الطَّعَامَ وَهُمْ لَا يَعْرِفُونَهُ، فَعَرَفَهُمْ يُوسُفُ وَأَكْرَمَهُمْ. وَلَمَّا عَلِمُوا أَنَّهُ أَخُوهُمْ نَدِمُوا وَاعْتَذَرُوا، فَعَفَا عَنْهُمْ يُوسُفُ بِقَلْبِهِ الْكَبِيرِ وَقَالَ: لَا تَثْرِيبَ عَلَيْكُمُ الْيَوْمَ، يَغْفِرُ اللَّهُ لَكُمْ وَهُوَ أَرْحَمُ الرَّاحِمِينَ.',
-   'جَاءَ يَعْقُوبُ وَأَهْلُهُ كُلُّهُمْ إِلَى مِصْرَ، وَالْتَقَى الْأَبُ بِابْنِهِ بَعْدَ فِرَاقٍ طَوِيلٍ، فَامْتَلَأَتِ الْعُيُونُ بِدُمُوعِ الْفَرَحِ. وَرَفَعَ يُوسُفُ أَبَوَيْهِ عَلَى الْعَرْشِ، وَخَرُّوا لَهُ سُجَّدًا، فَقَالَ يُوسُفُ: يَا أَبَتِ، هَذَا تَأْوِيلُ رُؤْيَايَ مِنْ قَبْلُ، قَدْ جَعَلَهَا رَبِّي حَقًّا. وَهَكَذَا يَجْزِي اللَّهُ الصَّابِرِينَ الْمُحْسِنِينَ.'
-  ],
-  quiz:{q:'مَا الْحُلْمُ الَّذِي رَآهُ يُوسُفُ فِي صِغَرِهِ؟', opts:['أَحَدَ عَشَرَ كَوْكَبًا وَالشَّمْسَ وَالْقَمَرَ سَاجِدِينَ لَهُ','سَفِينَةً كَبِيرَةً تَطِيرُ فِي السَّمَاءِ','جَبَلًا يَمْشِي عَلَى الْأَرْضِ'], a:'أَحَدَ عَشَرَ كَوْكَبًا وَالشَّمْسَ وَالْقَمَرَ سَاجِدِينَ لَهُ', why:'ذَكَرَ اللَّهُ هَذِهِ الرُّؤْيَا فِي أَوَّلِ سُورَةِ يُوسُفَ، وَتَحَقَّقَتْ فِي آخِرِهَا.'}},
- {id:'yunus', t:'سيدنا يونس عليه السلام', tag:'من أنبياء الله', scene:'yunus', c1:'#00695C', c2:'#26A69A',
-  parts:[
-   'أَرْسَلَ اللَّهُ يُونُسَ عَلَيْهِ السَّلَامُ إِلَى أَهْلِ نِينَوَى يَدْعُوهُمْ إِلَى عِبَادَةِ اللَّهِ وَحْدَهُ وَتَرْكِ عِبَادَةِ الْأَصْنَامِ. فَكَذَّبُوهُ وَأَعْرَضُوا عَنْهُ، فَخَرَجَ مِنْ بَيْنِهِمْ غَاضِبًا قَبْلَ أَنْ يَأْذَنَ اللَّهُ لَهُ بِالْخُرُوجِ.',
-   'رَكِبَ يُونُسُ سَفِينَةً فِي الْبَحْرِ، فَهَاجَتِ الْأَمْوَاجُ وَكَادَتِ السَّفِينَةُ تَغْرَقُ بِمَنْ فِيهَا. اقْتَرَعَ الرُّكَّابُ لِيَعْرِفُوا مَنْ يُلْقَى فِي الْبَحْرِ لِتَخْفِيفِ السَّفِينَةِ، فَوَقَعَتِ الْقُرْعَةُ عَلَى يُونُسَ، فَأُلْقِيَ فِي الْبَحْرِ، فَالْتَقَمَهُ حُوتٌ عَظِيمٌ بِأَمْرِ اللَّهِ وَلَمْ يُؤْذِهِ.',
-   'فِي ظُلُمَاتِ بَطْنِ الْحُوتِ وَالْبَحْرِ وَاللَّيْلِ، عَرَفَ يُونُسُ خَطَأَهُ وَنَادَى رَبَّهُ نَادِمًا مُسْتَغْفِرًا: لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ. فَاسْتَجَابَ اللَّهُ لَهُ وَنَجَّاهُ مِنَ الْغَمِّ، وَكَذَلِكَ يُنَجِّي اللَّهُ الْمُؤْمِنِينَ.',
-   'أَمَرَ اللَّهُ الْحُوتَ فَأَلْقَى يُونُسَ عَلَى الشَّاطِئِ وَهُوَ سَقِيمٌ ضَعِيفٌ، فَأَنْبَتَ اللَّهُ عَلَيْهِ شَجَرَةً مِنْ يَقْطِينٍ تُظِلُّهُ بِأَوْرَاقِهَا الْكَبِيرَةِ، وَشَفَاهُ اللَّهُ وَعَافَاهُ بِرَحْمَتِهِ.',
-   'عَادَ يُونُسُ إِلَى قَوْمِهِ فَوَجَدَهُمْ قَدْ آمَنُوا بِاللَّهِ وَتَابُوا إِلَيْهِ، فَفَرِحَ بِهِمْ فَرَحًا كَبِيرًا، وَكَشَفَ اللَّهُ عَنْهُمُ الْعَذَابَ. وَعَلَّمَنَا اللَّهُ مِنْ قِصَّةِ يُونُسَ أَنَّ دُعَاءَهُ نَجَاةٌ لِكُلِّ مُؤْمِنٍ يَقَعُ فِي كَرْبٍ أَوْ ضِيقٍ.'
-  ],
-  quiz:{q:'مَاذَا قَالَ يُونُسُ وَهُوَ فِي بَطْنِ الْحُوتِ؟', opts:['لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ','أَنَا أَقْوَى النَّاسِ','لَنْ أَعُودَ إِلَى قَوْمِي أَبَدًا'], a:'لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ', why:'بِهَذَا الدُّعَاءِ الْمُبَارَكِ نَجَّى اللَّهُ يُونُسَ مِنَ الْغَمِّ.'}},
- {id:'nuh', t:'سيدنا نوح عليه السلام', tag:'من أنبياء الله', scene:'nuh', c1:'#1565C0', c2:'#42A5F5',
-  parts:[
-   'أَرْسَلَ اللَّهُ نُوحًا عَلَيْهِ السَّلَامُ إِلَى قَوْمِهِ الَّذِينَ كَانُوا يَعْبُدُونَ الْأَصْنَامَ، فَدَعَاهُمْ إِلَى عِبَادَةِ اللَّهِ وَحْدَهُ لَيْلًا وَنَهَارًا، سِرًّا وَجَهْرًا، تِسْعَمِائَةٍ وَخَمْسِينَ عَامًا. فَمَا آمَنَ مَعَهُ إِلَّا قَلِيلٌ، وَسَخِرَ مِنْهُ الْقَوْمُ وَكَذَّبُوهُ.',
-   'أَوْحَى اللَّهُ إِلَى نُوحٍ أَنْ يَصْنَعَ سَفِينَةً عَظِيمَةً عَلَى الْيَابِسَةِ بِعِيدًا عَنِ الْبَحْرِ. فَكَانَ الْقَوْمُ يَمُرُّونَ بِهِ وَيَسْخَرُونَ مِنْهُ: أَتَصْنَعُ سَفِينَةً فِي الصَّحْرَاءِ؟! وَكَانَ نُوحٌ يَصْبِرُ وَيُوَاصِلُ الْعَمَلَ بِأَمْرِ اللَّهِ دُونَ أَنْ يَلْتَفِتَ إِلَى سُخْرِيَتِهِمْ.',
-   'أَمَرَ اللَّهُ نُوحًا أَنْ يَحْمِلَ فِي السَّفِينَةِ مِنْ كُلِّ نَوْعٍ مِنَ الْحَيَوَانَاتِ زَوْجَيْنِ، وَأَنْ يَرْكَبَ مَعَهُ الْمُؤْمِنُونَ. ثُمَّ جَاءَ أَمْرُ اللَّهِ: فَارَتِ الْأَرْضُ بِالْمَاءِ وَنَزَلَ الْمَطَرُ مِنَ السَّمَاءِ مَطَرًا شَدِيدًا لَمْ يَرَ النَّاسُ مِثْلَهُ.',
-   'طَافَتِ السَّفِينَةُ فَوْقَ الْأَمْوَاجِ الْعَالِيَةِ كَالْجِبَالِ أَيَّامًا طَوِيلَةً، وَغَرِقَ الَّذِينَ كَفَرُوا. نَادَى نُوحٌ ابْنَهُ أَنْ يَرْكَبَ مَعَهُمْ، فَأَبَى وَقَالَ: سَآوِي إِلَى جَبَلٍ يَعْصِمُنِي مِنَ الْمَاءِ، فَحَالَ بَيْنَهُمَا الْمَوْجُ فَكَانَ مِنَ الْمُغْرَقِينَ.',
-   'بَعْدَ أَنْ غَاضَ الْمَاءُ وَابْتَلَعَتِ الْأَرْضُ مَاءَهَا، اسْتَوَتِ السَّفِينَةُ عَلَى جَبَلِ الْجُودِيِّ، وَنَجَا نُوحٌ وَالْمُؤْمِنُونَ. فَشَكَرُوا اللَّهَ عَلَى نَجَاتِهِمْ، وَنَزَلُوا إِلَى الْأَرْضِ يَعْمُرُونَهَا مِنْ جَدِيدٍ بِالْإِيمَانِ وَالْعَمَلِ الصَّالِحِ.'
-  ],
-  quiz:{q:'كَمْ عَامًا دَعَا نُوحٌ قَوْمَهُ إِلَى اللَّهِ؟', opts:['تِسْعَمِائَةً وَخَمْسِينَ عَامًا','عَشَرَةَ أَعْوَامٍ','مِائَةَ عَامٍ'], a:'تِسْعَمِائَةً وَخَمْسِينَ عَامًا', why:'قَالَ اللَّهُ فِي سُورَةِ الْعَنْكَبُوتِ: فَلَبِثَ فِيهِمْ أَلْفَ سَنَةٍ إِلَّا خَمْسِينَ عَامًا.'}},
- {id:'adam', t:'سيدنا آدم عليه السلام', tag:'من أنبياء الله — أبو البشر', scene:'adam', c1:'#2E7D32', c2:'#66BB6A',
-  parts:[
-   'خَلَقَ اللَّهُ آدَمَ عَلَيْهِ السَّلَامُ مِنْ طِينٍ، وَنَفَخَ فِيهِ مِنْ رُوحِهِ، وَعَلَّمَهُ أَسْمَاءَ الْأَشْيَاءِ كُلَّهَا. وَأَمَرَ اللَّهُ الْمَلَائِكَةَ أَنْ يَسْجُدُوا لِآدَمَ تَكْرِيمًا لَهُ، فَسَجَدُوا كُلُّهُمْ، إِلَّا إِبْلِيسَ أَبَى وَاسْتَكْبَرَ حَسَدًا، فَطَرَدَهُ اللَّهُ مِنْ رَحْمَتِهِ.',
-   'أَسْكَنَ اللَّهُ آدَمَ وَزَوْجَتَهُ حَوَّاءَ الْجَنَّةَ، يَأْكُلَانِ مِنْ حَيْثُ شَاءَا، وَنَهَاهُمَا عَنْ شَجَرَةٍ وَاحِدَةٍ فَقَطْ. فَوَسْوَسَ لَهُمَا الشَّيْطَانُ وَزَيَّنَ لَهُمَا الْأَكْلَ مِنْهَا، فَأَكَلَا، ثُمَّ نَدِمَا نَدَمًا شَدِيدًا وَاسْتَغْفَرَا رَبَّهُمَا، فَتَابَ اللَّهُ عَلَيْهِمَا إِنَّهُ هُوَ التَّوَّابُ الرَّحِيمُ.',
-   'أَهْبَطَ اللَّهُ آدَمَ وَحَوَّاءَ إِلَى الْأَرْضِ لِيَعْمُرَاهَا وَيَعْبُدَا اللَّهَ فِيهَا، وَعَلَّمَ آدَمَ كَلِمَاتِ التَّوْبَةِ. وَكَانَ آدَمُ أَوَّلَ الْأَنْبِيَاءِ وَأَبَا الْبَشَرِ جَمِيعًا، يُعَلِّمُ أَبْنَاءَهُ التَّوْحِيدَ وَالْخَيْرَ.',
-   'كَانَ لِآدَمَ ابْنَانِ: هَابِيلُ وَقَابِيلُ. قَدَّمَ كُلٌّ مِنْهُمَا قُرْبَانًا لِلَّهِ، فَتَقَبَّلَ اللَّهُ مِنْ هَابِيلَ لِأَنَّهُ كَانَ مُخْلِصًا تَقِيًّا، وَلَمْ يَتَقَبَّلْ مِنْ قَابِيلَ، فَحَسَدَ قَابِيلُ أَخَاهُ وَقَتَلَهُ. ثُمَّ نَدِمَ نَدَمًا شَدِيدًا وَصَارَ مِنَ الْخَاسِرِينَ.',
-   'بَعَثَ اللَّهُ غُرَابًا يَبْحَثُ فِي الْأَرْضِ لِيُعَلِّمَ قَابِيلَ كَيْفَ يُوَارِي أَخَاهُ. وَظَلَّ آدَمُ يُعَلِّمُ ذُرِّيَّتَهُ عِبَادَةَ اللَّهِ وَفِعْلَ الْخَيْرَاتِ حَتَّى تَوَفَّاهُ اللَّهُ، وَبَقِيَتْ قِصَّتُهُ دَرْسًا لِلْبَشَرِ كُلِّهِمْ فِي التَّوْبَةِ وَاجْتِنَابِ الْحَسَدِ.'
-  ],
-  quiz:{q:'مِمَّ خَلَقَ اللَّهُ آدَمَ عَلَيْهِ السَّلَامُ؟', opts:['مِنْ طِينٍ','مِنْ نُورٍ','مِنْ نَارٍ'], a:'مِنْ طِينٍ', why:'خَلَقَ اللَّهُ آدَمَ مِنْ طِينٍ، وَخَلَقَ إِبْلِيسَ مِنْ نَارٍ.'}},
- {id:'kahf', t:'أصحاب الكهف', tag:'من الصالحين', scene:'kahf', c1:'#4E342E', c2:'#8D6E63',
-  parts:[
-   'كَانَ فِي مَدِينَةٍ قَدِيمَةٍ فِتْيَةٌ آمَنُوا بِاللَّهِ وَحْدَهُ، وَكَانَ مَلِكُهُمْ ظَالِمًا يَعْبُدُ الْأَصْنَامَ وَيُجْبِرُ النَّاسَ عَلَى عِبَادَتِهَا. خَافَ الْفِتْيَةُ عَلَى دِينِهِمْ، فَقَرَّرُوا أَنْ يَهْرُبُوا بِدِينِهِمْ مِنَ الْمَدِينَةِ طَلَبًا لِرِضَا اللَّهِ.',
-   'لَجَأَ الْفِتْيَةُ إِلَى كَهْفٍ وَاسِعٍ فِي الْجَبَلِ وَمَعَهُمْ كَلْبُهُمْ، وَدَعَوْا رَبَّهُمْ قَائِلِينَ: رَبَّنَا آتِنَا مِنْ لَدُنْكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا. فَضَرَبَ اللَّهُ عَلَى آذَانِهِمْ فَنَامُوا نَوْمًا عَجِيبًا طَوِيلًا.',
-   'نَامَ أَصْحَابُ الْكَهْفِ ثَلَاثَمِائَةٍ وَتِسْعَ سِنِينَ، وَكَانَتِ الشَّمْسُ تَطْلُعُ عَنْ يَمِينِ كَهْفِهِمْ وَتَغْرُبُ عَنْ شِمَالِهِ فَلَا تُؤْذِيهِمْ، وَقَلَّبَهُمُ اللَّهُ يَمِينًا وَشِمَالًا لِيَحْفَظَ أَجْسَادَهُمْ، وَكَلْبُهُمْ بَاسِطٌ ذِرَاعَيْهِ عِنْدَ بَابِ الْكَهْفِ كَأَنَّهُ يَحْرُسُهُمْ.',
-   'اسْتَيْقَظَ الْفِتْيَةُ وَهُمْ يَظُنُّونَ أَنَّهُمْ نَامُوا يَوْمًا أَوْ بَعْضَ يَوْمٍ، فَأَرْسَلُوا وَاحِدًا مِنْهُمْ بِدَرَاهِمِهِمْ إِلَى الْمَدِينَةِ لِيَشْتَرِيَ طَعَامًا. فَتَعَجَّبَ النَّاسُ مِنْ دَرَاهِمِهِ الْقَدِيمَةِ وَمَلَابِسِهِ، وَعَرَفُوا أَنَّ الزَّمَانَ قَدْ تَغَيَّرَ وَأَنَّ الْمَلِكَ الظَّالِمَ قَدْ هَلَكَ مِنْ زَمَنٍ بَعِيدٍ.',
-   'عَرَفَ أَهْلُ الْمَدِينَةِ قِصَّةَ الْفِتْيَةِ، فَكَانَتْ آيَةً مِنْ آيَاتِ اللَّهِ تَدُلُّ عَلَى قُدْرَتِهِ عَلَى الْبَعْثِ بَعْدَ الْمَوْتِ. وَمَاتَ الْفِتْيَةُ بَعْدَ ذَلِكَ، فَبَنَى النَّاسُ عِنْدَ كَهْفِهِمْ مَسْجِدًا يَذْكُرُونَ اللَّهَ فِيهِ، وَبَقِيَتْ قِصَّتُهُمْ تُتْلَى فِي سُورَةِ الْكَهْفِ كُلَّ جُمُعَةٍ.'
-  ],
-  quiz:{q:'كَمْ سَنَةً نَامَ أَصْحَابُ الْكَهْفِ؟', opts:['ثَلَاثَمِائَةٍ وَتِسْعَ سِنِينَ','سَبْعَ سِنِينَ','أَلْفَ سَنَةٍ'], a:'ثَلَاثَمِائَةٍ وَتِسْعَ سِنِينَ', why:'قَالَ اللَّهُ فِي سُورَةِ الْكَهْفِ: وَلَبِثُوا فِي كَهْفِهِمْ ثَلَاثَ مِائَةٍ سِنِينَ وَازْدَادُوا تِسْعًا.'}},
- {id:'ibrahim', t:'سيدنا إبراهيم عليه السلام', tag:'من أنبياء الله — أبو الأنبياء', scene:'ibrahim', c1:'#3E2723', c2:'#795548',
-  parts:[
-   'كَانَ إِبْرَاهِيمُ عَلَيْهِ السَّلَامُ يَبْحَثُ عَنِ الْحَقِّ وَيُفَكِّرُ فِي خَلْقِ السَّمَاوَاتِ وَالْأَرْضِ. نَظَرَ إِلَى كَوْكَبٍ يَلْمَعُ فِي السَّمَاءِ، فَلَمَّا غَابَ قَالَ: لَا أُحِبُّ الْغَائِبِينَ. ثُمَّ نَظَرَ إِلَى الْقَمَرِ وَالشَّمْسِ فَغَابَا أَيْضًا، فَعَلِمَ أَنَّ رَبَّهُ هُوَ اللَّهُ الَّذِي خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ وَهُوَ لَا يَغِيبُ أَبَدًا، فَقَالَ: إِنِّي وَجَّهْتُ وَجْهِيَ لِلَّذِي فَطَرَ السَّمَاوَاتِ وَالْأَرْضَ حَنِيفًا وَمَا أَنَا مِنَ الْمُشْرِكِينَ.',
-   'دَعَا إِبْرَاهِيمُ قَوْمَهُ وَأَبَاهُ إِلَى عِبَادَةِ اللَّهِ وَحْدَهُ وَتَرْكِ الْأَصْنَامِ الَّتِي لَا تَضُرُّ وَلَا تَنْفَعُ، فَكَذَّبُوهُ وَأَصَرُّوا عَلَى عِبَادَتِهَا. فَلَمَّا خَرَجَ الْقَوْمُ يَوْمَ عِيدِهِمْ، أَخَذَ إِبْرَاهِيمُ الْفَأْسَ وَكَسَّرَ الْأَصْنَامَ كُلَّهَا، وَتَرَكَ الصَّنَمَ الْكَبِيرَ وَعَلَّقَ الْفَأْسَ فِي عُنُقِهِ.',
-   'رَجَعَ الْقَوْمُ فَوَجَدُوا أَصْنَامَهُمْ مُكَسَّرَةً، فَأَحْضَرُوا إِبْرَاهِيمَ وَسَأَلُوهُ: أَأَنْتَ فَعَلْتَ هَذَا بِآلِهَتِنَا يَا إِبْرَاهِيمُ؟ فَقَالَ: بَلْ فَعَلَهُ كَبِيرُهُمْ هَذَا، فَاسْأَلُوهُمْ إِنْ كَانُوا يَنْطِقُونَ! فَسَكَتَ الْقَوْمُ وَعَلِمُوا أَنَّ أَصْنَامَهُمْ لَا تَتَكَلَّمُ وَلَا تَدْفَعُ عَنْ نَفْسِهَا، لَكِنَّهُمْ عَانَدُوا وَاسْتَكْبَرُوا.',
-   'قَرَّرَ الْقَوْمُ أَنْ يَحْرِقُوا إِبْرَاهِيمَ، فَجَمَعُوا حَطَبًا كَثِيرًا وَأَشْعَلُوا نَارًا عَظِيمَةً وَأَلْقَوْهُ فِيهَا. فَقَالَ اللَّهُ: يَا نَارُ كُونِي بَرْدًا وَسَلَامًا عَلَى إِبْرَاهِيمَ. فَصَارَتِ النَّارُ بَرْدًا وَسَلَامًا، وَخَرَجَ إِبْرَاهِيمُ سَالِمًا لَمْ يَمَسَّهُ سُوءٌ، وَكَانَتْ آيَةً عَظِيمَةً عَلَى قُدْرَةِ اللَّهِ وَنَصْرِهِ لِأَنْبِيَائِهِ.',
-   'بَعْدَ سِنِينَ، أَمَرَ اللَّهُ إِبْرَاهِيمَ أَنْ يَبْنِيَ الْكَعْبَةَ بَيْتَ اللَّهِ الْحَرَامَ فِي مَكَّةَ. فَرَفَعَ إِبْرَاهِيمُ وَابْنُهُ إِسْمَاعِيلُ قَوَاعِدَ الْبَيْتِ حَجَرًا فَوْقَ حَجَرٍ، وَهُمَا يَدْعُوَانِ: رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ. وَأَمَرَ اللَّهُ إِبْرَاهِيمَ أَنْ يُنَادِيَ فِي النَّاسِ بِالْحَجِّ، فَصَارَ الْمُسْلِمُونَ يَحُجُّونَ إِلَى بَيْتِ اللَّهِ إِلَى يَوْمِنَا هَذَا.'
-  ],
-  quiz:{q:'مَاذَا حَدَثَ لِلنَّارِ حِينَ أُلْقِيَ فِيهَا إِبْرَاهِيمُ؟', opts:['صَارَتْ بَرْدًا وَسَلَامًا بِأَمْرِ اللَّهِ','اشْتَدَّتِ اشْتِعَالًا','انْطَفَأَتْ بِالْمَطَرِ'], a:'صَارَتْ بَرْدًا وَسَلَامًا بِأَمْرِ اللَّهِ', why:'قَالَ اللَّهُ فِي سُورَةِ الْأَنْبِيَاءِ: قُلْنَا يَا نَارُ كُونِي بَرْدًا وَسَلَامًا عَلَى إِبْرَاهِيمَ.'}},
- {id:'musa', t:'سيدنا موسى عليه السلام', tag:'من أنبياء الله — كليم الله', scene:'musa', c1:'#0D47A1', c2:'#0288D1',
-  parts:[
-   'وُلِدَ مُوسَى عَلَيْهِ السَّلَامُ فِي زَمَنِ فِرْعَوْنَ الظَّالِمِ الَّذِي كَانَ يَقْتُلُ أَبْنَاءَ بَنِي إِسْرَائِيلَ. خَافَتْ أُمُّ مُوسَى عَلَى صَغِيرِهَا، فَأَوْحَى اللَّهُ إِلَيْهَا أَنْ تُرْضِعَهُ وَتَضَعَهُ فِي صُنْدُوقٍ وَتُلْقِيَهُ فِي النَّهْرِ، وَوَعَدَهَا أَنْ يَرُدَّهُ إِلَيْهَا. فَفَعَلَتْ وَقَلْبُهَا مُطْمَئِنٌّ بِوَعْدِ اللَّهِ.',
-   'حَمَلَ النَّهْرُ الصُّنْدُوقَ حَتَّى وَصَلَ إِلَى قَصْرِ فِرْعَوْنَ، فَالْتَقَطَهُ أَهْلُ الْقَصْرِ، وَأَحَبَّتْهُ امْرَأَةُ فِرْعَوْنَ وَقَالَتْ: قُرَّتُ عَيْنٍ لِي وَلَكَ، لَا تَقْتُلُوهُ. وَرَفَضَ الرَّضِيعُ كُلَّ الْمُرْضِعَاتِ، حَتَّى دَلَّتْهُمْ أُخْتُهُ عَلَى أُمِّهِ، فَرَدَّهُ اللَّهُ إِلَى أُمِّهِ كَيْ تَقَرَّ عَيْنُهَا وَلَا تَحْزَنَ، كَمَا وَعَدَهَا.',
-   'كَبِرَ مُوسَى، وَخَرَجَ مِنْ مِصْرَ إِلَى أَرْضِ مَدْيَنَ، فَوَجَدَ عِنْدَ بِئْرِهَا فَتَاتَيْنِ تَنْتَظِرَانِ بِغَنَمِهِمَا، فَسَقَى لَهُمَا بِقُوَّتِهِ وَأَدَبِهِ. فَدَعَاهُ أَبُوهُمَا الشَّيْخُ الصَّالِحُ وَزَوَّجَهُ إِحْدَى ابْنَتَيْهِ، فَعَاشَ مُوسَى فِي مَدْيَنَ سِنِينَ يَرْعَى الْغَنَمَ.',
-   'فِي طَرِيقِ عَوْدَتِهِ إِلَى مِصْرَ، رَأَى مُوسَى نَارًا عِنْدَ جَبَلِ الطُّورِ، فَذَهَبَ إِلَيْهَا، فَنَادَاهُ اللَّهُ فِي الْوَادِي الْمُقَدَّسِ طُوًى وَكَلَّمَهُ تَكْلِيمًا، وَأَمَرَهُ أَنْ يَذْهَبَ إِلَى فِرْعَوْنَ يَدْعُوهُ إِلَى اللَّهِ. وَأَعْطَاهُ اللَّهُ آيَتَيْنِ عَظِيمَتَيْنِ: عَصَاهُ الَّتِي تَصِيرُ ثُعْبَانًا مُبِينًا، وَيَدَهُ الَّتِي تَخْرُجُ بَيْضَاءَ مِنْ غَيْرِ سُوءٍ.',
-   'دَعَا مُوسَى فِرْعَوْنَ إِلَى عِبَادَةِ اللَّهِ فَاسْتَكْبَرَ وَأَبَى، فَأَخْرَجَ اللَّهُ مُوسَى وَبَنِي إِسْرَائِيلَ مِنْ مِصْرَ لَيْلًا، فَتَبِعَهُمْ فِرْعَوْنُ بِجُنُودِهِ حَتَّى وَصَلُوا إِلَى الْبَحْرِ. فَأَوْحَى اللَّهُ إِلَى مُوسَى أَنْ يَضْرِبَ بِعَصَاهُ الْبَحْرَ، فَانْشَقَّ الْبَحْرُ وَصَارَ فِيهِ طَرِيقٌ يَابِسٌ، فَعَبَرَ مُوسَى وَمَنْ مَعَهُ سَالِمِينَ، وَأَغْرَقَ اللَّهُ فِرْعَوْنَ وَجُنُودَهُ.'
-  ],
-  quiz:{q:'بِمَاذَا ضَرَبَ مُوسَى الْبَحْرَ فَانْشَقَّ؟', opts:['بِعَصَاهُ','بِيَدِهِ','بِسَيْفِهِ'], a:'بِعَصَاهُ', why:'قَالَ اللَّهُ فِي سُورَةِ الشُّعَرَاءِ: فَأَوْحَيْنَا إِلَى مُوسَى أَنِ اضْرِبْ بِعَصَاكَ الْبَحْرَ فَانْفَلَقَ.'}},
- {id:'ayyub', t:'سيدنا أيوب عليه السلام', tag:'من أنبياء الله — نبي الصبر', scene:'ayyub', c1:'#33691E', c2:'#7CB342',
-  parts:[
-   'كَانَ أَيُّوبُ عَلَيْهِ السَّلَامُ نَبِيًّا صَالِحًا، أَنْعَمَ اللَّهُ عَلَيْهِ بِمَالٍ كَثِيرٍ وَأَوْلَادٍ وَصِحَّةٍ، فَكَانَ شَاكِرًا لِلَّهِ مُحْسِنًا إِلَى النَّاسِ، لَا تُنْسِيهِ النِّعْمَةُ ذِكْرَ رَبِّهِ أَبَدًا.',
-   'ثُمَّ ابْتَلَاهُ اللَّهُ ابْتِلَاءً شَدِيدًا: فَذَهَبَ مَالُهُ، وَمَاتَ أَوْلَادُهُ، وَمَرِضَ جِسْمُهُ مَرَضًا طَوِيلًا سِنِينَ عَدِيدَةً. فَلَمْ يَجْزَعْ أَيُّوبُ وَلَمْ يَعْتَرِضْ عَلَى قَضَاءِ اللَّهِ، وَبَقِيَ لِسَانُهُ رَطْبًا بِذِكْرِ اللَّهِ وَحَمْدِهِ.',
-   'طَالَ الْبَلَاءُ بِأَيُّوبَ، فَتَوَجَّهَ إِلَى رَبِّهِ بِالدُّعَاءِ الْمُبَارَكِ الَّذِي عَلَّمَنَا إِيَّاهُ الْقُرْآنُ: أَنِّي مَسَّنِيَ الضُّرُّ وَأَنْتَ أَرْحَمُ الرَّاحِمِينَ. فَاسْتَجَابَ اللَّهُ لَهُ وَكَشَفَ مَا بِهِ مِنْ ضُرٍّ.',
-   'قَالَ اللَّهُ لِأَيُّوبَ: ارْكُضْ بِرِجْلِكَ، هَذَا مُغْتَسَلٌ بَارِدٌ وَشَرَابٌ. فَضَرَبَ الْأَرْضَ بِرِجْلِهِ فَنَبَعَ مَاءٌ بَارِدٌ، فَاغْتَسَلَ مِنْهُ وَشَرِبَ، فَشَفَاهُ اللَّهُ وَعَادَتْ إِلَيْهِ صِحَّتُهُ وَقُوَّتُهُ بِإِذْنِ اللَّهِ.',
-   'وَرَدَّ اللَّهُ عَلَى أَيُّوبَ أَهْلَهُ وَمِثْلَهُمْ مَعَهُمْ، وَأَغْنَاهُ بَعْدَ فَقْرِهِ، رَحْمَةً مِنْ عِنْدِهِ وَذِكْرَى لِلْعَابِدِينَ. وَمَدَحَهُ اللَّهُ فِي كِتَابِهِ فَقَالَ: إِنَّا وَجَدْنَاهُ صَابِرًا، نِعْمَ الْعَبْدُ إِنَّهُ أَوَّابٌ. فَصَارَ أَيُّوبُ مَثَلًا لِلنَّاسِ كُلِّهِمْ فِي الصَّبْرِ الْجَمِيلِ عَلَى الْبَلَاءِ.'
-  ],
-  quiz:{q:'مَاذَا قَالَ أَيُّوبُ فِي دُعَائِهِ لِرَبِّهِ؟', opts:['أَنِّي مَسَّنِيَ الضُّرُّ وَأَنْتَ أَرْحَمُ الرَّاحِمِينَ','لَا أُرِيدُ الشِّفَاءَ','أَنَا أَقْوَى النَّاسِ'], a:'أَنِّي مَسَّنِيَ الضُّرُّ وَأَنْتَ أَرْحَمُ الرَّاحِمِينَ', why:'هَذَا دُعَاؤُهُ فِي سُورَةِ الْأَنْبِيَاءِ، وَبِهِ اسْتَجَابَ اللَّهُ لَهُ وَكَشَفَ عَنْهُ الضُّرَّ.'}},
- {id:'sulayman', t:'سيدنا سليمان عليه السلام', tag:'من أنبياء الله', scene:'sulayman', c1:'#1A237E', c2:'#3949AB',
-  parts:[
-   'وَرِثَ سُلَيْمَانُ عَلَيْهِ السَّلَامُ أَبَاهُ دَاوُدَ فِي النُّبُوَّةِ وَالْمُلْكِ، وَعَلَّمَهُ اللَّهُ لُغَةَ الطَّيْرِ وَالْحَيَوَانِ، وَآتَاهُ مِنْ كُلِّ شَيْءٍ، وَسَخَّرَ لَهُ الْجِنَّ وَالْإِنْسَ وَالطَّيْرَ جُنُودًا بِأَمْرِ اللَّهِ.',
-   'وَهُوَ فَتًى صَغِيرٌ، جَاءَ رَجُلَانِ إِلَى أَبِيهِ دَاوُدَ يَخْتَصِمَانِ فِي غَنَمٍ أَكَلَتْ زَرْعَ أَحَدِهِمَا لَيْلًا. فَقَضَى دَاوُدُ بِحُكْمٍ، فَفَهَّمَ اللَّهُ سُلَيْمَانَ حُكْمًا أَصْوَبَ يَجْمَعُ الْعَدْلَ وَالرَّحْمَةَ، فَأُعْجِبَ أَبُوهُ بِفَهْمِهِ، وَكَانَ ذَلِكَ مِنْ فَضْلِ اللَّهِ عَلَيْهِ.',
-   'سَارَ سُلَيْمَانُ يَوْمًا بِجُنُودِهِ حَتَّى أَتَوْا عَلَى وَادِي النَّمْلِ، فَقَالَتْ نَمْلَةٌ: يَا أَيُّهَا النَّمْلُ ادْخُلُوا مَسَاكِنَكُمْ لَا يَحْطِمَنَّكُمْ سُلَيْمَانُ وَجُنُودُهُ وَهُمْ لَا يَشْعُرُونَ. فَسَمِعَهَا سُلَيْمَانُ فَتَبَسَّمَ ضَاحِكًا مِنْ قَوْلِهَا، وَشَكَرَ اللَّهَ عَلَى نِعْمَتِهِ وَدَعَاهُ أَنْ يُوَفِّقَهُ لِشُكْرِهَا وَالْعَمَلِ الصَّالِحِ.',
-   'تَفَقَّدَ سُلَيْمَانُ الطَّيْرَ فَلَمْ يَجِدِ الْهُدْهُدَ، ثُمَّ جَاءَ الْهُدْهُدُ بِخَبَرٍ عَظِيمٍ: رَأَى فِي بِلَادِ سَبَأٍ مَلِكَةً اسْمُهَا بَلْقِيسُ لَهَا عَرْشٌ عَظِيمٌ، وَقَوْمُهَا يَسْجُدُونَ لِلشَّمْسِ مِنْ دُونِ اللَّهِ. فَكَتَبَ سُلَيْمَانُ إِلَيْهَا كِتَابًا يَدْعُوهَا وَقَوْمَهَا إِلَى الْإِسْلَامِ لِلَّهِ رَبِّ الْعَالَمِينَ.',
-   'جَاءَتْ بَلْقِيسُ إِلَى سُلَيْمَانَ، فَرَأَتْ آيَاتِ اللَّهِ وَمُلْكًا عَظِيمًا، وَدَخَلَتِ الصَّرْحَ الْمُمَرَّدَ مِنْ زُجَاجٍ فَوْقَ الْمَاءِ فَظَنَّتْهُ مَاءً. فَلَمَّا عَلِمَتِ الْحَقِيقَةَ أَسْلَمَتْ وَقَالَتْ: رَبِّ إِنِّي ظَلَمْتُ نَفْسِي وَأَسْلَمْتُ مَعَ سُلَيْمَانَ لِلَّهِ رَبِّ الْعَالَمِينَ.'
-  ],
-  quiz:{q:'أَيُّ طَائِرٍ جَاءَ سُلَيْمَانَ بِخَبَرِ الْمَلِكَةِ بَلْقِيسَ؟', opts:['الْهُدْهُدُ','الْغُرَابُ','الْحَمَامَةُ'], a:'الْهُدْهُدُ', why:'حَكَى اللَّهُ خَبَرَ الْهُدْهُدِ وَمَلِكَةِ سَبَأَ فِي سُورَةِ النَّمْلِ.'}},
- {id:'salih', t:'سيدنا صالح عليه السلام', tag:'من أنبياء الله', scene:'salih', c1:'#6D4C41', c2:'#A1887F',
-  parts:[
-   'أَرْسَلَ اللَّهُ صَالِحًا عَلَيْهِ السَّلَامُ إِلَى قَوْمِ ثَمُودَ، وَهُمْ قَوْمٌ أَقْوِيَاءُ كَانُوا يَنْحِتُونَ مِنَ الْجِبَالِ بُيُوتًا عَظِيمَةً وَيَعِيشُونَ فِي نِعَمٍ كَثِيرَةٍ. فَدَعَاهُمْ صَالِحٌ إِلَى عِبَادَةِ اللَّهِ وَحْدَهُ، وَذَكَّرَهُمْ بِنِعَمِ اللَّهِ عَلَيْهِمْ، فَكَذَّبَهُ الْمُسْتَكْبِرُونَ مِنْهُمْ.',
-   'طَلَبَ الْقَوْمُ مِنْ صَالِحٍ آيَةً تَدُلُّ عَلَى صِدْقِهِ، فَأَعْطَاهُمُ اللَّهُ نَاقَةً عَظِيمَةً خَلَقَهَا لَهُمْ بِقُدْرَتِهِ، وَقَالَ صَالِحٌ: هَذِهِ نَاقَةُ اللَّهِ لَكُمْ آيَةً، فَذَرُوهَا تَأْكُلْ فِي أَرْضِ اللَّهِ وَلَا تَمَسُّوهَا بِسُوءٍ فَيَأْخُذَكُمْ عَذَابٌ قَرِيبٌ.',
-   'قَسَمَ اللَّهُ الْمَاءَ بَيْنَ النَّاقَةِ وَالْقَوْمِ: لَهَا شِرْبُ يَوْمٍ وَلَهُمْ شِرْبُ يَوْمٍ مَعْلُومٍ، فَكَانَتِ النَّاقَةُ تَشْرَبُ فِي يَوْمِهَا وَتَسْقِي الْقَوْمَ لَبَنًا كَثِيرًا يَكْفِيهِمْ. وَمَعَ هَذِهِ النِّعْمَةِ الْعَظِيمَةِ ظَلَّ الْمُفْسِدُونَ يُضْمِرُونَ لَهَا الشَّرَّ.',
-   'اتَّفَقَ تِسْعَةُ رِجَالٍ مُفْسِدِينَ فِي الْمَدِينَةِ عَلَى قَتْلِ النَّاقَةِ، فَعَقَرُوهَا وَعَتَوْا عَنْ أَمْرِ رَبِّهِمْ، وَقَالُوا لِصَالِحٍ مُسْتَهْزِئِينَ: ائْتِنَا بِمَا تَعِدُنَا إِنْ كُنْتَ مِنَ الْمُرْسَلِينَ. فَقَالَ لَهُمْ صَالِحٌ: تَمَتَّعُوا فِي دَارِكُمْ ثَلَاثَةَ أَيَّامٍ، ذَلِكَ وَعْدٌ غَيْرُ مَكْذُوبٍ.',
-   'بَعْدَ ثَلَاثَةِ أَيَّامٍ جَاءَهُمْ عَذَابُ اللَّهِ: صَيْحَةٌ وَرَجْفَةٌ شَدِيدَةٌ، فَأَصْبَحُوا فِي دَارِهِمْ جَاثِمِينَ. وَنَجَّى اللَّهُ صَالِحًا وَالَّذِينَ آمَنُوا مَعَهُ بِرَحْمَةٍ مِنْهُ. وَبَقِيَتْ بُيُوتُ ثَمُودَ الْمَنْحُوتَةُ فِي الْجِبَالِ عِبْرَةً لِمَنْ جَاءَ بَعْدَهُمْ.'
-  ],
-  quiz:{q:'مَا الْآيَةُ الَّتِي أَعْطَاهَا اللَّهُ صَالِحًا لِقَوْمِهِ؟', opts:['نَاقَةٌ عَظِيمَةٌ','سَفِينَةٌ كَبِيرَةٌ','عَصًا تَتَحَوَّلُ إِلَى ثُعْبَانٍ'], a:'نَاقَةٌ عَظِيمَةٌ', why:'قَالَ اللَّهُ فِي سُورَةِ هُودٍ: وَيَا قَوْمِ هَذِهِ نَاقَةُ اللَّهِ لَكُمْ آيَةً.'}},
- {id:'ismail', t:'سيدنا إسماعيل عليه السلام', tag:'من أنبياء الله — صادق الوعد', scene:'ismail', c1:'#7A4E00', c2:'#C98A2D',
-  parts:[
-   'أَمَرَ اللَّهُ إِبْرَاهِيمَ عَلَيْهِ السَّلَامُ أَنْ يَأْخُذَ زَوْجَتَهُ هَاجَرَ وَابْنَهُمَا الرَّضِيعَ إِسْمَاعِيلَ إِلَى وَادِي مَكَّةَ، وَهُوَ وَادٍ لَا زَرْعَ فِيهِ وَلَا مَاءَ. فَلَمَّا أَرَادَ إِبْرَاهِيمُ أَنْ يَنْصَرِفَ، قَالَتْ لَهُ هَاجَرُ: آللَّهُ أَمَرَكَ بِهَذَا؟ قَالَ: نَعَمْ. قَالَتْ بِقَلْبٍ مُؤْمِنٍ: إِذَنْ لَا يُضَيِّعُنَا اللَّهُ أَبَدًا.',
-   'نَفِدَ الْمَاءُ الَّذِي مَعَ هَاجَرَ، فَصَارَتْ تَبْحَثُ لِصَغِيرِهَا الْعَطْشَانِ عَنْ مَاءٍ، تَصْعَدُ جَبَلَ الصَّفَا ثُمَّ جَبَلَ الْمَرْوَةِ، سَبْعَ مَرَّاتٍ ذَهَابًا وَإِيَابًا. فَأَكْرَمَهَا اللَّهُ وَفَجَّرَ لِإِسْمَاعِيلَ مَاءَ زَمْزَمَ مِنْ تَحْتِ قَدَمَيْهِ، فَشَرِبَتْ هَاجَرُ وَأَرْضَعَتْ صَغِيرَهَا، وَصَارَتْ زَمْزَمُ بِئْرًا مُبَارَكَةً لَا تَنْقَطِعُ إِلَى يَوْمِنَا هَذَا.',
-   'كَبِرَ إِسْمَاعِيلُ فِي مَكَّةَ بَيْنَ قَبِيلَةِ جُرْهُمٍ، فَتَعَلَّمَ مِنْهُمُ الْعَرَبِيَّةَ، وَصَارَ شَابًّا صَادِقًا أَمِينًا يُحِبُّهُ النَّاسُ. وَوَصَفَهُ اللَّهُ فِي الْقُرْآنِ فَقَالَ: إِنَّهُ كَانَ صَادِقَ الْوَعْدِ وَكَانَ رَسُولًا نَبِيًّا، فَإِذَا وَعَدَ وَفَى بِوَعْدِهِ دَائِمًا.',
-   'رَأَى إِبْرَاهِيمُ فِي الْمَنَامِ أَنَّهُ يَذْبَحُ ابْنَهُ إِسْمَاعِيلَ، وَرُؤْيَا الْأَنْبِيَاءِ وَحْيٌ مِنَ اللَّهِ. فَقَالَ لِابْنِهِ: يَا بُنَيَّ، إِنِّي أَرَى فِي الْمَنَامِ أَنِّي أَذْبَحُكَ فَانْظُرْ مَاذَا تَرَى؟ فَقَالَ إِسْمَاعِيلُ بِطَاعَةٍ وَصَبْرٍ عَجِيبٍ: يَا أَبَتِ، افْعَلْ مَا تُؤْمَرُ، سَتَجِدُنِي إِنْ شَاءَ اللَّهُ مِنَ الصَّابِرِينَ.',
-   'فَلَمَّا سَلَّمَ الْأَبُ وَالِابْنُ لِأَمْرِ اللَّهِ، نَادَى اللَّهُ إِبْرَاهِيمَ أَنْ قَدْ صَدَّقْتَ الرُّؤْيَا، وَفَدَى إِسْمَاعِيلَ بِذِبْحٍ عَظِيمٍ. ثُمَّ بَنَى إِبْرَاهِيمُ وَإِسْمَاعِيلُ مَعًا الْكَعْبَةَ بَيْتَ اللَّهِ الْحَرَامِ، يَرْفَعَانِ قَوَاعِدَهَا وَيَدْعُوَانِ: رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ. وَكَانَ إِسْمَاعِيلُ يَأْمُرُ أَهْلَهُ بِالصَّلَاةِ وَالزَّكَاةِ، وَكَانَ عِنْدَ رَبِّهِ مَرْضِيًّا.'
-  ],
-  quiz:{q:'مَاذَا قَالَ إِسْمَاعِيلُ لِأَبِيهِ حِينَ أَخْبَرَهُ بِالرُّؤْيَا؟', opts:['يَا أَبَتِ افْعَلْ مَا تُؤْمَرُ سَتَجِدُنِي إِنْ شَاءَ اللَّهُ مِنَ الصَّابِرِينَ','لَا أُرِيدُ أَنْ أُطِيعَ','سَأَهْرُبُ بَعِيدًا'], a:'يَا أَبَتِ افْعَلْ مَا تُؤْمَرُ سَتَجِدُنِي إِنْ شَاءَ اللَّهُ مِنَ الصَّابِرِينَ', why:'هَذَا قَوْلُهُ فِي سُورَةِ الصَّافَّاتِ، وَفَدَاهُ اللَّهُ بِذِبْحٍ عَظِيمٍ.'}},
- {id:'yaqub', t:'سيدنا يعقوب عليه السلام', tag:'من أنبياء الله — نبي الصبر والأمل', scene:'yaqub', c1:'#3D2C5C', c2:'#7A5FA8',
-  parts:[
-   'يَعْقُوبُ عَلَيْهِ السَّلَامُ نَبِيٌّ كَرِيمٌ، أَبُوهُ إِسْحَاقُ وَجَدُّهُ إِبْرَاهِيمُ عَلَيْهِمَا السَّلَامُ، فَهُوَ مِنْ بَيْتِ النُّبُوَّةِ. رَزَقَهُ اللَّهُ اثْنَيْ عَشَرَ ابْنًا، وَكَانَ أَصْغَرُهُمْ يُوسُفُ وَبِنْيَامِينُ، وَكَانَ يُحِبُّهُمْ وَيُعَلِّمُهُمْ عِبَادَةَ اللَّهِ وَحْدَهُ.',
-   'حَسَدَ الْإِخْوَةُ الْكِبَارُ أَخَاهُمْ يُوسُفَ، فَأَخَذُوهُ مَعَهُمْ وَأَلْقَوْهُ فِي الْبِئْرِ، ثُمَّ جَاءُوا إِلَى أَبِيهِمْ عِشَاءً يَبْكُونَ وَمَعَهُمْ قَمِيصُ يُوسُفَ عَلَيْهِ دَمٌ كَذِبٌ، وَقَالُوا: أَكَلَهُ الذِّئْبُ. فَقَالَ يَعْقُوبُ بِصَبْرِ الْأَنْبِيَاءِ: بَلْ سَوَّلَتْ لَكُمْ أَنْفُسُكُمْ أَمْرًا، فَصَبْرٌ جَمِيلٌ وَاللَّهُ الْمُسْتَعَانُ عَلَى مَا تَصِفُونَ.',
-   'طَالَ فِرَاقُ يُوسُفَ سِنِينَ كَثِيرَةً، وَحَزِنَ يَعْقُوبُ حُزْنًا شَدِيدًا حَتَّى ابْيَضَّتْ عَيْنَاهُ مِنَ الْحُزْنِ فَصَارَ لَا يُبْصِرُ، وَهُوَ يَكْتُمُ حُزْنَهُ فِي قَلْبِهِ وَلَا يَشْكُو إِلَّا إِلَى اللَّهِ. وَمَعَ ذَلِكَ كُلِّهِ لَمْ يَفْقِدِ الْأَمَلَ فِي رَحْمَةِ اللَّهِ يَوْمًا وَاحِدًا.',
-   'قَالَ يَعْقُوبُ لِأَبْنَائِهِ: يَا بَنِيَّ، اذْهَبُوا فَتَحَسَّسُوا مِنْ يُوسُفَ وَأَخِيهِ وَلَا تَيْأَسُوا مِنْ رَوْحِ اللَّهِ، إِنَّهُ لَا يَيْأَسُ مِنْ رَوْحِ اللَّهِ إِلَّا الْقَوْمُ الْكَافِرُونَ. فَذَهَبَ الْأَبْنَاءُ إِلَى مِصْرَ، فَوَجَدُوا يُوسُفَ قَدْ صَارَ عَزِيزًا أَمِينًا عَلَى خَزَائِنِ الْأَرْضِ، وَعَرَفُوهُ وَنَدِمُوا عَلَى مَا فَعَلُوا بِهِ.',
-   'أَرْسَلَ يُوسُفُ قَمِيصَهُ مَعَ إِخْوَتِهِ إِلَى أَبِيهِ، فَلَمَّا جَاءَ الْبَشِيرُ وَأَلْقَى الْقَمِيصَ عَلَى وَجْهِ يَعْقُوبَ ارْتَدَّ بَصِيرًا بِإِذْنِ اللَّهِ، وَعَادَ إِلَيْهِ بَصَرُهُ. ثُمَّ سَافَرَ يَعْقُوبُ وَأَهْلُهُ إِلَى مِصْرَ وَاجْتَمَعَ الشَّمْلُ بَعْدَ فِرَاقٍ طَوِيلٍ. وَعِنْدَ مَوْتِهِ أَوْصَى يَعْقُوبُ أَبْنَاءَهُ أَنْ يَعْبُدُوا اللَّهَ وَحْدَهُ وَلَا يُشْرِكُوا بِهِ شَيْئًا، فَقَالُوا: نَعْبُدُ إِلَهَكَ وَإِلَهَ آبَائِكَ إِبْرَاهِيمَ وَإِسْمَاعِيلَ وَإِسْحَاقَ إِلَهًا وَاحِدًا وَنَحْنُ لَهُ مُسْلِمُونَ.'
-  ],
-  quiz:{q:'مَاذَا حَدَثَ لِيَعْقُوبَ حِينَ أُلْقِيَ قَمِيصُ يُوسُفَ عَلَى وَجْهِهِ؟', opts:['ارْتَدَّ بَصِيرًا وَعَادَ إِلَيْهِ بَصَرُهُ','نَامَ نَوْمًا طَوِيلًا','بَكَى أَكْثَرَ مِنْ قَبْلُ'], a:'ارْتَدَّ بَصِيرًا وَعَادَ إِلَيْهِ بَصَرُهُ', why:'قَالَ اللَّهُ فِي سُورَةِ يُوسُفَ: فَلَمَّا أَنْ جَاءَ الْبَشِيرُ أَلْقَاهُ عَلَى وَجْهِهِ فَارْتَدَّ بَصِيرًا.'}},
- {id:'dawud', t:'سيدنا داود عليه السلام', tag:'من أنبياء الله', scene:'dawud', c1:'#37474F', c2:'#78909C',
-  parts:[
-   'كَانَ دَاوُدُ عَلَيْهِ السَّلَامُ فَتًى مُؤْمِنًا شُجَاعًا فِي جَيْشِ الْمَلِكِ الصَّالِحِ طَالُوتَ، وَخَرَجَ الْجَيْشُ لِقِتَالِ جَالُوتَ الظَّالِمِ وَجُنُودِهِ. فَتَقَدَّمَ دَاوُدُ بِقَلْبٍ ثَابِتٍ مُتَوَكِّلٍ عَلَى اللَّهِ، فَقَتَلَ جَالُوتَ بِإِذْنِ اللَّهِ، وَهَزَمَ اللَّهُ الْجَيْشَ الظَّالِمَ. وَآتَى اللَّهُ دَاوُدَ الْمُلْكَ وَالْحِكْمَةَ وَعَلَّمَهُ مِمَّا يَشَاءُ.',
-   'أَنْزَلَ اللَّهُ عَلَى دَاوُدَ كِتَابَ الزَّبُورِ، وَآتَاهُ صَوْتًا حَسَنًا جَمِيلًا يَقْرَأُ بِهِ كِتَابَ اللَّهِ. وَسَخَّرَ اللَّهُ مَعَهُ الْجِبَالَ وَالطَّيْرَ تُسَبِّحُ مَعَهُ صَبَاحًا وَمَسَاءً، فَكَانَتِ الْجِبَالُ الشَّامِخَةُ وَالطُّيُورُ فِي السَّمَاءِ تُرَدِّدُ مَعَهُ تَسْبِيحَ اللَّهِ وَحَمْدَهُ.',
-   'وَأَلَانَ اللَّهُ لِدَاوُدَ الْحَدِيدَ، فَصَارَ يَصْنَعُ بِهِ بِيَدَيْهِ دُرُوعًا قَوِيَّةً وَاسِعَةً تَحْمِي الْمُقَاتِلِينَ. وَمَعَ أَنَّهُ كَانَ مَلِكًا عَظِيمًا، كَانَ يَأْكُلُ مِنْ كَسْبِ يَدِهِ وَعَمَلِهِ، وَيُعَلِّمُنَا أَنَّ الْعَمَلَ الشَّرِيفَ عِبَادَةٌ يُحِبُّهَا اللَّهُ.',
-   'جَاءَ دَاوُدَ رَجُلَانِ يَخْتَصِمَانِ: أَحَدُهُمَا لَهُ تِسْعٌ وَتِسْعُونَ نَعْجَةً، وَالْآخَرُ لَهُ نَعْجَةٌ وَاحِدَةٌ فَطَلَبَ أَخُوهُ أَنْ يَأْخُذَهَا مِنْهُ أَيْضًا. فَقَضَى دَاوُدُ بَيْنَهُمَا، ثُمَّ عَلِمَ أَنَّ اللَّهَ ابْتَلَاهُ بِهَذِهِ الْخُصُومَةِ، فَاسْتَغْفَرَ رَبَّهُ وَخَرَّ سَاجِدًا تَائِبًا إِلَى اللَّهِ، فَغَفَرَ اللَّهُ لَهُ وَقَرَّبَهُ إِلَيْهِ.',
-   'كَانَ دَاوُدُ كَثِيرَ الْعِبَادَةِ: يَصُومُ يَوْمًا وَيُفْطِرُ يَوْمًا، وَيَقُومُ مِنَ اللَّيْلِ يُصَلِّي وَيَدْعُو رَبَّهُ. وَمَدَحَهُ اللَّهُ فِي كِتَابِهِ فَقَالَ: اذْكُرْ عَبْدَنَا دَاوُدَ ذَا الْأَيْدِ، إِنَّهُ أَوَّابٌ، أَيْ كَثِيرُ الرُّجُوعِ إِلَى اللَّهِ بِالتَّوْبَةِ وَالطَّاعَةِ. فَصَارَ دَاوُدُ قُدْوَةً فِي الْقُوَّةِ وَالْعَدْلِ وَكَثْرَةِ الْعِبَادَةِ.'
-  ],
-  quiz:{q:'مَاذَا سَخَّرَ اللَّهُ مَعَ دَاوُدَ يُسَبِّحُ مَعَهُ؟', opts:['الْجِبَالَ وَالطَّيْرَ','الْبَحْرَ وَالْأَسْمَاكَ','الرِّيحَ وَالْمَطَرَ'], a:'الْجِبَالَ وَالطَّيْرَ', why:'قَالَ اللَّهُ فِي سُورَةِ ص: وَسَخَّرْنَا مَعَ دَاوُدَ الْجِبَالَ يُسَبِّحْنَ وَالطَّيْرَ.'}},
- {id:'zakariya', t:'سيدنا زكريا ويحيى عليهما السلام', tag:'من أنبياء الله', scene:'zakariya', c1:'#3B4A6B', c2:'#7C93B8',
-  parts:[
-   'كَانَ زَكَرِيَّا عَلَيْهِ السَّلَامُ نَبِيًّا صَالِحًا يَعْبُدُ اللَّهَ وَيُعَلِّمُ النَّاسَ الْخَيْرَ، وَكَانَ يَكْفُلُ مَرْيَمَ ابْنَةَ عِمْرَانَ وَيَرْعَاهَا فِي مِحْرَابِهَا. وَكُلَّمَا دَخَلَ عَلَيْهَا زَكَرِيَّا الْمِحْرَابَ وَجَدَ عِنْدَهَا رِزْقًا وَطَعَامًا، فَقَالَ: يَا مَرْيَمُ، أَنَّى لَكِ هَذَا؟ قَالَتْ: هُوَ مِنْ عِنْدِ اللَّهِ، إِنَّ اللَّهَ يَرْزُقُ مَنْ يَشَاءُ بِغَيْرِ حِسَابٍ.',
-   'رَأَى زَكَرِيَّا كَرَامَةَ اللَّهِ لِمَرْيَمَ، فَاشْتَاقَ قَلْبُهُ إِلَى وَلَدٍ صَالِحٍ، وَكَانَ قَدْ كَبِرَ فِي السِّنِّ وَامْرَأَتُهُ لَا تُنْجِبُ. فَدَعَا رَبَّهُ دُعَاءً خَفِيًّا مِنْ قَلْبِهِ: رَبِّ هَبْ لِي مِنْ لَدُنْكَ ذُرِّيَّةً طَيِّبَةً، إِنَّكَ سَمِيعُ الدُّعَاءِ. وَكَانَ وَاثِقًا أَنَّ اللَّهَ قَادِرٌ عَلَى كُلِّ شَيْءٍ.',
-   'فَنَادَتْهُ الْمَلَائِكَةُ وَهُوَ قَائِمٌ يُصَلِّي فِي الْمِحْرَابِ: إِنَّ اللَّهَ يُبَشِّرُكَ بِغُلَامٍ اسْمُهُ يَحْيَى، يَكُونُ سَيِّدًا صَالِحًا وَنَبِيًّا مِنَ الصَّالِحِينَ. فَقَالَ زَكَرِيَّا مُتَعَجِّبًا فَرِحًا: رَبِّ، اجْعَلْ لِي آيَةً. فَجَعَلَ اللَّهُ آيَتَهُ أَلَّا يُكَلِّمَ النَّاسَ ثَلَاثَةَ أَيَّامٍ إِلَّا بِالْإِشَارَةِ، وَأَمَرَهُ أَنْ يُسَبِّحَ اللَّهَ كَثِيرًا صَبَاحًا وَمَسَاءً.',
-   'وُلِدَ يَحْيَى عَلَيْهِ السَّلَامُ، فَآتَاهُ اللَّهُ الْحِكْمَةَ وَهُوَ صَبِيٌّ صَغِيرٌ، وَقَالَ لَهُ: يَا يَحْيَى، خُذِ الْكِتَابَ بِقُوَّةٍ. وَآتَاهُ اللَّهُ حَنَانًا وَطَهَارَةً، فَكَانَ تَقِيًّا صَالِحًا، بَرًّا بِوَالِدَيْهِ لَطِيفًا بِهِمَا، وَلَمْ يَكُنْ جَبَّارًا عَصِيًّا.',
-   'كَبِرَ يَحْيَى فَصَارَ يَدْعُو قَوْمَهُ إِلَى عِبَادَةِ اللَّهِ وَحْدَهُ وَإِلَى الْعَمَلِ الصَّالِحِ، عَاشَ زَاهِدًا قَرِيبًا مِنَ اللَّهِ. وَظَلَّ زَكَرِيَّا وَيَحْيَى عَلَيْهِمَا السَّلَامُ مَثَلًا جَمِيلًا لِلنَّاسِ: زَكَرِيَّا يُعَلِّمُنَا أَلَّا نَيْأَسَ أَبَدًا مِنَ الدُّعَاءِ، وَيَحْيَى يُعَلِّمُنَا الطُّهْرَ وَبِرَّ الْوَالِدَيْنِ وَالْقُرْبَ مِنَ اللَّهِ.'
-  ],
-  quiz:{q:'بِمَاذَا بَشَّرَتِ الْمَلَائِكَةُ زَكَرِيَّا وَهُوَ يُصَلِّي فِي الْمِحْرَابِ؟', opts:['بِغُلَامٍ اسْمُهُ يَحْيَى','بِمَالٍ كَثِيرٍ','بِقَصْرٍ عَظِيمٍ'], a:'بِغُلَامٍ اسْمُهُ يَحْيَى', why:'قَالَ اللَّهُ فِي سُورَةِ آلِ عِمْرَانَ: فَنَادَتْهُ الْمَلَائِكَةُ وَهُوَ قَائِمٌ يُصَلِّي فِي الْمِحْرَابِ أَنَّ اللَّهَ يُبَشِّرُكَ بِيَحْيَى.'}},
- {id:'hud', t:'سيدنا هود عليه السلام', tag:'من أنبياء الله', scene:'hud', c1:'#6A3B12', c2:'#B0762E',
-  parts:[
-   'أَرْسَلَ اللَّهُ هُودًا عَلَيْهِ السَّلَامُ إِلَى قَوْمِ عَادٍ، وَهُمْ قَوْمٌ أَقْوِيَاءُ طِوَالُ الْأَجْسَامِ، بَنَوْا مَدِينَةً عَظِيمَةً اسْمُهَا إِرَمُ ذَاتُ الْعِمَادِ، لَمْ يُخْلَقْ مِثْلُهَا فِي الْبِلَادِ. فَقَالَ لَهُمْ هُودٌ: يَا قَوْمِ، اعْبُدُوا اللَّهَ مَا لَكُمْ مِنْ إِلَهٍ غَيْرُهُ، أَفَلَا تَتَّقُونَ؟',
-   'ذَكَّرَهُمْ هُودٌ بِنِعَمِ اللَّهِ عَلَيْهِمْ: جَعَلَهُمْ خُلَفَاءَ مِنْ بَعْدِ قَوْمِ نُوحٍ، وَزَادَهُمْ فِي الْخَلْقِ قُوَّةً وَبَسْطَةً، وَأَمَدَّهُمْ بِأَنْعَامٍ وَبَنِينَ وَجَنَّاتٍ وَعُيُونٍ. وَقَالَ لَهُمْ: اسْتَغْفِرُوا رَبَّكُمْ ثُمَّ تُوبُوا إِلَيْهِ يُرْسِلِ السَّمَاءَ عَلَيْكُمْ مِدْرَارًا وَيَزِدْكُمْ قُوَّةً إِلَى قُوَّتِكُمْ.',
-   'لَكِنَّ قَوْمَ عَادٍ تَكَبَّرُوا وَكَذَّبُوا هُودًا، وَقَالُوا مُسْتَكْبِرِينَ: مَنْ أَشَدُّ مِنَّا قُوَّةً؟ وَاتَّهَمُوا هُودًا بِالْكَذِبِ وَالسَّفَهِ، وَأَصَرُّوا عَلَى عِبَادَةِ الْأَصْنَامِ. فَقَالَ هُودٌ بِقَلْبٍ ثَابِتٍ: إِنِّي تَوَكَّلْتُ عَلَى اللَّهِ رَبِّي وَرَبِّكُمْ، فَلَا أَخَافُ مِنْكُمْ وَأَنَا عَلَى يَقِينٍ مِنْ رَبِّي.',
-   'أَمْسَكَ اللَّهُ عَنْهُمُ الْمَطَرَ سِنِينَ فَجَفَّتْ أَرْضُهُمْ، ثُمَّ رَأَوْا سَحَابًا عَظِيمًا قَادِمًا نَحْوَ أَوْدِيَتِهِمْ فَقَالُوا فَرِحِينَ: هَذَا عَارِضٌ مُمْطِرُنَا! فَقَالَ هُودٌ: بَلْ هُوَ مَا اسْتَعْجَلْتُمْ بِهِ، رِيحٌ فِيهَا عَذَابٌ أَلِيمٌ، تُدَمِّرُ كُلَّ شَيْءٍ بِأَمْرِ رَبِّهَا.',
-   'هَبَّتِ الرِّيحُ الْعَاتِيَةُ الشَّدِيدَةُ عَلَى قَوْمِ عَادٍ سَبْعَ لَيَالٍ وَثَمَانِيَةَ أَيَّامٍ مُتَتَابِعَةً، فَأَهْلَكَتِ الْكَافِرِينَ الْمُتَكَبِّرِينَ وَتَرَكَتْهُمْ كَأَنَّهُمْ أَعْجَازُ نَخْلٍ خَاوِيَةٍ. وَنَجَّى اللَّهُ هُودًا وَالَّذِينَ آمَنُوا مَعَهُ بِرَحْمَةٍ مِنْهُ. وَبَقِيَتْ قِصَّةُ عَادٍ عِبْرَةً لِلنَّاسِ: الْقُوَّةُ وَالْمَالُ لَا يَنْفَعَانِ صَاحِبَهُمَا إِذَا تَكَبَّرَ وَكَفَرَ بِاللَّهِ.'
-  ],
-  quiz:{q:'بِمَاذَا أَهْلَكَ اللَّهُ قَوْمَ عَادٍ الَّذِينَ كَذَّبُوا هُودًا؟', opts:['بِرِيحٍ شَدِيدَةٍ عَاتِيَةٍ','بِطُوفَانٍ مِنَ الْمَاءِ','بِنَارٍ مِنَ السَّمَاءِ'], a:'بِرِيحٍ شَدِيدَةٍ عَاتِيَةٍ', why:'قَالَ اللَّهُ فِي سُورَةِ الْحَاقَّةِ: وَأَمَّا عَادٌ فَأُهْلِكُوا بِرِيحٍ صَرْصَرٍ عَاتِيَةٍ.'}}
-];
-function storyCoverSVG(st){
-  var inner='';
-  if(st.scene==='yusuf'){
-    inner='<circle cx="128" cy="26" r="9" fill="#FFD54F"/><path d="M128 8v5M128 39v5M110 26h5M141 26h5M115 13l3.5 3.5M137.5 13 134 16.5" stroke="#FFD54F" stroke-width="2" stroke-linecap="round"/>'
-     +'<path d="M36 22a11 11 0 1 0 7 19A13 13 0 0 1 36 22Z" fill="#FFE082"/>'
-     +[[22,58],[48,70],[74,54],[100,72],[126,58],[148,74],[60,92],[92,90],[118,94],[140,92],[30,88]].map(function(p){ return '<path d="M'+p[0]+' '+(p[1]-6)+'l1.8 4 4 1.8-4 1.8-1.8 4-1.8-4-4-1.8 4-1.8z" fill="#FFD54F"/>'; }).join('')
-     +'<path d="M0 108q20-10 40 0t40 0 40 0 40 0v10H0z" fill="rgba(0,0,0,.18)"/>';
-  } else if(st.scene==='yunus'){
-    inner='<circle cx="134" cy="22" r="10" fill="#FFF3E0"/>'
-     +'<path d="M18 84q14-12 30-6 20 7 16 22-3 12-20 13-20 1-26-13-4-9 0-16Z" fill="#04382F"/><path d="M60 92q14-4 20 6-8 6-20 2z" fill="#04382F"/><circle cx="30" cy="92" r="2.4" fill="#B2DFDB"/>'
-     +'<path d="M0 62q13-8 26 0t26 0 26 0 26 0 26 0 26 0v8q-13 8-26 0t-26 0-26 0-26 0-26 0-26 0z" fill="rgba(255,255,255,.35)"/><path d="M0 104q13-8 26 0t26 0 26 0 26 0 26 0 26 0v14H0z" fill="rgba(0,0,0,.16)"/>';
-  } else if(st.scene==='nuh'){
-    inner='<circle cx="26" cy="20" r="9" fill="#FFE082"/><ellipse cx="118" cy="22" rx="17" ry="6" fill="rgba(255,255,255,.75)"/><ellipse cx="52" cy="14" rx="13" ry="5" fill="rgba(255,255,255,.6)"/>'
-     +'<path d="M42 78h76l-9 20H53z" fill="#6D4C41"/><rect x="62" y="60" width="36" height="18" rx="3" fill="#8D6E63"/><path d="M62 60l18-12 18 12z" fill="#4E342E"/><rect x="78" y="38" width="3.4" height="22" fill="#4E342E"/><path d="M81.4 40q10 2 12 9-6 2-12-1z" fill="#FFF8E1"/>'
-     +'<path d="M0 100q13-8 26 0t26 0 26 0 26 0 26 0 26 0v18H0z" fill="rgba(255,255,255,.5)"/><path d="M0 108q13-8 26 0t26 0 26 0 26 0 26 0 26 0v10H0z" fill="rgba(0,0,0,.15)"/>';
-  } else if(st.scene==='adam'){
-    inner='<circle cx="136" cy="20" r="11" fill="#FFD54F"/><path d="M136 4v4M136 32v4M120 20h4M148 20h4" stroke="#FFD54F" stroke-width="2" stroke-linecap="round"/>'
-     +'<rect x="76" y="66" width="8" height="34" rx="3" fill="#6D4C41"/><circle cx="80" cy="52" r="24" fill="#1B5E20"/><circle cx="58" cy="62" r="15" fill="#2E7D32"/><circle cx="102" cy="62" r="15" fill="#2E7D32"/><circle cx="72" cy="46" r="3.4" fill="#E53935"/><circle cx="90" cy="56" r="3.4" fill="#E53935"/><circle cx="82" cy="64" r="3.4" fill="#FB8C00"/>'
-     +'<path d="M0 104q26-9 54-2 22 6 48 0t58 2v14H0z" fill="rgba(0,0,0,.18)"/><circle cx="26" cy="96" r="7" fill="#388E3C"/><circle cx="130" cy="97" r="8" fill="#388E3C"/>';
-  } else if(st.scene==='ibrahim'){
-    inner=[[20,20],[46,12],[74,24],[104,14],[134,26],[56,40],[92,38],[122,44],[30,44]].map(function(p){ return '<path d="M'+p[0]+' '+(p[1]-5)+'l1.6 3.6 3.6 1.6-3.6 1.6-1.6 3.6-1.6-3.6-3.6-1.6 3.6-1.6z" fill="#FFD54F"/>'; }).join('')
-     +'<path d="M140 14a10 10 0 1 0 6 17A12 12 0 0 1 140 14Z" fill="#FFE082"/>'
-     +'<rect x="57" y="62" width="46" height="40" rx="2" fill="#212121"/><rect x="57" y="70" width="46" height="7" fill="#F4A900"/><rect x="75" y="84" width="10" height="18" rx="4" fill="#F4A900"/>'
-     +'<path d="M0 106q26-7 54-2 24 5 52 1t54 1v12H0z" fill="#D7A86E"/>';
-  } else if(st.scene==='musa'){
-    inner='<circle cx="80" cy="18" r="10" fill="#FFE082"/><path d="M80 4v4M66 18h-4M94 18h4M70 8l3 3M87 8l-3 3" stroke="#FFE082" stroke-width="2" stroke-linecap="round"/>'
-     +'<path d="M0 30q10 8 8 22-2 12 2 24 3 12-2 22-4 10 2 20H0z" fill="#01579B"/><path d="M160 30q-10 8-8 22 2 12-2 24-3 12 2 22 4 10-2 20h10z" fill="#01579B"/>'
-     +'<path d="M8 44q8-5 14 0M138 44q8-5 14 0M8 74q8-5 14 0M138 74q8-5 14 0" stroke="#B3E5FC" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
-     +'<path d="M52 118 66 44h28l14 74z" fill="#E8C98A"/><path d="M60 108h40M64 88h32M68 66h24" stroke="#C9A35F" stroke-width="2" stroke-linecap="round"/>';
-  } else if(st.scene==='ayyub'){
-    inner='<circle cx="132" cy="22" r="11" fill="#FFD54F"/><path d="M132 6v4M132 34v4M116 22h4M144 22h4" stroke="#FFD54F" stroke-width="2" stroke-linecap="round"/>'
-     +'<rect x="26" y="62" width="7" height="34" rx="3" fill="#6D4C41"/><circle cx="30" cy="50" r="21" fill="#1B5E20"/><circle cx="14" cy="60" r="12" fill="#2E7D32"/><circle cx="46" cy="60" r="12" fill="#2E7D32"/>'
-     +'<path d="M0 102q30-10 62-3 26 6 52 0t46 1v18H0z" fill="rgba(0,0,0,.18)"/>'
-     +'<path d="M84 96q10 8 4 14-4 5-12 4 8-4 6-10-1-5 2-8z" fill="#81D4FA"/><path d="M104 100q8 6 3 11" stroke="#B3E5FC" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="70" cy="106" r="3" fill="#B3E5FC"/>';
-  } else if(st.scene==='sulayman'){
-    inner='<circle cx="24" cy="20" r="9" fill="#FFE082"/><ellipse cx="124" cy="16" rx="15" ry="5" fill="rgba(255,255,255,.55)"/><ellipse cx="66" cy="10" rx="11" ry="4" fill="rgba(255,255,255,.4)"/>'
-     +'<path d="M6 84q40-14 84-8 34 5 64-4" stroke="#6D4C41" stroke-width="5" fill="none" stroke-linecap="round"/>'
-     +'<ellipse cx="92" cy="58" rx="17" ry="12" fill="#FB8C00" transform="rotate(-18 92 58)"/><circle cx="108" cy="46" r="8" fill="#F57C00"/>'
-     +'<path d="M112 42l-3-12M116 43l1-13M119 45l6-10" stroke="#E65100" stroke-width="2.6" stroke-linecap="round"/><circle cx="109" cy="44" r="1.8" fill="#212121"/>'
-     +'<path d="M115 48l14 3-13 3z" fill="#FFE082"/><path d="M84 52q-12-8-22-4 6 10 20 10z" fill="#26A69A"/><path d="M78 66l-8 10M86 68l-4 11" stroke="#E65100" stroke-width="2.4" stroke-linecap="round"/>'
-     +'<ellipse cx="34" cy="104" rx="6" ry="4" fill="#212121"/><ellipse cx="27" cy="106" rx="4.4" ry="3.2" fill="#37474F"/><circle cx="41" cy="102" r="3" fill="#212121"/><path d="M0 112h160v6H0z" fill="rgba(0,0,0,.22)"/>';
-  } else if(st.scene==='salih'){
-    inner='<circle cx="134" cy="20" r="11" fill="#FFD54F"/><path d="M134 4v4M134 32v4M118 20h4M146 20h4" stroke="#FFD54F" stroke-width="2" stroke-linecap="round"/>'
-     +'<path d="M0 118 34 52l14 20 12-30 16 26 10-14 20 34 14-18 40 48z" fill="#4E342E" opacity=".55"/>'
-     +'<ellipse cx="74" cy="82" rx="26" ry="13" fill="#C89B6A"/><path d="M94 74q12-4 13-16l9 3q-1 15-13 19z" fill="#C89B6A"/><circle cx="118" cy="62" r="6" fill="#C89B6A"/><circle cx="119" cy="60" r="1.6" fill="#3E2723"/><path d="M112 56q2-4 5-4M118 55q3-3 5-2" stroke="#8D6E63" stroke-width="2" stroke-linecap="round"/>'
-     +'<path d="M64 76q6-12 15-12t13 11" fill="#B98A56"/><path d="M56 92v14M66 94v13M88 94v13M97 92v14" stroke="#A87F4F" stroke-width="4" stroke-linecap="round"/><path d="M49 80q-5 6-2 12" stroke="#8D6E63" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
-     +'<path d="M0 110h160v8H0z" fill="rgba(0,0,0,.2)"/>';
-  } else if(st.scene==='ismail'){
-    inner='<circle cx="26" cy="20" r="10" fill="#FFD54F"/><path d="M26 5v4M26 31v4M11 20h4M37 20h4" stroke="#FFD54F" stroke-width="2" stroke-linecap="round"/>'
-     +'<rect x="102" y="60" width="40" height="36" rx="2" fill="#212121"/><rect x="102" y="67" width="40" height="6" fill="#F4A900"/><rect x="117" y="80" width="9" height="16" rx="4" fill="#F4A900"/>'
-     +'<path d="M0 104q22-12 46-6 20 5 40 0t44 2 30 0v18H0z" fill="#E3B76B"/>'
-     +'<path d="M34 78q4 8 0 12-3 3-8 1-3-2-1-6 2-5 9-7z" fill="#81D4FA"/><path d="M52 84q10 2 12 10M22 88q-8 3-9 10" stroke="#B3E5FC" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="44" cy="74" r="2.6" fill="#B3E5FC"/><circle cx="62" cy="92" r="2.2" fill="#B3E5FC"/>';
-  } else if(st.scene==='yaqub'){
-    inner=[[18,16],[44,10],[72,20],[102,12],[132,22],[56,34],[90,32],[120,40],[30,38]].map(function(p){ return '<path d="M'+p[0]+' '+(p[1]-5)+'l1.6 3.6 3.6 1.6-3.6 1.6-1.6 3.6-1.6-3.6-3.6-1.6 3.6-1.6z" fill="#FFD54F"/>'; }).join('')
-     +'<path d="M138 12a9 9 0 1 0 5 15A11 11 0 0 1 138 12Z" fill="#FFE082"/>'
-     +'<path d="M58 52l10-6 8 5v47H60z" fill="#FFF8E1"/><path d="M58 52l-12 8 6 10 8-5M102 52l12 8-6 10-8-5" fill="#F1E3B3"/>'
-     +'<path d="M68 47v51M92 47v51" stroke="#D9B84A" stroke-width="2.4"/><path d="M64 62h32M64 76h32" stroke="#EBD9A0" stroke-width="2"/>'
-     +'<path d="M0 108q26-7 54-2 24 5 52 1t54 1v10H0z" fill="rgba(0,0,0,.22)"/>';
-  } else if(st.scene==='dawud'){
-    inner='<circle cx="132" cy="20" r="10" fill="#FFE082"/><path d="M132 5v4M132 31v4M117 20h4M143 20h4" stroke="#FFE082" stroke-width="2" stroke-linecap="round"/>'
-     +'<path d="M0 118 44 58l18 22 16-30 20 28 14-16 48 56z" fill="#263238" opacity=".65"/>'
-     +'<path d="M30 40q5-6 11 0M52 30q5-6 11 0M86 36q5-6 11 0M112 28q5-6 11 0" stroke="#ECEFF1" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
-     +'<path d="M24 52q6-5 12-1M120 50q7-4 13 0" stroke="#CFD8DC" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
-     +'<path d="M64 92a20 20 0 0 1 32 0M58 100a26 26 0 0 1 44 0" stroke="#FFD54F" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/>'
-     +'<path d="M0 110h160v8H0z" fill="rgba(0,0,0,.2)"/>';
-  } else if(st.scene==='zakariya'){
-    inner=[[22,14],[52,10],[84,16],[116,10],[140,20],[38,28],[104,28]].map(function(p){ return '<path d="M'+p[0]+' '+(p[1]-4)+'l1.4 3.2 3.2 1.4-3.2 1.4-1.4 3.2-1.4-3.2-3.2-1.4 3.2-1.4z" fill="#FFD54F"/>'; }).join('')
-     +'<path d="M52 118V74a28 30 0 0 1 56 0v44z" fill="#2C3A55"/><path d="M58 118V76a22 24 0 0 1 44 0v42z" fill="#FFE9B0"/>'
-     +'<path d="M80 44v10" stroke="#F4A900" stroke-width="2.4"/><path d="M72 66q8-12 16 0-2 8-8 8t-8-8z" fill="#F4A900"/><circle cx="80" cy="63" r="2.4" fill="#FFF3D6"/>'
-     +'<path d="M80 34l1.8 4 4 1.8-4 1.8L80 45.6l-1.8-4-4-1.8 4-1.8z" fill="#FFD54F"/>'
-     +'<path d="M0 110h160v8H0z" fill="rgba(0,0,0,.22)"/>';
-  } else if(st.scene==='hud'){
-    inner='<circle cx="26" cy="18" r="9" fill="#FFE0B2"/><ellipse cx="118" cy="18" rx="18" ry="6" fill="rgba(255,224,178,.5)"/><ellipse cx="66" cy="12" rx="12" ry="4" fill="rgba(255,224,178,.4)"/>'
-     +'<path d="M8 52q30-14 58-6M4 72q36-16 72-6M14 92q30-12 56-4" stroke="#F3D9AE" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".8"/>'
-     +'<path d="M112 108q-2-26 6-40" stroke="#5D4037" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M118 68q-16-12-28-6 12 10 24 10M118 68q4-16 18-20-2 14-12 20M118 68q14-8 24-2-8 10-20 8" fill="#2E7D32"/>'
-     +'<rect x="128" y="76" width="9" height="34" fill="#8D6E63"/><rect x="141" y="70" width="8" height="40" fill="#795548"/><path d="M124 76h29" stroke="#6D4C41" stroke-width="3"/>'
-     +'<path d="M0 106q24-10 50-4 24 6 50 1t60 1v14H0z" fill="#D9A45B"/>';
-  } else {
-    inner='<circle cx="24" cy="18" r="8" fill="#FFE082"/><path d="M24 4v4M10 18h4M34 18h4M14 8l3 3M31 8l-3 3" stroke="#FFE082" stroke-width="2" stroke-linecap="round"/>'
-     +'<path d="M28 118 66 44q14-22 30 0l36 74z" fill="#3E2723"/><path d="M62 118q2-34 18-34t18 34z" fill="#FFE9B0"/><path d="M58 118q4-44 22-44t22 44z" fill="none" stroke="#241611" stroke-width="3"/>'
-     +'<path d="M96 108q5-6 11 0 5 4 2 8H99q-6-3-3-8z" fill="#241611"/><circle cx="112" cy="104" r="3.6" fill="#241611"/>'
-     +'<path d="M0 112h160v6H0z" fill="rgba(0,0,0,.25)"/>';
-  }
-  return '<svg viewBox="0 0 160 118" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="scg-'+st.id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+st.c1+'"/><stop offset="1" stop-color="'+st.c2+'"/></linearGradient></defs><rect width="160" height="118" fill="url(#scg-'+st.id+')"/>'+inner+'</svg>';
-}
-function storyState(id){ var c=C(); if(!c.stories[id]) c.stories[id]={part:0,done:false}; return c.stories[id]; }
-function renderStories(){
-  var box=$('storiesBox'); if(!box) return;
-  var c=C();
-  box.innerHTML='<div class="stories-grid">'+STORIES.map(function(st){
-    var ss=c.stories[st.id]||{part:0,done:false};
-    var prog= ss.done ? L('مكتملة ✓ — حصلت على ٣ نجوم','Finished ✓ — you earned 3 stars') : ((ss.part||0)>0 ? L('وصلت إلى الجزء ','You reached part ')+((ss.part||0)+1)+' / '+st.parts.length : L('قصة جديدة — ابدأ القراءة','New story — start reading'));
-    return '<button class="story-card" onclick="openStory(\''+st.id+'\')"><span class="story-cover">'+storyCoverSVG(st)+'</span>'
-     +'<span class="story-meta"><b>'+esc(st.t)+'</b><small class="no-i18n">'+esc(st.tag)+' · '+st.parts.length+' '+L('أجزاء','parts')+'</small>'+(STORY_EN[st.id]? '<span class="story-en" dir="ltr">'+esc(STORY_EN[st.id])+'</span>':'')+'<span class="st-prog">'+prog+'</span></span></button>';
-  }).join('')+'</div>';
-  applyLang(box);
-}
-var curStoryId=null;
-function openStory(id){ curStoryId=id; showView('story'); renderStory(); }
-function storyById(id){ for(var i=0;i<STORIES.length;i++) if(STORIES[i].id===id) return STORIES[i]; return null; }
-function renderStory(){
-  var box=$('storyBox'); if(!box || !curStoryId) return;
-  var st=storyById(curStoryId); if(!st) return;
-  var ss=storyState(st.id);
-  var part=Math.min(ss.part||0, st.parts.length);
-  var html='<div class="story-cover" style="height:130px;border-radius:20px;overflow:hidden;position:relative">'+storyCoverSVG(st)+'</div>'
-   +'<div class="map-title" style="margin-top:14px"><h3>'+esc(st.t)+'</h3><div class="line"></div><span style="color:var(--muted);font-size:.85rem" class="no-i18n">'+esc(st.tag)+'</span></div>'
-   +(STORY_EN[st.id]? '<div class="story-en-full" dir="ltr"><b>In English \u2014 About this story</b>'+esc(STORY_EN[st.id])+'<div class="listen-row">'+clipBtnHTML('storyEnBtn','Listen in English','Stop',"playStoryEn('"+st.id+"')",'en')+'</div></div>' : '')
-   + blogBtnHTML('stories', st.id);
-  if(part<st.parts.length){
-    var dots=st.parts.map(function(_,i){ return '<i class="'+(i===part?'on':(i<part?'read':''))+'"></i>'; }).join('');
-    html+='<div class="story-part-card"><span class="sp-tag">'+L('الجزء ','Part ')+(part+1)+' '+L('من ','of ')+st.parts.length+'</span>'
-     +'<p class="story-text no-i18n">'+esc(st.parts[part])+'</p>'
-     +'<div class="story-dots">'+dots+'</div>'
-     +'<div class="story-nav">'
-     +(part>0? '<button class="ghost-btn" style="margin:0" onclick="storyNav(-1)">'+L('الجزء السابق','Previous Part')+'</button>' : '')
-     +'<button class="big-btn" style="margin-inline-start:auto" onclick="storyNav(1)">'+(part===st.parts.length-1? L('إلى سؤال القصة','To the Story Question') : L('الجزء التالي','Next Part'))+'</button>'
-     +'</div></div>';
-  } else if(!ss.done){
-    html+='<div class="story-part-card"><span class="sp-tag">'+L('سؤال القصة الأخير','Final Story Question')+'</span>'
-     +'<p style="margin:0 0 6px;color:var(--muted)">'+L('أجب إجابة صحيحة لتُكمل القصة وتحصل على ٣ نجوم.','Answer correctly to finish the story and earn 3 stars.')+'</p>'
-     +'<div id="storyQuiz"></div></div>';
-    box.innerHTML=html; applyLang(box);
-    askMC($('storyQuiz'), {q:st.quiz.q, opts:st.quiz.opts, a:st.quiz.a, why:st.quiz.why}, function(ok){
-      if(ok){
-        ss.done=true; save(); addXP(XP_VAL.story, box);
-        addStars(3, box); confetti(90); sfx('level'); checkBadges();
-        showToast(L('أكملت قصة: ','Story finished: ')+st.t+' +٣ ★');
-        setTimeout(renderStory, 1200);
-      } else {
-        setTimeout(function(){ renderStory(); showToast(L('حاول مرة أخرى — أعد قراءة القصة في ذهنك','Try again — recall the story and retry')); }, 1300);
-      }
-    });
-    return;
-  } else {
-    html+='<div class="result-card" style="margin-top:14px"><h4>'+L('أحسنت يا بطل القصص!','Well done, Story Hero!')+'</h4>'
-     +'<p>'+L('أكملت قصة «','You finished the story of “')+esc(st.t)+L('» وحصلت على ٣ نجوم. ','” and earned 3 stars. ')+'</p>'
-     +'<div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:10px"><button class="big-btn" onclick="storyRestart()">'+L('اقرأها من جديد','Read It Again')+'</button><button class="ghost-btn" style="margin:0" onclick="showView(\'stories\')">'+L('عودة إلى المكتبة','Back to the Library')+'</button></div></div>';
-  }
-  box.innerHTML=html;
-  applyLang(box);
-}
-function storyNav(dir){
-  var ss=storyState(curStoryId);
-  var st=storyById(curStoryId);
-  ss.part=Math.max(0, Math.min(st.parts.length, (ss.part||0)+dir));
-  save(); renderStory();
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-function storyRestart(){ var ss=storyState(curStoryId); ss.part=0; save(); renderStory(); window.scrollTo({top:0, behavior:'smooth'}); }
-
 /* ================= تحدي الأسبوع ومسار التحديات ================= */
 function weekKey(){ var d=new Date(); var day=(d.getDay()+6)%7; d.setHours(0,0,0,0); d.setDate(d.getDate()-day); return dateKey(d); }
 function renderWeekly(){
@@ -7891,14 +7238,14 @@ function startWeekly(btn){
       w.done=true; w.score=correct; w.earned=earned; c.chalStars+=earned; save();
       addStars(earned, st); sfx('level'); confetti(90); checkBadges();
       st.innerHTML='<div class="done-banner show">'+L('أنهيت تحدي الأسبوع: ','You finished the Weekly Challenge: ')+correct+' / '+qs.length+L(' إجابات صحيحة × نجمتين = ',' correct × 2 stars = ')+earned+L(' نجمة! مستواك الآن: ',' stars! Your level now: ')+lvlName(chalLevel().cur)+'</div>';
-      setTimeout(function(){ renderWeekly(); renderHeroCard(); renderCompanionEntry(); },2600);
+      setTimeout(function(){ renderWeekly(); renderHeroCard(); },2600);
       return;
     }
     askMC($('weeklyBody'), qs[i], function(ok){ if(ok) correct++; i++; next(); });
   })();
 }
 
-/* تهيئة الرفيق عند الإقلاع (تُستدعى renderCompanionEntry أيضًا من renderHomeCards) */
+/* تهيئة الحالة عند الإقلاع */
 compInit();
 
 </script>
@@ -9504,8 +8851,6 @@ var B1_MISSIONS=[
  {id:'lesson', tgt:1, ic:'book', ar:'أكمل درسًا واحدًا', en:'Complete one lesson'},
  {id:'stars', tgt:10, ic:'star', ar:'اجمع ١٠ نجوم', en:'Collect 10 stars'},
  {id:'daily', tgt:1, ic:'target', ar:'أكمل تحدي اليوم', en:'Finish today’s Daily Challenge'},
- {id:'tasbih', tgt:33, ic:'beads', ar:'سبّح ٣٣ مرة في المسبحة', en:'Make 33 counts on the Tasbih'},
- {id:'story', tgt:1, ic:'crescent', ar:'أكمل قصة من القصص', en:'Finish one story'},
  {id:'mistakes', tgt:3, ic:'shield', ar:'أتقن ٣ أسئلة من دفتر أخطائك', en:'Master 3 questions from your Mistakes Notebook'}
 ];
 function b1MissionDef(id){ for(var i=0;i<B1_MISSIONS.length;i++) if(B1_MISSIONS[i].id===id) return B1_MISSIONS[i]; return null; }
@@ -9514,8 +8859,6 @@ function b1Metric(id){
     if(id==='lesson') return UNITS.filter(function(u){ return state.done[u.id]; }).length;
     if(id==='stars') return state.stars||0;
     if(id==='daily') return state.dailyCount||0;
-    if(id==='tasbih'){ var c=C(); return (c.tasbih && c.tasbih.today)||0; }
-    if(id==='story'){ var c2=C(); return STORIES.filter(function(s){ return c2.stories[s.id] && c2.stories[s.id].done; }).length; }
     if(id==='mistakes') return state.mastered||0;
   }catch(e){}
   return 0;
@@ -9524,8 +8867,8 @@ function b1Missions(){
   b1Mig(state); var tk=todayKey();
   if(state.missionsDate!==tk || !state.missionsBase || !state.missionsToday){
     state.missionsDate=tk;
-    state.missionsBase={lesson:b1Metric('lesson'), stars:b1Metric('stars'), daily:b1Metric('daily'), tasbih:b1Metric('tasbih'), story:b1Metric('story'), mistakes:b1Metric('mistakes')};
-    var pool=['lesson','stars','daily','tasbih','story'];
+    state.missionsBase={lesson:b1Metric('lesson'), stars:b1Metric('stars'), daily:b1Metric('daily'), mistakes:b1Metric('mistakes')};
+    var pool=['lesson','stars','daily'];
     if(activeMistakes().length>0) pool.push('mistakes');
     state.missionsToday=seededPick(pool, Math.min(3,pool.length), 'missions-'+tk);
     save();
@@ -9540,8 +8883,6 @@ function b1MissionGo(id){
   if(id==='lesson'){ var n=nextUnitId(); if(n) openUnit(n); else showView('hub'); }
   else if(id==='daily'){ heroDaily(); }
   else if(id==='stars'){ showView('hub'); }
-  else if(id==='tasbih'){ showView('tasbih'); }
-  else if(id==='story'){ showView('stories'); }
   else if(id==='mistakes'){ showView('mistakes'); }
 }
 function b1StarIcon(){
@@ -9839,7 +9180,6 @@ function renderEnGuide(){
    +'<h4 class="eng-sec-title">What the app gives you <span>· ماذا يقدّم لك التطبيق؟</span></h4>'
    + feat('ركن القراءة والهجاء','Reading &amp; Spelling Corner','Every letter and word card shows how it sounds in Latin letters — Bā · Bū · Bī — and plays a clear recorded voice when you tap it. Four graded paths, including Al-Qaida An-Noorania, take you from the very first letter to reading full words and sentences.','Open the Reading Corner',"showView('reading')")
    + feat('دروس النحو','Grammar Lessons — with an English panel','Open any of the 54 lessons and look for the “For English Speakers” panel: the rule explained in plain English, with every Arabic example translated, right beside the illustrated Arabic explanation.','Browse the Lessons',"showView('lessons')")
-   + feat('قصص الأنبياء والصالحين','Stories — with English summaries','Each of the 15 stories of the prophets and the righteous begins with a short English summary, so you can follow the story and enjoy it while your Arabic grows — then read it in Arabic, part by part.','Open the Stories',"showView('stories')")
    +'<h4 class="eng-sec-title">The reading methods, by name <span>· طرق تعليم القراءة بأسمائها</span></h4>'
    +'<p class="eng-intro" style="margin-bottom:12px">The Reading Corner is built on the three most loved Arabic reading methods — plus our own gentle starter path. Each one opens with its own “About this method” panel in English, so you always know where your child is heading.</p>'
    + feat('القاعدة النورانية','Al-Qaida An-Nooraniah','The classic sound-first primer: the letters and their names, then Fatha, Kasra and Damma, Tanween, the long vowels, Sukoon and Shadda — the traditional doorway to reading the Qur’an with correct pronunciation.','Open Al-Qaida An-Nooraniah',"openRdPath('noorani')")
@@ -10228,14 +9568,12 @@ function dashOrganize(){
     DASH_HEADS={
       missions:dashSectionHead('dashHeadMissions','مهمات اليوم ونشاطك','Today’s Missions & Activity','ثلاث مهمات يومية وهدف أسبوعي','Three daily missions and a weekly goal'),
       worlds:dashSectionHead('dashHeadWorlds','عوالم التعلم','Learning Worlds','٨ عوالم — ٥٤ درسًا','8 worlds — 54 lessons'),
-      comp:dashSectionHead('dashHeadComp','رفيقي المسلم','My Muslim Companion','أذكار ومسبحة وقصص وحصن المسلم','Adhkar, tasbih, stories and Hisn al-Muslim'),
       read:dashSectionHead('dashHeadRead','ركن القراءة والهجاء','Reading & Spelling Corner','قراءة متدرجة وقواعد الهجاء','Graded reading and spelling rules'),
       chal:dashSectionHead('dashHeadChal','غرفة التحديات','Challenge Room','تحديات ممتعة على نفس الجهاز','Fun challenges on the same device')
     };
   } else {
     DASH_HEADS.missions=dashSectionHead('dashHeadMissions','مهمات اليوم ونشاطك','Today’s Missions & Activity','ثلاث مهمات يومية وهدف أسبوعي','Three daily missions and a weekly goal');
     DASH_HEADS.worlds=dashSectionHead('dashHeadWorlds','عوالم التعلم','Learning Worlds','٨ عوالم — ٥٤ درسًا','8 worlds — 54 lessons');
-    DASH_HEADS.comp=dashSectionHead('dashHeadComp','رفيقي المسلم','My Muslim Companion','أذكار ومسبحة وقصص وحصن المسلم','Adhkar, tasbih, stories and Hisn al-Muslim');
     DASH_HEADS.read=dashSectionHead('dashHeadRead','ركن القراءة والهجاء','Reading & Spelling Corner','قراءة متدرجة وقواعد الهجاء','Graded reading and spelling rules');
     DASH_HEADS.chal=dashSectionHead('dashHeadChal','غرفة التحديات','Challenge Room','تحديات ممتعة على نفس الجهاز','Fun challenges on the same device');
   }
@@ -10246,7 +9584,6 @@ function dashOrganize(){
   place($('heroCard'));
   place(DASH_HEADS.missions); place($('homeCards'));
   place(DASH_HEADS.worlds); place($('worldsBox'));
-  place(DASH_HEADS.comp); place($('companionEntry'));
   place(DASH_HEADS.read); place($('readingEntry'));
   place(DASH_HEADS.chal); place($('challengeEntry'));
 }
@@ -10616,6 +9953,12 @@ function scrollToBox(id){
 .jm-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 10px}
 .jm-chip{display:inline-flex;align-items:center;gap:5px;background:var(--surface2);border:1.5px solid var(--line);color:var(--ink);font-weight:800;font-size:.85rem;border-radius:99px;padding:5px 13px}
 .jm-chip.gold{background:linear-gradient(135deg,#FFD54F,#F4A900);color:#3E2723;border-color:#B28700}
+.jm-prog{margin:0 0 12px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:9px 13px 11px}
+.jm-prog-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800;font-size:.88rem;color:var(--ink);margin:0 0 7px}
+.jm-prog-hd .jm-prog-fin{font-size:.78rem;color:var(--muted);font-weight:700}
+.jm-prog-hd b{color:#B28700;font-size:1rem}
+.jm-prog-track{height:11px;border-radius:99px;background:#E0F2F1;border:1.5px solid #00897B;overflow:hidden}
+.jm-prog-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#FFD54F,#F4A900);transition:width .5s ease}
 .jm-go{margin-inline-start:auto;background:linear-gradient(135deg,var(--teal),#004D40);color:#fff;border:2px solid var(--gold);border-radius:99px;padding:8px 18px;font-family:"Cairo";font-weight:900;font-size:.95rem;cursor:pointer;box-shadow:0 6px 16px rgba(0,77,64,.25)}
 .jm-go:hover{filter:brightness(1.08)}
 .jm-legend{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 12px}
@@ -10678,12 +10021,12 @@ function jmLayout(){
   var W=620, zones=[], y=24;
   WORLDS.forEach(function(w, wi){
     var us=worldUnits(wi);
-    var bannerH=92, firstY=y+bannerH+140, rowH=90;
+    var bannerH=112, firstY=y+bannerH+140, rowH=90;
     var pts=us.map(function(u,i){ return {kind:'lesson', u:u, x:Math.round(W/2+JM_SWAY[i%8]), y:firstY+i*rowH}; });
     var finY=firstY+Math.max(us.length-1,0)*rowH+84;
     pts.push({kind:'final', wi:wi, x:Math.round(W/2+JM_SWAY[us.length%8]), y:finY});
-    zones.push({wi:wi, w:w, us:us, top:y, bannerH:bannerH, pts:pts, bottom:finY+80});
-    y=finY+80+20;
+    zones.push({wi:wi, w:w, us:us, top:y, bannerH:bannerH, pts:pts, bottom:finY+98});
+    y=finY+98+20;
   });
   return {W:W, H:y+6, zones:zones};
 }
@@ -10759,6 +10102,9 @@ function jmFinalNode(z, pt, cur){
    +'<g class="node-tip" transform="translate('+pt.x+' '+(pt.y-86)+')"><rect x="'+(-twpx/2)+'" y="-14" width="'+twpx+'" height="28" rx="14" fill="rgba(0,47,40,.94)" stroke="#F4A900" stroke-width="1.5"/><text y="5" text-anchor="middle" font-size="13" fill="#FFF8E1">'+esc(wName(w,wi))+'</text></g>'
    +'<title>'+esc(L('الاختبار النهائي','Final Exam'))+'</title></g>'
    +'<g transform="translate('+pt.x+' '+(pt.y+52)+')"><rect x="'+(-lw/2)+'" y="-13" width="'+lw+'" height="26" rx="13" fill="'+(passed?'#B28700':(ready?'#004D40':(unlocked?'#00695C':'#78909C')))+'"/><text y="4.5" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFF8E1">'+esc(label)+'</text></g>';
+  var ftag=L('اختبار','Test');
+  var ftagW=Math.max(46, Math.round(ftag.length*8+22));
+  s+='<g transform="translate('+pt.x+' '+(pt.y+80)+')"><rect x="'+(-ftagW/2)+'" y="-9" width="'+ftagW+'" height="18" rx="9" fill="'+(unlocked?'url(#jmGold)':'#CFD8DC')+'" stroke="'+(unlocked?'#B28700':'#90A4AE')+'" stroke-width="1.2"/><text y="4" text-anchor="middle" font-size="11" font-weight="800" fill="'+(unlocked?'#3E2723':'#607D8B')+'">'+esc(ftag)+'</text></g>';
   return s;
 }
 function jmSVG(lay, cur){
@@ -10817,15 +10163,18 @@ function jmSVG(lay, cur){
   });
   /* لافتات المناطق */
   lay.zones.forEach(function(z){
-    var wi=z.wi, w=z.w, unlocked=worldUnlocked(wi), dc=worldDoneCount(wi);
+    var wi=z.wi, w=z.w, unlocked=worldUnlocked(wi), dc=worldDoneCount(wi), wpct=z.us.length? Math.round(dc/z.us.length*100):0;
     s+='<g>'
      +'<rect x="6" y="'+z.top+'" width="'+(W-12)+'" height="'+z.bannerH+'" rx="18" fill="'+(unlocked? 'url(#jmSky'+wi+')':'url(#jmSkyLocked)')+'"/>'
      +'<circle cx="'+(W-52)+'" cy="'+(z.top+25)+'" r="14" fill="rgba(255,244,180,.9)"/>'
      +'<g class="cloud" fill="rgba(255,255,255,.7)"><ellipse cx="86" cy="'+(z.top+24)+'" rx="27" ry="9"/><ellipse cx="106" cy="'+(z.top+18)+'" rx="18" ry="7"/></g>'
      +'<g class="cloud c2" fill="rgba(255,255,255,.45)"><ellipse cx="300" cy="'+(z.top+15)+'" rx="22" ry="7.5"/><ellipse cx="317" cy="'+(z.top+10)+'" rx="14" ry="5.5"/></g>'
      +'<g transform="translate(446 '+(z.top+20)+') scale(0.34)" opacity=".8">'+landmark(w.land)+'</g>'
-     +'<text class="jm-wname" x="'+(W/2)+'" y="'+(z.top+42)+'" text-anchor="middle" font-size="27" font-weight="700" fill="#fff">'+esc(wName(w,wi))+'</text>'
-     +'<text x="'+(W/2)+'" y="'+(z.top+66)+'" text-anchor="middle" font-size="14" fill="rgba(255,255,255,.94)">'+esc(wDesc(w,wi))+'</text>'
+     +'<text class="jm-wname" x="'+(W/2)+'" y="'+(z.top+38)+'" text-anchor="middle" font-size="27" font-weight="700" fill="#fff">'+esc(wName(w,wi))+'</text>'
+     +'<text x="'+(W/2)+'" y="'+(z.top+62)+'" text-anchor="middle" font-size="14" fill="rgba(255,255,255,.94)">'+esc(wDesc(w,wi))+'</text>'
+     +'<rect x="150" y="'+(z.top+70)+'" width="320" height="8" rx="4" fill="rgba(255,255,255,.35)"/>'
+     +(wpct>0? '<rect x="150" y="'+(z.top+70)+'" width="'+Math.round(320*wpct/100)+'" height="8" rx="4" fill="url(#jmGold)"/>':'')
+     +'<text x="'+(W/2)+'" y="'+(z.top+95)+'" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">'+wpct+'%</text>'
      +(unlocked
         ? '<text x="'+(W-20)+'" y="'+(z.top+z.bannerH-10)+'" text-anchor="end" font-size="12.5" font-weight="800" fill="#FFE082">★ '+dc+' / '+z.us.length+'</text>'
         : '<g transform="translate(18 '+(z.top+z.bannerH-31)+') scale(0.85)" fill="#fff"><rect x="2.5" y="10.5" width="19" height="13.5" rx="3"/><path d="M7 10.5V7.5a5 5 0 0 1 10 0v3" fill="none" stroke="#fff" stroke-width="3"/></g>'
@@ -10876,8 +10225,11 @@ function jmSVG(lay, cur){
        +(done? '<polygon points="'+starPts(pt.x+9.5,pt.y-50.5,3.4,1.5,5,-Math.PI/2)+'" fill="#fff"/>':'')
        +inner+tip+'<title>'+esc(title+' — '+gradeLabel(u.id))+'</title></g>'
        +'<text class="jm-st-title'+(isCur?' cur':'')+(unlocked?'':' locked')+'" x="'+pt.x+'" y="'+(pt.y+42)+'" text-anchor="middle" font-size="11.5"'+titleTL+'>'+esc(title)+'</text>';
+      var tagTxt=L('درس','Lesson');
+      var tagW=Math.max(38, Math.round(tagTxt.length*8+20));
+      s+='<g><rect x="'+(pt.x-tagW/2)+'" y="'+(pt.y+50)+'" width="'+tagW+'" height="17" rx="8.5" fill="'+(unlocked?'#E0F2F1':'#ECEFF1')+'" stroke="'+(unlocked?'#00897B':'#90A4AE')+'" stroke-width="1.2"/><text x="'+pt.x+'" y="'+(pt.y+62.5)+'" text-anchor="middle" font-size="10.5" font-weight="800" fill="'+(unlocked?'#004D40':'#607D8B')+'">'+esc(tagTxt)+'</text></g>';
       if(done){ var st=unitStars(u);
-        if(st>0) s+='<text x="'+pt.x+'" y="'+(pt.y+58)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#B28700">'+'★'.repeat(Math.min(st,4))+'</text>';
+        if(st>0) s+='<text x="'+pt.x+'" y="'+(pt.y+80)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#B28700">'+'★'.repeat(Math.min(st,4))+'</text>';
         s+='<polygon class="tw" style="animation-delay:'+((u.id*3)%20/10).toFixed(1)+'s" points="'+starPts(pt.x+30,pt.y-34,6,2.5,4,-Math.PI/2)+'" fill="#FFD54F"/>';
       }
       if(isCur) heroInfo={pt:pt, z:z, title:title, kind:'lesson', side:-1, uid:u.id};
@@ -10892,12 +10244,15 @@ function renderJourney(autoScroll){
   var cur=jmCurrentTarget();
   var doneTotal=UNITS.filter(function(u){ return state.done[u.id]; }).length;
   var pctAll=Math.round(doneTotal/UNITS.length*100);
+  var finPassedTotal=WORLDS.filter(function(w,wi){ return finalPassed(wi); }).length;
   var html='<button class="back-btn" onclick="goHome()">'+L('→ عودة إلى الرئيسية','→ Back to Home')+'</button>'
    +'<div class="map-title" style="margin-top:6px"><h3>✦ '+L('خريطة الرحلة','Journey Map')+'</h3><div class="line"></div></div>'
    +'<p class="jm-sub">'+L('كل دروسك الـ٥٤ في طريق واحد ذهبي متعرّج يمرّ بمناطق العوالم الثمانية — امشِ مع نحّو خطوة بخطوة، وافتح كل عالم باجتياز اختباره النهائي!','All your 54 lessons on one winding golden path through the eight worlds — walk with Nahho step by step, and unlock each world by passing its Final Exam!')+'</p>'
    +'<div class="jm-bar"><span class="jm-chip gold">★ '+doneTotal+' / '+UNITS.length+' '+L('درسًا منجزًا','lessons done')+' — '+pctAll+'%</span>'
    +(cur? '<button type="button" class="jm-go" onclick="scrollToJourneyCur(false)">'+L('أكمل من هنا','Continue Here')+' ✦</button>' : '')
    +'</div>'
+   +'<div class="jm-prog"><div class="jm-prog-hd"><span>'+L('تقدّمك في الرحلة','Your Journey Progress')+'<span class="jm-prog-fin"> · '+L('الاختبارات النهائية','Final Exams')+': '+finPassedTotal+' / '+WORLDS.length+'</span></span><b>'+pctAll+'%</b></div>'
+   +'<div class="jm-prog-track"><div class="jm-prog-fill" style="width:'+pctAll+'%"></div></div></div>'
    +'<div class="jm-legend">'
    + jmLegendStation('#F4A900','#B28700','#F4A900', L('درس منجز','Lesson done'))
    + jmLegendStation('#00695C','#F4A900','#F4A900', L('درسك الحالي','Your current lesson'))
@@ -11175,7 +10530,6 @@ renderFromZeroEntry();
 @media (prefers-color-scheme: dark){html:not([data-theme="light"]) #view-home{background:linear-gradient(165deg,#07231d 0%,#0a2e27 45%,#0d3b32 100%)}}
 html[data-theme="dark"] #view-home{background:linear-gradient(165deg,#07231d 0%,#0a2e27 45%,#0d3b32 100%)}
 #view-home .hero{display:none!important}
-#view-home #companionEntry,#view-home #readingEntry,#view-home #challengeEntry,#view-home #fromZeroEntry,#view-home #dashHeadComp,#view-home #dashHeadRead,#view-home #dashHeadChal{display:none}
 /* --- الترويسة --- */
 .cc-head{display:flex;align-items:center;gap:10px;padding:9px 2px 8px;flex-wrap:wrap;row-gap:4px;border-bottom:1.5px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(198,150,25,.55) 30%,rgba(198,150,25,.55) 70%,transparent) 1;box-shadow:0 12px 14px -14px rgba(120,90,10,.45)}
 .cc-logo{width:44px;height:44px;border-radius:50%;flex:0 0 auto;border:2.5px solid #d9a521;box-shadow:0 3px 10px rgba(160,110,10,.35),inset 0 0 0 2px #fff8e6;overflow:hidden;background:#fff;display:grid;place-items:center}
@@ -11289,7 +10643,6 @@ function renderCcHome(){
   var pct=UNITS.length? Math.round(doneN/UNITS.length*100):0;
   var tp={done:0,total:0,stars:0}; try{ tp=rdTotalProgress(); }catch(e){}
   var nPaths=4; try{ nPaths=RD_PATHS.length; }catch(e){}
-  var sTotal=0, sDone=0; try{ sTotal=STORIES.length; var cs=C(); sDone=STORIES.filter(function(s){ return cs.stories[s.id] && cs.stories[s.id].done; }).length; }catch(e){}
   var fzDone=0, fzTotal=12; try{ fzDone=fzDoneCount(); fzTotal=FROMZERO_L1.length; }catch(e){}
   var html='';
   html+=ccCard(CC_SCENE1, L('دروسي','My Lessons'), '',
@@ -11300,15 +10653,6 @@ function renderCcHome(){
     L('نصوص وقصص قراءة متدرّجة مع الهجاء والنطق الصحيح والقاعدة النورانية','Graded reading texts and stories with spelling, correct pronunciation and Al-Qaida An-Nooraniah'),
     '<span class="cc-meta">'+ccNum(tp.done)+' / '+ccNum(tp.total)+' '+L('وحدة','units')+' · '+ccNum(nPaths)+' '+L('مسارات','paths')+'</span>'+ccArrow('#faf0d7','#b8860b'),
     "showView('reading')", CC_IC2);
-  html+=ccCard(CC_SCENE3, L('قصص الأنبياء','Stories of the Prophets'),
-    '<span class="cc-chip plum">'+ccNum(sTotal)+' '+L('قصة','stories')+'</span>',
-    L('قصص مكتوبة بأسلوب مشوّق من مصادر موثوقة، مع سؤال تفاعلي في كل قصة','Written stories in an engaging style from reliable sources, with an interactive question in every story'),
-    '<span class="cc-meta" style="color:#a03d63">'+L('من آدم إلى هود عليهم السلام','From Adam to Hud, peace be upon them')+(sDone? ' · '+L('أكملت ','finished ')+ccNum(sDone):'')+'</span>'+ccArrow('#f7e8f1','#a03d63'),
-    "showView('stories')", CC_IC3);
-  html+=ccCard(CC_SCENE4, L('رفيقي المسلم','My Muslim Companion'), '',
-    L('أذكار الصباح والمساء، مسبحة إلكترونية، وحصن المسلم لأدعية كل يوم','Morning &amp; evening adhkar, an electronic tasbih, and Hisn al-Muslim duas for every day'),
-    '<span class="cc-meta" style="color:#0e7a6d">'+L('رفيق طفلك اليومي للعبادة','Your child’s daily worship companion')+'</span>'+ccArrow('#e2f2ee','#0e7a6d'),
-    "showView('companion')", CC_IC4);
   /* sync 47: بطاقة «من الصفر» المصوّرة حُذفت من الرئيسية — مدخلها الوحيد
      الآن هو بوابة غير الناطقين الموحّدة (renderEnEntry). */
   cards.innerHTML=html;
@@ -11707,7 +11051,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#7ED3C3;background:#173B35}
    لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
 (function(){
 'use strict';
-var APP_BUILD='20261204-48';
+var APP_BUILD='20261205-50';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
