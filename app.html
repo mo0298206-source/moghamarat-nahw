@@ -11059,7 +11059,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#7ED3C3;background:#173B35}
    لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-51';
+var APP_BUILD='20261205-52';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
@@ -11325,6 +11325,94 @@ else boot();
 .nn-gate-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .nn-gate-btn{flex:1 1 128px;margin:0;padding:8px 12px;font-size:.95rem;background:#fff;color:var(--teal-dark);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
 .nn-gate-btn.gold{background:var(--gold);color:#3E2723}
+</style>
+<style>
+/* ===== جولة تصغير القوالب ٢ (sync 52): تصغير حشو وهوامش وأحجام عناوين فقط في بطاقات الرئيسية المتضخمة (ركن القراءة، غرفة التحديات، بطاقة البطل، واتساب، الثقة) — بلا أي تغيير في المحتوى أو الألوان أو السلوك ===== */
+#view-home .rd-entry{padding:13px 14px 12px}
+#view-home .rd-entry .comp-entry-head{gap:9px;row-gap:8px}
+#view-home .rd-entry .comp-entry-head .cic{width:50px;height:50px}
+#view-home .rd-entry .comp-entry-head h3{font-size:1.3rem}
+#view-home .rd-entry .comp-entry-head p{font-size:.84rem;line-height:1.45;margin-top:1px}
+#view-home .rd-entry .comp-entry-head .big-btn{padding:8px 20px;font-size:.98rem;min-height:44px}
+#view-home .rd-entry .comp-mini-grid{margin-top:10px;gap:7px}
+#view-home .rd-entry .comp-mini{min-height:0;padding:6px 4px 5px;gap:3px;font-size:.87rem}
+#view-home .rd-entry .bk-mini{width:30px;height:34px}
+#view-home .rd-entry .bk-mini i{font-size:1.02rem}
+#view-home .rd-entry .comp-mini small{font-size:.68rem;line-height:1.3}
+#view-home .rd-entry .comp-summary{margin-top:8px;font-size:.82rem}
+#view-home .rd-entry .comp-summary span{padding:2px 11px}
+#view-home .ch-entry{padding:13px 14px 12px}
+#view-home .ch-entry .comp-entry-head{gap:9px;row-gap:8px}
+#view-home .ch-entry .comp-entry-head .cic{width:50px;height:50px}
+#view-home .ch-entry h3{font-size:1.28rem}
+#view-home .ch-entry .comp-entry-head p{font-size:.84rem;line-height:1.45;margin-top:1px}
+#view-home .ch-entry .comp-entry-head .big-btn{padding:8px 20px;font-size:.98rem;min-height:44px}
+#view-home .ch-modes{margin-top:10px;gap:8px}
+#view-home .ch-mode{padding:9px 11px;gap:9px}
+#view-home .ch-mode .mic{width:38px;height:38px;border-radius:11px}
+#view-home .ch-mode b{font-size:.97rem;line-height:1.35}
+#view-home .ch-mode small{font-size:.78rem;line-height:1.42}
+#view-home .ch-summary{margin-top:9px}
+#view-home .ch-summary span{padding:2px 11px;font-size:.8rem}
+#view-home .hero-continue{margin-top:9px}
+#view-home .hero-continue .cont-btn{padding:11px 22px;font-size:1.05rem}
+#view-home .hero-card-top small{font-size:.85rem;line-height:1.4}
+#view-home .hero-level{margin-top:9px;padding:9px 12px}
+#view-home .hero-level .hl-row{gap:7px}
+#view-home .hero-level b{font-size:.95rem}
+#view-home .hero-level .hl-bar{height:10px}
+#view-home .wa-group-card{padding:12px 14px;gap:10px;margin-top:12px}
+#view-home .wa-group-card .wa-ic{width:44px;height:44px}
+#view-home .wa-group-card .wa-txt b{font-size:1.02rem}
+#view-home .wa-group-card .wa-txt p{font-size:.87rem;line-height:1.45}
+#view-home .wa-group-card .wa-btn{padding:9px 18px;font-size:.95rem;min-height:44px}
+#view-home .trust-chip{padding:8px 12px;font-size:.87rem;line-height:1.5;gap:8px}
+/* -- بقية التطبيق: نفس مقياس التصغير على البطاقات المتضخمة في كل الشاشات (مهمات/أهداف/قفل العوالم/شريط التحفيز في الرئيسية، بانر وبطاقات القراءة، دروس من الصفر، شاشة الدرس، دليل الإنجليزية، التحديات، الملفات، تقرير ولي الأمر، الشهادات) -- */
+#view-home .b1-card{padding:12px 13px}
+#view-home .b1-card p{font-size:.88rem;line-height:1.5;margin-bottom:8px}
+#view-home .mission-row{padding:7px 10px;margin-bottom:6px;gap:8px}
+#view-home .mission-row .mic{width:34px;height:34px}
+#view-home .mission-row .mtxt b{font-size:.95rem;line-height:1.35}
+#view-home .mission-row .mtxt small{font-size:.78rem;line-height:1.35}
+#view-home .goal-ring-wrap{width:82px;height:82px}
+#view-home .goal-ring-wrap svg{width:82px;height:82px}
+#view-home .streak-cal{margin-top:7px;gap:4px}
+#view-home .world-lock-panel{padding:12px 14px}
+#view-home .world-lock-panel svg{width:28px;height:28px}
+#view-home .world-lock-panel b{margin:3px 0 2px;font-size:1.02rem}
+#view-home .world-lock-panel p{font-size:.89rem;line-height:1.5;margin-bottom:8px}
+#view-home .motiv-strip{padding:10px 13px;gap:7px;margin-top:14px}
+#view-home .motiv-strip .ms-chip{padding:3px 11px;font-size:.83rem}
+.rd-banner{padding:13px 14px}
+.rd-banner h3{font-size:1.32rem}
+.rd-banner p{font-size:.9rem;line-height:1.5}
+.rd-banner .rd-art-big svg{width:62px;height:62px}
+.rd-path-card .rd-meta{padding:10px 12px}
+.rd-path-card .rd-meta small{min-height:30px;font-size:.84rem;line-height:1.5}
+.rd-path-card .rd-pbar{margin-top:6px}
+.rd-path-card .rd-pline{margin-top:3px}
+.rd-about{padding:4px 14px 11px}
+.rd-unit-row{padding:9px 12px;gap:9px}
+.fz-tab{padding:9px 10px;font-size:.95rem}
+.fz-lesson{padding:9px 12px;margin-bottom:8px}
+.fz-lv-desc{line-height:1.55;margin-bottom:11px}
+#view-unit .station-head{padding:13px 15px;gap:10px}
+#view-finalexam .station-head{padding:13px 15px;gap:10px}
+#view-unit .play-box{padding:13px}
+#view-unit .quiz-box{padding:13px}
+#view-unit .more-box{padding:10px 14px}
+#view-unit .rule-box{padding:10px 14px;font-size:1rem;margin-bottom:12px}
+#view-unit .bubble{padding:9px 13px;font-size:.95rem}
+.eng-feat{padding:12px 14px;margin-bottom:10px}
+.eng-feat h4{font-size:1.02rem}
+.eng-feat p{font-size:.92rem;line-height:1.5;margin-bottom:9px}
+.eng-intro{line-height:1.6}
+#view-challenge .ads-panel{padding:12px}
+#view-profiles .ads-panel{padding:13px}
+.parent-card{padding:13px 14px}
+.cert-thumb{padding:13px 11px 11px}
+.result-card{padding:15px}
+#view-hub .reward-card{padding:11px 13px;gap:10px}
 </style>
 </body>
 </html>
