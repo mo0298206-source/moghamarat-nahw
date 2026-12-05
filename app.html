@@ -2730,7 +2730,8 @@ var HUB_EN={
  harakat:['Harakat Crossing','Hear the word and pick its correct vowelled form so Nahho can cross'],
  mizan:['Balance of Parsing','Balance the sentence with the correct parsing weight'],
  sayyad:['Word Fisher','Words swim in the river… catch only the type asked for'],
- imlaFast:['Speed Spelling','Hear the word and type it before the sun sets']};
+ imlaFast:['Speed Spelling','Hear the word and type it before the sun sets'],
+ plane:['Nahho\u2019s Plane','Fly with Nahho through the gate with the correct vowel']};
 var PRAISE_EN=['Wonderful! Correct answer, hero','Well done! Your mind shines like the stars','Excellent! Keep going','Bravo! You are progressing fast','Exactly right! Proud of you','Nahho raises his crest for you! Correct!','That is how language heroes advance — steady steps!','Your answer shines like a golden star on your path','A sharp mind and a brave heart — well done!','Spot on! As if you read the rule from an open book'];
 var ENCOURAGE_EN=['It\u2019s okay, hero — mistakes are the first step of learning','Try again, I believe in you','Close! Focus a little and you\u2019ll get it','Don\u2019t give up — heroes always try again','Think calmly… the answer is near','The hoopoe never gives up — try once more!','Every attempt brings you closer to the top, hero','Picture the rule for a moment… and the answer will shine','I am with you step by step — no rush','Today\u2019s mistake… tomorrow\u2019s star!'];
 function praise(){ return pick(LANG()==='en' ? PRAISE_EN : PRAISE); }
@@ -5691,6 +5692,7 @@ var HUB_MODES=[
  {id:'mizan', name:'ميزان الإعراب', desc:'وازِن الجملة بوزن الإعراب الصحيح', c:'#4E5D94', ic:'<path d="M12 4v16M8.5 20.5h7M12 6.5H5.5M12 6.5h6.5"/><path d="M5.5 6.5 3.4 12a3.1 3.1 0 0 0 4.2 0L5.5 6.5ZM18.5 6.5 16.4 12a3.1 3.1 0 0 0 4.2 0l-2.1-5.5Z"/><circle cx="12" cy="3.4" r="1.5" fill="#fff" stroke="none"/>'},
  {id:'sayyad', name:'صيّاد الكلمات', desc:'كلمات تسبح في النهر… اصطد النوع المطلوب فقط', c:'#1F6F8B', ic:'<path d="M3 12c2.8-4.2 6.5-6 9.8-6C17 6 20 8.6 21 12c-1 3.4-4 6-8.2 6C9.5 18 5.8 16.2 3 12Z"/><circle cx="16.8" cy="10.4" r="1.1" fill="#fff" stroke="none"/>'},
  {id:'imlaFast', name:'إملاء سريع', desc:'اسمع الكلمة واكتبها قبل أن تغرب الشمس', c:'#AD1457', ic:'<circle cx="16.5" cy="5.5" r="2.6"/><path d="M16.5 1v1.6M16.5 8.4V10M12 5.5h1.6M19.4 5.5H21M13.3 2.3l1.1 1.1M20.8 2.3l-1.1 1.1"/><path d="M4 20l1.2-4.2L15.5 5.5a2.05 2.05 0 0 1 2.9 2.9L8.2 18.8 4 20Z"/>'},
+ {id:'plane', name:'طائرة نحّو', desc:'حلّق بنحّو واعبر بوابة الحركة الصحيحة', c:'#2E7DA8', ic:'<path d="M21.5 3.5 3 11.2l6.6 3L21.5 3.5Z"/><path d="M9.6 14.2 11.8 20.5l2.8-4.6"/>'},
  {id:'speed', name:'تحدي السرعة', desc:'٦٠ ثانية… أجب عن أكبر عدد من الأسئلة', c:'#B23A30', ic:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'},
  {id:'streak', name:'سلسلة النجوم', desc:'إجابات صحيحة متتالية… وخطأ واحد ينهي الجولة', c:'#A8502A', ic:'<path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7L12 3Z"/>'},
  {id:'build', name:'بنّاء الجمل', desc:'رتّب الكلمات المبعثرة لتكوّن جملًا صحيحة', c:'#00695C', ic:'<rect x="3" y="5" width="8" height="6" rx="1.5"/><rect x="13" y="5" width="8" height="6" rx="1.5"/><rect x="8" y="14" width="8" height="6" rx="1.5"/>'},
@@ -5794,6 +5796,7 @@ function startHubMode(id){
   if(id==='mizan'){ startMizanGame(st); return; }
   if(id==='sayyad'){ startSayyadGame(st); return; }
   if(id==='imlaFast'){ startImlaFastGame(st); return; }
+  if(id==='plane'){ startPlaneGame(st); return; }
   var bank=shuffle(qBank());
   if(id==='speed'){
     var score=0, left=60, qi=0;
@@ -11498,7 +11501,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#63B3A2;background:#173B35}
    لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-71';
+var APP_BUILD='20261205-72';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
@@ -13501,6 +13504,194 @@ function startImlaFastGame(st){
   }
   var cb=$('imfCheck'); if(cb) cb.onclick=check;
   var inp0=$('imfIn'); if(inp0) inp0.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); check(); } });
+  render();
+  applyLang(st);
+}
+</script>
+
+<style>
+/* ===== بناء 72: لعبة طائرة نحّو ===== */
+.pl-scene{position:relative;border-radius:18px;overflow:hidden;border:1.5px solid var(--line);box-shadow:var(--shadow-card);margin:4px 0 12px;background:linear-gradient(180deg,#CDEFF7 0%,#DFF3EE 60%,#EAF7F0 100%)}
+html[data-theme="dark"] .pl-scene{background:linear-gradient(180deg,#0E2A33 0%,#123B33 60%,#14453B 100%)}
+.pl-scene>svg{display:block;width:100%;height:auto}
+.pl-pos{position:absolute;width:100px;height:66px;margin-left:-50px;margin-top:-33px;z-index:3;pointer-events:none;transition:left .95s cubic-bezier(.45,.05,.35,1),top .95s cubic-bezier(.45,.05,.35,1)}
+.pl-bob{position:relative;width:100%;height:100%;animation:plBob 1.6s ease-in-out infinite alternate}
+.pl-pos.fly .pl-bob{animation-duration:.45s}
+@keyframes plBob{from{transform:translateY(-2px)}to{transform:translateY(3px)}}
+.pl-bank{width:100%;height:100%;transition:transform .35s ease}
+.pl-bank.up{transform:rotate(-9deg)}
+.pl-bank.dn{transform:rotate(9deg)}
+.pl-bank.wob{animation:plWob .45s ease-in-out}
+@keyframes plWob{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.pl-prop{transform-box:fill-box;transform-origin:center;animation:plProp .26s linear infinite alternate}
+@keyframes plProp{from{transform:scaleX(1)}to{transform:scaleX(.18)}}
+.pl-pilot{position:absolute;left:36px;top:-1px;width:38px;height:27px;overflow:hidden;z-index:2}
+.pl-gate{cursor:pointer}
+.pl-gate.off{pointer-events:none}
+.pl-cloud{fill:#FFFFFF;stroke:#0E7C6B;stroke-width:1.6;transition:fill .3s,stroke .3s}
+.pl-gate.dark .pl-cloud{fill:#93A8A1;stroke:#5D7370}
+.pl-gate.good .pl-cloud{fill:#FFE9A8;stroke:#C99700}
+.pl-gate-word{font-family:var(--font-head);font-weight:900;font-size:15.5px;fill:#0A5F52}
+.pl-drift{animation:plDrift 7s ease-in-out infinite alternate}
+.pl-drift2{animation:plDrift 9.5s ease-in-out infinite alternate-reverse}
+@keyframes plDrift{from{transform:translateX(-7px)}to{transform:translateX(9px)}}
+.pl-sungate.now{animation:plPulse 1s ease-in-out infinite}
+@keyframes plPulse{0%,100%{opacity:1}50%{opacity:.55}}
+.pl-word{font-size:1.8rem;font-weight:900;font-family:var(--font-head);color:var(--teal-dark);text-align:center;margin:2px 0 8px}
+.pl-listen{display:flex;justify-content:center;margin-bottom:10px}
+.pl-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+@media (prefers-reduced-motion: reduce){.pl-pos{transition:none}.pl-bob,.pl-prop,.pl-drift,.pl-drift2,.pl-sungate.now{animation:none}}
+</style>
+<script>
+/* ================= لعبة: طائرة نحّو (بناء 72) =================
+   لعبتنا الحصرية من فكرة حسين: طائرة نحّو تحلّق في السماء، وثلاث
+   بوابات سحاب تحمل أشكال الكلمة الثلاثة (تختلف في حركة واحدة) —
+   الصواب يُحلِّق بالطائرة عبر البوابة. البنك هو بنك «مِعبر الحركات»
+   نفسه المُراجَع كلمةً كلمة (HARAKAT_BANK). */
+var PL_COLX=[104,134,164,194,224,254,284,310];
+var PL_LEVELS=[84,150,216];
+var PL_START=[64,244];
+var PL_CRUISE_Y=244;
+var PL_SUN=[330,50];
+function plPlaneSVG(){
+  return '<svg width="100" height="66" viewBox="0 0 120 80" aria-hidden="true">'
+  +'<path d="M16 32 L31 45 L15 47 Z" fill="#C99700"/>'
+  +'<path d="M9 55 L27 51 L25 60 L11 61 Z" fill="#C99700" opacity=".9"/>'
+  +'<path d="M46 57 L85 57 L97 72 L43 72 Z" fill="#FFC531" stroke="#C99700" stroke-width="1.6"/>'
+  +'<path d="M8 47 Q8 35 27 33 L78 31 Q104 32 110 43 Q112.5 47 110 51.5 Q104 61 78 62.5 L27 61.5 Q8 59.5 8 47Z" fill="#0E7C6B"/>'
+  +'<path d="M13 53.5 Q58 59.5 105 51.5 Q101 59.5 75 61 L28 60 Q15.5 58.5 13 53.5Z" fill="#0A5F52"/>'
+  +'<circle cx="34" cy="45" r="3" fill="#FFF3D1" opacity=".9"/><circle cx="47" cy="44.4" r="3" fill="#FFF3D1" opacity=".9"/>'
+  +'<ellipse cx="68" cy="32" rx="17.5" ry="9" fill="#BEE6F2" stroke="#C99700" stroke-width="2"/>'
+  +'<ellipse class="pl-prop" cx="114.5" cy="46.5" rx="2.8" ry="15.5" fill="#6D5200"/>'
+  +'<circle cx="111" cy="46.5" r="3.4" fill="#C99700"/>'
+  +'</svg>';
+}
+function plSceneHTML(){
+  var prog='';
+  for(var i=0;i<8;i++){ prog+='<ellipse id="plProg'+i+'" cx="'+(26+i*44)+'" cy="290" rx="9" ry="5.5" fill="#FFFFFF" opacity=".55"/>'; }
+  return '<div class="pl-scene" id="plScene"><svg viewBox="0 0 360 300" aria-hidden="true">'
+  +'<circle cx="34" cy="32" r="14" fill="#FFC531" opacity=".92"/><g stroke="#FFC531" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M34 8v6M34 50v6M10 32h6M52 32h6M17 15l4 4M47 45l4 4M51 15l-4 4M21 45l-4 4"/></g>'
+  +'<g class="pl-drift"><ellipse cx="252" cy="30" rx="25" ry="8" fill="#fff" opacity=".55"/><ellipse cx="268" cy="24" rx="15" ry="6" fill="#fff" opacity=".45"/></g>'
+  +'<g class="pl-drift2"><ellipse cx="128" cy="46" rx="19" ry="7" fill="#fff" opacity=".45"/></g>'
+  +'<path d="M0 262 Q80 240 170 258 T360 254 V300 H0 Z" fill="#57A773" opacity=".5"/>'
+  +'<path d="M0 278 Q110 258 220 274 T360 272 V300 H0 Z" fill="#2E7D5B" opacity=".45"/>'
+  +'<g fill="#E2707A"><circle cx="52" cy="272" r="3.2"/><circle cx="196" cy="282" r="3.2"/><circle cx="322" cy="266" r="3.2"/></g><g fill="#C99700"><circle cx="112" cy="286" r="3"/><circle cx="262" cy="278" r="3"/></g>'
+  +'<g class="pl-sungate" id="plSunGate"><rect x="313" y="44" width="5" height="26" rx="2" fill="#C99700"/><rect x="342" y="44" width="5" height="26" rx="2" fill="#C99700"/><path d="M311 46 A19 15 0 0 1 349 46" fill="none" stroke="#FFC531" stroke-width="5" stroke-linecap="round"/><path d="M330 17l2 4.2 4.6.6-3.3 3.2.8 4.5L330 27.4l-4.1 2.1.8-4.5-3.3-3.2 4.6-.6z" fill="#C99700"/></g>'
+  +'<g id="plGates"></g>'
+  + prog
+  +'</svg>'
+  +'<div class="pl-pos" id="plPos" style="left:'+(PL_START[0]/360*100)+'%;top:'+(PL_START[1]/300*100)+'%"><div class="pl-bank" id="plBank"><div class="pl-bob" id="plBob">'+plPlaneSVG()+'<div class="pl-pilot" id="plPilot"></div></div></div></div>'
+  +'</div>';
+}
+function plGateSVG(x, y, form){
+  return '<g class="pl-gate" transform="translate('+x+' '+y+')">'
+  +'<circle r="34" fill="rgba(0,0,0,0)"/>'
+  +'<ellipse class="pl-cloud" cx="-20" cy="8" rx="13" ry="11"/>'
+  +'<ellipse class="pl-cloud" cx="20" cy="8" rx="13" ry="11"/>'
+  +'<ellipse class="pl-cloud" cx="0" cy="-11" rx="17" ry="13"/>'
+  +'<ellipse class="pl-cloud" cx="0" cy="-16" rx="24" ry="11"/>'
+  +'<rect x="-46" y="-48" width="92" height="27" rx="9" fill="#FFFFFF" stroke="#C99700" stroke-width="2"/>'
+  +'<text class="pl-gate-word" x="0" y="-28.5" text-anchor="middle">'+esc(form)+'</text>'
+  +'</g>';
+}
+function hubPlanePlay(){ var it=window.hubPlaneItem; if(it) playClip('plListenBtn', it.path||null, it.w, 'ar'); }
+function startPlaneGame(st){
+  clearHubTimer();
+  var rounds=shuffle(HARAKAT_BANK.slice()).slice(0,8);
+  st.innerHTML='<div class="play-box"><h4>'+L('طائرة نحّو',"Nahho's Plane")+'</h4>'
+   +'<p class="hint">'+L('اسمع الكلمة جيدًا، ثم اضغط بوابة السحابة التي تحمل شكلها الصحيح بالحركات — مع كل إجابة صحيحة تحلّق طائرة نحّو عبر البوابة إلى المحطة التالية في السماء!','Listen to the word carefully, then tap the cloud gate carrying its correctly-vowelled form — with every correct answer, Nahho\u2019s plane flies through the gate to the next stop in the sky!')+'</p>'
+   +'<div class="pl-meta"><span class="find-count" id="plCount"></span></div>'
+   + plSceneHTML()
+   +'<div id="plBody"></div><div class="feedback" id="plFb"></div></div>';
+  st.scrollIntoView({behavior:'smooth'});
+  var pilot=$('plPilot'); if(pilot) pilot.innerHTML=mascotSVG(38,false);
+  var pos=$('plPos'), bank=$('plBank');
+  var idx=0, firstTry=0, busy=false;
+  var curX=PL_START[0], curY=PL_START[1];
+  function moveTo(x, y){
+    if(!pos) return;
+    if(!motionOK()) pos.style.transition='none';
+    pos.style.left=(x/360*100)+'%'; pos.style.top=(y/300*100)+'%';
+    if(bank){ bank.classList.remove('up'); bank.classList.remove('dn');
+      if(y<curY-24) bank.classList.add('up'); else if(y>curY+24) bank.classList.add('dn'); }
+    curX=x; curY=y;
+  }
+  function render(){
+    var body=$('plBody'); if(!body) return; body.innerHTML='';
+    var cnt=$('plCount'); if(cnt) cnt.textContent=L('البوّابة ','Gate ')+Math.min(idx+1,8)+' / 8';
+    if(idx>=rounds.length) return;
+    var it=rounds[idx]; window.hubPlaneItem=it;
+    var missed=false;
+    var p=document.createElement('p'); p.className='q-text'; p.style.textAlign='center';
+    p.textContent=L('اختر الشكل الصحيح للكلمة التي تسمعها:','Pick the correct vowelled form of the word you hear:');
+    body.appendChild(p);
+    var w=document.createElement('div'); w.className='pl-word'; w.textContent=hkStripMarks(it.w); body.appendChild(w);
+    var lr=document.createElement('div'); lr.className='pl-listen';
+    lr.innerHTML=clipBtnHTML('plListenBtn', L('استمع للكلمة','Hear the word'), L('إيقاف','Stop'), 'hubPlanePlay()', '');
+    body.appendChild(lr);
+    var gatesG=$('plGates'); if(!gatesG) return;
+    var levels=shuffle(PL_LEVELS.slice());
+    var opts=shuffle(it.opts.map(function(o,i){ return {t:o, ok:(i===it.a)}; }));
+    gatesG.innerHTML=opts.map(function(o,i){ return plGateSVG(PL_COLX[idx], levels[i], o.t); }).join('');
+    var gateEls=gatesG.querySelectorAll('.pl-gate');
+    opts.forEach(function(o,i){
+      var g=gateEls[i]; if(!g) return;
+      g.addEventListener('click', function(){
+        if(busy||g.classList.contains('off')) return;
+        var fb=$('plFb');
+        if(o.ok){
+          busy=true; g.classList.add('good');
+          gateEls.forEach(function(x){ x.classList.add('off'); });
+          if(fb){ fb.textContent=L('صح! هذه هي الكلمة… حلّق يا نحّو!','Correct! That is the word… fly, Nahho!'); fb.className='feedback good'; }
+          sfx('correct'); nahhoReact(true);
+          if(!missed) firstTry++;
+          var prog=document.getElementById('plProg'+idx);
+          if(prog){ prog.setAttribute('fill','#FFC531'); prog.setAttribute('opacity','1'); }
+          if(pos) pos.classList.add('fly');
+          moveTo(PL_COLX[idx], levels[i]);
+          setTimeout(function(){
+            if(!document.body.contains(pos)) return;
+            if(bank){ bank.classList.remove('up'); bank.classList.remove('dn'); }
+            idx++;
+            if(idx>=rounds.length){ if(pos) pos.classList.remove('fly'); flyHome(); return; }
+            moveTo(PL_COLX[idx]-20, PL_CRUISE_Y);
+            setTimeout(function(){
+              if(!document.body.contains(pos)) return;
+              if(pos) pos.classList.remove('fly');
+              if(bank){ bank.classList.remove('up'); bank.classList.remove('dn'); }
+              busy=false;
+              if(fb) fb.textContent='';
+              render();
+            }, 980);
+          }, 1080);
+        } else {
+          missed=true; g.classList.add('dark'); g.classList.add('off');
+          sfx('wrong'); nahhoReact(false);
+          if(fb){ fb.textContent=L('ليست هذه الحركة… ','Not this vowel… ')+encourage(); fb.className='feedback bad'; }
+          if(bank){ bank.classList.remove('wob'); void bank.getBoundingClientRect(); bank.classList.add('wob'); setTimeout(function(){ bank.classList.remove('wob'); },500); }
+        }
+      });
+    });
+    applyLang(body);
+  }
+  function flyHome(){
+    var gatesG=$('plGates'); if(gatesG) gatesG.innerHTML='';
+    var sg=$('plSunGate'); if(sg) sg.classList.add('now');
+    if(pos) pos.classList.add('fly');
+    moveTo(PL_SUN[0], PL_SUN[1]);
+    setTimeout(function(){
+      if(!document.body.contains(pos)) return;
+      if(pos) pos.classList.remove('fly');
+      if(bank){ bank.classList.remove('up'); bank.classList.remove('dn'); }
+      finish();
+    }, 1080);
+  }
+  function finish(){
+    addStars(2, st); addXP(XP_VAL.quiz, st); if(firstTry>=6) confetti(80); sfx('level');
+    gameBestSet('plane', Math.round(firstTry/rounds.length*100),
+      'حلّقتَ بنحّو — أول مرة: '+firstTry+' / '+rounds.length, 'Flew with Nahho — first-try: '+firstTry+' / '+rounds.length);
+    hubResult(L('هبطت طائرة نحّو بسلام!','Nahho\u2019s Plane Landed Safely!'), [L('أكملتَ <b>'+rounds.length+' بوّابات</b> في السماء وأصبت من أول مرة في <b>'+firstTry+'</b>','You flew through <b>'+rounds.length+' gates</b> in the sky and hit first-try in <b>'+firstTry+'</b>')], 2, 'plane');
+  }
   render();
   applyLang(st);
 }
