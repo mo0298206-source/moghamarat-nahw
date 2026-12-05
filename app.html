@@ -1982,6 +1982,11 @@ html[data-theme="dark"] .fz-speak{background:#2A2118}
         <span style="color:var(--muted);font-size:.94rem">مقاطع مسجّلة تُشغَّل عند الضغط فقط، فلا تزيد حجم التطبيق — ويعمل صوت الجهاز احتياطيًا عند غياب المقطع.</span>
       </div>
     </section>
+    <section class="ads-panel" aria-label="وضع المعلم">
+      <h4>وضع المعلم</h4>
+      <p style="color:var(--muted);margin:0 0 10px">نظرة شاملة على كل الطلاب، مفاتيح إجابات الدروس، تحديات للفصل، شهادات الطلاب، وسجل جوائز الحلقة.</p>
+      <button class="big-btn" onclick="showView('teacher')">فتح وضع المعلم</button>
+    </section>
     <section class="ads-panel" aria-label="عن التطبيق">
       <h4>عن التطبيق</h4>
       <p style="margin:0 0 10px;color:var(--muted);font-size:.96rem">«مغامرات النحو» تطبيق تفاعلي يعلّم الأطفال النحو بالصور والألعاب: شرح ولعبة واختبار لكل درس، وتحدٍّ يومي وشهادات وأوسمة — في رحلة من ثمانية عوالم مع المرشد «نحّو».</p>
@@ -2270,8 +2275,44 @@ html[data-theme="dark"] .fz-speak{background:#2A2118}
     <div id="reportBox"></div>
     <div id="certBox"></div>
     <div id="hwPanel"></div>
-    <div class="prep-actions"><button class="share-btn" onclick="copyParentReport()">نسخ التقرير</button><button class="big-btn" onclick="shareParentReport()">مشاركة التقرير</button><button class="big-btn" onclick="printReport()">طباعة التقرير</button></div>
+    <div class="prep-actions"><button class="share-btn" onclick="copyParentReport()">نسخ التقرير</button><button class="big-btn" onclick="shareParentReport()">مشاركة التقرير</button><button class="big-btn" onclick="printReport()">طباعة التقرير</button><button class="big-btn" onclick="showView('teacher')">وضع المعلم</button></div>
 
+  </div>
+</main>
+
+<style>
+/* ===== وضع المعلم — بناء 67 ===== */
+.tm-ov{background:var(--surface2);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:0 0 10px}
+.tm-ov-top{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.tm-ov-top b{font-size:1.05rem}
+.tm-cur{background:var(--gold-light);color:#6D4C00;border-radius:99px;padding:2px 10px;font-size:.78rem;font-weight:800}
+.tm-pct{margin-inline-start:auto;font-weight:900;color:var(--teal-dark);font-size:1.15rem}
+.tm-stats{display:flex;gap:5px 16px;flex-wrap:wrap;color:var(--muted);font-size:.92rem;margin-top:8px}
+.tm-stats b{color:var(--ink)}
+.tm-key{border:1px solid var(--line);border-radius:16px;margin:0 0 8px;background:var(--surface2);overflow:hidden}
+.tm-key summary{cursor:pointer;padding:11px 14px;font-weight:800;color:var(--teal-dark)}
+.tm-key-body{padding:2px 14px 12px}
+.tm-rule{margin:0 0 6px;color:var(--ink)}
+.tm-q{border-top:1px dashed var(--line);padding:9px 0 4px}
+.tm-qq{font-weight:800;margin:0 0 6px}
+.tm-opts{display:flex;gap:6px;flex-wrap:wrap}
+.tm-opt{background:var(--surface);border:1.5px solid var(--line);border-radius:99px;padding:4px 12px;font-size:.92rem}
+.tm-opt.ok{border-color:var(--gold);background:var(--gold-light);font-weight:800}
+.tm-why{color:var(--muted);margin:7px 0 4px;font-size:.93rem}
+.tm-search{width:100%;margin:0 0 12px}
+.tm-cert-row,.tm-award-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}
+.tm-cert-meta{display:flex;flex-direction:column;flex:1;min-width:0}
+.tm-cert-meta small{color:var(--muted)}
+.tm-del{margin:0}
+.tm-x{background:none;border:none;color:inherit;font-weight:900;cursor:pointer;padding:0 3px;font-size:.85rem;line-height:1}
+</style>
+<!-- ===== وضع المعلم ===== -->
+<main class="view" id="view-teacher">
+  <div class="wrap">
+    <button class="back-btn" onclick="showView('report')">→ عودة إلى تقرير ولي الأمر</button>
+    <div class="map-title"><h3>وضع المعلم</h3><div class="line"></div></div>
+    <p style="color:var(--muted);margin:0 0 12px">أدوات المعلم في مكان واحد: نظرة شاملة على كل الطلاب، مفاتيح إجابات الدروس، تحديات للفصل، شهادات الطلاب، وسجل جوائز الحلقة.</p>
+    <div id="teacherBox"></div>
   </div>
 </main>
 
@@ -2368,7 +2409,7 @@ html[data-theme="dark"] .fz-speak{background:#2A2118}
 
 <script>
 /* ================= الحالة والحفظ ================= */
-var DEF_STATE = {wswap67:1, stars:0, game:{}, quiz:{}, done:{}, mistakes:{}, mastered:0, bestStreak:0, certs:{}, finals:{}, childName:'', muted:false, lang:'ar', path:null, guideSeen:false, theme:'auto', palette:'teal', certStyle:'royal', rating:0, placement:null, perfectQuiz:false, dailyDate:'', dailyQs:null, dailyDone:false, dailyEarned:0, dailyScore:0, dailyCount:0, dayStreak:0, lastDailyDate:'', badges:{}, homework:null, hwDoneDate:'', seasonal:false, starDays:{}, ratePrompts:0, reading:null, streakFrozen:{}, freezeWeek:'', weeklyGoal:5, weekActs:{}, weekDoneShown:'', missionsDate:'', missionsBase:null, missionsToday:null, missionsRewarded:'', lastVisitKey:'', visitCount:0, dayActs:null, xp:0, xpWeek:0, xpWeekKey:'', discover:false, gameBest:{}};
+var DEF_STATE = {wswap67:1, stars:0, game:{}, quiz:{}, done:{}, mistakes:{}, mastered:0, bestStreak:0, certs:{}, finals:{}, childName:'', muted:false, lang:'ar', path:null, guideSeen:false, theme:'auto', palette:'teal', certStyle:'royal', rating:0, placement:null, perfectQuiz:false, dailyDate:'', dailyQs:null, dailyDone:false, dailyEarned:0, dailyScore:0, dailyCount:0, dayStreak:0, lastDailyDate:'', badges:{}, homework:null, hwDoneDate:'', seasonal:false, starDays:{}, ratePrompts:0, reading:null, streakFrozen:{}, freezeWeek:'', weeklyGoal:5, weekActs:{}, weekDoneShown:'', missionsDate:'', missionsBase:null, missionsToday:null, missionsRewarded:'', lastVisitKey:'', visitCount:0, dayActs:null, xp:0, xpWeek:0, xpWeekKey:'', discover:false, gameBest:{}, circleAwards:[], followLog:[]};
 /* حقل «path» (مسار التعلّم): null = لم يختر المستخدم بعد فتظهر شاشة الاختيار عند أول تشغيل،
    'ar' = مسار الناطق بالعربية، 'en' = مسار غير الناطق (واجهة إنجليزية + لوحات شرح إنجليزية مفتوحة).
    الهجرة آمنة: الملفات القديمة لا تحمل الحقل فتأخذه من DEF_STATE بقيمة null دون مساس بأي تقدّم. */
@@ -2834,7 +2875,7 @@ var I18N={
 'تحدي اليوم':'Daily Challenge',
 'واجب اليوم':'Today’s Homework',
 'أوسمتي':'My Badges',
-'طباعة التقرير':'Print Report','نسخ التقرير':'Copy Report','مشاركة التقرير':'Share Report','تقرير احترافي يلخّص تقدّم الطالب في عوالم النحو — انسخه وشاركه مع ولي الأمر بضغطة واحدة.':'A professional report summarizing the student\u2019s progress in the grammar worlds — copy it and share it with the parent in one tap.',
+'طباعة التقرير':'Print Report','وضع المعلم':'Teacher Mode','→ عودة إلى تقرير ولي الأمر':'→ Back to Parent Report','أدوات المعلم في مكان واحد: نظرة شاملة على كل الطلاب، مفاتيح إجابات الدروس، تحديات للفصل، شهادات الطلاب، وسجل جوائز الحلقة.':'Teacher tools in one place: an overview of all students, lesson answer keys, class challenges, student certificates, and the circle awards log.','نظرة شاملة على كل الطلاب، مفاتيح إجابات الدروس، تحديات للفصل، شهادات الطلاب، وسجل جوائز الحلقة.':'An overview of all students, lesson answer keys, class challenges, student certificates, and the circle awards log.','فتح وضع المعلم':'Open Teacher Mode','نسخ التقرير':'Copy Report','مشاركة التقرير':'Share Report','تقرير احترافي يلخّص تقدّم الطالب في عوالم النحو — انسخه وشاركه مع ولي الأمر بضغطة واحدة.':'A professional report summarizing the student\u2019s progress in the grammar worlds — copy it and share it with the parent in one tap.',
 'وضع الواجب':'Homework Mode',
 'ابدأ / أعد الاختبار':'Start / Retake the Test',
 'عرض معرض الأوسمة':'Open the Badges Gallery',
@@ -6012,7 +6053,9 @@ function reportData(){
     worldsDone:worldsDone, worldsProg:worldsProg, worldsTotal:WORLDS.length,
     stars:state.stars||0, xp:state.xp||0, rank:xpRankName(state.xp||0), dayStreak:state.dayStreak||0,
     certCount:certKeys.length, certWorldNames:certWorldNames, excellence:excellence,
-    strengths:strengths, nextStep:nextStep};
+    strengths:strengths, nextStep:nextStep,
+    awards:(state.circleAwards||[]).slice().reverse(), awardsN:(state.circleAwards||[]).length,
+    follow:(state.followLog||[]).slice(0,5), groupActs:(typeof tmGroupActsFor==='function'? tmGroupActsFor(PROFILES.active):[])};
 }
 function renderReport(){
   var d=reportData();
@@ -6041,6 +6084,8 @@ function renderReport(){
    +(d.certCount? L('حصل على ','Earned ')+'<b>'+d.certCount+'</b>'+L(' شهادة',' certificates')+(d.certWorldNames.length? L(' — منها شهادات عوالم: ',' — including world certificates: ')+d.certWorldNames.map(function(x){ return esc(x); }).join('، '):'')+(d.excellence? L(' — وشهادة التميّز 🏆',' — plus the Excellence Certificate 🏆'):'')+'.'
      : L('لا شهادات بعد — أول شهادة مع اجتياز أول اختبار وحدة.','No certificates yet — the first one comes with passing the first unit quiz.'))
    +'</p></div>';
+  html+=tmReportAwardsHTML(d);
+  html+=tmReportFollowHTML(d);
   html+='<div class="prep-sec"><h4>'+L('نقاط القوة','Strengths')+'</h4><ul>'
    + d.strengths.map(function(s){ return '<li><span class="prep-tick">✓</span><span>'+esc(s)+'</span></li>'; }).join('')+'</ul></div>';
   html+='<div class="prep-next"><h4>'+L('الخطوة التالية المقترحة','Suggested Next Step')+'</h4><p style="margin:0">'+esc(d.nextStep)+'</p></div>';
@@ -6071,6 +6116,15 @@ function parentReportText(){
   lines.push(T('*العوالم المكتملة:* '+d.worldsDone.length+' من '+d.worldsTotal+(d.worldsDone.length?' ('+d.worldsDone.join('، ')+')':''),'*Worlds completed:* '+d.worldsDone.length+' of '+d.worldsTotal+(d.worldsDone.length?' ('+d.worldsDone.join(', ')+')':'')));
   if(d.worldsProg.length) lines.push(T('*عوالم قيد التقدم:* '+d.worldsProg.map(function(w){ return w.name+' ('+w.pct+'٪)'; }).join('، '),'*Worlds in progress:* '+d.worldsProg.map(function(w){ return w.name+' ('+w.pct+'%)'; }).join(', ')));
   lines.push(T('*الشهادات المحققة:* '+d.certCount,'*Certificates earned:* '+d.certCount));
+  lines.push(T('*جوائز الحلقة:* '+d.awardsN,'*Circle awards:* '+d.awardsN));
+  if(d.awardsN){ d.awards.forEach(function(a){ lines.push('🏆 '+tmPrizeName(a)+' — '+tmFmtDate(a.date)); }); }
+  else lines.push(T('لا جوائز مسجّلة بعد','No awards recorded yet'));
+  lines.push('');
+  lines.push(T('*متابعة المعلم:*','*Teacher follow-up:*'));
+  if(d.follow.length || d.groupActs.length){
+    d.follow.forEach(function(e){ lines.push('✎ '+tmTypeName(e.type)+' — '+e.text+' ('+tmFmtDate(e.date)+')'); });
+    d.groupActs.forEach(function(e){ lines.push('👥 '+T('نشاط جماعي — ','Group activity — ')+e.group+': '+tmTypeName(e.type)+' — '+e.text+' ('+tmFmtDate(e.date)+')'); });
+  } else lines.push(T('لا متابعة مسجّلة بعد','No follow-up recorded yet'));
   lines.push('');
   lines.push(T('*نقاط القوة:*','*Strengths:*'));
   d.strengths.forEach(function(s){ lines.push('• '+s); });
@@ -11386,7 +11440,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#63B3A2;background:#173B35}
    لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-66';
+var APP_BUILD='20261205-67';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
@@ -12178,6 +12232,7 @@ function calm58RowsHTML(){
    + calm58Row('#46545C', IC.cup, L('لوحة الشرف','Honour Board'), '', "showView('honour')")
    + calm58Row('#00695C', IC.users, L('ملفات الطلاب','Student Profiles'), '', "showView('profiles')")
    + calm58Row('#3D4F57', IC.report, L('تقرير ولي الأمر','Parent Report'), '', "showView('report')")
+   + calm58Row('#0A5F52', IC.users, L('وضع المعلم','Teacher Mode'), '', "showView('teacher')")
    +'</div>';
   return h;
 }
@@ -12300,5 +12355,399 @@ try{ calm58Settings(); }catch(e){}
 try{ calm58Home(); }catch(e){}
 </script>
 
+<script>
+/* ================= وضع المعلم — بناء 67 =================
+   شاشة معلّم منفصلة عن تجربة الطالب: نظرة شاملة على كل الملفات، مفاتيح
+   إجابات الدروس، تحدي فصل عبر نظام أكواد غرفة التحديات القائم، شهادات
+   أي طالب عبر نظام الشهادات القائم، وسجل جوائز الحلقة الذي يظهر في
+   تقرير ولي الأمر. كل الأرقام محسوبة من حالة الملفات الحقيقية فقط. */
+var TM_PRIZES=[
+ {ar:'نجمة ذهبية', en:'Golden Star'},
+ {ar:'نقطة إضافية', en:'Extra Point'},
+ {ar:'اختيار النشاط', en:'Choose the Activity'},
+ {ar:'تصفيق حاد', en:'Big Applause'},
+ {ar:'مقعد الشرف', en:'Seat of Honour'},
+ {ar:'كلمة تشجيع خاصة', en:'A Special Word of Encouragement'},
+ {ar:'سؤال سهل إضافي', en:'An Extra Easy Question'},
+ {ar:'قائد الفريق اليوم', en:'Team Leader of the Day'}
+];
+var TM={ awardPid:null, certPid:null, prizeSel:0, keyQ:'', logPid:null, logEdit:-1, logEditPid:null, gEdit:null, groupEditId:null };
+function tmFmtDate(iso){
+  if(!iso) return '';
+  var d=new Date(iso+'T12:00:00'); if(isNaN(d)) return iso;
+  try{ return d.toLocaleDateString(LANG()==='en'?'en-GB':'ar-EG',{year:'numeric',month:'long',day:'numeric'}); }catch(e){ return iso; }
+}
+function tmPrizeName(a){
+  if(a && typeof a.pid==='number' && a.pid>=0 && TM_PRIZES[a.pid]) return LANG()==='en'?TM_PRIZES[a.pid].en:TM_PRIZES[a.pid].ar;
+  return a ? (a.p||'') : '';
+}
+function tmAwardsOf(id){ var st=pfStateOf(id); return (st.circleAwards||[]).slice().reverse(); }
+function tmMutateProfile(pid, fn){
+  if(pid===PROFILES.active){ fn(state); save(); }
+  else { var st=pfStateOf(pid); fn(st); PROFILES.states[pid]=st; persistProfiles(); }
+}
+/* قسم جوائز الحلقة داخل تقرير ولي الأمر (يُستدعى من renderReport) */
+function tmReportAwardsHTML(d){
+  var items=(d.awards||[]).map(function(a){ return '<li><span class="prep-tick">🏆</span><span><b>'+esc(tmPrizeName(a))+'</b> — '+esc(tmFmtDate(a.date))+'</span></li>'; }).join('');
+  return '<div class="prep-sec"><h4>'+L('جوائز الحلقة','Circle Awards')+'</h4>'
+   + ((d.awards && d.awards.length)
+      ? '<p style="margin:0 0 6px">'+L('حصل على ','Earned ')+'<b>'+d.awards.length+'</b>'+L(' جائزة في الحلقة:',' awards in the circle:')+'</p><ul>'+items+'</ul>'
+      : '<p style="margin:0">'+L('لا جوائز مسجّلة بعد.','No circle awards recorded yet.')+'</p>')
+   + '</div>';
+}
+/* ---------- ١) النظرة الشاملة ---------- */
+function tmOverviewHTML(){
+  var rows=PROFILES.list.map(function(p){
+    var st=pfStateOf(p.id);
+    var done=UNITS.filter(function(u){ return st.done && st.done[u.id]; }).length;
+    var pct=UNITS.length? Math.round(done/UNITS.length*100):0;
+    var last=st.lastVisitKey? tmFmtDate(st.lastVisitKey):'—';
+    return '<div class="tm-ov">'
+     +'<div class="tm-ov-top"><span class="pava" style="background:'+p.color+'">'+avaHTML(p.avatar,32)+'</span>'
+     +'<b>'+esc(p.name)+'</b>'+(p.id===PROFILES.active? '<span class="tm-cur">'+L('الملف الحالي','Current')+'</span>':'')
+     +'<span class="tm-pct">'+pct+'%</span></div>'
+     +'<div class="prep-track"><i style="width:'+pct+'%"></i></div>'
+     +'<div class="tm-stats">'
+     +'<span>'+L('الدروس: ','Lessons: ')+'<b>'+done+' / '+UNITS.length+'</b></span>'
+     +'<span>★ <b>'+(st.stars||0)+'</b></span>'
+     +'<span>'+L('نقاط نحّو: ','Nahho XP: ')+'<b>'+(st.xp||0)+'</b> · '+esc(xpRankName(st.xp||0))+'</span>'
+     +'<span>'+L('سلسلة الأيام: ','Day streak: ')+'<b>'+(st.dayStreak||0)+'</b></span>'
+     +'<span>'+L('جوائز الحلقة: ','Circle awards: ')+'<b>'+(st.circleAwards||[]).length+'</b></span>'+'<span>'+L('إدخالات المتابعة: ','Follow-up entries: ')+'<b>'+(st.followLog||[]).length+'</b></span>'+'<span>'+L('آخر نشاط: ','Last active: ')+'<b>'+esc(last)+'</b></span>'
+     +'</div></div>';
+  }).join('');
+  return '<div class="prep-sec"><h4>'+L('النظرة الشاملة — كل الطلاب','Overview — All Students')+'</h4>'+rows+'</div>';
+}
+/* ---------- ٢) مفاتيح الإجابات ---------- */
+function tmStrip(h){ var d=document.createElement('div'); d.innerHTML=h||''; return (d.textContent||'').replace(/\s+/g,' ').trim(); }
+function tmKeyItems(){
+  var q=(TM.keyQ||'').trim();
+  var list=UNITS.filter(function(u){ if(!q) return true; return uTitle(u).indexOf(q)>-1 || u.t.indexOf(q)>-1 || String(u.id)===q; });
+  if(!list.length) return '<p style="color:var(--muted)">'+L('لا دروس مطابقة لبحثك.','No lessons match your search.')+'</p>';
+  return list.map(function(u){
+    var fe=(typeof LESSON_FULL_EN!=='undefined')? LESSON_FULL_EN[u.id]:null;
+    var rule=(LANG()==='en' && fe && fe.rule)? tmStrip(fe.rule) : tmStrip(u.rule);
+    var qs=u.quiz.map(function(it,i){
+      var why=(LANG()==='en' && typeof WHY_EN!=='undefined' && WHY_EN[u.id] && WHY_EN[u.id][i])? WHY_EN[u.id][i] : (it.why||'');
+      var opts=it.opts.map(function(o){ var ok=o===it.a; return '<span class="tm-opt'+(ok?' ok':'')+'">'+(ok?'✓ ':'')+esc(o)+'</span>'; }).join('');
+      return '<div class="tm-q"><p class="tm-qq">'+(i+1)+'. '+esc(String(it.q).replace(/\{name\}/g, L('الطالب','the student')))+'</p><div class="tm-opts">'+opts+'</div>'
+       +(why? '<p class="tm-why">'+L('لماذا؟ ','Why? ')+esc(why)+'</p>':'')+'</div>';
+    }).join('');
+    return '<details class="tm-key"><summary>'+esc(u.p||'')+' · '+esc(uTitle(u))+'</summary><div class="tm-key-body">'
+     +'<p class="tm-rule"><b>'+L('قاعدة الدرس: ','Lesson rule: ')+'</b>'+esc(rule.replace(/\{name\}/g, L('الطالب','the student')))+'</p>'+qs+'</div></details>';
+  }).join('');
+}
+function tmRenderKeys(){ var k=$('tmKeys'); if(k) k.innerHTML=tmKeyItems(); }
+function tmKeyHTML(){
+  return '<div class="prep-sec"><h4>'+L('مفاتيح إجابات الدروس','Lesson Answer Keys')+'</h4>'
+   +'<input class="cert-input tm-search" id="tmKeySearch" type="search" placeholder="'+L('ابحث باسم الدرس…','Search by lesson title…')+'" value="'+esc(TM.keyQ).replace(/"/g,'&quot;')+'" oninput="TM.keyQ=this.value; tmRenderKeys()">'
+   +'<div id="tmKeys">'+tmKeyItems()+'</div></div>';
+}
+/* ---------- ٣) تحدي للفصل (نظام الأكواد القائم) ---------- */
+function tmChallengeHTML(){
+  var opts=UNITS.map(function(u){ return '<option value="'+u.id+'">'+esc(u.p||'')+' · '+esc(uTitle(u))+'</option>'; }).join('');
+  return '<div class="prep-sec"><h4>'+L('تحدي للفصل','Class Challenge')+'</h4>'
+   +'<p style="color:var(--muted);margin:0 0 10px">'+L('اختر درسًا والعب أسئلته بنفسك — في النهاية ينشئ التطبيق كود تحدي بنفس نظام غرفة التحديات؛ أرسله لطلاب الفصل ليلعبوا الأسئلة نفسها ويقارنوا نتائجهم بنتيجتك.','Pick a lesson and play its questions yourself — at the end the app creates a challenge code with the same Challenge Room system; send it to your class so they play the same questions and compare their results with yours.')+'</p>'
+   +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select class="cert-input" id="tmChalLesson" style="flex:1;min-width:200px;margin:0">'+opts+'</select>'
+   +'<button class="big-btn" onclick="tmLessonChallenge()">'+L('العب وأنشئ كود التحدي','Play & Create the Challenge Code')+'</button></div></div>';
+}
+function tmLessonChallenge(){
+  var sel=$('tmChalLesson'); var uid=sel? +sel.value : 1;
+  var pool=chPool('nahw').filter(function(q){ return q.id.indexOf('g'+uid+'.')===0; });
+  if(!pool.length){ showToast(L('لا أسئلة لهذا الدرس بعد','No questions for this lesson yet')); sfx('wrong'); return; }
+  CHC.cat='nahw'; CHC.mode='create'; CHC.chal=null; CHC.qs=pool; CHC.idx=0; CHC.cor=0; CHC.sec=0;
+  showView('challenge');
+  setTimeout(function(){ try{ chCodeQuestion(); }catch(e){} }, 120);
+}
+/* ---------- ٤) شهادات الطلاب (نظام الشهادات القائم) ---------- */
+function tmChips(selId, fn){
+  return '<div class="prep-chips" role="group">'+PROFILES.list.map(function(pf){ return '<button class="prep-chip'+(pf.id===selId?' on':'')+'" onclick="'+fn+'(\''+pf.id+'\')"><span class="pava" style="background:'+pf.color+'">'+avaHTML(pf.avatar,20)+'</span>'+esc(pf.name)+'</button>'; }).join('')+'</div>';
+}
+function tmCertPick(id){ TM.certPid=id; renderTeacher(); }
+function tmAwardPick(id){ TM.awardPid=id; renderTeacher(); }
+function tmCertTitle(key){
+  if(key==='x') return L('شهادة التميّز','Excellence Certificate');
+  if(key.charAt(0)==='u'){ var u=unitById(+key.slice(1)); return u? uTitle(u):key; }
+  var wi=+key.slice(1); return (WORLDS[wi]? wName(WORLDS[wi],wi):key);
+}
+function tmCertsHTML(){
+  var pid=TM.certPid||PROFILES.active; TM.certPid=pid;
+  var st=pfStateOf(pid);
+  var keys=Object.keys(st.certs||{});
+  var body=keys.length? keys.map(function(k){
+     var c=st.certs[k]||{};
+     return '<div class="tm-cert-row"><span aria-hidden="true">🏅</span><span class="tm-cert-meta"><b>'+esc(tmCertTitle(k))+'</b><small>'+esc(certScoreTxt(c.score||''))+(c.date? ' · '+esc(c.date):'')+'</small></span><button class="big-btn" onclick="tmOpenCert(\''+pid+'\',\''+k+'\')">'+L('فتح الشهادة','Open Certificate')+'</button></div>';
+   }).join('')
+   : '<p style="color:var(--muted);margin:0">'+L('لا شهادات محققة لهذا الطالب بعد.','This student has no earned certificates yet.')+'</p>';
+  return '<div class="prep-sec"><h4>'+L('شهادات الطلاب','Student Certificates')+'</h4>'+tmChips(pid,'tmCertPick')+body+'</div>';
+}
+/* فتح شهادة طالب آخر: ربط مؤقت بملفه أثناء عرض الشهادة فقط، ثم استعادة ملفك */
+var TM_CERT=null;
+function tmOpenCert(pid, key){
+  if(TM_CERT) tmRestoreCert();
+  save();
+  TM_CERT={pid:PROFILES.active};
+  PROFILES.active=pid; state=pfStateOf(pid); PROFILES.states[pid]=state; persistProfiles();
+  applyTheme(); applyPalette(); applySeasonal(); refreshStarsUI(); renderProfileChip();
+  openCertModal(key);
+}
+function tmRestoreCert(){
+  if(!TM_CERT) return;
+  save();
+  var backPid=TM_CERT.pid; TM_CERT=null;
+  PROFILES.active=backPid; state=pfStateOf(backPid); PROFILES.states[backPid]=state; persistProfiles();
+  applyTheme(); applyPalette(); applySeasonal(); refreshStarsUI(); renderProfileChip();
+  renderWorlds(); renderHub(); renderHomeCards();
+  if($('view-teacher') && $('view-teacher').classList.contains('active')) renderTeacher();
+}
+var _tmCloseCertModal=closeCertModal;
+closeCertModal=function(){ _tmCloseCertModal(); tmRestoreCert(); };
+/* ---------- ٥) سجل جوائز الحلقة ---------- */
+function tmAwardsHTML(){
+  var pid=TM.awardPid||PROFILES.active; TM.awardPid=pid;
+  var prizes=TM_PRIZES.map(function(pz,i){ return '<button class="prep-chip'+(TM.prizeSel===i?' on':'')+'" onclick="TM.prizeSel='+i+'; renderTeacher()">'+esc(LANG()==='en'?pz.en:pz.ar)+'</button>'; }).join('');
+  var log=tmAwardsOf(pid);
+  var logHtml=log.length? log.map(function(a,ri){
+      var realIdx=log.length-1-ri;
+      return '<div class="tm-award-row"><span aria-hidden="true">🏆</span><span class="tm-cert-meta"><b>'+esc(tmPrizeName(a))+'</b><small>'+esc(tmFmtDate(a.date))+'</small></span><button class="ghost-btn tm-del" onclick="tmDeleteAward(\''+pid+'\','+realIdx+')">'+L('حذف','Delete')+'</button></div>';
+    }).join('')
+   : '<p style="color:var(--muted);margin:0">'+L('لا جوائز مسجّلة لهذا الطالب بعد — سجّل أول جائزة من الأزرار بالأعلى.','No awards recorded for this student yet — log the first one above.')+'</p>';
+  return '<div class="prep-sec"><h4>'+L('سجل جوائز الحلقة','Circle Awards Log')+'</h4>'
+   +'<p style="color:var(--muted);margin:0 0 10px">'+L('اختر الطالب والجائزة ثم اضغط «تسجيل الجائزة» — تظهر الجوائز تلقائيًا في تقرير ولي الأمر لهذا الطالب.','Choose the student and the prize, then tap “Log Award” — awards appear automatically in that student’s parent report.')+'</p>'
+   +tmChips(pid,'tmAwardPick')
+   +'<div class="prep-chips" role="group">'+prizes+'</div>'
+   +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px"><input class="cert-input" id="tmCustomPrize" style="flex:1;min-width:180px;margin:0" placeholder="'+L('أو اكتب جائزة خاصة…','Or type a custom prize…')+'"><button class="share-btn" onclick="tmLogAward()">'+L('تسجيل الجائزة','Log Award')+'</button></div>'
+   +logHtml+'</div>';
+}
+function tmLogAward(){
+  var pid=TM.awardPid||PROFILES.active;
+  var custom=($('tmCustomPrize')? $('tmCustomPrize').value : '').trim();
+  var rec;
+  if(custom) rec={p:custom, pid:-1, date:todayKey(), ts:Date.now()};
+  else { var pz=TM_PRIZES[TM.prizeSel]; if(!pz) return; rec={p:pz.ar, pid:TM.prizeSel, date:todayKey(), ts:Date.now()}; }
+  tmMutateProfile(pid, function(st){ var arr=(st.circleAwards||[]).slice(); arr.push(rec); st.circleAwards=arr; });
+  showToast(L('سُجّلت الجائزة في تقرير ولي الأمر ✓','Award logged to the parent report ✓')); sfx('star');
+  renderTeacher();
+}
+function tmDeleteAward(pid, idx){
+  tmMutateProfile(pid, function(st){ var arr=(st.circleAwards||[]).slice(); arr.splice(idx,1); st.circleAwards=arr; });
+  renderTeacher();
+}
+/* ---------- ٦) اختصار سبورة المعلم ---------- */
+function tmBoardHTML(){
+  return '<div class="prep-sec"><h4>'+L('سبورة المعلم','Teacher Whiteboard')+'</h4>'
+   +'<p style="margin:0">'+L('سبورة المعلم — افتحها من مكتبة Muse على جهازك، واستخدمها للشرح أثناء الحلقة مع العجلة الدوّارة والتفاعلات والجوائز.','Teacher Whiteboard — open it from your Muse library on this device, and use it to explain during the circle, with the spinning wheel, interactions and rewards.')+'</p></div>';
+}
+/* ---------- الرسم والربط ---------- */
+function renderTeacher(){
+  var box=$('teacherBox'); if(!box || typeof PROFILES==='undefined' || !PROFILES) return;
+  if(!TM.awardPid) TM.awardPid=PROFILES.active;
+  if(!TM.certPid) TM.certPid=PROFILES.active;
+  if(!TM.logPid) TM.logPid=PROFILES.active;
+  box.innerHTML=tmOverviewHTML()+tmFollowHTML()+tmGroupsHTML()+tmKeyHTML()+tmChallengeHTML()+tmCertsHTML()+tmAwardsHTML()+tmBoardHTML();
+  applyLang(box);
+}
+if(window.CH_VIEWS && CH_VIEWS.indexOf('teacher')===-1) CH_VIEWS.push('teacher');
+var _tmShowView=showView;
+showView=function(name){ _tmShowView(name); if(name==='teacher'){ try{ renderTeacher(); }catch(e){} } };
+var _tmSetLang=setLang;
+setLang=function(l){ _tmSetLang(l); var av=document.querySelector('.view.active'); if(av && av.id==='view-teacher'){ try{ renderTeacher(); }catch(e){} } };
+</script>
+<script>
+/* ================= بناء 67 — إضافتان: سجل متابعة لكل طالب + المجموعات =================
+   سجل المتابعة يعيش داخل حالة كل طالب وحده (followLog) فلا يختلط بغيره.
+   المجموعات بيانات معلّم عابرة للملفات فتُحفظ في مفتاح تخزين مستقل خاص
+   بوضع المعلم (nahw2_teacher) مع سجل متابعة خاص بكل مجموعة. */
+var TM_TYPES=[
+ {ar:'درس نحو', en:'Grammar Lesson'},
+ {ar:'حفظ قرآن', en:'Quran Memorization'},
+ {ar:'مراجعة', en:'Revision'},
+ {ar:'إملاء', en:'Dictation'},
+ {ar:'أخرى', en:'Other'}
+];
+function tmTypeName(t){
+  if(typeof t==='number' && TM_TYPES[t]) return LANG()==='en'?TM_TYPES[t].en:TM_TYPES[t].ar;
+  return t==null? '' : String(t);
+}
+function tmSortEntries(arr){ arr.sort(function(a,b){ return String(b.date||'').localeCompare(String(a.date||'')) || ((b.ts||0)-(a.ts||0)); }); return arr; }
+function tmFollowOf(id){ var st=pfStateOf(id); return (st.followLog||[]).slice(); }
+/* ---------- سجل متابعة الطالب ---------- */
+function tmLogPick(id){ TM.logPid=id; TM.logEdit=-1; TM.logEditPid=null; renderTeacher(); }
+function tmFollowHTML(){
+  var pid=TM.logPid||PROFILES.active; TM.logPid=pid;
+  var typeOpts=TM_TYPES.map(function(t,i){ return '<option value="'+i+'">'+esc(LANG()==='en'?t.en:t.ar)+'</option>'; }).join('');
+  var entries=tmFollowOf(pid);
+  var editing=(TM.logEditPid===pid && TM.logEdit>=0);
+  var listHtml=entries.length? entries.map(function(e,i){
+     return '<div class="tm-award-row"><span aria-hidden="true">✎</span><span class="tm-cert-meta"><b>'+esc(tmTypeName(e.type))+' — '+esc(e.text)+'</b><small>'+esc(tmFmtDate(e.date))+'</small></span>'
+      +'<button class="ghost-btn tm-del" onclick="tmFollowEdit(\''+pid+'\','+i+')">'+L('تعديل','Edit')+'</button>'
+      +'<button class="ghost-btn tm-del" onclick="tmFollowDelete(\''+pid+'\','+i+')">'+L('حذف','Delete')+'</button></div>';
+   }).join('')
+   : '<p style="color:var(--muted);margin:0">'+L('لا إدخالات متابعة لهذا الطالب بعد.','No follow-up entries for this student yet.')+'</p>';
+  return '<div class="prep-sec"><h4>'+L('بطاقة الطالب — سجل المتابعة','Student Card — Follow-up Log')+'</h4>'
+   +'<p style="color:var(--muted);margin:0 0 10px">'+L('سجّل تقدّم كل طالب في الحلقة (حفظ، مراجعة، دروس) — يُحفظ في ملفه وحده ويظهر في تقرير ولي أمره.','Record each student’s circle progress (memorization, revision, lessons) — saved in his own record only and shown in his parent report.')+'</p>'
+   +tmChips(pid,'tmLogPick')
+   +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">'
+   +'<select class="cert-input" id="tmLogType" style="margin:0;min-width:130px">'+typeOpts+'</select>'
+   +'<input class="cert-input" id="tmLogText" style="flex:1;min-width:180px;margin:0" placeholder="'+L('ماذا أنجز الطالب؟','What did the student complete?')+'">'
+   +'<input class="cert-input" id="tmLogDate" type="date" style="margin:0" value="'+todayKey()+'">'
+   +'<button class="share-btn" onclick="tmFollowAdd()">'+(editing? L('حفظ التعديل','Save Edit'):L('إضافة الإدخال','Add Entry'))+'</button>'
+   +(editing? '<button class="ghost-btn tm-del" onclick="TM.logEdit=-1; TM.logEditPid=null; renderTeacher()">'+L('إلغاء','Cancel')+'</button>':'')
+   +'</div>'
+   +'<div id="tmFollowList">'+listHtml+'</div></div>';
+}
+function tmFollowAdd(){
+  var pid=TM.logPid||PROFILES.active;
+  var txt=($('tmLogText')? $('tmLogText').value : '').trim();
+  if(!txt){ showToast(L('اكتب ماذا أنجز الطالب أولًا','Write what the student completed first')); sfx('wrong'); return; }
+  var ty=$('tmLogType')? +$('tmLogType').value : 4;
+  var dt=($('tmLogDate') && $('tmLogDate').value)? $('tmLogDate').value : todayKey();
+  var editing=(TM.logEditPid===pid && TM.logEdit>=0);
+  var idx=TM.logEdit;
+  tmMutateProfile(pid, function(st){
+    var arr=(st.followLog||[]).slice();
+    if(editing && arr[idx]){ arr[idx]={type:ty, text:txt, date:dt, ts:arr[idx].ts||Date.now()}; }
+    else arr.push({type:ty, text:txt, date:dt, ts:Date.now()});
+    st.followLog=tmSortEntries(arr);
+  });
+  TM.logEdit=-1; TM.logEditPid=null;
+  showToast(editing? L('تم حفظ التعديل ✓','Edit saved ✓') : L('أُضيف الإدخال إلى بطاقة الطالب ✓','Entry added to the student card ✓')); sfx('star');
+  renderTeacher();
+}
+function tmFollowEdit(pid, idx){
+  TM.logPid=pid; TM.logEdit=idx; TM.logEditPid=pid; renderTeacher();
+  var e=tmFollowOf(pid)[idx]; if(!e) return;
+  if($('tmLogType')) $('tmLogType').value=e.type;
+  if($('tmLogText')) $('tmLogText').value=e.text;
+  if($('tmLogDate')) $('tmLogDate').value=e.date||todayKey();
+  if($('tmLogText')) $('tmLogText').focus();
+}
+function tmFollowDelete(pid, idx){
+  tmMutateProfile(pid, function(st){ var arr=(st.followLog||[]).slice(); arr.splice(idx,1); st.followLog=arr; });
+  if(TM.logEditPid===pid) { TM.logEdit=-1; TM.logEditPid=null; }
+  renderTeacher();
+}
+/* ---------- المجموعات ---------- */
+var TM_STORE_KEY='nahw2_teacher';
+function tmLoadStore(){
+  try{ var s=JSON.parse(localStorage.getItem(TM_STORE_KEY)||'null'); if(s && Array.isArray(s.groups) && s.logs) return s; }catch(e){}
+  return {groups:[], logs:{}};
+}
+function tmSaveStore(s){ try{ localStorage.setItem(TM_STORE_KEY, JSON.stringify(s)); }catch(e){} }
+function tmGroupActsFor(pid){
+  var store=tmLoadStore(); var out=[];
+  (store.groups||[]).forEach(function(g){
+    if((g.members||[]).indexOf(pid)===-1) return;
+    (store.logs[g.id]||[]).forEach(function(e){ out.push({group:g.name, type:e.type, text:e.text, date:e.date, ts:e.ts||0}); });
+  });
+  out.sort(function(a,b){ return String(b.date||'').localeCompare(String(a.date||'')) || ((b.ts||0)-(a.ts||0)); });
+  return out.slice(0,5);
+}
+function tmGroupsHTML(){
+  var store=tmLoadStore();
+  var editingG=TM.groupEditId? (store.groups||[]).filter(function(g){ return g.id===TM.groupEditId; })[0] : null;
+  var cards=(store.groups||[]).map(function(g){ return tmGroupCard(g, store); }).join('');
+  return '<div class="prep-sec"><h4>'+L('المجموعات','Groups')+'</h4>'
+   +'<p style="color:var(--muted);margin:0 0 10px">'+L('أنشئ مجموعات (حلقات) وضمّ إليها الطلاب — لكل مجموعة سجل متابعة خاص بها، ويظهر نشاطها في تقارير أعضائها فقط.','Create groups (circles) and add students to them — each group has its own follow-up log, and its activity appears only in its members’ reports.')+'</p>'
+   +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><input class="cert-input" id="tmGroupName" style="flex:1;min-width:180px;margin:0" placeholder="'+L('اسم مجموعة جديدة…','New group name…')+'" value="'+(editingG? esc(editingG.name).replace(/"/g,'&quot;') : '')+'"><button class="share-btn" onclick="tmGroupCreate()">'+(editingG? L('حفظ الاسم','Save Name'):L('إنشاء مجموعة','Create Group'))+'</button>'
+   +(editingG? '<button class="ghost-btn tm-del" onclick="TM.groupEditId=null; renderTeacher()">'+L('إلغاء','Cancel')+'</button>':'')
+   +'</div>'
+   +(cards || '<p style="color:var(--muted);margin:0">'+L('لا مجموعات بعد.','No groups yet.')+'</p>')
+   +'</div>';
+}
+function tmGroupCard(g, store){
+  var members=(g.members||[]).map(function(pid){ var p=profileById(pid); if(!p) return ''; return '<span class="prep-chip on"><span class="pava" style="background:'+p.color+'">'+avaHTML(p.avatar,20)+'</span>'+esc(p.name)+'<button class="tm-x" onclick="tmGroupRemoveMember(\''+g.id+'\',\''+pid+'\')" aria-label="remove">✕</button></span>'; }).join('');
+  var nonMembers=PROFILES.list.filter(function(p){ return (g.members||[]).indexOf(p.id)===-1; });
+  var addRow=nonMembers.length? '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0"><select class="cert-input" id="tmGAdd-'+g.id+'" style="margin:0;min-width:150px">'+nonMembers.map(function(p){ return '<option value="'+p.id+'">'+esc(p.name)+'</option>'; }).join('')+'</select><button class="ghost-btn tm-del" onclick="tmGroupAddMember(\''+g.id+'\')">'+L('ضمّ طالب','Add Student')+'</button></div>':'';
+  var typeOpts=TM_TYPES.map(function(t,i){ return '<option value="'+i+'">'+esc(LANG()==='en'?t.en:t.ar)+'</option>'; }).join('');
+  var entries=(store.logs[g.id]||[]);
+  var editing=(TM.gEdit && TM.gEdit.gid===g.id);
+  var listHtml=entries.length? entries.map(function(e,i){
+     return '<div class="tm-award-row"><span aria-hidden="true">✎</span><span class="tm-cert-meta"><b>'+esc(tmTypeName(e.type))+' — '+esc(e.text)+'</b><small>'+esc(tmFmtDate(e.date))+'</small></span>'
+      +'<button class="ghost-btn tm-del" onclick="tmGroupLogEdit(\''+g.id+'\','+i+')">'+L('تعديل','Edit')+'</button>'
+      +'<button class="ghost-btn tm-del" onclick="tmGroupLogDelete(\''+g.id+'\','+i+')">'+L('حذف','Delete')+'</button></div>';
+   }).join('')
+   : '<p style="color:var(--muted);margin:0">'+L('لا إدخالات لهذه المجموعة بعد.','No entries for this group yet.')+'</p>';
+  return '<div class="tm-ov"><div class="tm-ov-top"><b>'+esc(g.name)+'</b><span class="tm-cur">'+(g.members||[]).length+' '+L('طالب','students')+'</span>'
+   +'<span style="margin-inline-start:auto;display:flex;gap:6px"><button class="ghost-btn tm-del" onclick="tmGroupRename(\''+g.id+'\')">'+L('تعديل الاسم','Rename')+'</button><button class="ghost-btn tm-del" onclick="tmGroupDelete(this,\''+g.id+'\')">'+L('حذف المجموعة','Delete Group')+'</button></span></div>'
+   +(members? '<div class="prep-chips" role="group">'+members+'</div>' : '<p style="color:var(--muted);margin:0 0 4px">'+L('لا أعضاء بعد.','No members yet.')+'</p>')
+   +addRow
+   +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 8px"><select class="cert-input" id="tmGT-'+g.id+'" style="margin:0;min-width:130px">'+typeOpts+'</select><input class="cert-input" id="tmGText-'+g.id+'" style="flex:1;min-width:160px;margin:0" placeholder="'+L('ماذا أنجزت المجموعة؟','What did the group complete?')+'"><input class="cert-input" id="tmGDate-'+g.id+'" type="date" style="margin:0" value="'+todayKey()+'"><button class="big-btn" onclick="tmGroupLogAdd(\''+g.id+'\')">'+(editing? L('حفظ التعديل','Save Edit'):L('إضافة','Add'))+'</button>'
+   +(editing? '<button class="ghost-btn tm-del" onclick="TM.gEdit=null; renderTeacher()">'+L('إلغاء','Cancel')+'</button>':'')
+   +'</div>'
+   +listHtml+'</div>';
+}
+function tmGroupCreate(){
+  var name=($('tmGroupName')? $('tmGroupName').value : '').trim();
+  if(!name){ showToast(L('اكتب اسم المجموعة أولًا','Write the group name first')); sfx('wrong'); return; }
+  var store=tmLoadStore();
+  if(TM.groupEditId){
+    store.groups.forEach(function(g){ if(g.id===TM.groupEditId) g.name=name; });
+    TM.groupEditId=null; showToast(L('تم حفظ اسم المجموعة ✓','Group name saved ✓'));
+  } else {
+    var id='g'+Date.now();
+    store.groups.push({id:id, name:name, members:[]});
+    if(!store.logs[id]) store.logs[id]=[];
+    showToast(L('أُنشئت المجموعة: ','Group created: ')+name);
+  }
+  tmSaveStore(store); sfx('level'); renderTeacher();
+}
+function tmGroupRename(gid){ TM.groupEditId=gid; renderTeacher(); var inp=$('tmGroupName'); if(inp){ inp.focus(); inp.scrollIntoView({behavior:'smooth', block:'center'}); } }
+function tmGroupDelete(btn, gid){
+  if(btn.getAttribute('data-arm')!=='1'){ btn.setAttribute('data-arm','1'); btn.textContent=L('متأكد؟ اضغط مرة أخرى للحذف','Sure? Tap again to delete'); return; }
+  var store=tmLoadStore();
+  store.groups=store.groups.filter(function(g){ return g.id!==gid; });
+  delete store.logs[gid];
+  if(TM.gEdit && TM.gEdit.gid===gid) TM.gEdit=null;
+  if(TM.groupEditId===gid) TM.groupEditId=null;
+  tmSaveStore(store); showToast(L('تم حذف المجموعة','Group deleted')); renderTeacher();
+}
+function tmGroupAddMember(gid){
+  var sel=$('tmGAdd-'+gid); if(!sel) return;
+  var store=tmLoadStore();
+  store.groups.forEach(function(g){ if(g.id===gid && g.members.indexOf(sel.value)===-1) g.members.push(sel.value); });
+  tmSaveStore(store); sfx('tap'); renderTeacher();
+}
+function tmGroupRemoveMember(gid, pid){
+  var store=tmLoadStore();
+  store.groups.forEach(function(g){ if(g.id===gid) g.members=g.members.filter(function(m){ return m!==pid; }); });
+  tmSaveStore(store); renderTeacher();
+}
+function tmGroupLogAdd(gid){
+  var txtEl=$('tmGText-'+gid); var txt=txtEl? txtEl.value.trim() : '';
+  if(!txt){ showToast(L('اكتب ماذا أنجزت المجموعة أولًا','Write what the group completed first')); sfx('wrong'); return; }
+  var tyEl=$('tmGT-'+gid); var ty=tyEl? +tyEl.value : 4;
+  var dtEl=$('tmGDate-'+gid); var dt=(dtEl && dtEl.value)? dtEl.value : todayKey();
+  var store=tmLoadStore();
+  var arr=(store.logs[gid]||[]).slice();
+  if(TM.gEdit && TM.gEdit.gid===gid && arr[TM.gEdit.idx]){ arr[TM.gEdit.idx]={type:ty, text:txt, date:dt, ts:arr[TM.gEdit.idx].ts||Date.now()}; TM.gEdit=null; }
+  else arr.push({type:ty, text:txt, date:dt, ts:Date.now()});
+  store.logs[gid]=tmSortEntries(arr);
+  tmSaveStore(store); showToast(L('أُضيف الإدخال إلى سجل المجموعة ✓','Entry added to the group log ✓')); sfx('star');
+  renderTeacher();
+}
+function tmGroupLogEdit(gid, idx){
+  TM.gEdit={gid:gid, idx:idx}; renderTeacher();
+  var store=tmLoadStore(); var e=(store.logs[gid]||[])[idx]; if(!e) return;
+  if($('tmGT-'+gid)) $('tmGT-'+gid).value=e.type;
+  if($('tmGText-'+gid)) $('tmGText-'+gid).value=e.text;
+  if($('tmGDate-'+gid)) $('tmGDate-'+gid).value=e.date||todayKey();
+  if($('tmGText-'+gid)) $('tmGText-'+gid).focus();
+}
+function tmGroupLogDelete(gid, idx){
+  var store=tmLoadStore();
+  var arr=(store.logs[gid]||[]).slice(); arr.splice(idx,1); store.logs[gid]=arr;
+  if(TM.gEdit && TM.gEdit.gid===gid) TM.gEdit=null;
+  tmSaveStore(store); renderTeacher();
+}
+/* قسم متابعة المعلم داخل تقرير ولي الأمر (يُستدعى من renderReport) */
+function tmReportFollowHTML(d){
+  var fl=d.follow||[], ga=d.groupActs||[];
+  var h='<div class="prep-sec"><h4>'+L('متابعة المعلم','Teacher Follow-up')+'</h4>';
+  if(!fl.length && !ga.length) return h+'<p style="margin:0">'+L('لا متابعة مسجّلة بعد.','No follow-up recorded yet.')+'</p></div>';
+  if(fl.length) h+='<ul>'+fl.map(function(e){ return '<li><span class="prep-tick">✎</span><span><b>'+esc(tmTypeName(e.type))+'</b> — '+esc(e.text)+' <span style="color:var(--muted)">('+esc(tmFmtDate(e.date))+')</span></span></li>'; }).join('')+'</ul>';
+  if(ga.length) h+='<ul>'+ga.map(function(e){ return '<li><span class="prep-tick">👥</span><span><b>'+L('نشاط جماعي — ','Group activity — ')+esc(e.group)+'</b>: '+esc(tmTypeName(e.type))+' — '+esc(e.text)+' <span style="color:var(--muted)">('+esc(tmFmtDate(e.date))+')</span></span></li>'; }).join('')+'</ul>';
+  return h+'</div>';
+}
+</script>
 </body>
 </html>
