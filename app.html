@@ -2726,7 +2726,8 @@ var HUB_EN={
  find:['Find the Word','Search the sentence and tap the word asked for'],
  listen:['Listen & Choose','Listen carefully and choose the word you heard'],
  sprint:['Parsing Sprint','60 seconds of fast parsing… how many words can you parse?'],
- complete:['Complete the Sentence','A missing word awaits… choose what completes the sentence']};
+ complete:['Complete the Sentence','A missing word awaits… choose what completes the sentence'],
+ harakat:['Harakat Crossing','Hear the word and pick its correct vowelled form so Nahho can cross']};
 var PRAISE_EN=['Wonderful! Correct answer, hero','Well done! Your mind shines like the stars','Excellent! Keep going','Bravo! You are progressing fast','Exactly right! Proud of you','Nahho raises his crest for you! Correct!','That is how language heroes advance — steady steps!','Your answer shines like a golden star on your path','A sharp mind and a brave heart — well done!','Spot on! As if you read the rule from an open book'];
 var ENCOURAGE_EN=['It\u2019s okay, hero — mistakes are the first step of learning','Try again, I believe in you','Close! Focus a little and you\u2019ll get it','Don\u2019t give up — heroes always try again','Think calmly… the answer is near','The hoopoe never gives up — try once more!','Every attempt brings you closer to the top, hero','Picture the rule for a moment… and the answer will shine','I am with you step by step — no rush','Today\u2019s mistake… tomorrow\u2019s star!'];
 function praise(){ return pick(LANG()==='en' ? PRAISE_EN : PRAISE); }
@@ -5683,6 +5684,7 @@ var HUB_MODES=[
  {id:'listen', name:'اسمع واختر', desc:'استمع جيدًا واختر الكلمة التي سمعتها', c:'#2E5A85', ic:'<path d="M4 10v4h3l5 4V6l-5 4H4Z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/>'},
  {id:'sprint', name:'سباق الإعراب', desc:'٦٠ ثانية من الإعراب السريع… كم كلمة تُعرب؟', c:'#8D6E00', ic:'<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/>'},
  {id:'complete', name:'أكمل الجملة', desc:'كلمة ناقصة تنتظرك… اختر ما يُكمل الجملة', c:'#6A5AA8', ic:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/>'},
+ {id:'harakat', name:'مِعبر الحركات', desc:'اسمع الكلمة واختر شكلها الصحيح بالحركات', c:'#A86A00', ic:'<path d="M4 19c5-1.5 4.5-5 8-6.5S17 9 20 5"/><circle cx="4.5" cy="19.5" r="1.8" fill="#fff" stroke="none"/><circle cx="19.5" cy="4.5" r="1.8" fill="#fff" stroke="none"/>'},
  {id:'speed', name:'تحدي السرعة', desc:'٦٠ ثانية… أجب عن أكبر عدد من الأسئلة', c:'#B23A30', ic:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'},
  {id:'streak', name:'سلسلة النجوم', desc:'إجابات صحيحة متتالية… وخطأ واحد ينهي الجولة', c:'#A8502A', ic:'<path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7L12 3Z"/>'},
  {id:'build', name:'بنّاء الجمل', desc:'رتّب الكلمات المبعثرة لتكوّن جملًا صحيحة', c:'#00695C', ic:'<rect x="3" y="5" width="8" height="6" rx="1.5"/><rect x="13" y="5" width="8" height="6" rx="1.5"/><rect x="8" y="14" width="8" height="6" rx="1.5"/>'},
@@ -5782,6 +5784,7 @@ function startHubMode(id){
   if(id==='listen'){ startListenGame(st); return; }
   if(id==='sprint'){ startSprintGame(st); return; }
   if(id==='complete'){ startCompleteGame(st); return; }
+  if(id==='harakat'){ startHarakatGame(st); return; }
   var bank=shuffle(qBank());
   if(id==='speed'){
     var score=0, left=60, qi=0;
@@ -11486,7 +11489,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#63B3A2;background:#173B35}
    لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-69';
+var APP_BUILD='20261205-70';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
@@ -13060,6 +13063,144 @@ function imlaKeysHTML(){
 if(typeof tmKeyHTML==='function'){
   var _imTmKeyOrig=tmKeyHTML;
   tmKeyHTML=function(){ return _imTmKeyOrig() + imlaKeysHTML(); };
+}
+</script>
+
+<style>
+/* ===== بناء 70: لعبة مِعبر الحركات ===== */
+.hk-scene{position:relative;border-radius:18px;overflow:hidden;border:1.5px solid var(--line);box-shadow:var(--shadow-card);margin:4px 0 12px;background:linear-gradient(180deg,#DFF3EE 0%,#EAF7F0 55%,#FFF6DC 100%)}
+html[data-theme="dark"] .hk-scene{background:linear-gradient(180deg,#123B33 0%,#14453B 55%,#2A2413 100%)}
+.hk-scene>svg{display:block;width:100%;height:auto}
+.hk-pos{position:absolute;width:56px;height:56px;margin-left:-28px;margin-top:-47px;z-index:3;pointer-events:none;transition:left .95s cubic-bezier(.45,.05,.35,1),top .95s cubic-bezier(.45,.05,.35,1)}
+.hk-bob{width:100%;height:100%}
+.hk-pos.run .hk-bob{animation:hkBob .16s ease-in-out infinite alternate}
+@keyframes hkBob{from{transform:translateY(0) rotate(-2.5deg)}to{transform:translateY(-6px) rotate(2.5deg)}}
+.hk-flip{transform:scaleX(-1)}
+.hk-stone{transition:fill .3s}
+.hk-stone.now{animation:hkPulse 1s ease-in-out infinite}
+@keyframes hkPulse{0%,100%{opacity:1}50%{opacity:.5}}
+.hk-stone.wob{animation:hkWob .45s ease-in-out;transform-box:fill-box;transform-origin:center}
+@keyframes hkWob{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.hk-word{font-size:1.8rem;font-weight:900;font-family:var(--font-head);color:var(--teal-dark);text-align:center;margin:2px 0 8px}
+.hk-listen{display:flex;justify-content:center;margin-bottom:10px}
+.hk-opts .opt-btn{font-size:1.5rem;font-weight:800;text-align:center;font-family:var(--font-head);padding:12px 10px}
+.hk-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+@media (prefers-reduced-motion: reduce){.hk-pos{transition:none}.hk-pos.run .hk-bob{animation:none}.hk-stone.now{animation:none}}
+</style>
+<script>
+/* ================= لعبة: مِعبر الحركات (بناء 70) =================
+   لعبتنا الحصرية: كلمة تُسمَع، وثلاثة أشكال تختلف في حركة واحدة فقط؛
+   الصواب يُجري نحّو على الطريق إلى المحطة التالية. البنك من كلمات
+   التطبيق المشكّلة نفسها (ركن القراءة + من الصفر)، مُراجَع كلمةً كلمة. */
+var HARAKAT_BANK=[{"w":"بَحْرُ","opts":["بَحْرُ","بُحْرُ","بِحْرُ"],"a":0},{"w":"بَصَلٌ","opts":["بَصَلٌ","بَصُلٌ","بَصِلٌ"],"a":0,"path":"audio/reading/g1-c4-3.mp3"},{"w":"بُرْتُقَالٌ","opts":["بَرْتُقَالٌ","بُرْتُقَالٌ","بِرْتُقَالٌ"],"a":1,"path":"audio/reading/g1-c3-2.mp3"},{"w":"ثَعْلَبُ","opts":["ثَعْلَبُ","ثُعْلَبُ","ثِعْلَبُ"],"a":0},{"w":"ثَلْجُ","opts":["ثَلْجُ","ثُلْجُ","ثِلْجُ"],"a":0},{"w":"جَزَرٌ","opts":["جَزَرٌ","جَزُرٌ","جَزِرٌ"],"a":0,"path":"audio/reading/g1-c4-0.mp3"},{"w":"جَمَلُ","opts":["جَمَلُ","جَمُلُ","جَمِلُ"],"a":0},{"w":"حَافِلَةُ","opts":["حَافَلَةُ","حَافُلَةُ","حَافِلَةُ"],"a":2},{"w":"حَقِيبَةٌ","opts":["حَقِيبَةٌ","حُقِيبَةٌ","حِقِيبَةٌ"],"a":0,"path":"audio/reading/g1-c5-3.mp3"},{"w":"حَلِيبُ","opts":["حَلِيبُ","حُلِيبُ","حِلِيبُ"],"a":0},{"w":"حَمَامَةٌ","opts":["حَمَامَةٌ","حُمَامَةٌ","حِمَامَةٌ"],"a":0,"path":"audio/reading/g1-c2-3.mp3"},{"w":"حِصَانٌ","opts":["حَصَانٌ","حُصَانٌ","حِصَانٌ"],"a":2,"path":"audio/reading/g1-c1-3.mp3"},{"w":"دَجَاجَةٌ","opts":["دَجَاجَةٌ","دُجَاجَةٌ","دِجَاجَةٌ"],"a":0,"path":"audio/reading/g1-c2-2.mp3"},{"w":"دَرْسُ","opts":["دَرْسُ","دُرْسُ","دِرْسُ"],"a":0},{"w":"دَفْتَرٌ","opts":["دَفْتَرٌ","دُفْتَرٌ","دِفْتَرٌ"],"a":0,"path":"audio/reading/g1-c5-2.mp3"},{"w":"سَاعَةُ","opts":["سَاعَةُ","سَاعُةُ","سَاعِةُ"],"a":0},{"w":"سَحَابٌ","opts":["سَحَابٌ","سُحَابٌ","سِحَابٌ"],"a":0,"path":"audio/reading/g1-c7-3.mp3"},{"w":"سَرِيرٌ","opts":["سَرِيرٌ","سُرِيرٌ","سِرِيرٌ"],"a":0,"path":"audio/reading/g1-c9-2.mp3"},{"w":"شَجَرَةُ","opts":["شَجَرَةُ","شَجُرَةُ","شَجِرَةُ"],"a":0},{"w":"شَمْسٌ","opts":["شَمْسٌ","شُمْسٌ","شِمْسٌ"],"a":0,"path":"audio/reading/g1-c7-0.mp3"},{"w":"شَهْرُ","opts":["شَهْرُ","شُهْرُ","شِهْرُ"],"a":0},{"w":"صَبَاحُ","opts":["صَبَاحُ","صُبَاحُ","صِبَاحُ"],"a":0},{"w":"طَاوِلَةُ","opts":["طَاوَلَةُ","طَاوُلَةُ","طَاوِلَةُ"],"a":2},{"w":"طَرِيقُ","opts":["طَرِيقُ","طُرِيقُ","طِرِيقُ"],"a":0},{"w":"طَمَاطِمُ","opts":["طَمَاطِمُ","طُمَاطِمُ","طِمَاطِمُ"],"a":0,"path":"audio/reading/g1-c4-2.mp3"},{"w":"عَدَسُ","opts":["عَدَسُ","عَدُسُ","عَدِسُ"],"a":0},{"w":"عَسَلٌ","opts":["عَسَلٌ","عَسُلٌ","عَسِلٌ"],"a":0,"path":"audio/reading/g1-c10-3.mp3"},{"w":"عَصِيرُ","opts":["عَصِيرُ","عُصِيرُ","عِصِيرُ"],"a":0},{"w":"عُصْفُورٌ","opts":["عَصْفُورٌ","عُصْفُورٌ","عِصْفُورٌ"],"a":1,"path":"audio/reading/g1-c2-0.mp3"},{"w":"عِنَبٌ","opts":["عِنَبٌ","عِنُبٌ","عِنِبٌ"],"a":0,"path":"audio/reading/g1-c3-3.mp3"},{"w":"غُرْفَةُ","opts":["غَرْفَةُ","غُرْفَةُ","غِرْفَةُ"],"a":1},{"w":"قَلَمٌ","opts":["قَلَمٌ","قَلُمٌ","قَلِمٌ"],"a":0,"path":"audio/reading/g1-c5-1.mp3"},{"w":"قَمَرٌ","opts":["قَمَرٌ","قَمُرٌ","قَمِرٌ"],"a":0,"path":"audio/reading/g1-c7-1.mp3"},{"w":"قَمِيصُ","opts":["قَمِيصُ","قُمِيصُ","قِمِيصُ"],"a":0},{"w":"قِطَارُ","opts":["قَطَارُ","قُطَارُ","قِطَارُ"],"a":2},{"w":"كَلْبٌ","opts":["كَلْبٌ","كُلْبٌ","كِلْبٌ"],"a":0,"path":"audio/reading/g1-c1-1.mp3"},{"w":"كُرَةٌ","opts":["كَرَةٌ","كُرَةٌ","كِرَةٌ"],"a":1,"path":"audio/reading/g1-c11-0.mp3"},{"w":"كِتَابٌ","opts":["كَتَابٌ","كُتَابٌ","كِتَابٌ"],"a":2,"path":"audio/reading/g1-c5-0.mp3"},{"w":"لَبَنٌ","opts":["لَبَنٌ","لَبُنٌ","لَبِنٌ"],"a":0,"path":"audio/reading/g1-c10-1.mp3"},{"w":"مَدِينَةُ","opts":["مَدِينَةُ","مُدِينَةُ","مِدِينَةُ"],"a":0},{"w":"مَدْرَسَةُ","opts":["مَدْرَسَةُ","مَدْرُسَةُ","مَدْرِسَةُ"],"a":0},{"w":"مَسْجِدُ","opts":["مَسْجَدُ","مَسْجُدُ","مَسْجِدُ"],"a":2},{"w":"مَطَرُ","opts":["مَطَرُ","مَطُرُ","مَطِرُ"],"a":0},{"w":"مَطْبَخُ","opts":["مَطْبَخُ","مُطْبَخُ","مِطْبَخُ"],"a":0},{"w":"مَكْتَبَةُ","opts":["مَكْتَبَةُ","مُكْتَبَةُ","مِكْتَبَةُ"],"a":0},{"w":"مِصْعَدُ","opts":["مِصْعَدُ","مِصْعُدُ","مِصْعِدُ"],"a":0},{"w":"مِفْتَاحُ","opts":["مَفْتَاحُ","مُفْتَاحُ","مِفْتَاحُ"],"a":2},{"w":"نَافِذَةٌ","opts":["نَافَذَةٌ","نَافُذَةٌ","نَافِذَةٌ"],"a":2,"path":"audio/reading/g1-c9-1.mp3"},{"w":"نَجْمٌ","opts":["نَجْمٌ","نُجْمٌ","نِجْمٌ"],"a":0,"path":"audio/reading/g1-c7-2.mp3"},{"w":"وَرْدَةُ","opts":["وَرْدَةُ","وُرْدَةُ","وِرْدَةُ"],"a":0},{"w":"وَلَدُ","opts":["وَلَدُ","وَلُدُ","وَلِدُ"],"a":0}];
+var HK_START=[332,264];
+var HK_STONES=[[276,238],[300,186],[232,164],[256,112],[182,92],[120,112],[88,66]];
+var HK_GATE=[40,36];
+function hkStripMarks(w){ return String(w||'').replace(/[ً-ٰٟ]/g,''); }
+function hkSceneHTML(){
+  var pts=[HK_START].concat(HK_STONES,[HK_GATE]);
+  var d='M'+pts.map(function(p){ return p[0]+' '+p[1]; }).join(' L');
+  var stones='';
+  HK_STONES.forEach(function(p,i){
+    stones+='<ellipse class="hk-stone" id="hkStone'+i+'" cx="'+p[0]+'" cy="'+p[1]+'" rx="14" ry="8" fill="#C7DDD6" stroke="#0E7C6B" stroke-width="2"/>';
+  });
+  return '<div class="hk-scene" id="hkScene"><svg viewBox="0 0 360 300" aria-hidden="true">'
+   +'<circle cx="322" cy="30" r="15" fill="#FFC531" opacity=".9"/><g stroke="#FFC531" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M322 6v6M322 48v6M298 30h6M340 30h6M305 13l4 4M335 43l4 4M339 13l-4 4M309 43l-4 4"/></g>'
+   +'<ellipse cx="70" cy="30" rx="26" ry="9" fill="#fff" opacity=".65"/><ellipse cx="215" cy="18" rx="20" ry="7" fill="#fff" opacity=".55"/>'
+   +'<circle cx="26" cy="282" r="17" fill="#57A773" opacity=".8"/><circle cx="48" cy="290" r="12" fill="#2E7D5B" opacity=".8"/><circle cx="338" cy="120" r="13" fill="#57A773" opacity=".7"/>'
+   +'<g fill="#E2707A"><circle cx="60" cy="250" r="3.4"/><circle cx="150" cy="272" r="3.4"/><circle cx="318" cy="160" r="3.4"/></g><g fill="#C99700"><circle cx="96" cy="282" r="3.2"/><circle cx="206" cy="252" r="3.2"/><circle cx="288" cy="66" r="3.2"/></g>'
+   +'<path d="'+d+'" fill="none" stroke="#EBD9A0" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>'
+   +'<path d="'+d+'" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round" opacity=".65"/>'
+   + stones
+   +'<circle cx="'+HK_START[0]+'" cy="'+HK_START[1]+'" r="9" fill="#fff" stroke="#0E7C6B" stroke-width="2.4"/>'
+   +'<g><rect x="14" y="20" width="6" height="30" rx="2" fill="#0E7C6B"/><rect x="60" y="20" width="6" height="30" rx="2" fill="#0E7C6B"/><path d="M12 22 A28 19 0 0 1 68 22" fill="none" stroke="#C99700" stroke-width="5" stroke-linecap="round"/><path d="M40 0l1.8 3.8 4.2.6-3 3 .7 4.1L40 9.4l-3.7 2.1.7-4.1-3-3 4.2-.6z" fill="#C99700"/></g>'
+   +'</svg>'
+   +'<div class="hk-pos" id="hkPos" style="left:'+(HK_START[0]/360*100)+'%;top:'+(HK_START[1]/300*100)+'%"><div class="hk-bob"><div class="hk-flip" id="hkFlip"></div></div></div>'
+   +'</div>';
+}
+function hubHarakatPlay(){ var it=window.hubHarakatItem; if(it) playClip('hkListenBtn', it.path||null, it.w, 'ar'); }
+function startHarakatGame(st){
+  clearHubTimer();
+  var rounds=shuffle(HARAKAT_BANK.slice()).slice(0,8);
+  st.innerHTML='<div class="play-box"><h4>'+L('مِعبر الحركات','Harakat Crossing')+'</h4>'
+   +'<p class="hint">'+L('اسمع الكلمة جيدًا، ثم اختر شكلها الصحيح بالحركات — مع كل إجابة صحيحة يجري نحّو على الطريق إلى المحطة التالية!','Listen to the word carefully, then pick its correctly-vowelled form — with every correct answer, Nahho runs along the path to the next station!')+'</p>'
+   +'<div class="hk-meta"><span class="find-count" id="hkCount"></span></div>'
+   + hkSceneHTML()
+   +'<div id="hkBody"></div><div class="feedback" id="hkFb"></div></div>';
+  st.scrollIntoView({behavior:'smooth'});
+  var flip=$('hkFlip'); if(flip) flip.innerHTML=mascotSVG(56,false);
+  var pos=$('hkPos');
+  var idx=0, firstTry=0, busy=false;
+  function stoneEl(i){ return document.getElementById('hkStone'+i); }
+  function paintStones(){
+    for(var i=0;i<HK_STONES.length;i++){ var s=stoneEl(i); if(!s) continue;
+      s.classList.remove('now');
+      if(i<idx){ s.setAttribute('fill','#FFC531'); }
+      else if(i===idx){ s.setAttribute('fill','#FFE9A8'); s.classList.add('now'); }
+      else s.setAttribute('fill','#C7DDD6');
+    }
+    var gateStone=stoneEl(HK_STONES.length-1);
+    var cnt=$('hkCount'); if(cnt) cnt.textContent=L('المحطة ','Station ')+Math.min(idx+1,8)+' / 8';
+  }
+  function moveTo(p){
+    if(!pos) return;
+    if(!motionOK()) pos.style.transition='none';
+    pos.style.left=(p[0]/360*100)+'%'; pos.style.top=(p[1]/300*100)+'%';
+  }
+  function render(){
+    var body=$('hkBody'); if(!body) return; body.innerHTML='';
+    paintStones();
+    if(idx>=rounds.length) return;
+    var it=rounds[idx]; window.hubHarakatItem=it;
+    var missed=false;
+    var p=document.createElement('p'); p.className='q-text'; p.style.textAlign='center';
+    p.textContent=L('اختر الشكل الصحيح للكلمة التي تسمعها:','Pick the correct vowelled form of the word you hear:');
+    body.appendChild(p);
+    var w=document.createElement('div'); w.className='hk-word'; w.textContent=hkStripMarks(it.w); body.appendChild(w);
+    var lr=document.createElement('div'); lr.className='hk-listen';
+    lr.innerHTML=clipBtnHTML('hkListenBtn', L('استمع للكلمة','Hear the word'), L('إيقاف','Stop'), 'hubHarakatPlay()', '');
+    body.appendChild(lr);
+    var opts=document.createElement('div'); opts.className='hk-opts'; body.appendChild(opts);
+    shuffle(it.opts.map(function(o,i){ return {t:o, ok:(i===it.a)}; })).forEach(function(o){
+      var b=document.createElement('button'); b.className='opt-btn'; b.textContent=o.t;
+      b.onclick=function(){
+        if(busy||b.disabled) return;
+        var fb=$('hkFb');
+        if(o.ok){
+          busy=true; b.classList.add('correct');
+          opts.querySelectorAll('.opt-btn').forEach(function(x){ x.disabled=true; });
+          if(fb){ fb.textContent=L('صح! هذه هي الكلمة… هيّا يا نحّو!','Correct! That is the word… run, Nahho!'); fb.className='feedback good'; }
+          sfx('correct'); sparkle(b); nahhoReact(true);
+          if(!missed) firstTry++;
+          var dest=(idx<HK_STONES.length) ? HK_STONES[idx] : HK_GATE;
+          if(idx===rounds.length-1) dest=HK_GATE;
+          if(pos) pos.classList.add('run');
+          moveTo(dest);
+          setTimeout(function(){
+            if(!document.body.contains(pos)) return;
+            if(pos) pos.classList.remove('run');
+            idx++; busy=false;
+            if(idx>=rounds.length){ finish(); } else { if(fb) fb.textContent=''; render(); }
+          }, 1080);
+        } else {
+          missed=true; b.classList.add('wrong'); b.disabled=true;
+          sfx('wrong'); nahhoReact(false);
+          if(fb){ fb.textContent=L('ليست هذه الحركة… ','Not this vowel… ')+encourage(); fb.className='feedback bad'; }
+          var s=stoneEl(idx); if(s){ s.classList.remove('wob'); void s.getBoundingClientRect(); s.classList.add('wob'); setTimeout(function(){ s.classList.remove('wob'); },500); }
+        }
+      };
+      opts.appendChild(b);
+    });
+    applyLang(body);
+  }
+  function finish(){
+    addStars(2, st); addXP(XP_VAL.quiz, st); if(firstTry>=6) confetti(80); sfx('level');
+    gameBestSet('harakat', Math.round(firstTry/rounds.length*100),
+      'عبرتَ المِعبر — أول مرة: '+firstTry+' / '+rounds.length, 'Crossed it — first-try: '+firstTry+' / '+rounds.length);
+    hubResult(L('عبر نحّو المِعبر!','Nahho Crossed the Path!'), [L('أكملتَ <b>'+rounds.length+' محطات</b> على الطريق وأصبت من أول مرة في <b>'+firstTry+'</b>','You completed <b>'+rounds.length+' stations</b> on the path and hit first-try in <b>'+firstTry+'</b>')], 2, 'harakat');
+  }
+  render();
+  applyLang(st);
 }
 </script>
 
