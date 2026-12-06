@@ -59,7 +59,9 @@ h1{font-size:1.65rem;font-weight:900;line-height:1.3}
 <script>
 /* ===== مُحمِّل التطبيق الخفيف (sync 48 + إصلاح -84) =====
    هذه الصفحة الصغيرة هي كل ما يُحمَّل أولًا. إن وُجدت نسخة مخزّنة في
-   Cache Storage نفحص أولًا رقم أحدث نسخة (version.json) بمهلة قصيرة:
+   Cache Storage نفحص أولًا رقم أحدث نسخة (version.json) بصبرٍ أطول
+   (بناء -88: حتى ~٦٠ ثانية وشاشة البداية ظاهرة، بدل مهلة ٣ ثوانٍ التي
+   كانت تستسلم على الاتصالات البطيئة وتترك المستخدم على نسخة قديمة):
    فإن كانت المخزّنة هي الأحدث عُرضت فورًا، وإن وُجدت أحدث منها حُمّلت
    وعُرضت في نفس الفتح (إصلاح -84: كان العرض الفوري مع تحديث الخلفية
    يجعل التحديث يصل متأخرًا فتحًا كاملًا أو لا يصل أبدًا إن أُغلق
@@ -73,12 +75,12 @@ h1{font-size:1.65rem;font-weight:900;line-height:1.3}
    وبصمة APP_BUILD داخل app.html دائمًا (يقرأها أيضًا محدِّث النسخ المدمجة). */
 (function(){
 'use strict';
-var APP_BUILD='20261205-87';
+var APP_BUILD='20261205-88';
 var CACHE_NAME='nahw-app-cache-v1';
 var PAGE_KEY='nahw-cache-page', META_KEY='nahw-cache-meta';
 var T={
- ar:{title:'مغامرات النحو',sub:'تعلّم النحو بالصور واللعب',opening:'جارٍ فتح التطبيق…',checking:'جارٍ التحقّق من أحدث نسخة…',downloading:'جارٍ تحميل التطبيق…',retrying:'انقطع الاتصال — ستتم إعادة المحاولة تلقائيًا…',failed:'تعذّر تحميل التطبيق — تحقّق من الاتصال بالإنترنت',retry:'إعادة المحاولة',direct:'فتح التطبيق مباشرة'},
- en:{title:'Grammar Adventures',sub:'Learn Arabic grammar with pictures & play',opening:'Opening the app…',checking:'Checking for the latest version…',downloading:'Downloading the app…',retrying:'Connection interrupted — retrying automatically…',failed:'Could not load the app — check your internet connection',retry:'Try again',direct:'Open the app directly'}
+ ar:{title:'مغامرات النحو',sub:'تعلّم النحو بالصور واللعب',opening:'جارٍ فتح التطبيق…',checking:'جارٍ التحقّق من أحدث نسخة…',downloading:'جارٍ تحميل التطبيق…',updating:'جارٍ تحميل التحديث الجديد…',retrying:'انقطع الاتصال — ستتم إعادة المحاولة تلقائيًا…',failed:'تعذّر تحميل التطبيق — تحقّق من الاتصال بالإنترنت',retry:'إعادة المحاولة',direct:'فتح التطبيق مباشرة'},
+ en:{title:'Grammar Adventures',sub:'Learn Arabic grammar with pictures & play',opening:'Opening the app…',checking:'Checking for the latest version…',downloading:'Downloading the app…',updating:'Downloading the new update…',retrying:'Connection interrupted — retrying automatically…',failed:'Could not load the app — check your internet connection',retry:'Try again',direct:'Open the app directly'}
 };
 function detectLang(){
  try{
@@ -177,13 +179,22 @@ function showFail(){
 }
 /* المسار الأمامي الكامل: أول تثبيت (لا نسخة مخزّنة) أو طلب تطبيق صريح
    من محدِّث التطبيق الداخلي — تحقّق ثم تحميل بشريط تقدّم ثم عرض. */
-function foreground(cached){
+function foreground(cached,knownRb){
  setStatus(S.checking);setProgress(null);
- fetchBuild().then(function(rb){
+ var checkP=knownRb?Promise.resolve(knownRb):fetchBuild();
+ checkP.then(function(rb){
   if(rb&&cached&&cached.build===rb){render(cached.html);return null;}
   if(rb){
-   setStatus(S.downloading);
-   return download('app.html?v='+encodeURIComponent(rb)).then(function(html){
+   setStatus(cached?S.updating:S.downloading);
+   var dlUrl='app.html?v='+encodeURIComponent(rb);
+   return download(dlUrl).catch(function(){
+    /* محاولة تحميل ثانية قبل الرجوع للنسخة المخزّنة (صبر -88) */
+    setStatus(S.retrying);setProgress(null);
+    return new Promise(function(res){setTimeout(res,3000);}).then(function(){
+     setStatus(cached?S.updating:S.downloading);
+     return download(dlUrl);
+    });
+   }).then(function(html){
     var m=/APP_BUILD\s*=\s*'([^']+)'/.exec(html);
     if(!m||m[1]!==rb)throw new Error('verify');
     cachePut(html,rb);
@@ -216,32 +227,47 @@ function bgRefresh(fromBuild){
   });
  }).catch(function(){});
 }
-/* فحص سريع قبل العرض (إصلاح -84): عند وجود نسخة مخزّنة وعدم وجود طلب
-   صريح، لا نعرض المخزّنة فورًا؛ نفحص version.json أولًا (ملف صغير جدًا)
-   بمهلة قصيرة. إن وصل الرد داخل المهلة وكانت هناك نسخة أحدث، نحمّلها
-   ونعرضها في نفس هذا الفتح — فيصل التحديث للمستخدم من أول فتح وهو
-   متصل، بلا حاجة لإغلاق التطبيق وإعادة فتحه. إن تعذّر الفحص (بطء أو
-   انقطاع) نعرض المخزّنة فورًا ونحاول التحديث في الخلفية كالسابق. */
-var CHECK_MS=3000;
+/* فحص قبل العرض (إصلاح -84 + صبر -88): عند وجود نسخة مخزّنة وعدم وجود
+   طلب صريح، لا نعرض المخزّنة فورًا؛ نفحص version.json أولًا (ملف صغير
+   جدًا). كان إصلاح -84 يمهل الفحص ٣ ثوانٍ فقط ثم يعرض المخزّنة ويحدّث
+   في الخلفية — فعلى الاتصالات البطيئة لم يصل التحديث لبعض المستخدمين
+   أبدًا (لم تصلهم لعبة الطائرة مثلًا). بناء -88: ننتظر ردّ الفحص حتى
+   ~٦٠ ثانية (مهلة fetchBuild الداخلية) وشاشة البداية ظاهرة بحالتها
+   الودودة وشريط تقدّمها؛ فإن كانت هناك نسخة أحدث نحمّلها ونعرضها في
+   نفس هذا الفتح. وإن فشل الطلب نفسه بسرعة (انقطاع فعلي) نعرض المخزّنة
+   فورًا كما كان. وإن طال الانتظار أكثر من ١٢ ثانية نظهر رابط «فتح
+   التطبيق مباشرة»: يفتح النسخة المخزّنة بضغطة واحدة بينما يستمر
+   التحديث في الخلفية للفتح التالي — فلا يبقى المستخدم أمام شاشة
+   انتظار أبدًا بلا مخرج. */
+var ESCAPE_MS=12000;
+var directFn=null;
 function checkFirst(cached){
  setStatus(S.checking);setProgress(null);
- var settled=false;
- var timer=setTimeout(function(){
-  if(settled)return;settled=true;
-  bgRefresh(cached.build);
-  render(cached.html);
- },CHECK_MS);
+ var done=false;
+ var esc=setTimeout(function(){
+  if(done)return;
+  directFn=function(){
+   if(done)return;done=true;
+   $('direct').style.display='none';
+   bgRefresh(cached.build);
+   render(cached.html);
+  };
+  $('direct').style.display='inline-block';
+ },ESCAPE_MS);
  fetchBuild().then(function(rb){
-  if(settled)return;settled=true;clearTimeout(timer);
+  if(done)return;done=true;clearTimeout(esc);
+  directFn=null;$('direct').style.display='none';
   if(!rb||rb===cached.build){render(cached.html);return;}
-  foreground(cached);
+  foreground(cached,rb);
  }).catch(function(){
-  if(settled)return;settled=true;clearTimeout(timer);
+  if(done)return;done=true;clearTimeout(esc);
+  directFn=null;$('direct').style.display='none';
   render(cached.html);
  });
 }
 function start(){
  attempts++;
+ directFn=null;
  $('retry').style.display='none';$('direct').style.display='none';
  var explicit=/[?&](upd=1|v=)/.test(location.search||'');
  cacheGet().then(function(cached){
@@ -253,6 +279,9 @@ function start(){
  },function(){foreground(null);});
 }
 $('retry').addEventListener('click',function(){attempts=0;failed=false;start();});
+$('direct').addEventListener('click',function(ev){
+ if(directFn){ev.preventDefault();var f=directFn;directFn=null;f();}
+});
 setStatus(S.opening);
 start();
 })();

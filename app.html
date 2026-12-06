@@ -11535,21 +11535,27 @@ html[data-theme="dark"] .bottom-nav button.on{color:#59C3AC;background:#114139}
    هذا البلوك يعمل داخل الصفحة نفسها: عند التشغيل من النسخة المدمجة (file:)
    يفحص ملف version.json الصغير، يعيد المحاولة داخل الجلسة نفسها، يعرض شريط
    تقدّم، وعند اكتمال تحميل النسخة الجديدة والتحقق من بصمتها يعرض تطبيقها.
-   لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
+   لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط.
+   بناء -88 (طلب حسين: «اجعل وصول التحديث الجديد سهل على المستخدمين»):
+   عند اكتمال تنزيل نسخة أحدث والتحقق منها لا تُطبَّق تلقائيًا حتى على
+   الرئيسية؛ تظهر لافتة ودودة «وصل تحديث جديد 🎉 اضغط هنا للتحديث»
+   (إن كان المستخدم في شاشة أخرى تظهر عند عودته للرئيسية)، والضغطة
+   الواحدة عليها تطبّق التحديث. إغلاقها (✕) يُسجَّل برقم النسخة فلا
+   تظهر مجددًا لتلك النسخة، وتظهر من جديد لأي نسخة أحدث قادمة. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-87';
+var APP_BUILD='20261205-88';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
- ar:{checking:'جارٍ التحقّق من وجود تحديث…',downloading:'جارٍ تحميل تحديث التطبيق…',retrying:'انقطع الاتصال — ستتم إعادة المحاولة تلقائيًا…',ready:'تم تحميل تحديث جديد ✨ اضغط هنا لتطبيقه الآن',applying:'جارٍ تطبيق التحديث…',updated:'تم تحديث التطبيق ✨ أنت الآن على أحدث نسخة.',latest:'أنت على أحدث نسخة ✓',failed:'تعذّر إكمال التحديث — تحقّق من الاتصال ثم حاول مجددًا.',label:'تحديث التطبيق:',btn:'تحديث التطبيق الآن',busy:'جارٍ التحقّق…',close:'إغلاق'},
- en:{checking:'Checking for updates…',downloading:'Downloading the app update…',retrying:'Connection interrupted — will retry automatically…',ready:'A new update is ready ✨ Tap here to apply it now',applying:'Applying the update…',updated:'App updated ✨ You are now on the latest version.',latest:'You are on the latest version ✓',failed:'Could not complete the update — check your connection and try again.',label:'App update:',btn:'Update the app now',busy:'Checking…',close:'Close'}
+ ar:{checking:'جارٍ التحقّق من وجود تحديث…',downloading:'جارٍ تحميل تحديث التطبيق…',retrying:'انقطع الاتصال — ستتم إعادة المحاولة تلقائيًا…',ready:'وصل تحديث جديد 🎉 اضغط هنا للتحديث',applying:'جارٍ تطبيق التحديث…',updated:'تم تحديث التطبيق ✨ أنت الآن على أحدث نسخة.',latest:'أنت على أحدث نسخة ✓',failed:'تعذّر إكمال التحديث — تحقّق من الاتصال ثم حاول مجددًا.',label:'تحديث التطبيق:',btn:'تحديث التطبيق الآن',busy:'جارٍ التحقّق…',close:'إغلاق'},
+ en:{checking:'Checking for updates…',downloading:'Downloading the app update…',retrying:'Connection interrupted — will retry automatically…',ready:'A new update has arrived 🎉 Tap here to update',applying:'Applying the update…',updated:'App updated ✨ You are now on the latest version.',latest:'You are on the latest version ✓',failed:'Could not complete the update — check your connection and try again.',label:'App update:',btn:'Update the app now',busy:'Checking…',close:'Close'}
 };
 function L(){try{return (typeof LANG==='function'&&LANG()==='en')?'en':'ar';}catch(e){return 'ar';}}
 function S(k){return T[L()][k];}
 function $(id){return document.getElementById(id);}
 var strip=null,txtEl=null,fillEl=null;
-var upd={busy:false,cancelled:false,readyTarget:null,applyTimer:null,hideTimer:null};
+var upd={busy:false,cancelled:false,readyTarget:null,applyTimer:null,hideTimer:null,readyBuild:null,pendingBuild:null,pendingBanner:false,homeObs:false};
 
 function buildStrip(){
  if($('updStrip')){strip=$('updStrip');txtEl=$('updTxt');fillEl=$('updFill');return;}
@@ -11583,7 +11589,8 @@ function setProgress(pct,msg){
 }
 function hideStrip(){if(strip){strip.classList.remove('show');strip.classList.remove('clickable');}}
 function dismissStrip(){
- upd.cancelled=true;upd.readyTarget=null;
+ upd.cancelled=true;upd.readyTarget=null;upd.pendingBanner=false;
+ if(upd.pendingBuild){try{localStorage.setItem('nahwUpdDismissed',upd.pendingBuild);}catch(e){}}
  if(upd.applyTimer){clearTimeout(upd.applyTimer);upd.applyTimer=null;}
  hideStrip();
 }
@@ -11650,6 +11657,7 @@ function runUpdate(manual){
   if(!rb)throw new Error('nover');
   if(rb===APP_BUILD)return 'latest';
   var target=REMOTE_BASE+'?v='+encodeURIComponent(rb)+'&upd=1';
+  upd.pendingBuild=rb;
   showWork(S('downloading'));
   return downloadBuild(target,function(got,total){
    if(total>0)setProgress(Math.min(99,Math.round(got*100/total)),S('downloading')+' '+Math.min(99,Math.round(got*100/total))+'%');
@@ -11657,20 +11665,43 @@ function runUpdate(manual){
   }).then(function(html){
    var m=/APP_BUILD\s*=\s*'([^']+)'/.exec(html);
    if(!m||m[1]!==rb)throw new Error('verify');
-   if(manual||onHome()){
+   if(manual){
     showWork(S('applying'));
     doApply(target);
     return 'applied';
    }
-   upd.readyTarget=target;
-   showStrip(S('ready'),'ready');
+   upd.readyTarget=target;upd.readyBuild=rb;
+   var dismissed=null;try{dismissed=localStorage.getItem('nahwUpdDismissed');}catch(e){}
+   if(dismissed===rb){hideStrip();return 'ready-quiet';}
+   if(onHomeish()){showStrip(S('ready'),'ready');}
+   else{hideStrip();upd.pendingBanner=true;watchHome();}
    return 'ready';
   });
  });
 }
+/* إن وصل التحديث والمستخدم في شاشة أخرى، تظهر اللافتة عند عودته للرئيسية */
+function watchHome(){
+ if(upd.homeObs)return;upd.homeObs=true;
+ try{
+  var obs=new MutationObserver(function(){
+   if(upd.pendingBanner&&upd.readyTarget&&onHomeish()){
+    upd.pendingBanner=false;
+    showStrip(S('ready'),'ready');
+   }
+  });
+  ['view-home','view-enguide'].forEach(function(id){
+   var el=$(id);if(el)obs.observe(el,{attributes:true,attributeFilter:['class']});
+  });
+ }catch(e){}
+}
+/* «الرئيسية» لمسار الإنجليزية هي شاشة الدليل view-enguide — اللافتة تظهر عليها أيضًا */
+function onHomeish(){
+ if(onHome())return true;
+ var ev=$('view-enguide');return !!(ev&&ev.classList.contains('active'));
+}
 function onHome(){var hv=$('view-home');return !!(hv&&hv.classList.contains('active'));}
 function doApply(target){
- upd.readyTarget=null;
+ upd.readyTarget=null;upd.pendingBanner=false;
  try{sessionStorage.setItem('nahwUpdAuto','1');}catch(e){}
  showWork(S('applying'));
  upd.applyTimer=setTimeout(function(){try{location.assign(target);}catch(e){hideStrip();}},350);
@@ -13967,10 +13998,50 @@ var p3ThreePromise=null;
 function p3LoadThree(){
   if(window.__P3_THREE) return Promise.resolve(window.__P3_THREE);
   if(!p3ThreePromise){
-    p3ThreePromise=import(P3_THREE_URL).then(function(m){ window.__P3_THREE=m; return m; });
+    p3ThreePromise=p3ImportFromCache().catch(function(){ return import(P3_THREE_URL); }).then(function(m){ window.__P3_THREE=m; return m; });
   }
   return p3ThreePromise;
 }
+/* ===== تجهيز مسبق عند الخمول (بناء 88): تنزيل مكتبة Three.js مبكرًا إلى
+   ذاكرة التخزين نفسها التي يستخدمها المُحمِّل (nahw-app-cache-v1)، حتى
+   تفتح لعبة الطائرة فورًا عند أول لعب. p3LoadThree يقرأ من الذاكرة
+   أولًا، وعند أي غياب أو فشل يعود إلى التحميل الكسول الأصلي كما كان —
+   فمسار الرجوع ثنائي الأبعاد لا يتأثر أبدًا. (أصول اللعبة الأخرى —
+   فنّ البوّابات — مدمجة داخل الصفحة أصلًا فلا تحتاج تجهيزًا.) ===== */
+function p3ImportFromCache(){
+  if(!('caches' in window))return Promise.reject(new Error('nocache'));
+  return caches.open('nahw-app-cache-v1').then(function(c){
+    return c.match(new URL(P3_THREE_URL,location.href).href);
+  }).then(function(r){
+    if(!r)throw new Error('miss');
+    return r.text();
+  }).then(function(txt){
+    var u=URL.createObjectURL(new Blob([txt],{type:'text/javascript'}));
+    return import(u);
+  });
+}
+function p3PrefetchThree(){
+  if(window.__P3_THREE||p3ThreePromise)return;
+  if(!/^https?:$/.test(location.protocol))return;
+  try{
+    var url=new URL(P3_THREE_URL,location.href).href;
+    fetch(url).then(function(r){
+      if(!r||!r.ok)return;
+      if('caches' in window){
+        caches.open('nahw-app-cache-v1').then(function(c){return c.put(url,r);}).catch(function(){});
+      }else if(r.body&&r.body.cancel){r.body.cancel();}
+    }).catch(function(){});
+  }catch(e){}
+}
+(function(){
+  function go(){p3PrefetchThree();}
+  function schedule(){
+    if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:6000});
+    else setTimeout(go,4000);
+  }
+  if(document.readyState==='complete')schedule();
+  else window.addEventListener('load',schedule);
+})();
 function p3WebGLAvailable(){
   try{
     var c=document.createElement('canvas');
