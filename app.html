@@ -11507,7 +11507,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#59C3AC;background:#114139}
    لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-79';
+var APP_BUILD='20261205-80';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
@@ -13581,7 +13581,7 @@ html[data-theme="dark"] .p3-scene{background:linear-gradient(180deg,#123A5E 0%,#
 .p3-scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .p3-plaques{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
 .p3-plaque{position:absolute;left:0;top:0;background:linear-gradient(180deg,#FFFFFF,#FFF6DC);border:2px solid #C99700;border-radius:12px;padding:.1em .5em .18em;box-shadow:0 3px 8px rgba(120,84,0,.3);white-space:nowrap;pointer-events:auto;cursor:pointer;will-change:transform,opacity}
-.p3-plaque .p3-word{font-family:var(--font-head);font-weight:900;font-size:21px;line-height:1.25;color:#0A5F52}
+.p3-plaque .p3-word{font-family:var(--font-head);font-weight:900;font-size:23px;line-height:1.25;color:#0A5F52}
 .p3-plaque.aim{border-color:#0E7C6B;box-shadow:0 0 0 3px rgba(14,124,107,.55),0 3px 8px rgba(120,84,0,.3)}
 .p3-plaque.good{background:linear-gradient(180deg,#FFF3C4,#FFDF6B);box-shadow:0 0 0 3px rgba(255,197,49,.5),0 3px 8px rgba(120,84,0,.3)}
 .p3-plaque.dark{background:#D8DEDA;border-color:#5D7370;box-shadow:none}
@@ -13850,7 +13850,7 @@ function startPlaneGame(st){
 }
 </script>
 <script>
-/* ================= لعبة: طائرة نحّو 3D (بناء 78 — WebGL حقيقي) =================
+/* ================= لعبة: طائرة نحّو 3D (بناء 80 — WebGL حقيقي) =================
    طلب حسين: طائرة ثلاثية الأبعاد فعلية من فئة لعبة السيارة المرجعية —
    عمق حقيقي، انحناء في الفضاء، وبوّابات تُعبَر فعلًا. الخلفية سماء
    زاهية دائمًا («السماء مش خضراء»): شمس وطبقات سحب غنية وجزر عائمة
@@ -13861,7 +13861,12 @@ function startPlaneGame(st){
    أسلوب اللعب والبنك والمكافآت منسوخة حرفيًا من البناء 76:
    HARAKAT_BANK نفسه، ٨ جولات، نجمتان + XP، وأفضل نتيجة في
    gameBest['plane']. كلمات البوّابات نصوص DOM حادّة تُسقَط من مواضع
-   البوّابات ثلاثية الأبعاد كل إطار — لا تُخبَز في خامات أبدًا. */
+   البوّابات ثلاثية الأبعاد كل إطار — لا تُخبَز في خامات أبدًا.
+   بناء 80 (طلب حسين: «حسن البوابات شويه» + «البعد وأسلوب العرض»):
+   البوّابات أقواس حقيقية العمق — حلقة ذهبية سميكة مصقولة وحلقة ثانية
+   أكبر خلفها تصل بينهما عوارض (نفق قصير)، وسحب تؤطّر القوس من الخلف
+   دون حجب الفتحة أبدًا، وتوهّج نفق يشتدّ مع الاقتراب، وكشف مسرحي:
+   الأقواس تصعد من بنك السحب متدرّجة مع نبضة توهّج وبريق عند كل جولة. */
 var P3_THREE_URL='./js/three.module.min.js';
 var p3ThreePromise=null;
 function p3LoadThree(){
@@ -14252,22 +14257,65 @@ function p3StartGame(st, T){
   plane.scale.setScalar(1.12);
   scene.add(plane);
   /* ===== البوّابات ===== */
-  var ringGeo=new T.TorusGeometry(1.75, 0.17, 12, 42);
-  var ringPlain=new T.MeshStandardMaterial({color:0xEAF3FA, roughness:0.35, metalness:0.3, emissive:0x1C2F42, emissiveIntensity:0.35});
-  var ringAim=new T.MeshStandardMaterial({color:0xDFF7F0, roughness:0.3, metalness:0.3, emissive:0x0E7C6B, emissiveIntensity:0.85});
-  var ringGold=new T.MeshStandardMaterial({color:0xF2B705, roughness:0.25, metalness:0.7, emissive:0x7A5B00, emissiveIntensity:1.0});
-  var ringDark=new T.MeshStandardMaterial({color:0x9AA5A1, roughness:0.85, metalness:0.05});
+  /* بناء 80: موادّ الأقواس — ذهب معدني مصقول بلمسة بوّابة الشمس الختامية
+     على البوّابات الثلاث (الصحّة مخفية حتى العبور)، وبلا ضباب (fog:false)
+     لتبقى الحلقات حادّة القراءة من بعيد بدل أن يحجبها الضباب/السحب */
+  var ringGeo=new T.TorusGeometry(1.85, 0.26, 14, 48);
+  var ringBackGeo=new T.TorusGeometry(2.12, 0.15, 12, 44);
+  var strutGeo=new T.CylinderGeometry(0.055, 0.055, 1, 8);
+  var ringPlain=new T.MeshPhysicalMaterial({color:0xF5C33B, roughness:0.27, metalness:0.85, clearcoat:0.6, clearcoatRoughness:0.3, emissive:0x8A6200, emissiveIntensity:0.35, fog:false});
+  var ringAim=new T.MeshPhysicalMaterial({color:0xFFD94D, roughness:0.22, metalness:0.85, clearcoat:0.7, clearcoatRoughness:0.25, emissive:0xB07E00, emissiveIntensity:0.95, fog:false});
+  var ringGold=new T.MeshPhysicalMaterial({color:0xFFCE3D, roughness:0.2, metalness:0.8, clearcoat:0.8, emissive:0xC78F00, emissiveIntensity:1.5, fog:false});
+  var ringBackMat=new T.MeshPhysicalMaterial({color:0xD9A62E, roughness:0.38, metalness:0.8, clearcoat:0.4, emissive:0x6E4E00, emissiveIntensity:0.3, fog:false});
+  var ringDark=new T.MeshStandardMaterial({color:0x9AA5A1, roughness:0.85, metalness:0.05, fog:false});
+  var gateGlowTex=p3GlowTexture(T, 'rgba(255,240,190,0.95)', 'rgba(255,205,90,0.40)');
+  var gateHaloTex=p3GlowTexture(T, 'rgba(255,226,130,0.95)', 'rgba(255,190,60,0.40)');
   var P3_LANES_X=[-3.4, 0, 3.4], P3_LANES_Y=[3.3, 2.3, 1.3];
   function gateCell(){
     var cell=new T.Group();
     var ring=new T.Mesh(ringGeo, ringPlain);
     cell.add(ring);
-    [[-2.15,-0.3,0.62],[2.15,-0.3,0.62],[0,2.1,0.6],[0,-2.18,0.55]].forEach(function(cp){
-      var cm=cloudMesh(cp[2], false);
-      cm.position.set(cp[0], cp[1], 0);
+    /* حلقة ثانية أكبر خلف الأولى: نفق قصير بعمق حقيقي وبارالاكس عند الاقتراب */
+    var back=new T.Mesh(ringBackGeo, ringBackMat);
+    back.position.z=-1.7;
+    cell.add(back);
+    /* عوارض ذهبية تصل الحلقتين عند الأقطار الأربعة: إطار نفق متماسك */
+    [Math.PI/4, 3*Math.PI/4, 5*Math.PI/4, 7*Math.PI/4].forEach(function(a){
+      var p1=new T.Vector3(Math.cos(a)*1.85, Math.sin(a)*1.85, 0);
+      var p2=new T.Vector3(Math.cos(a)*2.12, Math.sin(a)*2.12, -1.7);
+      var dir=p2.clone().sub(p1), len=dir.length();
+      var strut=new T.Mesh(strutGeo, ringBackMat);
+      strut.position.copy(p1).add(p2).multiplyScalar(0.5);
+      strut.scale.y=len;
+      strut.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), dir.normalize());
+      cell.add(strut);
+    });
+    /* سحب تؤطّر القوس من الخلف وحول الحافة — مراكزها خارج قرص الحلقة تمامًا
+       (نصف قطر الفتحة الخارجية 2.09) فلا تحجب الفتحة أبدًا كما في البناء 78 */
+    [[0,3.15,-1.35,0.5,0],[0,-3.2,-1.35,0.52,0],
+     [-3.45,0,-1.3,0.45,Math.PI/2],[3.45,0,-1.3,0.45,-Math.PI/2],
+     [-2.8,2.75,-1.7,0.34,0],[2.8,2.75,-1.7,0.34,0],
+     [-2.8,-2.75,-1.7,0.34,0],[2.8,-2.75,-1.7,0.34,0]].forEach(function(cp){
+      var cm=cloudMesh(cp[3], false);
+      cm.position.set(cp[0], cp[1], cp[2]);
+      if(cp[4]) cm.rotation.z=cp[4];
       cell.add(cm);
     });
+    /* توهّج النفق: ضوء ناعم خلف الحلقة يشتدّ مع اقتراب الطائرة */
+    var tGlow=new T.Sprite(new T.SpriteMaterial({map:gateGlowTex, transparent:true, opacity:0.14, depthWrite:false, fog:false}));
+    tGlow.scale.set(5.6, 5.6, 1); tGlow.position.z=-2.4;
+    cell.add(tGlow);
+    /* هالة الهدف/النبضة خلف الحلقة الأمامية */
+    var halo=new T.Sprite(new T.SpriteMaterial({map:gateHaloTex, transparent:true, opacity:0, depthWrite:false, fog:false}));
+    halo.scale.set(6.2, 6.2, 1); halo.position.z=-0.9;
+    cell.add(halo);
     cell.userData.ring=ring;
+    cell.userData.tGlow=tGlow;
+    cell.userData.halo=halo;
+    cell.userData.pulse=0;
+    cell.userData.revT=1;
+    cell.userData.baseY=0;
+    cell.userData.landed=true;
     return cell;
   }
   /* بوّابة الشمس الختامية */
@@ -14304,6 +14352,18 @@ function p3StartGame(st, T){
       b.m.position.set(x, y, z);
       b.vel.set((Math.random()-0.5)*5.5, (Math.random()-0.2)*5.5, (Math.random()-0.5)*5.5+3);
       b.life=0.8; b.m.visible=true; b.m.scale.setScalar(1);
+    }
+  }
+  /* بريق خفيف لكشف البوّابات (يستعمل جسيمات خاملة فقط من نفس المجموعة) */
+  function fireSparkle(x, y, z, n){
+    var fired=0;
+    for(var bi=0; bi<burstPool.length && fired<n; bi++){
+      var b=burstPool[bi];
+      if(b.life>0) continue;
+      b.m.position.set(x+(Math.random()-0.5)*1.6, y+(Math.random()-0.5)*1.6, z);
+      b.vel.set((Math.random()-0.5)*3.2, (Math.random()-0.3)*3.6, (Math.random()-0.5)*3.2+1.5);
+      b.life=0.65; b.m.visible=true; b.m.scale.setScalar(0.8);
+      fired++;
     }
   }
   /* ===== تأثيرات DOM (نفس فئات البناء 76) ===== */
@@ -14345,7 +14405,7 @@ function p3StartGame(st, T){
   }
   /* ===== حالة اللعبة (منسوخة من البناء 76) ===== */
   var SPEED= motionOK() ? 21.5 : 16;
-  var SPAWNZ=-96, RESZ=-0.8;
+  var SPAWNZ=-104, RESZ=-0.8;
   var idx=0, passes=0, gstate='fly', gates=null, gateSet=null, gateZ=SPAWNZ, gapT=0, finT=0, resolved=false;
   var planeState={x:0, y:P3_LANES_Y[1], tx:0, ty:P3_LANES_Y[1], lane:1, dipT:9, wobT:9};
   var spd=1, spdT=1, surgeOff=0, prevX=0, prevY=planeState.y, simT=0;
@@ -14389,7 +14449,11 @@ function p3StartGame(st, T){
     gates=opts.map(function(o, i){
       var lane=lanes[i];
       var cell=gateCell();
-      cell.position.set(P3_LANES_X[lane], P3_LANES_Y[lane], 0);
+      cell.position.set(P3_LANES_X[lane], P3_LANES_Y[lane]-3.4, 0);
+      cell.scale.setScalar(0.7);
+      cell.userData.baseY=P3_LANES_Y[lane];
+      cell.userData.revT=-0.18*i;
+      cell.userData.landed=false;
       gateSet.add(cell);
       var pl=document.createElement('div'); pl.className='p3-plaque';
       pl.innerHTML='<span class="p3-word">'+esc(o.t)+'</span>';
@@ -14462,9 +14526,9 @@ function p3StartGame(st, T){
       projV.project(camera);
       var px=(projV.x*0.5+0.5)*rect.width, py=(-projV.y*0.5+0.5)*rect.height;
       var dist=Math.max(8, -gateZ+8.8);
-      var sc=Math.max(0.45, Math.min(1.3, 30/dist));
+      var sc=Math.max(0.5, Math.min(1.45, 33/dist));
       var op=1;
-      if(gateZ<-70) op=Math.max(0, (gateZ-SPAWNZ)/26);
+      if(gateZ<-74) op=Math.max(0, (gateZ-SPAWNZ)/30);
       if(gstate==='exit' && gateZ>2) op=Math.max(0, (10-gateZ)/8);
       g.plaque.style.transform='translate('+px.toFixed(1)+'px,'+py.toFixed(1)+'px) translate(-50%,-50%) scale('+sc.toFixed(3)+')';
       g.plaque.style.opacity=op.toFixed(2);
@@ -14550,6 +14614,34 @@ function p3StartGame(st, T){
       var sp2= gstate==='exit' ? worldSpeed*1.5 : worldSpeed;
       gateZ+=sp2*dt;
       gateSet.position.z=gateZ;
+      /* بناء 80: كشف مسرحي — الأقواس تصعد من بنك السحب متدرّجة (إزاحة
+         زمنية بينها) مع نبضة توهّج وبريق عند اكتمال صعود كل قوس؛
+         وتوهّج النفق وحلقات الذهب تشتدّ كلما اقتربت الطائرة */
+      if(gates){
+        var prox=Math.max(0, Math.min(1, (gateZ+90)/90));
+        ringPlain.emissiveIntensity=0.45+0.45*prox;
+        var minRev=1;
+        for(var gi=0; gi<gates.length; gi++){
+          var gc=gates[gi], gu=gc.cell.userData;
+          if(gu.revT<1){
+            gu.revT=Math.min(1, gu.revT+dt/1.15);
+            var rr=Math.max(0, gu.revT), re=1-Math.pow(1-rr, 3);
+            gc.cell.position.y=gu.baseY-(1-re)*3.4;
+            gc.cell.scale.setScalar(0.7+0.3*re);
+            if(gu.revT>=1 && !gu.landed){
+              gu.landed=true; gu.pulse=1;
+              fireSparkle(P3_LANES_X[gc.lane], gu.baseY, gateZ+1.2, 7);
+            }
+          }
+          if(gu.revT<minRev) minRev=gu.revT;
+          if(gu.pulse>0) gu.pulse=Math.max(0, gu.pulse-dt*1.3);
+          var aimedNow=(!resolved && planeState.lane===gc.lane);
+          var hOp=Math.max(aimedNow ? 0.34+0.08*Math.sin(simT*5) : 0, gu.pulse*0.55);
+          gu.halo.material.opacity+=(hOp-gu.halo.material.opacity)*Math.min(1, dt*10);
+          gu.tGlow.material.opacity=0.20+0.38*prox;
+        }
+        window.__P3.rev=Math.max(0, minRev);
+      }
       if(gstate==='exit' && gateZ>1.5){
         var kk=Math.min(1, (gateZ-1.5)/6);
         gateSet.position.y=-kk*kk*7;
@@ -14596,7 +14688,7 @@ function p3StartGame(st, T){
     /* قياس الأداء + جودة تكيّفية */
     fpsFrames++; fpsTime+=dt; qTime+=dt;
     if(fpsTime>=0.5){ fpsAvg=Math.round(fpsFrames/fpsTime); fpsFrames=0; fpsTime=0; window.__P3.fps=fpsAvg; }
-    window.__P3.state=gstate; window.__P3.passes=passes; window.__P3.quality=quality;
+    window.__P3.state=gstate; window.__P3.passes=passes; window.__P3.quality=quality; window.__P3.gateZ=gateZ;
     if(qTime>3 && fpsAvg>0 && fpsAvg<40 && quality<3){
       qTime=0; quality++;
       if(quality===1) renderer.setPixelRatio(Math.min(DPR, 1.25));
