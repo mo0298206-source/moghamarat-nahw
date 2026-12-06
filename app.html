@@ -1720,6 +1720,8 @@ html[data-theme="dark"] .fz-speak{background:#2D2115}
 
     <div id="heroCard"></div>
 
+    <div id="teacherEntry"></div>
+
 
     <div id="fromZeroEntry"></div>
 
@@ -2310,6 +2312,17 @@ html[data-theme="dark"] .fz-speak{background:#2D2115}
 .tm-cert-meta small{color:var(--muted)}
 .tm-del{margin:0}
 .tm-x{background:none;border:none;color:inherit;font-weight:900;cursor:pointer;padding:0 3px;font-size:.85rem;line-height:1}
+
+/* ===== مدخل وضع المعلم أعلى الرئيسية — بناء 81 ===== */
+#teacherEntry:empty{display:none}
+.tm-entry{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:9px 12px;border:2px solid rgba(216,162,0,.55);border-radius:20px;background:linear-gradient(150deg,var(--teal-dark),var(--teal) 65%,var(--grad-3,var(--teal500)));color:#fff;cursor:pointer;text-align:start;font-family:inherit;box-shadow:0 12px 26px rgba(1,59,49,.20)}
+.tm-entry:active{transform:scale(.99)}
+.tm-entry-ic{width:42px;height:42px;flex-shrink:0;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:#01463B;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+.tm-entry-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.tm-entry-txt b{font-family:var(--font-head,"Cairo");font-size:1.08rem;line-height:1.25;color:#fff}
+.tm-entry-txt small{font-size:.83rem;line-height:1.4;color:#E1FDF4}
+.tm-entry-go{width:28px;height:28px;flex-shrink:0;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;color:var(--gold)}
+[dir="ltr"] .tm-entry-go svg{transform:scaleX(-1)}
 </style>
 <!-- ===== وضع المعلم ===== -->
 <main class="view" id="view-teacher">
@@ -11507,7 +11520,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#59C3AC;background:#114139}
    لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-80';
+var APP_BUILD='20261205-81';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
@@ -12618,6 +12631,29 @@ var _tmShowView=showView;
 showView=function(name){ _tmShowView(name); if(name==='teacher'){ try{ renderTeacher(); }catch(e){} } };
 var _tmSetLang=setLang;
 setLang=function(l){ _tmSetLang(l); var av=document.querySelector('.view.active'); if(av && av.id==='view-teacher'){ try{ renderTeacher(); }catch(e){} } };
+/* ---------- ٧) مدخل وضع المعلم أعلى الرئيسية — بناء 81 ---------- */
+function renderTeacherEntry(){
+  var box=$('teacherEntry'); if(!box) return;
+  box.innerHTML='<button type="button" class="tm-entry" onclick="showView(\'teacher\')">'
+   +'<span class="tm-entry-ic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg></span>'
+   +'<span class="tm-entry-txt"><b>'+L('وضع المعلم','Teacher Mode')+'</b><small>'+L('متابعة طلابك، مفاتيح الإجابة، تقارير أولياء الأمور','Track your students, answer keys, parent reports')+'</small></span>'
+   +'<span class="tm-entry-go" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span>'
+   +'</button>';
+}
+var _tm81Hero=renderHeroCard;
+renderHeroCard=function(){ _tm81Hero(); try{ renderTeacherEntry(); tm81PlaceEntry(); }catch(e){} };
+var _tm81Lang=setLang;
+setLang=function(l){ _tm81Lang(l); try{ renderTeacherEntry(); tm81PlaceEntry(); }catch(e){} };
+try{ renderTeacherEntry(); }catch(e){}
+function tm81PlaceEntry(){
+  var te=$('teacherEntry'), hc=$('heroCard');
+  if(te && hc && hc.parentNode && hc.nextSibling!==te) hc.parentNode.insertBefore(te, hc.nextSibling);
+}
+if(typeof ccOrganize==='function'){
+  var _tm81Org=ccOrganize;
+  ccOrganize=function(){ _tm81Org(); try{ tm81PlaceEntry(); }catch(e){} };
+}
+try{ tm81PlaceEntry(); }catch(e){}
 </script>
 <script>
 /* ================= بناء 67 — إضافتان: سجل متابعة لكل طالب + المجموعات =================
