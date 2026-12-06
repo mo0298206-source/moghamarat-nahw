@@ -1,0 +1,2619 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>سبورة المعلم</title>
+    <style>
+      :root {
+        --teal: #0E7C6B;
+        --teal-dark: #0A5C50;
+        --teal-deep: #083F36;
+        --gold: #C9A227;
+        --gold-soft: #E9CE7A;
+        --ink: #17352F;
+        --muted: #5E726C;
+        --bar-bg: #0B4A40;
+        --dock-bg: #FFFFFF;
+        --dock-border: #DCE8E3;
+        --chip-bg: #EFF6F3;
+        --chip-active-bg: #0E7C6B;
+        --page-bg: #E7EFEA;
+        --shadow: 0 10px 30px rgba(8, 63, 54, .18);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ink: #EAF3F0;
+          --muted: #9DB8B1;
+          --dock-bg: #123B34;
+          --dock-border: #1E554B;
+          --chip-bg: #17463E;
+          --page-bg: #06231E;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+          color-scheme: dark;
+        }
+      }
+      * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", "Noto Naskh Arabic", "Geeza Pro", Tahoma, Arial, sans-serif;
+        background: var(--page-bg);
+        color: var(--ink);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+      }
+      button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+      /* ---------- Top bar ---------- */
+      .topbar {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: calc(6px + env(safe-area-inset-top)) 12px 8px;
+        background: linear-gradient(180deg, var(--teal) 0%, var(--bar-bg) 100%);
+        color: #fff;
+        box-shadow: 0 2px 10px rgba(8, 63, 54, .25);
+        z-index: 30;
+      }
+      .brand {
+        display: flex; align-items: center; gap: 9px;
+        font-weight: 800; font-size: 19px; letter-spacing: .2px;
+        white-space: nowrap;
+      }
+      .brand .mark {
+        width: 34px; height: 34px; border-radius: 10px;
+        background: var(--gold);
+        display: grid; place-items: center;
+        color: #3A2E05; flex: 0 0 auto;
+        box-shadow: inset 0 0 0 2px rgba(255,255,255,.35);
+      }
+      .brand .mark svg { width: 21px; height: 21px; }
+      .top-actions { margin-inline-start: auto; display: flex; gap: 6px; align-items: center; }
+      .tbtn {
+        min-width: 44px; min-height: 44px;
+        padding: 6px 10px;
+        border-radius: 12px;
+        display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+        color: #EAF6F2; font-size: 11px; font-weight: 700; line-height: 1.1;
+        background: rgba(255,255,255,.10);
+        transition: background .15s ease, opacity .15s ease;
+      }
+      .tbtn svg { width: 20px; height: 20px; }
+      .tbtn:hover { background: rgba(255,255,255,.20); }
+      .tbtn:active { background: rgba(255,255,255,.28); }
+      .tbtn:disabled { opacity: .35; cursor: default; }
+      .tbtn.gold { background: var(--gold); color: #33270A; }
+      .tbtn.gold:hover { background: var(--gold-soft); }
+      .tbtn.danger:hover { background: rgba(214, 69, 65, .55); }
+      @media (max-width: 560px) {
+        .brand { font-size: 16px; }
+        .brand .mark { width: 30px; height: 30px; }
+        .tbtn { min-width: 40px; min-height: 42px; padding: 5px 7px; font-size: 10px; }
+        .tbtn svg { width: 18px; height: 18px; }
+      }
+
+      /* ---------- Board ---------- */
+      .board-wrap {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: 0;
+        min-width: 0;
+        margin: 10px 10px 0;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        outline: 1px solid rgba(8, 63, 54, .12);
+      }
+
+      /* ---------- Split stage: board + lesson panel ---------- */
+      .stage {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+      }
+      .lesson-panel {
+        display: none;
+      }
+      .stage.split .lesson-panel {
+        display: flex;
+        flex-direction: column;
+        flex: 0 0 45%;
+        max-width: 45%;
+        min-width: 0;
+        margin: 10px 0 0 10px;
+        background: var(--dock-bg);
+        border: 1px solid var(--dock-border);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+      .lesson-head {
+        flex: 0 0 auto;
+        display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+        padding: 8px;
+        border-bottom: 1px solid var(--dock-border);
+        background: var(--chip-bg);
+      }
+      .lesson-head select {
+        flex: 1 1 170px; min-width: 0;
+        min-height: 44px;
+        font-family: inherit; font-size: 16px; font-weight: 700;
+        color: var(--ink);
+        background: var(--dock-bg);
+        border: 1.5px solid var(--dock-border); border-radius: 11px;
+        padding: 6px 10px; outline: none;
+      }
+      .lesson-head select:focus { border-color: var(--gold); }
+      .lp-btn {
+        min-height: 44px; padding: 6px 12px; border-radius: 11px;
+        background: var(--dock-bg); color: var(--teal-dark);
+        border: 1px solid var(--dock-border);
+        font-size: 13.5px; font-weight: 800;
+        display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+        text-decoration: none; white-space: nowrap;
+      }
+      @media (prefers-color-scheme: dark) {
+        .lp-btn { color: #8FD8C8; }
+      }
+      .lp-btn:hover { border-color: var(--gold); }
+      .lp-btn:disabled { opacity: .35; cursor: default; }
+      .lp-btn:disabled:hover { border-color: var(--dock-border); }
+      .lp-close { min-width: 44px; font-size: 16px; color: #B3261E; }
+      .lesson-panel iframe {
+        flex: 1 1 auto;
+        width: 100%; min-height: 0;
+        border: 0;
+        background: #fff;
+        display: block;
+      }
+      @media (max-width: 760px) {
+        .stage.split { flex-direction: column; }
+        .stage.split .board-wrap { flex: 6 1 0; }
+        .stage.split .lesson-panel {
+          flex: 5 1 0;
+          max-width: none;
+          margin: 10px 10px 0;
+        }
+      }
+      .board-wrap canvas {
+        position: absolute; inset: 0;
+        width: 100%; height: 100%;
+        display: block;
+      }
+      #drawCanvas { touch-action: none; cursor: crosshair; }
+      #previewCanvas { pointer-events: none; }
+      .board-wrap.text-mode #drawCanvas { cursor: text; }
+
+      /* ---------- Text entry overlay ---------- */
+      .text-editor {
+        position: absolute;
+        z-index: 20;
+        display: none;
+        flex-direction: column;
+        gap: 6px;
+        max-width: calc(100% - 16px);
+      }
+      .text-editor.open { display: flex; }
+      .text-editor input {
+        font-family: inherit;
+        font-size: 16px;
+        font-weight: 700;
+        border: 2px dashed var(--gold);
+        border-radius: 10px;
+        padding: 6px 10px;
+        background: rgba(255,255,255,.94);
+        color: #17352F;
+        outline: none;
+        min-height: 44px;
+        width: min(420px, 78vw);
+        box-shadow: 0 6px 18px rgba(0,0,0,.18);
+      }
+      .text-editor .te-actions { display: flex; gap: 6px; }
+      .text-editor .te-actions button {
+        min-height: 38px; padding: 6px 16px; border-radius: 10px;
+        font-weight: 800; font-size: 14px;
+      }
+      .te-ok { background: var(--teal); color: #fff; }
+      .te-cancel { background: #E4ECE9; color: #33524B; }
+
+      /* ---------- Bottom dock ---------- */
+      .dock {
+        flex: 0 0 auto;
+        margin: 10px auto calc(10px + env(safe-area-inset-bottom));
+        width: min(1060px, calc(100% - 16px));
+        background: var(--dock-bg);
+        border: 1px solid var(--dock-border);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        padding: 8px 10px 10px;
+        z-index: 30;
+      }
+      .tools-row {
+        display: flex; gap: 4px; justify-content: space-between;
+        flex-wrap: wrap;
+        padding-bottom: 2px;
+      }
+      .tool {
+        flex: 1 1 0; min-width: 52px; min-height: 56px;
+        border-radius: 14px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+        font-size: 11.5px; font-weight: 700; color: var(--muted);
+        background: transparent;
+        transition: background .15s ease, color .15s ease;
+      }
+      .tool svg { width: 23px; height: 23px; }
+      .tool:hover { background: var(--chip-bg); }
+      .tool.active { background: var(--chip-active-bg); color: #fff; box-shadow: 0 4px 12px rgba(14,124,107,.35); }
+      .tool.active .gold-dot { background: var(--gold-soft); }
+
+      .opts-row {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        margin-top: 8px; padding-top: 9px;
+        border-top: 1px solid var(--dock-border);
+      }
+      .colors { display: flex; gap: 7px; align-items: center; }
+      .swatch {
+        width: 34px; height: 34px; border-radius: 50%;
+        border: 2px solid rgba(0,0,0,.14);
+        position: relative; flex: 0 0 auto;
+        transition: transform .12s ease;
+      }
+      .swatch.active { box-shadow: 0 0 0 2px var(--dock-bg), 0 0 0 4.5px var(--gold); transform: scale(1.08); }
+      .size-box { display: flex; align-items: center; gap: 8px; flex: 1 1 150px; min-width: 140px; }
+      .size-box label { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+      .size-preview { border-radius: 50%; background: currentColor; flex: 0 0 auto; }
+      input[type="range"] {
+        flex: 1; accent-color: var(--teal); height: 36px; min-width: 80px;
+      }
+      .seg { display: flex; gap: 5px; align-items: center; }
+      .seg-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+      .seg button {
+        min-height: 38px; padding: 6px 11px; border-radius: 11px;
+        font-size: 12.5px; font-weight: 700;
+        background: var(--chip-bg); color: var(--muted);
+        display: inline-flex; align-items: center; gap: 6px;
+      }
+      .seg button.active { background: var(--teal); color: #fff; }
+      .seg button .dot { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid rgba(0,0,0,.2); flex: 0 0 auto; }
+      .toggle-btn {
+        min-height: 38px; padding: 6px 12px; border-radius: 11px;
+        font-size: 12.5px; font-weight: 700;
+        background: var(--chip-bg); color: var(--muted);
+        display: inline-flex; align-items: center; gap: 6px;
+      }
+      .toggle-btn svg { width: 17px; height: 17px; }
+      .toggle-btn.active { background: var(--gold); color: #3A2E05; }
+      @media (max-width: 560px) {
+        .board-wrap { margin: 8px 8px 0; border-radius: 14px; }
+        .dock { border-radius: 16px; padding: 6px 8px 8px; }
+        .tool { flex: 1 1 21%; min-width: 0; min-height: 52px; font-size: 10.5px; }
+        .tool svg { width: 21px; height: 21px; }
+        .swatch { width: 32px; height: 32px; }
+      }
+
+      /* ---------- Confirm modal ---------- */
+      .modal-veil {
+        position: fixed; inset: 0; z-index: 60;
+        background: rgba(6, 35, 30, .55);
+        display: none; place-items: center; padding: 20px;
+      }
+      .modal-veil.open { display: grid; }
+      .modal {
+        background: var(--dock-bg); color: var(--ink);
+        border-radius: 18px; padding: 22px 20px 16px;
+        width: min(360px, 100%); text-align: center;
+        box-shadow: var(--shadow);
+      }
+      .modal h2 { margin: 0 0 6px; font-size: 19px; font-weight: 800; }
+      .modal p { margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+      .modal .m-actions { display: flex; gap: 8px; }
+      .modal .m-actions button { flex: 1; min-height: 46px; border-radius: 12px; font-weight: 800; font-size: 15px; }
+      .m-clear { background: #D64541; color: #fff; }
+      .m-cancel { background: var(--chip-bg); color: var(--ink); }
+
+      .toast {
+        position: fixed; bottom: calc(150px + env(safe-area-inset-bottom)); left: 50%;
+        transform: translateX(-50%) translateY(8px);
+        background: var(--teal-deep); color: #EAF6F2;
+        padding: 9px 18px; border-radius: 999px;
+        font-size: 13.5px; font-weight: 700;
+        opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease;
+        z-index: 50; box-shadow: var(--shadow); white-space: nowrap;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+      /* ---------- Class tools strip ---------- */
+      .classbar {
+        flex: 0 0 auto;
+        display: flex; gap: 8px;
+        padding: 8px 10px 0;
+      }
+      .classbar button {
+        flex: 1 1 0; min-height: 48px;
+        border-radius: 14px;
+        display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+        font-size: 15px; font-weight: 800;
+        background: var(--dock-bg); color: var(--teal-dark);
+        border: 1px solid var(--dock-border);
+        box-shadow: 0 4px 14px rgba(8, 63, 54, .10);
+        transition: transform .12s ease, background .15s ease;
+      }
+      .classbar button svg { width: 21px; height: 21px; flex: 0 0 auto; }
+      .classbar button:active { transform: scale(.98); }
+      .classbar .cb-wheel { background: var(--teal); color: #fff; border-color: transparent; }
+      .classbar button.active { background: var(--teal); color: #fff; border-color: transparent; }
+      @media (prefers-color-scheme: dark) {
+        .classbar button { color: #8FD8C8; }
+        .classbar .cb-wheel { color: #fff; }
+      }
+      @media (max-width: 560px) {
+        .classbar { padding: 6px 8px 0; gap: 6px; }
+        .classbar button { min-height: 44px; font-size: 13.5px; border-radius: 12px; }
+        .classbar button svg { width: 19px; height: 19px; }
+      }
+
+      /* ---------- Full-screen panels ---------- */
+      .panel {
+        position: fixed; inset: 0; z-index: 40;
+        background: var(--page-bg); color: var(--ink);
+        display: none; flex-direction: column;
+      }
+      .panel.open { display: flex; }
+      .panel-head {
+        flex: 0 0 auto;
+        display: flex; align-items: center; gap: 10px;
+        padding: calc(8px + env(safe-area-inset-top)) 14px 10px;
+        background: linear-gradient(180deg, var(--teal) 0%, var(--bar-bg) 100%);
+        color: #fff; box-shadow: 0 2px 10px rgba(8, 63, 54, .25);
+      }
+      .panel-head h2 { margin: 0; font-size: 19px; font-weight: 800; flex: 1; }
+      .panel-close {
+        min-height: 44px; padding: 6px 14px; border-radius: 12px;
+        background: rgba(255,255,255,.14); color: #fff;
+        font-size: 14px; font-weight: 800;
+        display: inline-flex; align-items: center; gap: 6px;
+      }
+      .panel-close svg { width: 17px; height: 17px; }
+      .panel-close:hover { background: rgba(255,255,255,.24); }
+      .panel-body {
+        flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch;
+        padding: 14px 12px calc(18px + env(safe-area-inset-bottom));
+        width: 100%; max-width: 680px; margin: 0 auto;
+      }
+      .card {
+        background: var(--dock-bg); border: 1px solid var(--dock-border);
+        border-radius: 16px; padding: 14px; margin-top: 14px;
+        box-shadow: 0 4px 14px rgba(8, 63, 54, .08);
+      }
+      .card h3 { margin: 0 0 6px; font-size: 16px; font-weight: 800; }
+      .hint { color: var(--muted); font-size: 12.5px; line-height: 1.7; margin: 8px 2px 0; }
+      .fld-label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin: 10px 0 5px; }
+      .txt-in, .txt-area {
+        width: 100%; font-family: inherit; font-size: 16px; font-weight: 600;
+        color: var(--ink); background: var(--chip-bg);
+        border: 1.5px solid var(--dock-border); border-radius: 11px;
+        padding: 10px 12px; outline: none;
+      }
+      .txt-area { line-height: 1.9; resize: vertical; }
+      .txt-in:focus, .txt-area:focus { border-color: var(--gold); }
+      .big-btn {
+        width: 100%; min-height: 52px; border-radius: 14px;
+        font-size: 17px; font-weight: 800;
+        background: var(--teal); color: #fff;
+        box-shadow: 0 6px 16px rgba(14, 124, 107, .30);
+      }
+      .big-btn:disabled { opacity: .45; box-shadow: none; cursor: default; }
+      .gold-btn { background: var(--gold); color: #33270A; box-shadow: 0 6px 16px rgba(201, 162, 39, .35); }
+      .ghost-btn {
+        min-height: 44px; padding: 8px 14px; border-radius: 12px;
+        background: var(--chip-bg); color: var(--ink);
+        font-size: 14px; font-weight: 800;
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      }
+      .danger-ghost { background: #FDECEA; color: #B3261E; }
+      .wide { width: 100%; margin-top: 14px; }
+      .row-btns { display: flex; gap: 8px; margin-top: 14px; align-items: stretch; }
+      .row-btns .big-btn { flex: 1; width: auto; }
+      .preset-row { display: flex; gap: 7px; flex-wrap: wrap; }
+      .preset-row button {
+        flex: 1 1 0; min-height: 44px; border-radius: 12px; padding: 6px 8px;
+        background: var(--chip-bg); color: var(--muted);
+        font-size: 14px; font-weight: 800; white-space: nowrap;
+      }
+      .preset-row button.active { background: var(--teal); color: #fff; }
+
+      /* ---------- Wheel preset segmented control ---------- */
+      .wheel-seg {
+        display: flex; gap: 4px;
+        background: var(--chip-bg);
+        border: 1.5px solid var(--dock-border);
+        border-radius: 14px; padding: 4px;
+        margin-bottom: 6px;
+      }
+      .wheel-seg button {
+        flex: 1 1 0; min-height: 46px; border-radius: 10px; padding: 6px 4px;
+        font-size: 15px; font-weight: 800; color: var(--muted);
+        transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+        white-space: nowrap;
+      }
+      .wheel-seg button.active {
+        background: var(--teal); color: #fff;
+        box-shadow: 0 4px 12px rgba(14,124,107,.35);
+      }
+      .wheel-seg button.lesson-label {
+        white-space: normal;
+        font-size: 12.5px;
+        line-height: 1.4;
+      }
+
+      /* ---------- Wheel ---------- */
+      .wheel-stage { display: flex; justify-content: center; padding: 8px 0 4px; }
+      .wheel-wrap { position: relative; }
+      .wheel-wrap canvas { display: block; }
+      .wheel-pointer {
+        position: absolute; top: -7px; left: 50%;
+        transform: translateX(-50%);
+        width: 0; height: 0; z-index: 3;
+        border-left: 13px solid transparent;
+        border-right: 13px solid transparent;
+        border-top: 22px solid #D64541;
+        filter: drop-shadow(0 2px 3px rgba(0,0,0,.3));
+        transition: transform .08s ease;
+      }
+      .wheel-hub {
+        position: absolute; top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        width: 76px; height: 76px; border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, var(--gold-soft), var(--gold) 72%);
+        border: 3px solid #fff;
+        box-shadow: 0 4px 14px rgba(0,0,0,.30);
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        color: #4A3603; z-index: 2; padding: 0;
+      }
+      .wheel-hub svg { width: 30px; height: 30px; }
+      .wheel-hub span { font-size: 12.5px; font-weight: 800; line-height: 1; margin-top: 1px; }
+      .wheel-hub:disabled { opacity: .75; }
+
+      /* ---------- Celebration / praise overlays ---------- */
+      .celebrate {
+        position: absolute; inset: 0; z-index: 5;
+        background: rgba(6, 35, 30, .55);
+        display: none; place-items: center; padding: 20px;
+      }
+      .celebrate.open { display: grid; }
+      .celebrate-box {
+        background: var(--dock-bg); color: var(--ink);
+        border-radius: 20px; padding: 26px 20px 18px;
+        width: min(400px, 100%); text-align: center;
+        box-shadow: var(--shadow);
+        border-top: 5px solid var(--gold);
+      }
+      .celebrate-star { color: var(--gold); display: flex; justify-content: center; }
+      .celebrate-star svg { width: 52px; height: 52px; }
+      .celebrate-label { color: var(--muted); font-weight: 700; font-size: 14px; margin-top: 6px; }
+      .celebrate-winner { font-size: 32px; font-weight: 800; line-height: 1.35; margin: 4px 0 18px; color: var(--teal-dark); word-break: break-word; }
+      .praise-text { font-size: 29px; font-weight: 800; line-height: 1.45; margin: 8px 0 18px; color: var(--teal-dark); word-break: break-word; }
+      @media (prefers-color-scheme: dark) {
+        .celebrate-winner, .praise-text { color: #8FD8C8; }
+      }
+      .celebrate-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+      .celebrate-actions button { flex: 1 1 28%; min-height: 48px; border-radius: 12px; font-weight: 800; font-size: 14.5px; background: var(--chip-bg); color: var(--ink); }
+      .celebrate-actions .ca-spin { background: var(--teal); color: #fff; }
+      .celebrate-actions .ca-remove { background: #FDECEA; color: #B3261E; }
+
+      /* ---------- Interactions: tabs ---------- */
+      .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+      .tab {
+        flex: 1; min-height: 46px; border-radius: 12px;
+        background: var(--dock-bg); border: 1px solid var(--dock-border);
+        color: var(--muted); font-weight: 800; font-size: 14.5px;
+      }
+      .tab.active { background: var(--teal); color: #fff; border-color: transparent; }
+
+      /* ---------- Quick question ---------- */
+      .choice-row { display: flex; align-items: center; gap: 9px; margin-top: 8px; }
+      .choice-row input[type="radio"] { width: 23px; height: 23px; accent-color: var(--teal); flex: 0 0 auto; margin: 0; }
+      .choice-row .txt-in { flex: 1; }
+      .quiz-q { font-size: clamp(22px, 5.4vw, 32px); font-weight: 800; line-height: 1.55; text-align: center; padding: 16px 6px 14px; }
+      .quiz-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      @media (max-width: 480px) { .quiz-cards { grid-template-columns: 1fr; } }
+      .quiz-card {
+        min-height: 78px; border-radius: 16px;
+        background: var(--dock-bg); border: 2px solid var(--dock-border);
+        font-size: 19px; font-weight: 800; padding: 12px; color: var(--ink);
+        line-height: 1.5; word-break: break-word;
+      }
+      .quiz-card.correct { background: #E2F4EB; border-color: #1E9E6A; color: #0B5C3F; }
+      .quiz-card.wrong { background: #FDECEA; border-color: #D64541; color: #8F1D18; }
+      @media (prefers-color-scheme: dark) {
+        .quiz-card.correct { background: #10382A; color: #7FE0B2; }
+        .quiz-card.wrong { background: #40201E; color: #FFB4AC; }
+      }
+      .quiz-feedback { text-align: center; font-size: 18px; font-weight: 800; min-height: 30px; margin-top: 14px; line-height: 1.5; }
+      .quiz-feedback.good { color: #1E9E6A; }
+      .quiz-feedback.bad { color: #D64541; }
+
+      /* ---------- Quick vote ---------- */
+      .label-row { display: flex; align-items: center; gap: 9px; margin-top: 8px; }
+      .label-row .txt-in { flex: 1; }
+      .letter-chip {
+        width: 31px; height: 31px; border-radius: 9px; flex: 0 0 auto;
+        background: var(--gold); color: #33270A;
+        display: grid; place-items: center; font-weight: 800; font-size: 15px;
+      }
+      .vote-cards { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+      .vote-card {
+        text-align: right; width: 100%;
+        background: var(--dock-bg); border: 2px solid var(--dock-border);
+        border-radius: 14px; padding: 11px 12px; color: var(--ink);
+      }
+      .vote-card:active { border-color: var(--gold); }
+      .vote-top { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 16px; }
+      .vote-label { flex: 1; word-break: break-word; line-height: 1.5; }
+      .vote-count { color: var(--muted); font-size: 13.5px; font-weight: 800; white-space: nowrap; }
+      .vote-track { height: 12px; border-radius: 99px; background: var(--chip-bg); margin-top: 9px; overflow: hidden; }
+      .vote-fill { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #2E9C86, var(--teal)); transition: width .45s ease; }
+
+      /* ---------- Timer ---------- */
+      .timer-wrap { position: relative; width: 212px; height: 212px; margin: 6px auto 6px; }
+      .timer-ring { width: 100%; height: 100%; transform: rotate(-90deg); display: block; }
+      .timer-ring circle { fill: none; stroke-width: 13; }
+      .ring-bg { stroke: var(--dock-border); }
+      .ring-fg { stroke: var(--teal); stroke-linecap: round; stroke-dasharray: 540.4; stroke-dashoffset: 0; transition: stroke-dashoffset .25s linear, stroke .3s ease; }
+      .timer-digits {
+        position: absolute; inset: 0; display: grid; place-items: center;
+        font-size: 52px; font-weight: 800; direction: ltr;
+        font-variant-numeric: tabular-nums; letter-spacing: 1px;
+      }
+      .timer-wrap.time-up .ring-fg { stroke: var(--gold); }
+      .timer-wrap.time-up .timer-digits { color: #A8821C; animation: tpulse .7s ease 3; }
+      @media (prefers-color-scheme: dark) {
+        .timer-wrap.time-up .timer-digits { color: var(--gold-soft); }
+      }
+      @keyframes tpulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.13); } }
+      .timer-custom { display: flex; gap: 7px; margin-top: 10px; }
+      .timer-custom .txt-in { flex: 1; min-width: 0; text-align: center; }
+
+      /* ---------- Rewards ---------- */
+      .add-row { display: flex; gap: 8px; }
+      .add-row .txt-in { flex: 1; min-width: 0; }
+      .add-btn { background: var(--teal); color: #fff; }
+      .student-row { display: flex; align-items: center; gap: 9px; padding: 10px 2px; border-bottom: 1px solid var(--dock-border); }
+      .student-row:last-child { border-bottom: none; }
+      .student-name { font-weight: 800; font-size: 16px; flex: 1; word-break: break-word; line-height: 1.5; }
+      .student-stars { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; color: #A8821C; font-size: 15px; white-space: nowrap; }
+      @media (prefers-color-scheme: dark) { .student-stars { color: var(--gold-soft); } }
+      .student-stars svg, .award-btn svg { width: 18px; height: 18px; }
+      .award-btn {
+        min-height: 42px; padding: 6px 13px; border-radius: 11px;
+        background: var(--gold); color: #33270A;
+        font-weight: 800; font-size: 16px;
+        display: inline-flex; align-items: center; gap: 5px;
+      }
+      .award-btn:active { transform: scale(.95); }
+      .remove-btn { width: 38px; height: 38px; border-radius: 10px; background: var(--chip-bg); color: var(--muted); font-size: 18px; font-weight: 800; flex: 0 0 auto; }
+      .leader-row { display: flex; align-items: center; gap: 10px; padding: 8px 2px; border-bottom: 1px solid var(--dock-border); }
+      .leader-row:last-child { border-bottom: none; }
+      .leader-name { flex: 1; font-weight: 700; font-size: 15.5px; word-break: break-word; line-height: 1.5; }
+      .rank-chip { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; background: var(--chip-bg); color: var(--muted); flex: 0 0 auto; }
+      .rank-1 { background: var(--gold); color: #33270A; }
+      .rank-2 { background: #D9DEE2; color: #3C4750; }
+      .rank-3 { background: #E4B98A; color: #5C3A10; }
+
+      /* ---------- Prize log (per student) ---------- */
+      .student-block { border-bottom: 1px solid var(--dock-border); padding-bottom: 8px; }
+      .student-block:last-child { border-bottom: none; padding-bottom: 0; }
+      .student-block .student-row { border-bottom: none; flex-wrap: wrap; }
+      .prize-btn {
+        min-height: 42px; padding: 6px 12px; border-radius: 11px;
+        background: var(--teal); color: #fff;
+        font-weight: 800; font-size: 13.5px;
+        display: inline-flex; align-items: center; gap: 5px;
+      }
+      .prize-btn svg { width: 16px; height: 16px; flex: 0 0 auto; }
+      .prize-btn:active { transform: scale(.95); }
+      .prize-log { padding: 1px 2px 0; }
+      .prize-count { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+      .prize-log-list { list-style: none; margin: 5px 0 0; padding: 0; }
+      .prize-log-list li { font-size: 13.5px; line-height: 1.7; padding: 2px 0; display: flex; gap: 7px; align-items: baseline; word-break: break-word; }
+      .prize-log-list li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); flex: 0 0 auto; position: relative; top: -1px; }
+      .log-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 7px; }
+      .mini-btn {
+        min-height: 36px; padding: 5px 12px; border-radius: 10px;
+        background: var(--chip-bg); color: var(--ink);
+        font-size: 12.5px; font-weight: 800;
+        display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      }
+      .prize-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 12px; }
+      .prize-opts button {
+        min-height: 46px; padding: 8px 10px; border-radius: 11px;
+        background: var(--chip-bg); color: var(--ink);
+        font-weight: 800; font-size: 14px; line-height: 1.45;
+      }
+      .prize-opts button:active { background: var(--gold); color: #33270A; }
+      .custom-prize { margin-top: 10px; display: flex; gap: 7px; }
+      .custom-prize .txt-in { flex: 1; min-width: 0; }
+      .custom-prize button {
+        min-height: 44px; padding: 6px 14px; border-radius: 11px;
+        background: var(--teal); color: #fff; font-weight: 800; font-size: 14px;
+      }
+      .picker-list { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; max-height: 46vh; overflow-y: auto; }
+      .picker-list button {
+        min-height: 46px; padding: 8px 12px; border-radius: 11px;
+        background: var(--chip-bg); color: var(--ink);
+        font-weight: 800; font-size: 15px; text-align: right;
+      }
+      .picker-list button:active { border-color: var(--gold); }
+
+      #confettiCanvas { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+
+      /* ---------- Phone fit (≤760px): compact chrome, one-line scrollable tool strips ---------- */
+      @media (max-width: 760px) {
+        /* Top bar: icon-only action buttons; the brand may shrink — nothing is pushed off-screen */
+        .topbar { gap: 6px; padding-inline: 8px; padding-top: calc(4px + env(safe-area-inset-top)); padding-bottom: 6px; }
+        .brand { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+        .top-actions { flex: 0 0 auto; gap: 5px; }
+        .tbtn { min-width: 40px; min-height: 40px; padding: 6px 3px; font-size: 0; gap: 0; }
+        .tbtn svg { width: 20px; height: 20px; }
+
+        /* Class bar stays one row of full-size targets; labels clip before they can push layout */
+        .classbar { padding: 6px 8px 0; gap: 5px; }
+        .classbar button { min-height: 44px; min-width: 0; font-size: 13px; border-radius: 12px; padding: 4px 2px; white-space: nowrap; overflow: hidden; }
+        .classbar button svg { width: 18px; height: 18px; }
+
+        /* Dock: two single-line horizontally scrollable strips instead of wrapped rows,
+           so the board keeps most of the screen height */
+        .dock { width: calc(100% - 12px); margin: 8px auto calc(8px + env(safe-area-inset-bottom)); padding: 5px 8px 6px; border-radius: 16px; }
+        .tools-row { flex-wrap: nowrap; justify-content: flex-start; gap: 2px; overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+        .tools-row::-webkit-scrollbar { display: none; }
+        .tool { flex: 0 0 auto; min-width: 52px; min-height: 40px; padding: 4px 2px; font-size: 11px; }
+        .tool svg { width: 20px; height: 20px; }
+        .opts-row { flex-wrap: nowrap; gap: 10px; overflow-x: auto; overflow-y: hidden; margin-top: 4px; padding: 5px 2px 1px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+        .opts-row::-webkit-scrollbar { display: none; }
+        .colors { flex: 0 0 auto; }
+        .size-box { flex: 0 0 176px; min-width: 176px; }
+        .seg { flex: 0 0 auto; }
+        .toggle-btn { flex: 0 0 auto; min-height: 40px; }
+        input[type="range"] { height: 40px; }
+        .swatch { width: 36px; height: 36px; }
+        .seg button { min-height: 40px; }
+
+        /* Panels: comfortable small-screen spacing, no sub-44px targets */
+        .panel-body { padding: 12px 10px calc(16px + env(safe-area-inset-bottom)); }
+        .remove-btn { width: 44px; height: 44px; }
+        .mini-btn { min-height: 44px; }
+        .award-btn, .prize-btn { min-height: 44px; }
+        .text-editor .te-actions button { min-height: 44px; }
+        .choice-row { min-height: 44px; }
+        .choice-row input[type="radio"] { width: 26px; height: 26px; }
+        .celebrate { padding: 12px; }
+        .toast { max-width: calc(100vw - 24px); white-space: normal; text-align: center; }
+
+        /* Lesson split: tighter header so the board keeps the larger share */
+        .lesson-head { padding: 6px; gap: 5px; }
+        .lesson-head select { flex-basis: 132px; }
+        .lp-btn { padding: 6px 9px; }
+        .stage.split .lesson-panel { margin: 8px 8px 0; }
+
+        /* Rewards: the student name gets its own line, controls flow beneath it */
+        .student-block .student-name { flex: 1 1 100%; }
+      }
+      @media (max-width: 480px) {
+        /* Very narrow phones: keep the gold brand mark, drop the brand word
+           so the five action buttons always fit without clipping anything */
+        .brand { font-size: 0; gap: 0; }
+        .brand .mark { width: 32px; height: 32px; }
+      }
+      @media (max-width: 360px) {
+        .wheel-seg button { font-size: 13.5px; }
+        .wheel-seg button.lesson-label { font-size: 11.5px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 21l-2.5-4h5L12 21z" fill="currentColor" stroke="none"/><path d="M7 12.5c2-3.5 4-1 5-3.5 1-2.2 3-1.4 4-3"/></svg>
+        </span>
+        سبورة المعلم
+      </div>
+      <div class="top-actions">
+        <button class="tbtn" id="undoBtn" type="button" aria-label="تراجع">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h9.5A5.5 5.5 0 0 1 19 14.5c0 3-2.5 5.5-5.5 5.5H11"/></svg>
+          تراجع
+        </button>
+        <button class="tbtn" id="redoBtn" type="button" aria-label="إعادة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9h-9.5A5.5 5.5 0 0 0 5 14.5c0 3 2.5 5.5 5.5 5.5H13"/></svg>
+          إعادة
+        </button>
+        <button class="tbtn danger" id="clearBtn" type="button" aria-label="مسح السبورة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2"/><path d="M6.5 7l1 12A1.5 1.5 0 0 0 9 20.5h6a1.5 1.5 0 0 0 1.5-1.5l1-12"/></svg>
+          مسح الكل
+        </button>
+        <button class="tbtn" id="fullBtn" type="button" aria-label="ملء الشاشة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9"/><path d="M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9"/><path d="M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15"/><path d="M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/></svg>
+          ملء الشاشة
+        </button>
+        <button class="tbtn gold" id="saveBtn" type="button" aria-label="حفظ كصورة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M4.5 19.5h15"/></svg>
+          حفظ صورة
+        </button>
+      </div>
+    </header>
+
+    <div class="classbar" aria-label="أدوات الفصل التفاعلية">
+      <button type="button" class="cb-wheel" id="openWheelBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4v17.2"/><path d="M3.4 12h17.2"/><path d="M5.9 5.9l12.2 12.2"/><path d="M18.1 5.9L5.9 18.1"/></svg>
+        العجلة
+      </button>
+      <button type="button" id="openInteractBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.8 4.9 4.9 1.8-4.9 1.8L12 16.9l-1.8-4.9L5.3 10.2l4.9-1.8L12 3.5z"/><path d="M18.6 15.6l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8.8-2.1z"/></svg>
+        تفاعلات
+      </button>
+      <button type="button" id="openRewardsBtn">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17.1l-5.6 2.9 1.1-6.2L2.9 9.4l6.3-.9z"/></svg>
+        جوائز
+      </button>
+      <button type="button" id="openLessonBtn" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        الدرس
+      </button>
+    </div>
+
+    <div class="stage" id="stage">
+      <main class="board-wrap" id="boardWrap">
+        <canvas id="bgCanvas"></canvas>
+        <canvas id="drawCanvas"></canvas>
+        <canvas id="previewCanvas"></canvas>
+
+        <div class="text-editor" id="textEditor">
+          <input id="textInput" type="text" dir="rtl" lang="ar" placeholder="اكتب الجملة هنا…" autocomplete="off" />
+          <div class="te-actions">
+            <button class="te-ok" id="textOk" type="button">إضافة للسبورة</button>
+            <button class="te-cancel" id="textCancel" type="button">إلغاء</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="lesson-panel" id="lessonPanel" aria-label="لوحة الدرس">
+        <div class="lesson-head">
+          <select id="lessonSelect" aria-label="اختر الدرس"></select>
+          <button class="lp-btn" id="lessonPrev" type="button">السابق</button>
+          <button class="lp-btn" id="lessonNext" type="button">التالي</button>
+          <a class="lp-btn" id="lessonOpen" href="#" target="_blank" rel="noopener">فتح في نافذة مستقلة</a>
+          <button class="lp-btn lp-close" id="lessonClose" type="button" aria-label="إغلاق لوحة الدرس">✕</button>
+        </div>
+        <iframe id="lessonFrame" title="درس النحو من تطبيق مغامرات النحو"></iframe>
+      </aside>
+    </div>
+
+    <nav class="dock" aria-label="أدوات السبورة">
+      <div class="tools-row" id="toolsRow">
+        <button class="tool active" type="button" data-tool="pen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3.5a2.8 2.8 0 1 1 4 4L8 20.5l-5 1 1-5L17 3.5z"/></svg>
+          قلم
+        </button>
+        <button class="tool" type="button" data-tool="highlighter">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h3l6-6"/><path d="m13 7 4-4 4 4-4 4"/><path d="M3 21h18" stroke="var(--gold)" stroke-width="2.6"/></svg>
+          مظلِّل
+        </button>
+        <button class="tool" type="button" data-tool="eraser">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3a2.4 2.4 0 0 1 0-3.4l9.6-9.6a2.4 2.4 0 0 1 3.4 0l5.6 5.6a2.4 2.4 0 0 1 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+          ممحاة
+        </button>
+        <button class="tool" type="button" data-tool="line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19 19 5"/><circle cx="5" cy="19" r="1.8" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.8" fill="currentColor" stroke="none"/></svg>
+          خط
+        </button>
+        <button class="tool" type="button" data-tool="arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 19 5"/><path d="M11 5h8v8"/></svg>
+          سهم
+        </button>
+        <button class="tool" type="button" data-tool="rect">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="6" width="16" height="12" rx="1.5"/></svg>
+          مستطيل
+        </button>
+        <button class="tool" type="button" data-tool="ellipse">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="8.5" ry="6"/></svg>
+          دائرة
+        </button>
+        <button class="tool" type="button" data-tool="text">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5V4h14v1.5"/><path d="M12 4v16"/><path d="M9 20h6"/></svg>
+          نص
+        </button>
+        <button class="tool" type="button" id="imageBtn" aria-label="إضافة صورة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+          إضافة صورة
+        </button>
+      </div>
+
+      <div class="opts-row">
+        <div class="colors" id="colorsRow" role="group" aria-label="ألوان القلم"></div>
+        <div class="size-box">
+          <label for="sizeRange">الحجم</label>
+          <span class="size-preview" id="sizePreview"></span>
+          <input type="range" id="sizeRange" min="2" max="36" value="5" step="1" aria-label="حجم الخط" />
+        </div>
+        <div class="seg" role="group" aria-label="لون الخلفية">
+          <span class="seg-label">الخلفية</span>
+          <button type="button" data-bg="white" class="active"><span class="dot" style="background:#FFFFFF"></span>بيضاء</button>
+          <button type="button" data-bg="cream"><span class="dot" style="background:#FAF3E3"></span>كريمية</button>
+          <button type="button" data-bg="board"><span class="dot" style="background:#0C4A3E"></span>خضراء</button>
+        </div>
+        <button class="toggle-btn" id="gridBtn" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+          خطوط مسطرة
+        </button>
+      </div>
+    </nav>
+
+    <input type="file" id="imageInput" accept="image/*" hidden />
+
+    <!-- ======== Spinning wheel panel ======== -->
+    <section class="panel" id="wheelPanel" aria-label="العجلة الدوّارة">
+      <div class="panel-head">
+        <h2>العجلة الدوّارة</h2>
+        <button class="panel-close" type="button" data-close="wheelPanel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+          إغلاق
+        </button>
+      </div>
+      <div class="panel-body">
+        <div class="wheel-seg" id="wheelSeg" role="group" aria-label="نوع قائمة العجلة">
+          <button type="button" data-preset="names">الطلاب</button>
+          <button type="button" data-preset="questions">الأسئلة</button>
+          <button type="button" data-preset="prizes">الجوائز</button>
+        </div>
+        <div class="wheel-stage">
+          <div class="wheel-wrap" id="wheelWrap">
+            <div class="wheel-pointer" id="wheelPointer"></div>
+            <canvas id="wheelCanvas"></canvas>
+            <button class="wheel-hub" id="wheelHub" type="button" aria-label="أدر العجلة">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17.1l-5.6 2.9 1.1-6.2L2.9 9.4l6.3-.9z"/></svg>
+              <span>أدر</span>
+            </button>
+          </div>
+        </div>
+        <button class="big-btn gold-btn" id="spinBtn" type="button" style="margin-top:12px">أدر العجلة</button>
+        <p class="hint" id="wheelHint"></p>
+        <div class="card">
+          <h3>قائمة العجلة</h3>
+          <label class="fld-label" for="wheelList">اكتب عنصرًا واحدًا في كل سطر — تتحدّث العجلة وأنت تكتب</label>
+          <textarea class="txt-area" id="wheelList" rows="7" dir="rtl" lang="ar"></textarea>
+          <p class="hint">القائمة محفوظة على هذا الجهاز، وتبقى كما هي في المرة القادمة.</p>
+        </div>
+      </div>
+      <div class="celebrate" id="wheelWin">
+        <div class="celebrate-box">
+          <div class="celebrate-star">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17.1l-5.6 2.9 1.1-6.2L2.9 9.4l6.3-.9z"/></svg>
+          </div>
+          <div class="celebrate-label">وقفت العجلة على</div>
+          <div class="celebrate-winner" id="wheelWinner"></div>
+          <div class="celebrate-actions" id="wheelWinActions">
+            <button type="button" class="ca-remove" id="winRemove">إزالة الفائز</button>
+            <button type="button" class="ca-spin" id="winSpin">أدر تاني</button>
+            <button type="button" id="winClose">إغلاق</button>
+            <button type="button" id="winRecord" style="display:none">تسجيل الجائزة لطالب</button>
+          </div>
+          <div id="wheelStudentPicker" style="display:none">
+            <div class="celebrate-label">سجّل الجائزة باسم طالب</div>
+            <div class="picker-list" id="wheelStudentList"></div>
+            <div class="celebrate-actions" style="margin-top:10px">
+              <button type="button" id="wheelPickerBack">رجوع</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== Interactions panel ======== -->
+    <section class="panel" id="interactPanel" aria-label="تفاعلات الفصل">
+      <div class="panel-head">
+        <h2>تفاعلات الفصل</h2>
+        <button class="panel-close" type="button" data-close="interactPanel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+          إغلاق
+        </button>
+      </div>
+      <div class="panel-body">
+        <div class="tabs" role="tablist" aria-label="أدوات التفاعل">
+          <button class="tab active" type="button" data-tab="quiz">سؤال سريع</button>
+          <button class="tab" type="button" data-tab="vote">تصويت سريع</button>
+          <button class="tab" type="button" data-tab="timer">مؤقّت</button>
+        </div>
+
+        <div class="tab-page" id="page-quiz">
+          <div id="quizEdit">
+            <div class="card" style="margin-top:0">
+              <h3>اكتب السؤال والاختيارات</h3>
+              <label class="fld-label" for="qText">السؤال</label>
+              <input class="txt-in" id="qText" type="text" placeholder="مثال: ما إعراب كلمة «العلم» في الجملة؟" autocomplete="off" />
+              <div id="qChoices"></div>
+              <p class="hint">حدّد الإجابة الصحيحة بالدائرة بجانبها، ثم اضغط «عرض» ليظهر السؤال كبيرًا أمام الفصل.</p>
+              <button class="big-btn" id="quizShowBtn" type="button" style="margin-top:12px">عرض السؤال على الفصل</button>
+            </div>
+          </div>
+          <div id="quizShow" style="display:none">
+            <div class="quiz-q" id="quizShowQ"></div>
+            <div class="quiz-cards" id="quizShowCards"></div>
+            <div class="quiz-feedback" id="quizFeedback"></div>
+            <div class="row-btns">
+              <button class="ghost-btn" id="quizAgainBtn" type="button">إعادة المحاولة</button>
+              <button class="ghost-btn" id="quizBackBtn" type="button">تعديل السؤال</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-page" id="page-vote" style="display:none">
+          <div class="card" style="margin-top:0">
+            <h3>سؤال التصويت</h3>
+            <input class="txt-in" id="voteQ" type="text" placeholder="مثال: أي نشاط تفضّلون اليوم؟" autocomplete="off" />
+            <div id="voteLabels"></div>
+            <p class="hint">كل ضغطة على بطاقة بالأسفل تضيف صوتًا واحدًا.</p>
+          </div>
+          <div class="vote-cards" id="voteCards"></div>
+          <button class="ghost-btn danger-ghost wide" id="voteReset" type="button">تصفير الأصوات</button>
+        </div>
+
+        <div class="tab-page" id="page-timer" style="display:none">
+          <div class="timer-wrap" id="timerWrap">
+            <svg class="timer-ring" viewBox="0 0 200 200" aria-hidden="true">
+              <circle class="ring-bg" cx="100" cy="100" r="86"></circle>
+              <circle class="ring-fg" id="ringFg" cx="100" cy="100" r="86"></circle>
+            </svg>
+            <div class="timer-digits" id="timerDigits">1:00</div>
+          </div>
+          <div class="preset-row" id="timerPresets">
+            <button type="button" data-sec="30">٣٠ ثانية</button>
+            <button type="button" data-sec="60" class="active">دقيقة</button>
+            <button type="button" data-sec="120">دقيقتان</button>
+            <button type="button" data-sec="300">٥ دقائق</button>
+          </div>
+          <div class="timer-custom">
+            <input class="txt-in" id="tMin" type="number" min="0" max="180" inputmode="numeric" placeholder="دقائق" aria-label="دقائق" />
+            <input class="txt-in" id="tSec" type="number" min="0" max="59" inputmode="numeric" placeholder="ثوانٍ" aria-label="ثوانٍ" />
+            <button class="ghost-btn" id="tSet" type="button">تعيين</button>
+          </div>
+          <div class="row-btns">
+            <button class="big-btn" id="timerToggle" type="button">ابدأ</button>
+            <button class="ghost-btn" id="timerReset" type="button">تصفير</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== Rewards panel ======== -->
+    <section class="panel" id="rewardsPanel" aria-label="جوائز الطلاب">
+      <div class="panel-head">
+        <h2>جوائز الطلاب</h2>
+        <button class="panel-close" type="button" data-close="rewardsPanel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+          إغلاق
+        </button>
+      </div>
+      <div class="panel-body">
+        <button class="big-btn gold-btn" id="prizeDrawBtn" type="button">سحب جائزة بالعجلة</button>
+        <div class="card">
+          <h3>طلاب الفصل</h3>
+          <div class="add-row">
+            <input class="txt-in" id="studentName" type="text" placeholder="اسم الطالب…" autocomplete="off" />
+            <button class="ghost-btn add-btn" id="addStudentBtn" type="button">إضافة</button>
+          </div>
+          <div id="studentList"></div>
+          <p class="hint" id="studentsEmpty">لا طلاب بعد — أضف أول طالب ليبدأ جمع النجوم.</p>
+        </div>
+        <div class="card">
+          <h3>لوحة الشرف</h3>
+          <div id="leaderboard"></div>
+          <p class="hint" id="boardEmpty">تظهر هنا أسماء الطلاب مرتبة بعدد النجوم من الأعلى.</p>
+        </div>
+        <button class="ghost-btn danger-ghost wide" id="resetStarsBtn" type="button">تصفير نجوم الجميع</button>
+      </div>
+      <div class="celebrate" id="praiseOverlay">
+        <div class="celebrate-box">
+          <div class="celebrate-star">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17.1l-5.6 2.9 1.1-6.2L2.9 9.4l6.3-.9z"/></svg>
+          </div>
+          <div class="praise-text" id="praiseText"></div>
+          <div class="celebrate-actions">
+            <button type="button" class="ca-spin" id="praiseClose">رائع</button>
+          </div>
+        </div>
+      </div>
+      <div class="celebrate" id="prizePicker">
+        <div class="celebrate-box">
+          <div class="celebrate-label" id="prizePickerTitle">منح جائزة</div>
+          <div class="prize-opts" id="prizeOpts"></div>
+          <div class="custom-prize" id="prizeCustomWrap" style="display:none">
+            <input class="txt-in" id="prizeCustomInput" type="text" placeholder="اسم الجائزة…" autocomplete="off" />
+            <button type="button" id="prizeCustomOk">تأكيد</button>
+          </div>
+          <div class="celebrate-actions" style="margin-top:12px">
+            <button type="button" id="prizePickerCancel">إلغاء</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal-veil" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+      <div class="modal">
+        <h2 id="resetTitle">تصفير كل النجوم؟</h2>
+        <p>ستعود نجوم جميع الطلاب إلى صفر — والأسماء تبقى كما هي</p>
+        <div class="m-actions">
+          <button class="m-clear" id="resetConfirm" type="button">نعم، صفّر الكل</button>
+          <button class="m-cancel" id="resetCancel" type="button">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+    <div class="modal-veil" id="clearModal" role="dialog" aria-modal="true" aria-labelledby="clearTitle">
+      <div class="modal">
+        <h2 id="clearTitle">مسح السبورة بالكامل؟</h2>
+        <p>سيتم مسح السبورة بالكامل — ويمكنك التراجع بعدها إن أردت</p>
+        <div class="m-actions">
+          <button class="m-clear" id="clearConfirm" type="button">نعم، امسح الكل</button>
+          <button class="m-cancel" id="clearCancel" type="button">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var wrap = document.getElementById("boardWrap");
+        var bgC = document.getElementById("bgCanvas");
+        var drawC = document.getElementById("drawCanvas");
+        var prevC = document.getElementById("previewCanvas");
+        var bgX = bgC.getContext("2d");
+        var ctx = drawC.getContext("2d");
+        var pctx = prevC.getContext("2d");
+
+        var STORAGE_KEY = "saboura-teacher-board-v1";
+        var BGS = {
+          white: { fill: "#FFFFFF", grid: "rgba(14,124,107,0.16)" },
+          cream: { fill: "#FAF3E3", grid: "rgba(160,120,40,0.20)" },
+          board: { fill: "#0C4A3E", grid: "rgba(255,255,255,0.16)" }
+        };
+        var COLORS = [
+          { name: "تركوازي", value: "#0E7C6B" },
+          { name: "أسود", value: "#22252A" },
+          { name: "أحمر", value: "#D64541" },
+          { name: "ذهبي", value: "#C9A227" },
+          { name: "أزرق", value: "#2563EB" },
+          { name: "بنّي", value: "#8A5A2B" },
+          { name: "أبيض", value: "#FFFFFF" }
+        ];
+
+        var state = {
+          tool: "pen",
+          color: COLORS[0].value,
+          size: 5,
+          bg: "white",
+          grid: false
+        };
+
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var W = 0, H = 0;
+
+        /* ---------- sizing ---------- */
+        function fitCanvas(c) {
+          c.width = Math.round(W * dpr);
+          c.height = Math.round(H * dpr);
+        }
+        function setupCtx(c2) {
+          c2.setTransform(dpr, 0, 0, dpr, 0, 0);
+          c2.lineCap = "round";
+          c2.lineJoin = "round";
+        }
+        function paintBackground() {
+          bgX.setTransform(1, 0, 0, 1, 0, 0);
+          bgX.fillStyle = BGS[state.bg].fill;
+          bgX.fillRect(0, 0, bgC.width, bgC.height);
+          if (state.grid) {
+            bgX.strokeStyle = BGS[state.bg].grid;
+            bgX.lineWidth = 1;
+            var step = 52 * dpr;
+            bgX.beginPath();
+            for (var y = step; y < bgC.height; y += step) {
+              bgX.moveTo(0, y + 0.5);
+              bgX.lineTo(bgC.width, y + 0.5);
+            }
+            bgX.stroke();
+          }
+        }
+        function resize(keepImage) {
+          var img = null;
+          if (keepImage && drawC.width > 0) {
+            img = document.createElement("canvas");
+            img.width = drawC.width; img.height = drawC.height;
+            img.getContext("2d").drawImage(drawC, 0, 0);
+          }
+          var r = wrap.getBoundingClientRect();
+          W = Math.max(50, r.width); H = Math.max(50, r.height);
+          fitCanvas(bgC); fitCanvas(drawC); fitCanvas(prevC);
+          setupCtx(ctx); setupCtx(pctx);
+          paintBackground();
+          if (img) {
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.drawImage(img, 0, 0);
+            setupCtx(ctx);
+          }
+        }
+
+        /* ---------- history ---------- */
+        var undoStack = [], redoStack = [];
+        var MAX_HISTORY = 30;
+        function snapshot() { return drawC.toDataURL("image/png"); }
+        function pushHistory() {
+          undoStack.push(snapshot());
+          if (undoStack.length > MAX_HISTORY) undoStack.shift();
+          redoStack.length = 0;
+          syncUndoButtons();
+        }
+        function restore(dataUrl, done) {
+          var img = new Image();
+          img.onload = function () {
+            ctx.save();
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.globalCompositeOperation = "source-over";
+            ctx.globalAlpha = 1;
+            ctx.clearRect(0, 0, drawC.width, drawC.height);
+            ctx.drawImage(img, 0, 0);
+            ctx.restore();
+            setupCtx(ctx);
+            if (done) done();
+          };
+          img.src = dataUrl;
+        }
+        var undoBtn = document.getElementById("undoBtn");
+        var redoBtn = document.getElementById("redoBtn");
+        function syncUndoButtons() {
+          undoBtn.disabled = undoStack.length === 0;
+          redoBtn.disabled = redoStack.length === 0;
+        }
+        undoBtn.addEventListener("click", function () {
+          if (!undoStack.length) return;
+          redoStack.push(snapshot());
+          var prev = undoStack.pop();
+          restore(prev, function () { syncUndoButtons(); persist(); });
+        });
+        redoBtn.addEventListener("click", function () {
+          if (!redoStack.length) return;
+          undoStack.push(snapshot());
+          var next = redoStack.pop();
+          restore(next, function () { syncUndoButtons(); persist(); });
+        });
+
+        /* ---------- persistence (as requested: keep last board in this browser) ---------- */
+        var persistTimer = null;
+        function persist() {
+          clearTimeout(persistTimer);
+          persistTimer = setTimeout(function () {
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                img: snapshot(), bg: state.bg, grid: state.grid
+              }));
+            } catch (e) { /* storage full/blocked: board still works for the session */ }
+          }, 350);
+        }
+        function loadPersisted() {
+          try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return;
+            var data = JSON.parse(raw);
+            if (data.bg && BGS[data.bg]) state.bg = data.bg;
+            state.grid = !!data.grid;
+            paintBackground();
+            syncBgUI();
+            if (data.img) restore(data.img);
+          } catch (e) { /* ignore */ }
+        }
+
+        /* ---------- drawing ---------- */
+        var drawing = false;
+        var startX = 0, startY = 0, lastX = 0, lastY = 0, midX = 0, midY = 0;
+        var moved = false;
+
+        function pos(e) {
+          var r = drawC.getBoundingClientRect();
+          return { x: e.clientX - r.left, y: e.clientY - r.top };
+        }
+        function strokeStyleFor(c2) {
+          if (state.tool === "eraser") {
+            c2.globalCompositeOperation = "destination-out";
+            c2.globalAlpha = 1;
+            c2.strokeStyle = "rgba(0,0,0,1)";
+            c2.lineWidth = Math.max(14, state.size * 3.2);
+          } else if (state.tool === "highlighter") {
+            c2.globalCompositeOperation = "source-over";
+            c2.globalAlpha = 0.32;
+            c2.strokeStyle = state.color;
+            c2.lineWidth = Math.max(12, state.size * 3);
+          } else {
+            c2.globalCompositeOperation = "source-over";
+            c2.globalAlpha = 1;
+            c2.strokeStyle = state.color;
+            c2.lineWidth = state.size;
+          }
+          c2.fillStyle = state.color;
+        }
+        function isShape() {
+          return state.tool === "line" || state.tool === "arrow" ||
+                 state.tool === "rect" || state.tool === "ellipse";
+        }
+        function drawShape(c2, x0, y0, x1, y1) {
+          strokeStyleFor(c2);
+          c2.beginPath();
+          if (state.tool === "line") {
+            c2.moveTo(x0, y0); c2.lineTo(x1, y1); c2.stroke();
+          } else if (state.tool === "arrow") {
+            c2.moveTo(x0, y0); c2.lineTo(x1, y1); c2.stroke();
+            var ang = Math.atan2(y1 - y0, x1 - x0);
+            var head = Math.max(12, state.size * 3.2);
+            c2.beginPath();
+            c2.moveTo(x1, y1);
+            c2.lineTo(x1 - head * Math.cos(ang - Math.PI / 6), y1 - head * Math.sin(ang - Math.PI / 6));
+            c2.moveTo(x1, y1);
+            c2.lineTo(x1 - head * Math.cos(ang + Math.PI / 6), y1 - head * Math.sin(ang + Math.PI / 6));
+            c2.stroke();
+          } else if (state.tool === "rect") {
+            c2.strokeRect(Math.min(x0, x1), Math.min(y0, y1), Math.abs(x1 - x0), Math.abs(y1 - y0));
+          } else if (state.tool === "ellipse") {
+            c2.ellipse((x0 + x1) / 2, (y0 + y1) / 2, Math.abs(x1 - x0) / 2, Math.abs(y1 - y0) / 2, 0, 0, Math.PI * 2);
+            c2.stroke();
+          }
+        }
+        function clearPreview() { pctx.clearRect(0, 0, W, H); }
+
+        drawC.addEventListener("pointerdown", function (e) {
+          if (e.button !== undefined && e.button > 0) return;
+          var p = pos(e);
+          if (state.tool === "text") { openTextEditor(p.x, p.y); return; }
+          e.preventDefault();
+          drawC.setPointerCapture(e.pointerId);
+          drawing = true; moved = false;
+          startX = lastX = midX = p.x;
+          startY = lastY = midY = p.y;
+          if (!isShape()) {
+            pushHistory();
+            strokeStyleFor(ctx);
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p.x + 0.01, p.y + 0.01);
+            ctx.stroke();
+          }
+        });
+        drawC.addEventListener("pointermove", function (e) {
+          if (!drawing) return;
+          var p = pos(e);
+          moved = true;
+          if (isShape()) {
+            clearPreview();
+            drawShape(pctx, startX, startY, p.x, p.y);
+          } else {
+            var nx = (lastX + p.x) / 2, ny = (lastY + p.y) / 2;
+            ctx.beginPath();
+            ctx.moveTo(midX, midY);
+            ctx.quadraticCurveTo(lastX, lastY, nx, ny);
+            ctx.stroke();
+            midX = nx; midY = ny;
+            lastX = p.x; lastY = p.y;
+          }
+        });
+        function endStroke(e) {
+          if (!drawing) return;
+          drawing = false;
+          if (isShape()) {
+            var p = pos(e);
+            clearPreview();
+            if (moved) { pushHistory(); drawShape(ctx, startX, startY, p.x, p.y); persist(); }
+          } else {
+            ctx.lineTo(lastX, lastY);
+            ctx.stroke();
+            persist();
+          }
+        }
+        drawC.addEventListener("pointerup", endStroke);
+        drawC.addEventListener("pointercancel", function () {
+          drawing = false; clearPreview();
+        });
+
+        /* ---------- text tool ---------- */
+        var textEditor = document.getElementById("textEditor");
+        var textInput = document.getElementById("textInput");
+        var textX = 0, textY = 0;
+        function openTextEditor(x, y) {
+          textX = x; textY = y;
+          var fontPx = Math.max(20, state.size * 5);
+          textInput.style.fontSize = fontPx + "px";
+          textInput.style.color = state.color === "#FFFFFF" && state.bg !== "board" ? "#22252A" : state.color;
+          textEditor.style.right = Math.max(8, W - x - 8) + "px";
+          textEditor.style.top = Math.max(8, Math.min(y, H - 110)) + "px";
+          textEditor.classList.add("open");
+          setTimeout(function () { textInput.focus(); textInput.select(); }, 30);
+        }
+        function closeTextEditor() {
+          textEditor.classList.remove("open");
+          textInput.value = "";
+        }
+        function commitText() {
+          var value = textInput.value.trim();
+          if (!value) { closeTextEditor(); return; }
+          var fontPx = Math.max(20, state.size * 5);
+          pushHistory();
+          ctx.save();
+          ctx.globalCompositeOperation = "source-over";
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = state.color;
+          ctx.font = "700 " + fontPx + "px 'Segoe UI', 'Noto Naskh Arabic', 'Geeza Pro', Tahoma, sans-serif";
+          ctx.textBaseline = "top";
+          ctx.direction = "rtl";
+          ctx.fillText(value, textX, textY, Math.max(60, W - textX - 12));
+          ctx.restore();
+          setupCtx(ctx);
+          closeTextEditor();
+          persist();
+        }
+        document.getElementById("textOk").addEventListener("click", commitText);
+        document.getElementById("textCancel").addEventListener("click", closeTextEditor);
+        textInput.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") commitText();
+          if (e.key === "Escape") closeTextEditor();
+          e.stopPropagation();
+        });
+
+        /* ---------- toolbar wiring ---------- */
+        var toolsRow = document.getElementById("toolsRow");
+        toolsRow.addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-tool]");
+          if (!btn) return;
+          state.tool = btn.getAttribute("data-tool");
+          var all = toolsRow.querySelectorAll(".tool");
+          for (var i = 0; i < all.length; i++) all[i].classList.toggle("active", all[i] === btn);
+          wrap.classList.toggle("text-mode", state.tool === "text");
+          if (state.tool !== "text") closeTextEditor();
+        });
+
+        var colorsRow = document.getElementById("colorsRow");
+        COLORS.forEach(function (c, idx) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "swatch" + (idx === 0 ? " active" : "");
+          b.style.background = c.value;
+          b.title = c.name;
+          b.setAttribute("aria-label", "لون " + c.name);
+          b.addEventListener("click", function () {
+            state.color = c.value;
+            var all = colorsRow.querySelectorAll(".swatch");
+            for (var i = 0; i < all.length; i++) all[i].classList.toggle("active", all[i] === b);
+            syncSizePreview();
+            if (state.tool === "eraser") {
+              var penBtn = toolsRow.querySelector('[data-tool="pen"]');
+              penBtn.click();
+            }
+          });
+          colorsRow.appendChild(b);
+        });
+
+        var sizeRange = document.getElementById("sizeRange");
+        var sizePreview = document.getElementById("sizePreview");
+        function syncSizePreview() {
+          var d = Math.max(4, Math.min(26, state.size * 1.15));
+          sizePreview.style.width = d + "px";
+          sizePreview.style.height = d + "px";
+          sizePreview.style.color = state.color;
+        }
+        sizeRange.addEventListener("input", function () {
+          state.size = parseInt(sizeRange.value, 10);
+          syncSizePreview();
+        });
+        syncSizePreview();
+
+        var bgSeg = document.querySelectorAll("[data-bg]");
+        function syncBgUI() {
+          for (var i = 0; i < bgSeg.length; i++) {
+            bgSeg[i].classList.toggle("active", bgSeg[i].getAttribute("data-bg") === state.bg);
+          }
+          gridBtn.classList.toggle("active", state.grid);
+          gridBtn.setAttribute("aria-pressed", state.grid ? "true" : "false");
+        }
+        bgSeg.forEach(function (b) {
+          b.addEventListener("click", function () {
+            state.bg = b.getAttribute("data-bg");
+            paintBackground();
+            syncBgUI();
+            persist();
+          });
+        });
+        var gridBtn = document.getElementById("gridBtn");
+        gridBtn.addEventListener("click", function () {
+          state.grid = !state.grid;
+          paintBackground();
+          syncBgUI();
+          persist();
+        });
+
+        /* ---------- image upload: stamp the picture into the drawing canvas ---------- */
+        var imageBtn = document.getElementById("imageBtn");
+        var imageInput = document.getElementById("imageInput");
+        imageBtn.addEventListener("click", function () { imageInput.click(); });
+        imageInput.addEventListener("change", function () {
+          var file = imageInput.files && imageInput.files[0];
+          imageInput.value = "";
+          if (!file) return;
+          var url = URL.createObjectURL(file);
+          var img = new Image();
+          img.onload = function () {
+            var scale = Math.min((W * 0.88) / img.naturalWidth, (H * 0.88) / img.naturalHeight);
+            var dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
+            pushHistory();
+            ctx.save();
+            ctx.globalCompositeOperation = "source-over";
+            ctx.globalAlpha = 1;
+            ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+            ctx.restore();
+            setupCtx(ctx);
+            URL.revokeObjectURL(url);
+            persist();
+            showToast("تمت إضافة الصورة إلى السبورة");
+          };
+          img.onerror = function () {
+            URL.revokeObjectURL(url);
+            showToast("تعذّر فتح هذه الصورة");
+          };
+          img.src = url;
+        });
+
+        /* ---------- clear / save / fullscreen ---------- */
+        var clearModal = document.getElementById("clearModal");
+        document.getElementById("clearBtn").addEventListener("click", function () {
+          clearModal.classList.add("open");
+        });
+        document.getElementById("clearCancel").addEventListener("click", function () {
+          clearModal.classList.remove("open");
+        });
+        clearModal.addEventListener("click", function (e) {
+          if (e.target === clearModal) clearModal.classList.remove("open");
+        });
+        document.getElementById("clearConfirm").addEventListener("click", function () {
+          pushHistory();
+          ctx.save();
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.clearRect(0, 0, drawC.width, drawC.height);
+          ctx.restore();
+          setupCtx(ctx);
+          clearModal.classList.remove("open");
+          persist();
+          showToast("تم مسح السبورة");
+        });
+
+        document.getElementById("saveBtn").addEventListener("click", function () {
+          var out = document.createElement("canvas");
+          out.width = drawC.width; out.height = drawC.height;
+          var ox = out.getContext("2d");
+          ox.drawImage(bgC, 0, 0);
+          ox.drawImage(drawC, 0, 0);
+          var a = document.createElement("a");
+          a.download = "saboura.png";
+          a.href = out.toDataURL("image/png");
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          showToast("تم حفظ السبورة كصورة");
+        });
+
+        document.getElementById("fullBtn").addEventListener("click", function () {
+          try {
+            if (document.fullscreenElement) {
+              document.exitFullscreen();
+            } else if (document.documentElement.requestFullscreen) {
+              document.documentElement.requestFullscreen();
+            }
+          } catch (e) { showToast("ملء الشاشة غير متاح هنا"); }
+        });
+
+        /* ---------- toast ---------- */
+        var toast = document.getElementById("toast");
+        var toastTimer = null;
+        function showToast(msg) {
+          toast.textContent = msg;
+          toast.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2200);
+        }
+
+        /* ---------- keyboard shortcuts (desktop) ---------- */
+        document.addEventListener("keydown", function (e) {
+          var tag = (e.target && e.target.tagName) || "";
+          if (tag === "INPUT" || tag === "TEXTAREA") return;
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+            e.preventDefault();
+            if (e.shiftKey) redoBtn.click(); else undoBtn.click();
+          } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") {
+            e.preventDefault(); redoBtn.click();
+          }
+        });
+
+        /* ---------- boot ---------- */
+        var resizeTimer = null;
+        window.addEventListener("resize", function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function () { resize(true); }, 120);
+        });
+        document.addEventListener("fullscreenchange", function () {
+          setTimeout(function () { resize(true); }, 60);
+        });
+
+        resize(false);
+        loadPersisted();
+        syncUndoButtons();
+        syncBgUI();
+      })();
+    </script>
+
+    <script>
+      (function () {
+        "use strict";
+
+        function $(id) { return document.getElementById(id); }
+        function load(key, fallback) {
+          try {
+            var raw = localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+          } catch (e) { return fallback; }
+        }
+        function save(key, value) {
+          try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* board still works */ }
+        }
+        function esc(s) {
+          return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+        var STAR_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17.1l-5.6 2.9 1.1-6.2L2.9 9.4l6.3-.9z"/></svg>';
+
+        /* ---------- toast (shared element with the board) ---------- */
+        var toastEl = $("toast"), toastTimer2 = null;
+        function toast(msg) {
+          toastEl.textContent = msg;
+          toastEl.classList.add("show");
+          clearTimeout(toastTimer2);
+          toastTimer2 = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
+        }
+
+        /* ---------- confetti ---------- */
+        var confetti = (function () {
+          var cv = $("confettiCanvas"), cx = cv.getContext("2d");
+          var parts = [], raf = null;
+          var COLORS = ["#0E7C6B", "#C9A227", "#E9CE7A", "#2E9C86", "#FAF3E3", "#7FB5A8"];
+          var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          function size() { cv.width = window.innerWidth; cv.height = window.innerHeight; }
+          size();
+          window.addEventListener("resize", size);
+          function burst(n) {
+            if (reduced) return;
+            var cxp = window.innerWidth / 2, cyp = window.innerHeight * 0.34;
+            for (var i = 0; i < n; i++) {
+              parts.push({
+                x: cxp + (Math.random() - 0.5) * window.innerWidth * 0.45,
+                y: cyp + (Math.random() - 0.5) * 36,
+                vx: (Math.random() - 0.5) * 7.5,
+                vy: -(3 + Math.random() * 6.5),
+                g: 0.16 + Math.random() * 0.09,
+                s: 5 + Math.random() * 6,
+                r: Math.random() * Math.PI,
+                vr: (Math.random() - 0.5) * 0.3,
+                c: COLORS[i % COLORS.length],
+                life: 75 + Math.random() * 45
+              });
+            }
+            if (!raf) loop();
+          }
+          function loop() {
+            raf = requestAnimationFrame(loop);
+            cx.clearRect(0, 0, cv.width, cv.height);
+            parts = parts.filter(function (p) { return p.life > 0 && p.y < cv.height + 24; });
+            if (!parts.length) {
+              cancelAnimationFrame(raf); raf = null;
+              cx.clearRect(0, 0, cv.width, cv.height);
+              return;
+            }
+            for (var i = 0; i < parts.length; i++) {
+              var p = parts[i];
+              p.x += p.vx; p.y += p.vy; p.vy += p.g; p.r += p.vr; p.life--;
+              cx.save();
+              cx.translate(p.x, p.y); cx.rotate(p.r);
+              cx.globalAlpha = Math.min(1, p.life / 40);
+              cx.fillStyle = p.c;
+              cx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.62);
+              cx.restore();
+            }
+          }
+          return { burst: burst };
+        })();
+
+        /* ---------- panel open/close ---------- */
+        function openPanel(id) {
+          $(id).classList.add("open");
+          if (id === "wheelPanel") {
+            /* always reflect the lesson currently being taught */
+            wheelLesson = deriveWheelLesson();
+            refreshWheelForLesson();
+            sizeWheel(); drawWheel();
+          }
+        }
+        function closePanel(id) { $(id).classList.remove("open"); }
+        $("openWheelBtn").addEventListener("click", function () { openPanel("wheelPanel"); });
+        $("openInteractBtn").addEventListener("click", function () { openPanel("interactPanel"); });
+        $("openRewardsBtn").addEventListener("click", function () { openPanel("rewardsPanel"); });
+        var closers = document.querySelectorAll("[data-close]");
+        for (var ci = 0; ci < closers.length; ci++) {
+          closers[ci].addEventListener("click", function () {
+            closePanel(this.getAttribute("data-close"));
+          });
+        }
+        document.addEventListener("keydown", function (e) {
+          if (e.key !== "Escape") return;
+          if ($("wheelWin").classList.contains("open")) { $("wheelWin").classList.remove("open"); return; }
+          if ($("prizePicker").classList.contains("open")) { $("prizePicker").classList.remove("open"); return; }
+          if ($("praiseOverlay").classList.contains("open")) { $("praiseOverlay").classList.remove("open"); return; }
+          var open = document.querySelectorAll(".panel.open");
+          for (var i = 0; i < open.length; i++) open[i].classList.remove("open");
+        });
+
+        /* ================= WHEEL ================= */
+        var WHEEL_KEY = "saboura-wheel-v1";
+        var LESSON_QBANK = [["أقسام الكلام والاسم",["أيّ كلمة من التالية اسم؟","كلمة «عصفور» اسم يدلّ على…","الكلمة ثلاثة أنواع هي:"]],["علامات الاسم",["في جملة «مررتُ بحديقةٍ جميلةٍ» علامة الاسم في «حديقةٍ» هي:","أيّ كلمة تقبل دخول «ال»؟","«يا خالدُ» — علامة الاسم هنا هي:"]],["الفعل: الماضي والمضارع",["في جملة «طارَ العصفورُ» الفعل «طارَ» نوعه:","أيّ فعل يدلّ على حدث يحدث الآن؟","الفعل يدلّ دائمًا على…"]],["فعل الأمر وعلامات الفعل",["فعل الأمر من «يشربُ» هو:","«سوف ينجحُ المجتهدُ» — كلمة «سوف» من علامات:","في «حملتِ البنتُ الكتابَ» زادت التاء في الفعل لأن الفاعل…"]],["الحرف وحروف الجر",["أيّ كلمة من التالية حرف جر؟","الحرف يختلف عن الاسم والفعل لأنه…","أيّ حرف جر يتصل بالكلمة بعده ولا يقف وحده؟"]],["الاسم من حيث العدد",["المثنى يدلّ على…","كلمة «طالبات» نوعها:","أيّ كلمة جمع تكسير؟"]],["الجملة الاسمية: المبتدأ والخبر",["الجملة الاسمية تبدأ بـ…","في جملة «السماءُ صافيةٌ» الخبر هو:","المبتدأ والخبر دائمًا…"]],["أسماء الإشارة والمشار إليه",["اسم الإشارة المناسب: «…… بنتٌ لطيفةٌ»","في «هذا قلمٌ» المشار إليه هو:","«هاتان» تُستعمل مع…"]],["الضمائر",["الضمير «أنتِ» نوعه:","أيّ ضمير يناسب: «…… يلعبانِ في الحديقةِ» (ولدان غائبان)","ضمائر المتكلم هي:"]],["تحدي المكتبة الشامل",["في جملة «هؤلاء أبطالٌ» المبتدأ هو:","الضمير «أنتنّ» يُستعمل مع…","أكمل بخبر مناسب: «الكتابُ ……»"]],["الجملة الفعلية: الفعل والفاعل",["الجملة الفعلية تبدأ بـ…","في «نجحَ الطالبُ» الفاعل هو:","الفاعل دائمًا…"]],["المفعول به",["المفعول به دائمًا…","في «كتبتُ الدرسَ» المفعول به هو:","السؤال الذي يكشف المفعول به هو:"]],["حروف الجر والاسم المجرور",["الاسم بعد حرف الجر يكون…","في «الطائرُ فوقَ الشجرةِ» الاسم المجرور هو:","أيّ كلمة ليست حرف جر؟"]],["المضاف إليه",["المضاف إليه دائمًا…","في «مفتاحُ السيارةِ» المضاف إليه هو:","المضاف يكون غالبًا…"]],["ظرف المكان",["ظرف المكان يكون دائمًا…","في «سارَ الجنديُّ أمامَ الصفِّ» ظرف المكان هو:","أيّ كلمة ظرف مكان؟"]],["ظرف الزمان",["السؤال عن ظرف الزمان هو:","في «لعبنا عصرًا في الحديقةِ» ظرف الزمان هو:","أيّ كلمة ظرف زمان؟"]],["إعراب المفرد",["الاسم المفرد يُنصب بـ…","في «كافأَ المعلّمُ الطالبَ» كلمة «الطالبَ» منصوبة لأنها…","يُجرّ المفرد بـ…"]],["إعراب المثنى",["يُرفع المثنى بـ…","في «اشتريتُ كتابينِ» كتابينِ منصوب بـ…","أيّ كلمة مثنى مجرور؟"]],["جمع المذكر السالم وإعرابه",["يُرفع جمع المذكر السالم بـ…","في «رأيتُ المسافرينَ» المسافرينَ منصوب بـ…","أيّ كلمة ليست جمع مذكر سالمًا؟"]],["جمع المؤنث السالم وإعرابه",["يُنصب جمع المؤنث السالم بـ…","في «رسمتُ زهراتٍ جميلةً» زهراتٍ منصوبة بـ…","أيّ كلمة جمع مؤنث سالم؟"]],["جمع التكسير وإعرابه",["علامة إعراب جمع التكسير هي…","في «قرأتُ قصصًا ممتعةً» قصصًا منصوب بـ…","أيّ جمع تكسير؟"]],["مطابقة الفعل للفاعل",["الجملة الصحيحة هي:","في «غسلتِ الأمُّ الأطباقَ» التاء في «غسلتِ» سببها…","اختر الصحيح: «…… المعلماتُ الدرسَ»"]],["المفعول المطلق",["المفعول المطلق يكون دائمًا…","في «ضحكَ الطفلُ ضحكًا» كلمة «ضحكًا» هي:","وظيفة المفعول المطلق…"]],["المفعول لأجله",["المفعول لأجله يكون دائمًا…","في «سافرتُ طلبًا للعلمِ» المفعول لأجله هو:","الفرق بين المفعول المطلق ولأجله أن المطلق…"]],["الخبر المفرد",["في «النشاطُ مفيدٌ» نوع الخبر:","الخبر المفرد دائمًا…","أيّ جملة خبرها مفرد؟"]],["الخبر الجملة الاسمية",["شرط الخبر الجملة الاسمية وجود…","في «الحديقةُ أزهارُها متفتحةٌ» الخبر هو:","أيّ جملة خبرها جملة اسمية؟"]],["الخبر الجملة الفعلية",["في «الطالبُ يذاكرُ دروسَه» الخبر هو:","الخبر الجملة الفعلية يكون فعلها غالبًا…","أيّ جملة خبرها جملة فعلية؟"]],["الخبر شبه الجملة",["في «المدرسةُ قريبةٌ من بيتنا»… انتبه: في «الكتابُ على الرفِّ» الخبر هو:","شبه الجملة تتكون من…","أيّ جملة خبرها شبه جملة؟"]],["كان وأخواتها",["كان وأخواتها ترفع… وتنصب…","في «باتَ الجنديُّ ساهرًا» خبر باتَ هو:","أيّ جملة صحيحة؟"]],["إنّ وأخواتها",["إنّ وأخواتها تنصب… وترفع…","في «كأنَّ القمرَ مصباحٌ» اسم كأنّ هو:","أيّ جملة صحيحة؟"]],["رفع الفعل المضارع",["الفعل المضارع في «تسبحُ السمكةُ» حكمه:","علامة رفع المضارع هي…","يبقى المضارع مرفوعًا إذا…"]],["نصب الفعل المضارع",["يُنصب المضارع بـ…","في «لن نلعبَ في الشارعِ» أداة النصب هي:","أيّ أداة ليست من أدوات النصب؟"]],["جزم الفعل المضارع",["يُجزم المضارع بـ…","«لم» تفيد نفي الفعل في…","أيّ أداة للجزم؟"]],["أدوات النفي",["«لن» تنفي الفعل في…","المضارع بعد «لا» النافية يكون…","أيّ جملة تنفي الماضي؟"]],["الأفعال الخمسة",["تُرفع الأفعال الخمسة بـ…","في «لمْ يلعبوا في الشارعِ» الفعل «يلعبوا» مجزوم بـ…","أيّ فعل ليس من الأفعال الخمسة؟"]],["الأسماء الخمسة",["الأسماء الخمسة هي:","تُنصب الأسماء الخمسة بـ…","شرط إعرابها بالحروف أن تكون…"]],["النعت (الصفة)",["النعت يتبع المنعوت في…","في «جاءَ رجلٌ كريمٌ» النعت هو:","في «رأيتُ بنتًا صغيرةً» النعت «صغيرةً» منصوب لأنه…"]],["الحال",["الحال يكون دائمًا…","في «جاءَ الطالبُ فرحًا» كلمة «فرحًا» هي:","صاحب الحال يكون دائمًا…"]],["العطف وحروفه",["المعطوف يتبع المعطوف عليه في…","حرف العطف الذي يفيد التخيير هو:","في «أكلتُ الخبزَ والجبنَ» المعطوف هو:"]],["أدوات الاستفهام",["الأداة المناسبة: «…… تسكنُ؟» (عن المكان)","«هل» يُجاب عنها بـ…","الأداة «ماذا» نسأل بها عن…"]],["تحدي الأبطال الأخير: المراجعة الشاملة",["في «إنَّ النظافةَ عنوانُ التحضّرِ» اسم إنّ هو:","الحال في «عادَ الفريقُ منتصرًا» هي:","أداة الاستفهام عن العدد هي:"]],["النكرة والمعرفة",["كلمة «حديقةٌ» نوعها من حيث التعريف والتنكير:","أيّ كلمة معرفة؟","في جملة «مررتُ برجلٍ فسلّمتُ على الرجلِ» كلمة «الرجلِ» معرفة لأنها…"]],["أنواع المعارف",["كلمة «التي» نوعها من المعارف:","أيّ كلمة عَلَم؟","في جملة «قرأتُ الكتابَ الذي اشتريتُه» كلمة «الذي» معرفة لأنها…"]],["المبني والمعرب",["الكلمة المبنية هي التي…","أيّ كلمة مبنية؟","في «نجحَ هذا الطالبُ» كلمة «هذا»…"]],["الاسم الممنوع من الصرف",["الممنوع من الصرف لا يقبل…","يُجرّ الممنوع من الصرف بـ…","في «تعلّمتُ في مدارسَ كثيرةٍ» كلمة «مدارسَ» مجرورة بالفتحة لأنها…"]],["الأفعال المبنية",["الفعل الماضي يكون دائمًا…","يُبنى الماضي على الضم إذا اتصلت به…","في «اكتبي واجبَكِ يا سارةُ» فعل الأمر «اكتبي» مبني على…"]],["إعراب الفعل المضارع المعتل الآخر",["المضارع المعتلّ الآخر هو ما انتهى بـ…","علامة جزم المضارع المعتلّ الآخر هي…","في «لا تنسَ واجبَك» الفعل «تنسَ»…"]],["ظنَّ وأخواتها",["ظنَّ وأخواتها تنصب…","في «رأيتُ العلمَ نافعًا» (رأى القلبية) المفعول به الثاني هو:","أيّ فعل ليس من أخوات ظنَّ؟"]],["الفعل المبني للمجهول ونائب الفاعل",["نائب الفاعل يكون دائمًا…","يُبنى الفعل الماضي للمجهول بـ…","في «يُغسَلُ الصحنُ بعد الأكلِ» نائب الفاعل هو:"]],["التمييز",["التمييز يكون دائمًا…","وظيفة التمييز هي…","في «ازدادَ نحّو علمًا ونشاطًا» كلمة «علمًا»…"]],["الاستثناء بإلا",["المستثنى بـ«إلا» في الكلام التام المثبت يكون…","أركان الاستثناء ثلاثة: مستثنى منه وأداة و…","في «لا يفوزُ إلا المجتهدُ» كلمة «المجتهدُ»…"]],["المنادى",["أشهر أدوات النداء هي…","في «يا خالدُ» المنادى «خالدُ»…","في «يا حارسَ المدرسةِ» المنادى منصوب لأنه…"]],["التوكيد والبدل",["التوكيد والبدل من…","في «حضرَ المديرُ نفسُه» كلمة «نفسُه»…","في «أكلتُ الرغيفَ ثلثَه» كلمة «ثلثَه»…"]],["العدد وتمييزه",["تمييز العدد من ٣ إلى ١٠ يكون…","أكمل بتمييز صحيح: «حفظتُ عشرينَ ……»","في «في الحديقةِ مئةُ شجرةٍ» كلمة «شجرةٍ» مجرورة لأنها…"]]];
+        var LESSONQ_KEY = "saboura-wheel-lessonq-v1";
+        var wheelLesson = null;
+        function deriveWheelLesson() {
+          try {
+            if (localStorage.getItem("saboura-lesson-active-v1") !== "1") return null;
+            var v = parseInt(localStorage.getItem("saboura-lesson-v1"), 10);
+            return (v >= 1 && v <= LESSON_QBANK.length) ? v : null;
+          } catch (e) { return null; }
+        }
+        function loadLessonQStore() {
+          var s = load(LESSONQ_KEY, null);
+          return (s && typeof s === "object" && !Array.isArray(s)) ? s : {};
+        }
+        function lessonQuestions(unit) {
+          var store = loadLessonQStore();
+          var saved = store[String(unit)];
+          if (Array.isArray(saved)) return saved.slice();
+          return LESSON_QBANK[unit - 1][1].slice();
+        }
+        function saveLessonQuestions(unit, items) {
+          var store = loadLessonQStore();
+          /* storage hygiene: items still identical to the lesson's bank
+             defaults are never persisted — and any stale entry for this
+             unit is dropped; only genuine edits are saved per lesson */
+          var bank = LESSON_QBANK[unit - 1][1];
+          var same = items.length === bank.length;
+          for (var i = 0; same && i < bank.length; i++) {
+            if (items[i] !== bank[i]) same = false;
+          }
+          if (same) {
+            delete store[String(unit)];
+          } else {
+            store[String(unit)] = items.slice();
+          }
+          save(LESSONQ_KEY, store);
+        }
+        function effectiveItemsFor(preset) {
+          if (preset === "questions" && wheelLesson !== null) return lessonQuestions(wheelLesson);
+          return wheelLists[preset].slice();
+        }
+        var PRESETS = {
+          names: ["أحمد", "سارة", "يوسف", "مريم", "عمر", "فاطمة", "خالد", "نور الهدى"],
+          questions: ["ما إعراب الكلمة المُعلَّمة؟", "مثّل بجملة من عندك", "ما علامة الإعراب؟", "استخرج الفاعل من الجملة", "صحّح الخطأ في الجملة", "اذكر مثالًا آخر", "لخّص القاعدة بكلماتك", "سؤال سريع للفصل"],
+          prizes: ["نجمة ذهبية", "نقطة إضافية", "اختيار النشاط", "تصفيق حاد", "مقعد الشرف", "كلمة تشجيع خاصة", "سؤال سهل إضافي", "قائد الفريق اليوم"]
+        };
+        var SEG_COLORS = [
+          { bg: "#0E7C6B", fg: "#FFFFFF" },
+          { bg: "#C9A227", fg: "#2E2404" },
+          { bg: "#F1E6C8", fg: "#4A3B12" },
+          { bg: "#2E9C86", fg: "#FFFFFF" },
+          { bg: "#E9CE7A", fg: "#4A3B12" },
+          { bg: "#7FB5A8", fg: "#0B3530" },
+          { bg: "#A8821C", fg: "#FFFFFF" },
+          { bg: "#DCE8E3", fg: "#17352F" }
+        ];
+        var PRESET_KEYS = ["names", "questions", "prizes"];
+        var wheelData = load(WHEEL_KEY, null);
+        var wheelLists = {};
+        (function initWheelLists() {
+          var k;
+          for (k = 0; k < PRESET_KEYS.length; k++) wheelLists[PRESET_KEYS[k]] = PRESETS[PRESET_KEYS[k]].slice();
+          if (!wheelData) return;
+          if (wheelData.lists && typeof wheelData.lists === "object") {
+            for (k = 0; k < PRESET_KEYS.length; k++) {
+              var saved = wheelData.lists[PRESET_KEYS[k]];
+              if (Array.isArray(saved)) wheelLists[PRESET_KEYS[k]] = saved.slice();
+            }
+          } else if (Array.isArray(wheelData.items) && wheelData.items.length) {
+            /* old format (single list + mode): attribute the old list to its saved mode */
+            var oldPreset = PRESET_KEYS.indexOf(wheelData.preset) >= 0 ? wheelData.preset : "names";
+            wheelLists[oldPreset] = wheelData.items.slice();
+          }
+        })();
+        var wheelPreset = (wheelData && PRESET_KEYS.indexOf(wheelData.preset) >= 0) ? wheelData.preset : "names";
+        wheelLesson = deriveWheelLesson();
+        var wheelItems = effectiveItemsFor(wheelPreset);
+
+        var wheelCanvas = $("wheelCanvas"), wx = wheelCanvas.getContext("2d");
+        var wheelListEl = $("wheelList"), wheelHint = $("wheelHint"), spinBtn = $("spinBtn"), wheelHub = $("wheelHub");
+        var wheelSize = 0, rotation = 0, spinning = false, winnerIdx = -1, lastTickIdx = -1, tickTimer = null;
+
+        function persistWheel() {
+          if (wheelPreset === "questions" && wheelLesson !== null) {
+            /* per-lesson edits go ONLY to the per-lesson store; the generic
+               questions list in wheelLists stays untouched */
+            saveLessonQuestions(wheelLesson, wheelItems);
+            save(WHEEL_KEY, { preset: wheelPreset, lists: wheelLists, items: wheelItems.slice() });
+          } else {
+            wheelLists[wheelPreset] = wheelItems.slice();
+            save(WHEEL_KEY, { preset: wheelPreset, lists: wheelLists, items: wheelItems.slice() });
+          }
+        }
+        function storeCurrentItems() {
+          /* route the outgoing preset's items to their proper store */
+          if (wheelPreset === "questions" && wheelLesson !== null) {
+            saveLessonQuestions(wheelLesson, wheelItems);
+          } else {
+            wheelLists[wheelPreset] = wheelItems.slice();
+          }
+        }
+        function updateQuestionsLabel() {
+          var btn = $("wheelSeg").querySelector('[data-preset="questions"]');
+          if (!btn) return;
+          if (wheelLesson !== null) {
+            btn.textContent = "أسئلة: " + LESSON_QBANK[wheelLesson - 1][0];
+            btn.classList.add("lesson-label");
+          } else {
+            btn.textContent = "الأسئلة";
+            btn.classList.remove("lesson-label");
+          }
+        }
+        function refreshWheelForLesson() {
+          updateQuestionsLabel();
+          if (wheelPreset === "questions") {
+            wheelItems = effectiveItemsFor("questions");
+            wheelListEl.value = wheelItems.join("\n");
+            drawWheel();
+            syncWheelUI();
+          }
+        }
+        function markPresetButtons() {
+          var btns = $("wheelSeg").querySelectorAll("[data-preset]");
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].classList.toggle("active", btns[i].getAttribute("data-preset") === wheelPreset);
+          }
+        }
+        function syncWheelUI() {
+          var ok = wheelItems.length >= 2;
+          spinBtn.disabled = !ok || spinning;
+          wheelHub.disabled = !ok || spinning;
+          wheelHint.textContent = ok
+            ? "العجلة جاهزة — " + wheelItems.length + " عناصر. اضغط «أدر» أو النجمة الذهبية في المنتصف."
+            : "أضف عنصرين على الأقل في القائمة لتدور العجلة.";
+        }
+        function sizeWheel() {
+          wheelSize = Math.max(220, Math.min(window.innerWidth - 44, window.innerHeight * 0.46, 380));
+          var d = Math.min(window.devicePixelRatio || 1, 2);
+          wheelCanvas.width = Math.round(wheelSize * d);
+          wheelCanvas.height = Math.round(wheelSize * d);
+          wheelCanvas.style.width = wheelSize + "px";
+          wheelCanvas.style.height = wheelSize + "px";
+        }
+        function drawWheel() {
+          if (!wheelSize) sizeWheel();
+          var d = Math.min(window.devicePixelRatio || 1, 2);
+          wx.setTransform(d, 0, 0, d, 0, 0);
+          wx.clearRect(0, 0, wheelSize, wheelSize);
+          var cx = wheelSize / 2, cy = wheelSize / 2, r = wheelSize / 2 - 5;
+          var n = wheelItems.length;
+          if (n === 0) {
+            wx.beginPath(); wx.arc(cx, cy, r, 0, Math.PI * 2);
+            wx.fillStyle = "#DCE8E3"; wx.fill();
+            wx.fillStyle = "#5E726C";
+            wx.font = "700 15px 'Segoe UI','Noto Naskh Arabic',Tahoma,sans-serif";
+            wx.textAlign = "center"; wx.textBaseline = "middle";
+            wx.fillText("القائمة فارغة", cx, cy);
+            return;
+          }
+          var seg = Math.PI * 2 / n;
+          for (var i = 0; i < n; i++) {
+            var a0 = rotation + i * seg, a1 = a0 + seg;
+            var col = SEG_COLORS[i % SEG_COLORS.length];
+            wx.beginPath();
+            wx.moveTo(cx, cy);
+            wx.arc(cx, cy, r, a0, a1);
+            wx.closePath();
+            wx.fillStyle = col.bg; wx.fill();
+            wx.strokeStyle = "rgba(255,255,255,.85)"; wx.lineWidth = 2; wx.stroke();
+            /* label, read radially and never upside down */
+            var mid = a0 + seg / 2;
+            wx.save();
+            wx.translate(cx, cy);
+            wx.rotate(mid);
+            wx.translate(r * 0.64, 0);
+            if (Math.cos(mid) < 0) wx.rotate(Math.PI);
+            var fs = Math.max(11, Math.min(19, seg * r * 0.52));
+            wx.font = "800 " + fs + "px 'Segoe UI','Noto Naskh Arabic',Tahoma,sans-serif";
+            wx.fillStyle = col.fg;
+            wx.textAlign = "center"; wx.textBaseline = "middle";
+            var label = wheelItems[i];
+            if (label.length > 16) label = label.slice(0, 15) + "…";
+            wx.fillText(label, 0, 0);
+            wx.restore();
+          }
+          /* gold rim */
+          wx.beginPath(); wx.arc(cx, cy, r - 1.5, 0, Math.PI * 2);
+          wx.strokeStyle = "#C9A227"; wx.lineWidth = 3.5; wx.stroke();
+          wx.beginPath(); wx.arc(cx, cy, r, 0, Math.PI * 2);
+          wx.strokeStyle = "rgba(8,63,54,.35)"; wx.lineWidth = 1.5; wx.stroke();
+        }
+        function pointerIndex() {
+          var n = wheelItems.length;
+          if (!n) return -1;
+          var seg = Math.PI * 2 / n;
+          var a = (Math.PI * 1.5 - rotation) % (Math.PI * 2);
+          if (a < 0) a += Math.PI * 2;
+          return Math.floor(a / seg) % n;
+        }
+        function pulsePointer() {
+          var p = $("wheelPointer");
+          p.style.transform = "translateX(-50%) scale(1.35)";
+          clearTimeout(tickTimer);
+          tickTimer = setTimeout(function () { p.style.transform = "translateX(-50%) scale(1)"; }, 65);
+        }
+        function spin() {
+          if (spinning || wheelItems.length < 2) return;
+          spinning = true;
+          syncWheelUI();
+          var dur = 4400 + Math.random() * 1400;
+          var startRot = rotation;
+          var total = (5 + Math.random() * 3) * Math.PI * 2 + Math.random() * Math.PI * 2;
+          var t0 = performance.now();
+          lastTickIdx = pointerIndex();
+          function frame(now) {
+            var t = Math.min(1, (now - t0) / dur);
+            var e = 1 - Math.pow(1 - t, 4);
+            rotation = startRot + total * e;
+            drawWheel();
+            var idx = pointerIndex();
+            if (idx !== lastTickIdx) { lastTickIdx = idx; pulsePointer(); }
+            if (t < 1) { requestAnimationFrame(frame); }
+            else {
+              spinning = false;
+              syncWheelUI();
+              winnerIdx = pointerIndex();
+              $("wheelWinner").textContent = wheelItems[winnerIdx];
+              resetWheelWinActions();
+              $("wheelWin").classList.add("open");
+              confetti.burst(100);
+            }
+          }
+          requestAnimationFrame(frame);
+        }
+        function switchPreset(name) {
+          if (PRESET_KEYS.indexOf(name) < 0) return;
+          if (name !== wheelPreset) {
+            /* save the current list under its own mode before switching —
+               per-lesson questions go to the per-lesson store, never generic */
+            storeCurrentItems();
+            wheelPreset = name;
+            wheelItems = effectiveItemsFor(name);
+            wheelListEl.value = wheelItems.join("\n");
+          }
+          markPresetButtons();
+          persistWheel();
+          drawWheel();
+          syncWheelUI();
+        }
+        /* kept name for the rewards "prize draw" shortcut */
+        function applyPreset(name) { switchPreset(name); }
+        $("wheelSeg").addEventListener("click", function (e) {
+          var b = e.target.closest("[data-preset]");
+          if (b) switchPreset(b.getAttribute("data-preset"));
+        });
+        wheelListEl.addEventListener("input", function () {
+          var lines = wheelListEl.value.split("\n");
+          wheelItems = [];
+          for (var i = 0; i < lines.length; i++) {
+            var v = lines[i].trim();
+            if (v) wheelItems.push(v);
+          }
+          persistWheel();
+          drawWheel();
+          syncWheelUI();
+        });
+        spinBtn.addEventListener("click", spin);
+        wheelHub.addEventListener("click", spin);
+        function resetWheelWinActions() {
+          $("wheelStudentPicker").style.display = "none";
+          $("wheelWinActions").style.display = "";
+          /* the record button exists only for the prizes preset */
+          $("winRecord").style.display = wheelPreset === "prizes" ? "" : "none";
+        }
+        $("winClose").addEventListener("click", function () {
+          $("wheelWin").classList.remove("open");
+          resetWheelWinActions();
+        });
+        $("winSpin").addEventListener("click", function () {
+          $("wheelWin").classList.remove("open");
+          resetWheelWinActions();
+          spin();
+        });
+        $("winRemove").addEventListener("click", function () {
+          if (winnerIdx >= 0 && winnerIdx < wheelItems.length) {
+            var removed = wheelItems.splice(winnerIdx, 1)[0];
+            wheelListEl.value = wheelItems.join("\n");
+            persistWheel();
+            drawWheel();
+            syncWheelUI();
+            toast("تمت إزالة «" + removed + "» من القائمة");
+          }
+          $("wheelWin").classList.remove("open");
+          resetWheelWinActions();
+        });
+        $("winRecord").addEventListener("click", function () {
+          /* `students` and `awardPrize` live in the rewards section below
+             (same script scope, resolved at click time) */
+          if (!students.length) {
+            toast("أضف طالبًا أولًا من لوحة الجوائز");
+            return;
+          }
+          var list = $("wheelStudentList");
+          list.innerHTML = "";
+          students.forEach(function (st, i) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.textContent = st.name;
+            b.addEventListener("click", function () {
+              var prizeName = wheelItems[winnerIdx];
+              $("wheelWin").classList.remove("open");
+              resetWheelWinActions();
+              closePanel("wheelPanel");
+              openPanel("rewardsPanel");
+              awardPrize(i, prizeName);
+            });
+            list.appendChild(b);
+          });
+          $("wheelWinActions").style.display = "none";
+          $("wheelStudentPicker").style.display = "";
+        });
+        $("wheelPickerBack").addEventListener("click", function () {
+          resetWheelWinActions();
+        });
+        window.addEventListener("resize", function () {
+          if ($("wheelPanel").classList.contains("open")) { sizeWheel(); drawWheel(); }
+        });
+        wheelListEl.value = wheelItems.join("\n");
+        markPresetButtons();
+        updateQuestionsLabel();
+        syncWheelUI();
+        window.addEventListener("saboura:lesson", function (e) {
+          var unit = e && e.detail ? parseInt(e.detail.unit, 10) : NaN;
+          if (unit >= 1 && unit <= LESSON_QBANK.length) {
+            wheelLesson = unit;
+            refreshWheelForLesson();
+          }
+        });
+
+        /* ================= INTERACTIONS: tabs ================= */
+        var tabBtns = document.querySelectorAll("#interactPanel .tab");
+        for (var ti = 0; ti < tabBtns.length; ti++) {
+          tabBtns[ti].addEventListener("click", function () {
+            for (var j = 0; j < tabBtns.length; j++) tabBtns[j].classList.toggle("active", tabBtns[j] === this);
+            var name = this.getAttribute("data-tab");
+            var pages = ["quiz", "vote", "timer"];
+            for (var k = 0; k < pages.length; k++) {
+              $("page-" + pages[k]).style.display = pages[k] === name ? "" : "none";
+            }
+          });
+        }
+
+        /* ================= Quick question ================= */
+        var QUIZ_KEY = "saboura-quiz-v1";
+        var quiz = load(QUIZ_KEY, null) || { q: "", choices: ["", "", "", ""], correct: 0 };
+        if (!quiz.choices || quiz.choices.length !== 4) quiz.choices = ["", "", "", ""];
+        var qChoicesEl = $("qChoices"), qInputs = [], qRadios = [];
+        (function buildQuizEditor() {
+          for (var i = 0; i < 4; i++) {
+            var row = document.createElement("div");
+            row.className = "choice-row";
+            var radio = document.createElement("input");
+            radio.type = "radio"; radio.name = "qcorrect"; radio.value = i;
+            radio.setAttribute("aria-label", "الإجابة الصحيحة هي الاختيار " + (i + 1));
+            var inp = document.createElement("input");
+            inp.type = "text"; inp.className = "txt-in";
+            inp.placeholder = "الاختيار " + (i + 1);
+            inp.setAttribute("autocomplete", "off");
+            inp.value = quiz.choices[i] || "";
+            row.appendChild(radio); row.appendChild(inp);
+            qChoicesEl.appendChild(row);
+            qInputs.push(inp); qRadios.push(radio);
+          }
+          qRadios[quiz.correct || 0].checked = true;
+          $("qText").value = quiz.q || "";
+        })();
+        function collectQuiz() {
+          quiz.q = $("qText").value;
+          quiz.choices = qInputs.map(function (el) { return el.value; });
+          for (var i = 0; i < 4; i++) if (qRadios[i].checked) quiz.correct = i;
+          save(QUIZ_KEY, quiz);
+        }
+        $("quizEdit").addEventListener("input", collectQuiz);
+        $("quizEdit").addEventListener("change", collectQuiz);
+
+        var quizAnswered = false;
+        function showQuiz() {
+          collectQuiz();
+          var filled = [];
+          for (var i = 0; i < 4; i++) if (quiz.choices[i].trim()) filled.push(i);
+          if (!quiz.q.trim()) { toast("اكتب السؤال أولًا"); return; }
+          if (filled.length < 2) { toast("اكتب اختيارين على الأقل"); return; }
+          if (!quiz.choices[quiz.correct].trim()) { toast("الإجابة الصحيحة المحددة فارغة — اكتبها أو غيّر التحديد"); return; }
+          $("quizShowQ").textContent = quiz.q;
+          var box = $("quizShowCards");
+          box.innerHTML = "";
+          quizAnswered = false;
+          $("quizFeedback").textContent = "";
+          $("quizFeedback").className = "quiz-feedback";
+          filled.forEach(function (idx) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "quiz-card";
+            b.textContent = quiz.choices[idx];
+            b.setAttribute("data-idx", idx);
+            b.addEventListener("click", function () {
+              if (quizAnswered) return;
+              quizAnswered = true;
+              var cards = box.querySelectorAll(".quiz-card");
+              for (var c = 0; c < cards.length; c++) {
+                if (parseInt(cards[c].getAttribute("data-idx"), 10) === quiz.correct) cards[c].classList.add("correct");
+              }
+              var fb = $("quizFeedback");
+              if (idx === quiz.correct) {
+                fb.textContent = "أحسنت! إجابة صحيحة";
+                fb.className = "quiz-feedback good";
+                confetti.burst(45);
+              } else {
+                this.classList.add("wrong");
+                fb.textContent = "ليست الإجابة الصحيحة — الصحيحة مظلَّلة بالأخضر";
+                fb.className = "quiz-feedback bad";
+              }
+            });
+            box.appendChild(b);
+          });
+          $("quizEdit").style.display = "none";
+          $("quizShow").style.display = "";
+        }
+        $("quizShowBtn").addEventListener("click", showQuiz);
+        $("quizBackBtn").addEventListener("click", function () {
+          $("quizShow").style.display = "none";
+          $("quizEdit").style.display = "";
+        });
+        $("quizAgainBtn").addEventListener("click", function () {
+          quizAnswered = false;
+          var cards = $("quizShowCards").querySelectorAll(".quiz-card");
+          for (var c = 0; c < cards.length; c++) cards[c].classList.remove("correct", "wrong");
+          var fb = $("quizFeedback");
+          fb.textContent = "";
+          fb.className = "quiz-feedback";
+        });
+
+        /* ================= Quick vote ================= */
+        var VOTE_KEY = "saboura-vote-v1";
+        var LETTERS = ["أ", "ب", "ج", "د"];
+        var vote = load(VOTE_KEY, null) || { q: "", options: ["", "", ""], votes: [0, 0, 0, 0] };
+        if (!vote.options || vote.options.length !== 4) vote.options = ["", "", "", ""];
+        if (!vote.votes || vote.votes.length !== 4) vote.votes = [0, 0, 0, 0];
+        var vInputs = [], vLabels = [], vCounts = [], vFills = [];
+        (function buildVote() {
+          var labelsBox = $("voteLabels"), cardsBox = $("voteCards");
+          for (var i = 0; i < 4; i++) {
+            var row = document.createElement("div");
+            row.className = "label-row";
+            row.innerHTML = '<span class="letter-chip">' + LETTERS[i] + "</span>";
+            var inp = document.createElement("input");
+            inp.type = "text"; inp.className = "txt-in";
+            inp.placeholder = "الخيار " + LETTERS[i];
+            inp.setAttribute("autocomplete", "off");
+            inp.value = vote.options[i] || "";
+            row.appendChild(inp);
+            labelsBox.appendChild(row);
+            vInputs.push(inp);
+
+            var card = document.createElement("button");
+            card.type = "button";
+            card.className = "vote-card";
+            card.innerHTML =
+              '<span class="vote-top"><span class="letter-chip">' + LETTERS[i] + "</span>" +
+              '<span class="vote-label"></span><span class="vote-count"></span></span>' +
+              '<span class="vote-track" style="display:block"><span class="vote-fill" style="display:block"></span></span>';
+            (function (idx) {
+              card.addEventListener("click", function () {
+                vote.votes[idx]++;
+                save(VOTE_KEY, vote);
+                renderVote();
+              });
+            })(i);
+            cardsBox.appendChild(card);
+            vLabels.push(card.querySelector(".vote-label"));
+            vCounts.push(card.querySelector(".vote-count"));
+            vFills.push(card.querySelector(".vote-fill"));
+          }
+          $("voteQ").value = vote.q || "";
+        })();
+        function renderVote() {
+          var total = 0, i;
+          for (i = 0; i < 4; i++) total += vote.votes[i] || 0;
+          for (i = 0; i < 4; i++) {
+            var label = (vote.options[i] || "").trim() || ("الخيار " + LETTERS[i]);
+            vLabels[i].textContent = label;
+            var pct = total ? Math.round((vote.votes[i] / total) * 100) : 0;
+            vCounts[i].textContent = vote.votes[i] + " صوت" + (total ? " · " + pct + "٪" : "");
+            vFills[i].style.width = pct + "%";
+          }
+        }
+        $("page-vote").addEventListener("input", function () {
+          vote.q = $("voteQ").value;
+          vote.options = vInputs.map(function (el) { return el.value; });
+          save(VOTE_KEY, vote);
+          renderVote();
+        });
+        $("voteReset").addEventListener("click", function () {
+          vote.votes = [0, 0, 0, 0];
+          save(VOTE_KEY, vote);
+          renderVote();
+          toast("تم تصفير الأصوات");
+        });
+        renderVote();
+
+        /* ================= Timer ================= */
+        var RING_C = 540.4;
+        var timer = { total: 60, left: 60, running: false, int: null, endAt: 0 };
+        var timerDigits = $("timerDigits"), ringFg = $("ringFg"), timerWrap = $("timerWrap"), timerToggle = $("timerToggle");
+        function fmt(sec) {
+          var m = Math.floor(sec / 60), s = sec % 60;
+          return m + ":" + (s < 10 ? "0" : "") + s;
+        }
+        function renderTimer() {
+          timerDigits.textContent = fmt(Math.max(0, timer.left));
+          var frac = timer.total > 0 ? timer.left / timer.total : 0;
+          ringFg.style.strokeDashoffset = (RING_C * (1 - frac)).toFixed(1);
+          timerToggle.textContent = timer.running ? "إيقاف مؤقت" : (timer.left < timer.total && timer.left > 0 ? "استئناف" : "ابدأ");
+        }
+        function stopTimerInt() {
+          if (timer.int) { clearInterval(timer.int); timer.int = null; }
+          timer.running = false;
+        }
+        function setDuration(sec, markBtn) {
+          stopTimerInt();
+          timer.total = Math.max(1, sec);
+          timer.left = timer.total;
+          timerWrap.classList.remove("time-up");
+          var btns = $("timerPresets").querySelectorAll("[data-sec]");
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].classList.toggle("active", btns[i] === markBtn);
+          }
+          renderTimer();
+        }
+        function finishTimer() {
+          stopTimerInt();
+          timer.left = 0;
+          renderTimer();
+          timerWrap.classList.remove("time-up");
+          void timerWrap.offsetWidth; /* restart the pulse animation */
+          timerWrap.classList.add("time-up");
+        }
+        timerToggle.addEventListener("click", function () {
+          if (timer.running) {
+            stopTimerInt();
+            renderTimer();
+            return;
+          }
+          if (timer.left <= 0) { timer.left = timer.total; timerWrap.classList.remove("time-up"); }
+          timer.running = true;
+          timer.endAt = Date.now() + timer.left * 1000;
+          timer.int = setInterval(function () {
+            timer.left = Math.max(0, Math.round((timer.endAt - Date.now()) / 1000));
+            if (timer.left <= 0) { finishTimer(); return; }
+            renderTimer();
+          }, 200);
+          renderTimer();
+        });
+        $("timerReset").addEventListener("click", function () {
+          stopTimerInt();
+          timer.left = timer.total;
+          timerWrap.classList.remove("time-up");
+          renderTimer();
+        });
+        $("timerPresets").addEventListener("click", function (e) {
+          var b = e.target.closest("[data-sec]");
+          if (b) setDuration(parseInt(b.getAttribute("data-sec"), 10), b);
+        });
+        $("tSet").addEventListener("click", function () {
+          var m = parseInt($("tMin").value, 10) || 0;
+          var s = parseInt($("tSec").value, 10) || 0;
+          var total = m * 60 + s;
+          if (total <= 0) { toast("أدخل مدة صحيحة أولًا"); return; }
+          setDuration(total, null);
+          toast("تم تعيين المؤقّت: " + fmt(total));
+        });
+        renderTimer();
+
+        /* ================= REWARDS ================= */
+        var STUDENTS_KEY = "saboura-students-v1";
+        var students = load(STUDENTS_KEY, null);
+        if (!Array.isArray(students)) students = [];
+        var studentListEl = $("studentList"), leaderEl = $("leaderboard");
+
+        function persistStudents() { save(STUDENTS_KEY, students); }
+        function starCountHTML(n) {
+          return '<span class="student-stars">' + STAR_SVG + " × " + n + "</span>";
+        }
+
+        /* ---------- dated prize log (feeds the parent report) ---------- */
+        var TROPHY_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4.5A1.5 1.5 0 0 0 3 7.5C3 9.4 4.6 11 6.5 11H7"/><path d="M17 6h2.5A1.5 1.5 0 0 1 21 7.5C21 9.4 19.4 11 17.5 11H17"/></svg>';
+        var AR_DIGITS_PL = "٠١٢٣٤٥٦٧٨٩";
+        var AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+        function arNumPl(n) {
+          return String(n).replace(/\d/g, function (d) { return AR_DIGITS_PL.charAt(+d); });
+        }
+        function todayLocalISO() {
+          var d = new Date();
+          var m = d.getMonth() + 1, day = d.getDate();
+          return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+        }
+        /* "YYYY-MM-DD" -> «٥ ديسمبر» (year only when asked or not current) */
+        function fmtPrizeDate(iso, full) {
+          var parts = String(iso || "").split("-");
+          if (parts.length !== 3) return String(iso || "");
+          var y = parseInt(parts[0], 10), mo = parseInt(parts[1], 10), da = parseInt(parts[2], 10);
+          if (!y || mo < 1 || mo > 12 || !da) return String(iso || "");
+          var s = arNumPl(da) + " " + AR_MONTHS[mo - 1];
+          if (full || y !== new Date().getFullYear()) s += " " + arNumPl(y);
+          return s;
+        }
+        /* migration-safe: students saved before the log existed have no `prizes` */
+        function prizesOf(st) { return (st && Array.isArray(st.prizes)) ? st.prizes : []; }
+
+        function celebratePraise(st) {
+          $("praiseText").textContent = "أحسنت يا " + st.name + "!";
+          $("praiseOverlay").classList.add("open");
+          confetti.burst(55);
+        }
+        /* record a dated prize + one star + praise (used by the panel picker and the wheel) */
+        function awardPrize(i, prizeName) {
+          var st = students[i];
+          if (!st || !prizeName) return;
+          if (!Array.isArray(st.prizes)) st.prizes = [];
+          st.prizes.push({ prize: prizeName, date: todayLocalISO() });
+          st.stars = (st.stars || 0) + 1;
+          persistStudents();
+          renderStudents();
+          celebratePraise(st);
+          toast("سُجّلت جائزة «" + prizeName + "» لـ" + st.name);
+        }
+        function copyTextToClipboard(text, okMsg) {
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+            ta.remove();
+            toast(ok ? okMsg : "تعذّر النسخ على هذا الجهاز");
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, fallback);
+          } else {
+            fallback();
+          }
+        }
+        function copyPrizeLog(i) {
+          var st = students[i];
+          if (!st) return;
+          var log = prizesOf(st);
+          if (!log.length) { toast("لا جوائز مسجلة بعد لهذا الطالب"); return; }
+          var lines = ["سجل جوائز الطالب: " + st.name];
+          for (var k = log.length - 1; k >= 0; k--) {
+            lines.push("• " + log[k].prize + " — " + fmtPrizeDate(log[k].date, true));
+          }
+          lines.push("مجموع الجوائز: " + arNumPl(log.length));
+          lines.push("— منصة الطالب والمعلم");
+          copyTextToClipboard(lines.join("\n"), "تم نسخ سجل الجوائز ✓");
+        }
+
+        var expandedLogs = [];
+        function renderStudents() {
+          studentListEl.innerHTML = "";
+          $("studentsEmpty").style.display = students.length ? "none" : "";
+          students.forEach(function (st, i) {
+            var log = prizesOf(st);
+            var block = document.createElement("div");
+            block.className = "student-block";
+            var row = document.createElement("div");
+            row.className = "student-row";
+            row.innerHTML =
+              '<span class="student-name">' + esc(st.name) + "</span>" +
+              starCountHTML(st.stars || 0) +
+              '<button type="button" class="prize-btn" data-prize="' + i + '" aria-label="منح جائزة لـ' + esc(st.name) + '">' + TROPHY_SVG + "منح جائزة</button>" +
+              '<button type="button" class="award-btn" data-award="' + i + '" aria-label="منح نجمة لـ' + esc(st.name) + '">+' + STAR_SVG + "</button>" +
+              '<button type="button" class="remove-btn" data-remove="' + i + '" aria-label="حذف ' + esc(st.name) + '">×</button>';
+            block.appendChild(row);
+            var expanded = expandedLogs.indexOf(st) >= 0;
+            var logBox = document.createElement("div");
+            logBox.className = "prize-log";
+            var html = '<div class="prize-count">الجوائز: ' + arNumPl(log.length) + "</div>";
+            if (log.length) {
+              var shown = expanded ? log.slice().reverse() : log.slice(-3).reverse();
+              html += '<ul class="prize-log-list">';
+              shown.forEach(function (en) {
+                html += "<li><span>" + esc(en.prize) + " — " + esc(fmtPrizeDate(en.date, false)) + "</span></li>";
+              });
+              html += "</ul>";
+            }
+            html += '<div class="log-actions">' +
+              '<button type="button" class="mini-btn" data-copy="' + i + '">نسخ سجل الجوائز</button>' +
+              (log.length > 3 ? '<button type="button" class="mini-btn" data-expand="' + i + '">' + (expanded ? "إخفاء" : "عرض الكل") + "</button>" : "") +
+              "</div>";
+            logBox.innerHTML = html;
+            block.appendChild(logBox);
+            studentListEl.appendChild(block);
+          });
+          renderLeaderboard();
+        }
+        function renderLeaderboard() {
+          leaderEl.innerHTML = "";
+          var sorted = students.slice().sort(function (a, b) { return (b.stars || 0) - (a.stars || 0); });
+          var hasStars = sorted.some(function (s) { return (s.stars || 0) > 0; });
+          $("boardEmpty").style.display = hasStars ? "none" : "";
+          if (!hasStars) return;
+          sorted.forEach(function (st, i) {
+            var row = document.createElement("div");
+            row.className = "leader-row";
+            row.innerHTML =
+              '<span class="rank-chip rank-' + (i + 1) + '">' + (i + 1) + "</span>" +
+              '<span class="leader-name">' + esc(st.name) + "</span>" +
+              starCountHTML(st.stars || 0);
+            leaderEl.appendChild(row);
+          });
+        }
+        function addStudent() {
+          var name = $("studentName").value.trim();
+          if (!name) { toast("اكتب اسم الطالب أولًا"); return; }
+          students.push({ name: name, stars: 0 });
+          $("studentName").value = "";
+          persistStudents();
+          renderStudents();
+          toast("تمت إضافة «" + name + "»");
+        }
+        $("addStudentBtn").addEventListener("click", addStudent);
+        $("studentName").addEventListener("keydown", function (e) {
+          if (e.key === "Enter") addStudent();
+        });
+        studentListEl.addEventListener("click", function (e) {
+          var award = e.target.closest("[data-award]");
+          var remove = e.target.closest("[data-remove]");
+          var prize = e.target.closest("[data-prize]");
+          var copy = e.target.closest("[data-copy]");
+          var expand = e.target.closest("[data-expand]");
+          if (award) {
+            var i = parseInt(award.getAttribute("data-award"), 10);
+            students[i].stars = (students[i].stars || 0) + 1;
+            persistStudents();
+            renderStudents();
+            celebratePraise(students[i]);
+          } else if (prize) {
+            openPrizePicker(parseInt(prize.getAttribute("data-prize"), 10));
+          } else if (copy) {
+            copyPrizeLog(parseInt(copy.getAttribute("data-copy"), 10));
+          } else if (expand) {
+            var ei = parseInt(expand.getAttribute("data-expand"), 10);
+            var st = students[ei];
+            if (st) {
+              var k = expandedLogs.indexOf(st);
+              if (k >= 0) expandedLogs.splice(k, 1); else expandedLogs.push(st);
+              renderStudents();
+            }
+          } else if (remove) {
+            var j = parseInt(remove.getAttribute("data-remove"), 10);
+            var nm = students[j].name;
+            students.splice(j, 1);
+            persistStudents();
+            renderStudents();
+            toast("تم حذف «" + nm + "»");
+          }
+        });
+
+        /* ---------- prize picker (rewards panel) ---------- */
+        var prizeTarget = -1;
+        function openPrizePicker(i) {
+          var st = students[i];
+          if (!st) return;
+          prizeTarget = i;
+          $("prizePickerTitle").textContent = "منح جائزة لـ" + st.name;
+          var box = $("prizeOpts");
+          box.innerHTML = "";
+          PRESETS.prizes.forEach(function (p) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.textContent = p;
+            b.addEventListener("click", function () { choosePrize(p); });
+            box.appendChild(b);
+          });
+          var other = document.createElement("button");
+          other.type = "button";
+          other.textContent = "جائزة أخرى…";
+          other.addEventListener("click", function () {
+            $("prizeCustomWrap").style.display = "";
+            $("prizeCustomInput").value = "";
+            setTimeout(function () { $("prizeCustomInput").focus(); }, 30);
+          });
+          box.appendChild(other);
+          $("prizeCustomWrap").style.display = "none";
+          $("prizePicker").classList.add("open");
+        }
+        function choosePrize(name) {
+          var i = prizeTarget;
+          prizeTarget = -1;
+          $("prizePicker").classList.remove("open");
+          if (i >= 0) awardPrize(i, name);
+        }
+        function closePrizePicker() {
+          prizeTarget = -1;
+          $("prizePicker").classList.remove("open");
+        }
+        $("prizeCustomOk").addEventListener("click", function () {
+          var v = $("prizeCustomInput").value.trim();
+          if (!v) { toast("اكتب اسم الجائزة أولًا"); return; }
+          choosePrize(v);
+        });
+        $("prizeCustomInput").addEventListener("keydown", function (e) {
+          if (e.key === "Enter") $("prizeCustomOk").click();
+          e.stopPropagation();
+        });
+        $("prizePickerCancel").addEventListener("click", closePrizePicker);
+        $("prizePicker").addEventListener("click", function (e) {
+          if (e.target === this) closePrizePicker();
+        });
+        $("praiseClose").addEventListener("click", function () {
+          $("praiseOverlay").classList.remove("open");
+        });
+        $("praiseOverlay").addEventListener("click", function (e) {
+          if (e.target === this) this.classList.remove("open");
+        });
+        $("resetStarsBtn").addEventListener("click", function () {
+          $("resetModal").classList.add("open");
+        });
+        $("resetCancel").addEventListener("click", function () {
+          $("resetModal").classList.remove("open");
+        });
+        $("resetModal").addEventListener("click", function (e) {
+          if (e.target === this) this.classList.remove("open");
+        });
+        $("resetConfirm").addEventListener("click", function () {
+          for (var i = 0; i < students.length; i++) students[i].stars = 0;
+          persistStudents();
+          renderStudents();
+          $("resetModal").classList.remove("open");
+          toast("تم تصفير نجوم الجميع");
+        });
+        $("prizeDrawBtn").addEventListener("click", function () {
+          closePanel("rewardsPanel");
+          applyPreset("prizes");
+          openPanel("wheelPanel");
+          toast("عجلة الجوائز جاهزة — أدرها!");
+        });
+        renderStudents();
+      })();
+    </script>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* ---------- Lesson recall: split view with the live nahw app ---------- */
+        var LESSONS = ["أقسام الكلام والاسم", "علامات الاسم", "الفعل: الماضي والمضارع", "فعل الأمر وعلامات الفعل", "الحرف وحروف الجر", "الاسم من حيث العدد", "الجملة الاسمية: المبتدأ والخبر", "أسماء الإشارة والمشار إليه", "الضمائر", "تحدي المكتبة الشامل", "الجملة الفعلية: الفعل والفاعل", "المفعول به", "حروف الجر والاسم المجرور", "المضاف إليه", "ظرف المكان", "ظرف الزمان", "إعراب المفرد", "إعراب المثنى", "جمع المذكر السالم وإعرابه", "جمع المؤنث السالم وإعرابه", "جمع التكسير وإعرابه", "مطابقة الفعل للفاعل", "المفعول المطلق", "المفعول لأجله", "الخبر المفرد", "الخبر الجملة الاسمية", "الخبر الجملة الفعلية", "الخبر شبه الجملة", "كان وأخواتها", "إنّ وأخواتها", "رفع الفعل المضارع", "نصب الفعل المضارع", "جزم الفعل المضارع", "أدوات النفي", "الأفعال الخمسة", "الأسماء الخمسة", "النعت (الصفة)", "الحال", "العطف وحروفه", "أدوات الاستفهام", "تحدي الأبطال الأخير: المراجعة الشاملة", "النكرة والمعرفة", "أنواع المعارف", "المبني والمعرب", "الاسم الممنوع من الصرف", "الأفعال المبنية", "إعراب الفعل المضارع المعتل الآخر", "ظنَّ وأخواتها", "الفعل المبني للمجهول ونائب الفاعل", "التمييز", "الاستثناء بإلا", "المنادى", "التوكيد والبدل", "العدد وتمييزه"];
+        var LESSON_BASE = "https://mo0298206-source.github.io/moghamarat-nahw/?u=";
+        var LESSON_KEY = "saboura-lesson-v1";
+        var AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+        function arNum(n) {
+          return String(n).replace(/\d/g, function (d) { return AR_DIGITS.charAt(+d); });
+        }
+
+        var stage = document.getElementById("stage");
+        var toggleBtn = document.getElementById("openLessonBtn");
+        var sel = document.getElementById("lessonSelect");
+        var frame = document.getElementById("lessonFrame");
+        var openLink = document.getElementById("lessonOpen");
+        var prevBtn = document.getElementById("lessonPrev");
+        var nextBtn = document.getElementById("lessonNext");
+        var closeBtn = document.getElementById("lessonClose");
+
+        var current = 1;
+        try {
+          var savedLesson = parseInt(localStorage.getItem(LESSON_KEY), 10);
+          if (savedLesson >= 1 && savedLesson <= LESSONS.length) current = savedLesson;
+        } catch (e) { /* storage blocked: default to lesson 1 */ }
+
+        for (var i = 0; i < LESSONS.length; i++) {
+          var opt = document.createElement("option");
+          opt.value = String(i + 1);
+          opt.textContent = "الدرس " + arNum(i + 1) + " ـ " + LESSONS[i];
+          sel.appendChild(opt);
+        }
+
+        var frameLoaded = false;
+        function lessonUrl() { return LESSON_BASE + current; }
+        function applyLesson(loadFrame) {
+          sel.value = String(current);
+          openLink.href = lessonUrl();
+          prevBtn.disabled = current <= 1;
+          nextBtn.disabled = current >= LESSONS.length;
+          try { localStorage.setItem(LESSON_KEY, String(current)); } catch (e) { /* ignore */ }
+          if (loadFrame) { frame.src = lessonUrl(); frameLoaded = true; }
+        }
+        function markLessonActive() {
+          try { localStorage.setItem("saboura-lesson-active-v1", "1"); } catch (e) { /* ignore */ }
+          try {
+            window.dispatchEvent(new CustomEvent("saboura:lesson", { detail: { unit: current } }));
+          } catch (e) { /* ignore */ }
+        }
+        function goTo(n) {
+          current = Math.max(1, Math.min(LESSONS.length, n));
+          applyLesson(true);
+          markLessonActive();
+        }
+        function refitBoard() {
+          /* reuse the board's own resize path, which preserves the drawing */
+          window.dispatchEvent(new Event("resize"));
+        }
+        function setSplit(on) {
+          stage.classList.toggle("split", on);
+          toggleBtn.setAttribute("aria-pressed", on ? "true" : "false");
+          toggleBtn.classList.toggle("active", on);
+          if (on && !frameLoaded) { frame.src = lessonUrl(); frameLoaded = true; }
+          if (on) markLessonActive();
+          refitBoard();
+        }
+
+        toggleBtn.addEventListener("click", function () {
+          setSplit(!stage.classList.contains("split"));
+        });
+        closeBtn.addEventListener("click", function () { setSplit(false); });
+        sel.addEventListener("change", function () { goTo(parseInt(sel.value, 10) || 1); });
+        prevBtn.addEventListener("click", function () { goTo(current - 1); });
+        nextBtn.addEventListener("click", function () { goTo(current + 1); });
+
+        applyLesson(false);
+      })();
+    </script>
+  </body>
+</html>

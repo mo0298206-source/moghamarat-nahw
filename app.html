@@ -2323,6 +2323,8 @@ html[data-theme="dark"] .fz-speak{background:#2D2115}
 .tm-entry-txt small{font-size:.83rem;line-height:1.4;color:#E1FDF4}
 .tm-entry-go{width:28px;height:28px;flex-shrink:0;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;color:var(--gold)}
 [dir="ltr"] .tm-entry-go svg{transform:scaleX(-1)}
+.tm-board-link{text-decoration:none;margin-top:0;margin-bottom:4px}
+.tm-board-link .tm-entry-go svg{transform:none}
 </style>
 <!-- ===== وضع المعلم ===== -->
 <main class="view" id="view-teacher">
@@ -11520,7 +11522,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#59C3AC;background:#114139}
    لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-85';
+var APP_BUILD='20261205-86';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
@@ -12613,10 +12615,13 @@ function tmDeleteAward(pid, idx){
   tmMutateProfile(pid, function(st){ var arr=(st.circleAwards||[]).slice(); arr.splice(idx,1); st.circleAwards=arr; });
   renderTeacher();
 }
-/* ---------- ٦) اختصار سبورة المعلم ---------- */
+/* ---------- ٦) سبورة المعلم — بناء 86: زر يفتح السبورة فعليًا ---------- */
+var WHITEBOARD_URL='https://mo0298206-source.github.io/moghamarat-nahw/whiteboard.html';
 function tmBoardHTML(){
-  return '<div class="prep-sec"><h4>'+L('سبورة المعلم','Teacher Whiteboard')+'</h4>'
-   +'<p style="margin:0">'+L('سبورة المعلم — افتحها من مكتبة Muse على جهازك، واستخدمها للشرح أثناء الحلقة مع العجلة الدوّارة والتفاعلات والجوائز.','Teacher Whiteboard — open it from your Muse library on this device, and use it to explain during the circle, with the spinning wheel, interactions and rewards.')+'</p></div>';
+  return '<a class="tm-entry tm-board-link" href="'+WHITEBOARD_URL+'" target="_blank" rel="noopener">'
+   +'<span class="tm-entry-ic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="12.5" rx="1.6"/><path d="M6.8 12.6 9.6 8.4l2.9 3.4 2.4-2.7 2.3 2.5"/><path d="M12 16v1.8M8.2 20.8 12 17.8l3.8 3"/></svg></span>'
+   +'<span class="tm-entry-txt"><b>'+L('سبورة المعلم','Teacher Whiteboard')+'</b><small>'+L('افتح السبورة للشرح المباشر','Open the whiteboard for live explanation')+'</small></span>'
+   +'<span class="tm-entry-go" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9.2 7H17v7.8"/></svg></span></a>';
 }
 /* ---------- الرسم والربط ---------- */
 function renderTeacher(){
@@ -12624,7 +12629,7 @@ function renderTeacher(){
   if(!TM.awardPid) TM.awardPid=PROFILES.active;
   if(!TM.certPid) TM.certPid=PROFILES.active;
   if(!TM.logPid) TM.logPid=PROFILES.active;
-  box.innerHTML=tmOverviewHTML()+tmFollowHTML()+tmGroupsHTML()+tmKeyHTML()+tmChallengeHTML()+tmCertsHTML()+tmAwardsHTML()+tmBoardHTML();
+  box.innerHTML=tmBoardHTML()+tmOverviewHTML()+tmFollowHTML()+tmGroupsHTML()+tmKeyHTML()+tmChallengeHTML()+tmCertsHTML()+tmAwardsHTML();
   applyLang(box);
 }
 if(window.CH_VIEWS && CH_VIEWS.indexOf('teacher')===-1) CH_VIEWS.push('teacher');
