@@ -2325,6 +2325,13 @@ html[data-theme="dark"] .fz-speak{background:#2D2115}
 [dir="ltr"] .tm-entry-go svg{transform:scaleX(-1)}
 .tm-board-link{text-decoration:none;margin-top:0;margin-bottom:4px}
 .tm-board-link .tm-entry-go svg{transform:none}
+#boardOverlay{position:fixed;inset:0;z-index:196;background:#07332B;display:none;flex-direction:column}
+#boardOverlay.open{display:flex}
+.board-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:linear-gradient(150deg,var(--teal-dark),var(--teal) 65%,var(--grad-3,var(--teal500)));color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.board-bar b{font-size:1rem;line-height:1.3}
+.board-close{display:inline-flex;align-items:center;gap:7px;background:var(--gold);color:#17332E;border:none;border-radius:999px;padding:9px 16px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.board-close:active{transform:scale(.96)}
+#boardFrame{flex:1;width:100%;border:0;background:#fff;display:block}
 </style>
 <!-- ===== وضع المعلم ===== -->
 <main class="view" id="view-teacher">
@@ -2370,6 +2377,15 @@ html[data-theme="dark"] .fz-speak{background:#2D2115}
     <div id="certViewBox"></div>
   </div>
 </main>
+
+<!-- سبورة المعلم: طبقة ملء الشاشة داخل التطبيق (بناء 87) -->
+<div id="boardOverlay" role="dialog" aria-modal="true" aria-label="سبورة المعلم">
+  <div class="board-bar">
+    <b id="boardBarTitle">سبورة المعلم</b>
+    <button type="button" class="board-close" id="boardCloseBtn" aria-label="إغلاق" onclick="closeBoardOverlay()"><span aria-hidden="true">✕</span><span id="boardCloseTxt">إغلاق</span></button>
+  </div>
+  <iframe id="boardFrame" title="سبورة المعلم" allowfullscreen></iframe>
+</div>
 
 <!-- نافذة الشهادة -->
 <div id="certModal" style="display:none;position:fixed;inset:0;z-index:180;background:rgba(0,30,25,.72);overflow-y:auto;padding:18px 12px">
@@ -11522,7 +11538,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#59C3AC;background:#114139}
    لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-86';
+var APP_BUILD='20261205-87';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
@@ -12615,14 +12631,36 @@ function tmDeleteAward(pid, idx){
   tmMutateProfile(pid, function(st){ var arr=(st.circleAwards||[]).slice(); arr.splice(idx,1); st.circleAwards=arr; });
   renderTeacher();
 }
-/* ---------- ٦) سبورة المعلم — بناء 86: زر يفتح السبورة فعليًا ---------- */
+/* ---------- ٦) سبورة المعلم — بناء 87: طبقة ملء شاشة داخل التطبيق (بلا target=_blank) ---------- */
 var WHITEBOARD_URL='https://mo0298206-source.github.io/moghamarat-nahw/whiteboard.html';
 function tmBoardHTML(){
-  return '<a class="tm-entry tm-board-link" href="'+WHITEBOARD_URL+'" target="_blank" rel="noopener">'
+  return '<button type="button" class="tm-entry tm-board-link" onclick="openBoardOverlay()">'
    +'<span class="tm-entry-ic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="12.5" rx="1.6"/><path d="M6.8 12.6 9.6 8.4l2.9 3.4 2.4-2.7 2.3 2.5"/><path d="M12 16v1.8M8.2 20.8 12 17.8l3.8 3"/></svg></span>'
    +'<span class="tm-entry-txt"><b>'+L('سبورة المعلم','Teacher Whiteboard')+'</b><small>'+L('افتح السبورة للشرح المباشر','Open the whiteboard for live explanation')+'</small></span>'
-   +'<span class="tm-entry-go" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9.2 7H17v7.8"/></svg></span></a>';
+   +'<span class="tm-entry-go" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9.2 7H17v7.8"/></svg></span></button>';
 }
+var _boardOpen=false, _boardPushed=false;
+function openBoardOverlay(){
+  var ov=$('boardOverlay'); if(!ov) return;
+  var fr=$('boardFrame');
+  if(fr && !fr.getAttribute('src')) fr.src=WHITEBOARD_URL;
+  var t=$('boardBarTitle'); if(t) t.textContent=L('سبورة المعلم','Teacher Whiteboard');
+  var ct=$('boardCloseTxt'); if(ct) ct.textContent=L('إغلاق','Close');
+  var cb=$('boardCloseBtn'); if(cb) cb.setAttribute('aria-label', L('إغلاق','Close'));
+  ov.classList.add('open');
+  document.body.style.overflow='hidden';
+  _boardOpen=true;
+  try{ history.pushState({boardOverlay:1},''); _boardPushed=true; }catch(e){}
+}
+function closeBoardOverlay(){
+  var ov=$('boardOverlay'); if(!ov) return;
+  ov.classList.remove('open');
+  document.body.style.overflow='';
+  _boardOpen=false;
+  if(_boardPushed){ _boardPushed=false; try{ history.back(); }catch(e){} }
+}
+window.addEventListener('popstate', function(){ if(_boardOpen){ _boardPushed=false; closeBoardOverlay(); } });
+document.addEventListener('keydown', function(e){ if(_boardOpen && (e.key==='Escape'||e.keyCode===27)) closeBoardOverlay(); });
 /* ---------- الرسم والربط ---------- */
 function renderTeacher(){
   var box=$('teacherBox'); if(!box || typeof PROFILES==='undefined' || !PROFILES) return;
