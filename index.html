@@ -57,11 +57,14 @@ h1{font-size:1.65rem;font-weight:900;line-height:1.3}
   <a class="direct" id="direct" href="app.html">فتح التطبيق مباشرة</a>
 </div>
 <script>
-/* ===== مُحمِّل التطبيق الخفيف (sync 48) =====
+/* ===== مُحمِّل التطبيق الخفيف (sync 48 + إصلاح -84) =====
    هذه الصفحة الصغيرة هي كل ما يُحمَّل أولًا. إن وُجدت نسخة مخزّنة في
-   Cache Storage تُعرض فورًا بلا أي انتظار (حتى لو وُجدت نسخة أحدث)،
-   ويُجلب التحديث في الخلفية بصمت ويستبدل النسخة المخزّنة — فيظهر عند
-   الفتح التالي. وبلا نسخة مخزّنة (أول تثبيت) يجلب النسخة الكاملة
+   Cache Storage نفحص أولًا رقم أحدث نسخة (version.json) بمهلة قصيرة:
+   فإن كانت المخزّنة هي الأحدث عُرضت فورًا، وإن وُجدت أحدث منها حُمّلت
+   وعُرضت في نفس الفتح (إصلاح -84: كان العرض الفوري مع تحديث الخلفية
+   يجعل التحديث يصل متأخرًا فتحًا كاملًا أو لا يصل أبدًا إن أُغلق
+   التطبيق قبل اكتمال تحميل الخلفية). وإن تعذّر الفحص نعرض المخزّنة
+   ونحدّث في الخلفية. وبلا نسخة مخزّنة (أول تثبيت) يجلب النسخة الكاملة
    (app.html) بشريط تقدّم ويخزّنها، ثم يعرضها على نفس رابط الجذر —
    فتبقى كل المسارات النسبية (الصوت/الأيقونات) والتخزين المحلي كما هي.
    طلب التطبيق الصريح من محدِّث التطبيق الداخلي (?upd=1) يبقى بالمسار
@@ -70,7 +73,7 @@ h1{font-size:1.65rem;font-weight:900;line-height:1.3}
    وبصمة APP_BUILD داخل app.html دائمًا (يقرأها أيضًا محدِّث النسخ المدمجة). */
 (function(){
 'use strict';
-var APP_BUILD='20261205-83';
+var APP_BUILD='20261205-84';
 var CACHE_NAME='nahw-app-cache-v1';
 var PAGE_KEY='nahw-cache-page', META_KEY='nahw-cache-meta';
 var T={
@@ -213,14 +216,37 @@ function bgRefresh(fromBuild){
   });
  }).catch(function(){});
 }
+/* فحص سريع قبل العرض (إصلاح -84): عند وجود نسخة مخزّنة وعدم وجود طلب
+   صريح، لا نعرض المخزّنة فورًا؛ نفحص version.json أولًا (ملف صغير جدًا)
+   بمهلة قصيرة. إن وصل الرد داخل المهلة وكانت هناك نسخة أحدث، نحمّلها
+   ونعرضها في نفس هذا الفتح — فيصل التحديث للمستخدم من أول فتح وهو
+   متصل، بلا حاجة لإغلاق التطبيق وإعادة فتحه. إن تعذّر الفحص (بطء أو
+   انقطاع) نعرض المخزّنة فورًا ونحاول التحديث في الخلفية كالسابق. */
+var CHECK_MS=3000;
+function checkFirst(cached){
+ setStatus(S.checking);setProgress(null);
+ var settled=false;
+ var timer=setTimeout(function(){
+  if(settled)return;settled=true;
+  bgRefresh(cached.build);
+  render(cached.html);
+ },CHECK_MS);
+ fetchBuild().then(function(rb){
+  if(settled)return;settled=true;clearTimeout(timer);
+  if(!rb||rb===cached.build){render(cached.html);return;}
+  foreground(cached);
+ }).catch(function(){
+  if(settled)return;settled=true;clearTimeout(timer);
+  render(cached.html);
+ });
+}
 function start(){
  attempts++;
  $('retry').style.display='none';$('direct').style.display='none';
  var explicit=/[?&](upd=1|v=)/.test(location.search||'');
  cacheGet().then(function(cached){
   if(cached&&!explicit){
-   bgRefresh(cached.build);
-   render(cached.html);
+   checkFirst(cached);
    return;
   }
   foreground(cached);

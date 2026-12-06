@@ -11520,7 +11520,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#59C3AC;background:#114139}
    لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-83';
+var APP_BUILD='20261205-84';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
@@ -11604,7 +11604,7 @@ function checkBuild(){
  }).then(function(j){return (j&&j.build)?String(j.build):null;});
 }
 function downloadBuild(target,onprog){
- return fetch(target,{cache:'default'}).then(function(r){
+ return fetch(target,{cache:'no-store'}).then(function(r){
   if(!r.ok)throw new Error('http '+r.status);
   var total=parseInt(r.headers.get('Content-Length')||'0',10)||0;
   if(!r.body||typeof r.body.getReader!=='function'||typeof TextDecoder==='undefined')return r.text();
@@ -11653,6 +11653,7 @@ function runUpdate(manual){
 function onHome(){var hv=$('view-home');return !!(hv&&hv.classList.contains('active'));}
 function doApply(target){
  upd.readyTarget=null;
+ try{sessionStorage.setItem('nahwUpdAuto','1');}catch(e){}
  showWork(S('applying'));
  upd.applyTimer=setTimeout(function(){try{location.assign(target);}catch(e){hideStrip();}},350);
 }
@@ -11709,9 +11710,10 @@ function boot(){
   showStrip(S('updated'),'ok');
   cleanUpdParam();
  }
- if(location.protocol==='file:'){
+ if(location.protocol==='file:'||location.protocol==='https:'||location.protocol==='http:'){
   setTimeout(function(){
    if(upd.busy||upd.cancelled)return;
+   try{if(sessionStorage.getItem('nahwUpdAuto'))return;}catch(e){}
    upd.busy=true;showWork(S('checking'));autoAttempt(0);
   },2500);
  }
@@ -12312,7 +12314,6 @@ function calm58RowsHTML(){
    + calm58Row('#445965', IC.cup, L('لوحة الشرف','Honour Board'), '', "showView('honour')")
    + calm58Row('#00695C', IC.users, L('ملفات الطلاب','Student Profiles'), '', "showView('profiles')")
    + calm58Row('#3A5460', IC.report, L('تقرير ولي الأمر','Parent Report'), '', "showView('report')")
-   + calm58Row('#026758', IC.users, L('وضع المعلم','Teacher Mode'), '', "showView('teacher')")
    +'</div>';
   return h;
 }
