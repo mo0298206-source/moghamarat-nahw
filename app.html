@@ -7760,9 +7760,9 @@ function worldPathHTML(wi, us, nxt, lockedAll){
     if(fullD) svg+='<path d="'+fullD+'" fill="none" stroke="#8A9BA3" stroke-width="3.5" stroke-dasharray="3 9" opacity=".55" stroke-linecap="round"/>';
   } else {
     if(travEnd>=1){ var litD=pathD(pts.slice(0,travEnd+1));
-      svg+='<path d="'+litD+'" fill="none" stroke="#C99700" stroke-width="13" opacity=".16" stroke-linecap="round"/>'
+      svg+='<path d="'+litD+'" fill="none" stroke="#C99700" stroke-width="19" opacity=".32" stroke-linecap="round"/>'
         +'<path d="'+litD+'" fill="none" stroke="url(#'+gid+'gold)" stroke-width="5" stroke-linecap="round"/>'
-        +'<path class="flow-dots" d="'+litD+'" fill="none" stroke="#FAF3DC" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="0.1 16.9" opacity=".85"/>';
+        +'<path class="flow-dots" d="'+litD+'" fill="none" stroke="#FAF3DC" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="0.1 16.9" opacity=".95"/>';
     }
     if(travEnd<pts.length-1){ var restD=pathD(pts.slice(Math.max(travEnd,0)));
       if(restD) svg+='<path d="'+restD+'" fill="none" stroke="#C99700" stroke-width="3.5" stroke-dasharray="3 9" opacity=".6" stroke-linecap="round"/>';
@@ -10535,7 +10535,7 @@ function jmSVG(lay, cur){
   lay.zones.forEach(function(z){
     s+='<linearGradient id="jmSky'+z.wi+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+z.w.c2+'"/><stop offset="1" stop-color="'+z.w.c1+'"/></linearGradient>';
   });
-  s+='<linearGradient id="jmBgGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#131B40"/><stop offset=".3" stop-color="#0E2C3E"/><stop offset=".55" stop-color="#0A3540"/><stop offset=".8" stop-color="#08382F"/><stop offset="1" stop-color="#0B3D2C"/></linearGradient>'
+  s+='<linearGradient id="jmBgGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E2969"/><stop offset=".3" stop-color="#17486B"/><stop offset=".55" stop-color="#10546B"/><stop offset=".8" stop-color="#0D6150"/><stop offset="1" stop-color="#126344"/></linearGradient>'
    +'<linearGradient id="jmFadeB" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1500"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".62" stop-color="#FFFFFF"/><stop offset="1" stop-color="#000000"/></linearGradient>'
    +'<linearGradient id="jmFadeB2" gradientUnits="userSpaceOnUse" x1="0" y1="'+(lay.H-1700)+'" x2="0" y2="'+(lay.H-1050)+'"><stop offset="0" stop-color="#000000"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>'
    +'<mask id="jmPlateFade" maskUnits="userSpaceOnUse" x="0" y="0" width="620" height="1500"><rect x="0" y="0" width="620" height="1500" fill="url(#jmFadeB)"/></mask>'
@@ -10575,9 +10575,9 @@ function jmSVG(lay, cur){
     s+='<g transform="translate('+palmX+' '+(Hb-2)+')"><ellipse cx="0" cy="0" rx="28" ry="5.5" fill="'+z.w.c1+'" opacity=".16"/>'
      +'<g stroke="rgba(0,38,30,.4)" stroke-width="4.5" fill="none" stroke-linecap="round"><path d="M0 0 Q5 -28 -3 -48"/><path d="M-3 -48 Q-18 -61 -31 -55 M-3 -48 Q-3 -65 -14 -71 M-3 -48 Q12 -63 25 -57 M-3 -48 Q16 -50 23 -42"/></g></g>';
     if(travEnd>=1){ var litD=jmPathD(z.pts.slice(0,travEnd+1));
-      s+='<path d="'+litD+'" fill="none" stroke="#C99700" stroke-width="13" opacity=".16" stroke-linecap="round"/>'
+      s+='<path d="'+litD+'" fill="none" stroke="#C99700" stroke-width="19" opacity=".32" stroke-linecap="round"/>'
        +'<path d="'+litD+'" fill="none" stroke="url(#jmGold)" stroke-width="5" stroke-linecap="round"/>'
-       +'<path class="flow-dots" d="'+litD+'" fill="none" stroke="#FAF3DC" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="0.1 16.9" opacity=".85"/>';
+       +'<path class="flow-dots" d="'+litD+'" fill="none" stroke="#FAF3DC" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="0.1 16.9" opacity=".95"/>';
     }
     if(travEnd<z.pts.length-1){ var restD=jmPathD(z.pts.slice(Math.max(travEnd,0)));
       if(restD) s+='<path d="'+restD+'" fill="none" stroke="'+(unlocked?'#C99700':'#8A9BA3')+'" stroke-width="3.5" stroke-dasharray="3 9" opacity="'+(unlocked?0.6:0.5)+'" stroke-linecap="round"/>';
@@ -11507,7 +11507,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#63B3A2;background:#173B35}
    لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-76';
+var APP_BUILD='20261205-77';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
@@ -13560,7 +13560,7 @@ html[data-theme="dark"] .pl-plate{filter:brightness(.86) saturate(1.18)}
 @keyframes plScarfWave{from{transform:rotate(2.6deg) skewX(-5deg)}to{transform:rotate(-3.2deg) skewX(4deg)}}
 .pl-star{position:absolute;transform:translate(-50%,-50%);color:#FFC531;font-size:17px;line-height:1;text-shadow:0 0 7px rgba(255,170,0,.9);pointer-events:none;animation:plStarFly .78s ease-out forwards}
 @keyframes plStarFly{from{transform:translate(-50%,-50%) scale(.55);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.2);opacity:0}}
-.pl-pos{position:absolute;left:17.78%;top:50%;width:29.5%;aspect-ratio:560/395;z-index:5;pointer-events:none;transform:translate(-50%,-50%);will-change:transform}
+.pl-pos{position:absolute;left:23.33%;top:50%;width:41.3%;aspect-ratio:560/395;z-index:5;pointer-events:none;transform:translate(-50%,-50%);will-change:transform}
 .pl-bob{position:relative;width:100%;height:100%;animation:plBob 1.6s ease-in-out infinite alternate}
 @keyframes plBob{from{transform:translateY(-2px)}to{transform:translateY(3px)}}
 .pl-bank{width:100%;height:100%;will-change:transform}
@@ -13624,7 +13624,7 @@ function startPlaneGame(st){
   var W=scene.clientWidth||360, H=scene.clientHeight||300, SX=W/360, SY=H/300;
   function measure(){ var w=scene.clientWidth, h=scene.clientHeight; if(w&&h){ W=w; H=h; SX=W/360; SY=H/300; } }
   var SPEED = motionOK() ? 70 : 52;
-  var plane={x:64, y:150, tx:64, ty:150, lane:1, dipT:9, wobT:9};
+  var plane={x:84, y:150, tx:84, ty:150, lane:1, dipT:9, wobT:9};
   var idx=0, passes=0, state='fly', gates=null, gateX=PL_SPAWNX, gapT=0, finT=0, resolved=false;
   var clouds=[], farT=0.3, nearT=1.1, wispT=0.8, last=0, raf=0;
   /* world-speed breathing: eases back to 1, surges on a pass, drags on a bump */
@@ -13739,7 +13739,7 @@ function startPlaneGame(st){
       var prog=document.getElementById('plProg'+idx); if(prog) prog.classList.add('done');
       if(fb){ fb.textContent=L('صح! عبرتَ من البوابة الصحيحة!','Yes! Through the correct gate!'); fb.className='feedback good'; }
       sfx('correct'); nahhoReact(true);
-      burst(plane.x+40, plane.y-8);
+      burst(plane.x+56, plane.y-8);
       puffBurst(gateX, laneY(correct.lane), false);
       streaks(plane.y);
       spdT=1.45; surgeOff=16;
@@ -13769,7 +13769,7 @@ function startPlaneGame(st){
     spdT+=(1-spdT)*Math.min(1, dt*0.8);
     spd+=(spdT-spd)*Math.min(1, dt*3.2);
     surgeOff*=Math.pow(0.1, dt);
-    if(state!=='finale'&&state!=='done') plane.tx=64+surgeOff;
+    if(state!=='finale'&&state!=='done') plane.tx=84+surgeOff;
     /* --- plane physics: glide to the lane; roll ∝ climb speed (leans INTO the
            turn and levels out), slight stretch with world speed --- */
     var ky=1-Math.exp(-dt/0.26), kx=1-Math.exp(-dt/0.55);
@@ -13839,6 +13839,16 @@ function startPlaneGame(st){
 @keyframes jmDrift74{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
 @media (prefers-reduced-motion: reduce){.jm-dcloud{animation:none}}
 </style>
+<style>
+/* ===== بناء 77: خريطة زاهية — ألوان أفتح وأكثر إشراقًا ===== */
+.jm-frame{background:linear-gradient(180deg,#1E2969 0%,#12455F 55%,#0F5E47 100%)}
+.jm-plate77{filter:saturate(1.35) brightness(1.16)}
+.jm-isle77{filter:saturate(1.3) brightness(1.13)}
+.jm-isle77.jm-isle-locked{filter:grayscale(.28) brightness(.87) saturate(1.25)}
+.jm-mtn77{filter:saturate(1.2) brightness(1.1)}
+.jm-lant77{filter:saturate(1.25) brightness(1.12)}
+.jm-frame .jm-st-title.locked{fill:#BCD2D8}
+</style>
 <script>
 /* ============================================================
    بناء 74 — فنّ خريطة الرحلة: جزر عائمة لكل عالم وخلفية غسق
@@ -13866,29 +13876,29 @@ var JM_ISLE_DIM=[{w:264,h:300},{w:277,h:295},{w:263,h:300},{w:254,h:310},{w:283,
 function jmBackdrop74(lay){
   var W=lay.W, H=lay.H, A=MAP74_ART, s='';
   s+='<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="url(#jmBgGrad)"/>';
-  s+='<image href="'+A.backdrop+'" x="0" y="0" width="620" height="1500" preserveAspectRatio="xMidYMin slice" mask="url(#jmPlateFade)" opacity=".95"/>';
-  s+='<image href="'+A.backdrop+'" transform="translate(620,0) scale(-1,1)" x="0" y="'+(H-1700)+'" width="620" height="1700" preserveAspectRatio="xMidYMax slice" mask="url(#jmPlateFade2)" opacity=".9"/>';
+  s+='<image class="jm-plate77" href="'+A.backdrop+'" x="0" y="0" width="620" height="1500" preserveAspectRatio="xMidYMin slice" mask="url(#jmPlateFade)" opacity=".95"/>';
+  s+='<image class="jm-plate77" href="'+A.backdrop+'" transform="translate(620,0) scale(-1,1)" x="0" y="'+(H-1700)+'" width="620" height="1700" preserveAspectRatio="xMidYMax slice" mask="url(#jmPlateFade2)" opacity=".9"/>';
   var seed=7401, i, sx, sy;
   function rnd(){ seed=(seed*16807)%2147483647; return seed/2147483647; }
   for(i=0;i<200;i++){ sx=Math.round(rnd()*616+2); sy=Math.round(rnd()*H);
     s+='<circle cx="'+sx+'" cy="'+sy+'" r="'+(rnd()*1.4+0.7).toFixed(1)+'" fill="'+(i%5?'#FFFFFF':'#E3C565')+'" opacity="'+(rnd()*0.5+0.25).toFixed(2)+'"/>'; }
   for(i=0;i<42;i++){ sx=Math.round(rnd()*600+10); sy=Math.round(rnd()*H); var pr=(rnd()*4+4);
     s+='<polygon class="tw" style="animation-delay:'+(rnd()*2).toFixed(1)+'s" points="'+starPts(sx,sy,pr,Math.round(pr*0.32*10)/10,4,-Math.PI/2)+'" fill="#E3C565" opacity=".8"/>'; }
-  s+='<image href="'+A.mountains+'" x="-240" y="'+(lay.zones[2].bottom-70)+'" width="1100" height="367" opacity=".5"/>';
-  s+='<image href="'+A.mountains+'" x="-430" y="'+(lay.zones[4].bottom-60)+'" width="1100" height="367" opacity=".4"/>';
-  s+='<image href="'+A.mountains+'" x="-300" y="'+(lay.zones[6].bottom-64)+'" width="1100" height="367" opacity=".45"/>';
+  s+='<image class="jm-mtn77" href="'+A.mountains+'" x="-240" y="'+(lay.zones[2].bottom-70)+'" width="1100" height="367" opacity=".5"/>';
+  s+='<image class="jm-mtn77" href="'+A.mountains+'" x="-430" y="'+(lay.zones[4].bottom-60)+'" width="1100" height="367" opacity=".4"/>';
+  s+='<image class="jm-mtn77" href="'+A.mountains+'" x="-300" y="'+(lay.zones[6].bottom-64)+'" width="1100" height="367" opacity=".45"/>';
   var cl=[[64,560,190,.55],[452,700,150,.5],[58,1500,160,.5],[468,2150,180,.45],[76,3080,150,.5],[458,3950,170,.45],[52,5080,180,.5],[452,5650,150,.45],[66,6650,160,.5],[70,4400,170,.45],[458,6120,160,.45]];
   for(i=0;i<cl.length;i++){ var c=cl[i];
     s+='<image class="jm-dcloud" href="'+A.cloud+'" x="'+c[0]+'" y="'+c[1]+'" width="'+c[2]+'" height="'+Math.round(c[2]*0.704)+'" opacity="'+c[3]+'"/>'; }
-  s+='<image href="'+A.lanterns+'" x="8" y="'+(H-330)+'" width="128" height="134" opacity=".95"/>';
-  s+='<image href="'+A.lanterns+'" x="486" y="'+(H-318)+'" width="124" height="130" opacity=".95"/>';
+  s+='<image class="jm-lant77" href="'+A.lanterns+'" x="8" y="'+(H-330)+'" width="128" height="134" opacity=".95"/>';
+  s+='<image class="jm-lant77" href="'+A.lanterns+'" x="486" y="'+(H-318)+'" width="124" height="130" opacity=".95"/>';
   lay.zones.forEach(function(z){
     var wi=z.wi, dim=JM_ISLE_DIM[wi];
     var cx= wi===7? 310 : (wi%2? 388:232);
     var cy= z.top+118+Math.round(dim.h/2);
     var locked=!worldUnlocked(wi);
     s+='<ellipse cx="'+cx+'" cy="'+(cy+Math.round(dim.h*0.40))+'" rx="'+Math.round(dim.w*0.54)+'" ry="15" fill="'+(locked?'rgba(0,0,0,.35)':'rgba(255,196,64,.20)')+'"/>';
-    s+='<image href="'+A['isle'+wi]+'" x="'+(cx-Math.round(dim.w/2))+'" y="'+(cy-Math.round(dim.h/2))+'" width="'+dim.w+'" height="'+dim.h+'"'+(locked?' class="jm-isle-locked" opacity=".92"':'')+'/>';
+    s+='<image href="'+A['isle'+wi]+'" x="'+(cx-Math.round(dim.w/2))+'" y="'+(cy-Math.round(dim.h/2))+'" width="'+dim.w+'" height="'+dim.h+'" class="jm-isle77'+(locked?' jm-isle-locked" opacity=".95"':'"')+'/>';
   });
   return s;
 }
