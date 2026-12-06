@@ -11520,7 +11520,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#59C3AC;background:#114139}
    لا يغيّر سلوك الرجوع للنسخة المدمجة، ولا أي مفتاح تخزين، ولا أي رابط. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-82';
+var APP_BUILD='20261205-83';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
@@ -13617,10 +13617,11 @@ html[data-theme="dark"] .p3-scene{background:linear-gradient(180deg,#123A5E 0%,#
 .p3-scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .p3-plaques{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
 .p3-anchor{position:absolute;left:0;top:0;width:9px;height:9px;border-radius:50%;background:#FFD94D;border:2px solid #fff;box-shadow:0 1px 4px rgba(120,84,0,.55);pointer-events:none;will-change:transform,opacity}
-.p3-qbanner{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;justify-content:center;gap:.55em;padding:.3em .6em;background:linear-gradient(180deg,rgba(5,52,43,.93),rgba(5,52,43,.80));border-bottom:2px solid rgba(255,201,49,.7);color:#FFF7DB;font-family:var(--font-head);pointer-events:none}
-.p3-qbanner .p3-q-prompt{font-size:14.5px;font-weight:700;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.p3-qbanner .p3-q-word{font-size:28px;font-weight:900;line-height:1.2;color:#FFD94D;text-shadow:0 2px 6px rgba(0,0,0,.5);white-space:nowrap}
+.p3-qbanner{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;justify-content:center;gap:.55em;flex-wrap:wrap;row-gap:.12em;padding:.3em .6em;background:linear-gradient(180deg,rgba(5,52,43,.93),rgba(5,52,43,.80));border-bottom:2px solid rgba(255,201,49,.7);color:#FFF7DB;font-family:var(--font-head);pointer-events:none}
+.p3-qbanner .p3-q-prompt{flex:1 1 100%;text-align:center;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:visible;text-overflow:clip}
+.p3-qbanner .p3-q-word{flex:none;font-size:28px;font-weight:900;line-height:1.2;color:#FFD94D;text-shadow:0 2px 6px rgba(0,0,0,.5);white-space:nowrap}
 .p3-qbanner .listen-clip-btn{pointer-events:auto;flex:none}
+@media (max-width:340px){.p3-qbanner .p3-q-word{font-size:24px}.p3-qbanner .p3-q-prompt{font-size:12.5px}}
 .p3-plaque{position:absolute;left:0;top:0;background:linear-gradient(180deg,#FFFFFF,#FFF6DC);border:2px solid #C99700;border-radius:12px;padding:.1em .5em .18em;box-shadow:0 3px 8px rgba(120,84,0,.3);white-space:nowrap;pointer-events:auto;cursor:pointer;will-change:transform,opacity}
 .p3-plaque .p3-word{font-family:var(--font-head);font-weight:900;font-size:23px;line-height:1.25;color:#0A5F52}
 .p3-plaque.aim{border-color:#0E7C6B;box-shadow:0 0 0 3px rgba(14,124,107,.55),0 3px 8px rgba(120,84,0,.3)}
@@ -13916,7 +13917,7 @@ function startPlaneGame(st){
    ولمس اللوحة ينزلق بها إلى بوّابتها)، وحدود طيران ليّنة، والحسم عند
    خط العبور بما إذا كانت الطائرة داخل فتحة الحلقة فعلًا (نصف قطر سخيّ
    للأطفال). (٣) سؤال الجولة ظاهر دائمًا في شريط أعلى المشهد مع زرّ
-   الاستماع: «وين الشكل الصح للكلمة؟» + الكلمة بخط كبير واضح. */
+   الاستماع: «الشكل الصحيح؟» + الكلمة بخط كبير واضح. */
 var P3_THREE_URL='./js/three.module.min.js';
 var p3ThreePromise=null;
 function p3LoadThree(){
@@ -14322,7 +14323,7 @@ function p3StartGame(st, T){
   var ringDark=new T.MeshStandardMaterial({color:0x9AA5A1, roughness:0.85, metalness:0.05, fog:false});
   var gateGlowTex=p3GlowTexture(T, 'rgba(255,240,190,0.95)', 'rgba(255,205,90,0.40)');
   var gateHaloTex=p3GlowTexture(T, 'rgba(255,226,130,0.95)', 'rgba(255,190,60,0.40)');
-  var P3_LANES_X=[-3.9, 0, 3.9], P3_LANES_Y=[3.55, 2.3, 1.05];
+  var P3_LANES_X=[-4.7, 0, 4.7], P3_LANES_Y=[2.35, 2.35, 2.35];
   /* بناء 82: حدود منطقة الطيران الحرّ — ليّنة (تجاوز مقاوم ثم سحب لطيف) */
   var P3_BND={x:5.3, yLo:0.15, yHi:5.5};
   function p3SoftTarget(x, y){
@@ -14332,18 +14333,52 @@ function p3StartGame(st, T){
     if(y>P3_BND.yHi+0.5) y=P3_BND.yHi+0.5; else if(y<P3_BND.yLo-0.5) y=P3_BND.yLo-0.5;
     return {x:x, y:y};
   }
-  function gateCell(){
+  /* بناء 83: لوحات جوهرية — إطار ذهبي مستدير الزوايا يضمّ زجاجًا ملوّنًا
+     شفّافًا (تركوازي/زمردي/كهرماني بحسب المسار، لا علاقة له بالصحّة)،
+     وحافة خلفية بعوارض (عمق النفق من البناء 80 في هيئة لوحة)، وقاعدة
+     سحابية تقف عليها اللوحة. صفّ واحد على مستوى عمق واحد مثل بوّابات
+     الطريق في اللعبة المرجعية — بهويّتنا نحن. */
+  function p3RR(w, h, r, PC){
+    var s=new PC(), x=-w/2, y=-h/2;
+    s.moveTo(x+r, y);
+    s.lineTo(x+w-r, y); s.quadraticCurveTo(x+w, y, x+w, y+r);
+    s.lineTo(x+w, y+h-r); s.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+    s.lineTo(x+r, y+h); s.quadraticCurveTo(x, y+h, x, y+h-r);
+    s.lineTo(x, y+r); s.quadraticCurveTo(x, y, x+r, y);
+    return s;
+  }
+  var panelFrameGeo=(function(){
+    var sh=p3RR(4.5, 3.7, 0.55, T.Shape);
+    sh.holes.push(p3RR(3.9, 3.1, 0.4, T.Path));
+    var g=new T.ExtrudeGeometry(sh, {depth:0.2, bevelEnabled:true, bevelThickness:0.045, bevelSize:0.045, bevelSegments:1, curveSegments:7});
+    g.translate(0, 0, -0.1);
+    return g;
+  })();
+  var panelBackGeo=(function(){
+    var sh=p3RR(4.95, 4.1, 0.6, T.Shape);
+    sh.holes.push(p3RR(4.35, 3.5, 0.45, T.Path));
+    var g=new T.ExtrudeGeometry(sh, {depth:0.12, bevelEnabled:false, curveSegments:7});
+    g.translate(0, 0, -0.06);
+    return g;
+  })();
+  var panelGlassGeo=new T.ShapeGeometry(p3RR(3.94, 3.14, 0.4, T.Shape), 7);
+  var panelGlassMats=[0x2FBFA8, 0x3FC96F, 0xF2A93B].map(function(c){
+    return new T.MeshPhysicalMaterial({color:c, transparent:true, opacity:0.30, roughness:0.12, metalness:0, clearcoat:1, clearcoatRoughness:0.18, side:T.DoubleSide, depthWrite:false, fog:false});
+  });
+  function gateCell(lane){
     var cell=new T.Group();
-    var ring=new T.Mesh(ringGeo, ringPlain);
-    cell.add(ring);
-    /* حلقة ثانية أكبر خلف الأولى: نفق قصير بعمق حقيقي وبارالاكس عند الاقتراب */
-    var back=new T.Mesh(ringBackGeo, ringBackMat);
-    back.position.z=-1.7;
+    var frame=new T.Mesh(panelFrameGeo, ringPlain);
+    cell.add(frame);
+    var glass=new T.Mesh(panelGlassGeo, panelGlassMats[(lane==null?1:lane)]);
+    cell.add(glass);
+    /* حافة خلفية أكبر خلف اللوحة: عمق نفق قصير وبارالاكس عند الاقتراب */
+    var back=new T.Mesh(panelBackGeo, ringBackMat);
+    back.position.z=-1.5;
     cell.add(back);
-    /* عوارض ذهبية تصل الحلقتين عند الأقطار الأربعة: إطار نفق متماسك */
-    [Math.PI/4, 3*Math.PI/4, 5*Math.PI/4, 7*Math.PI/4].forEach(function(a){
-      var p1=new T.Vector3(Math.cos(a)*1.85, Math.sin(a)*1.85, 0);
-      var p2=new T.Vector3(Math.cos(a)*2.12, Math.sin(a)*2.12, -1.7);
+    /* عوارض ذهبية تصل الإطارين عند الزوايا الأربع: هيكل نفق متماسك */
+    [[-2.18,1.78],[2.18,1.78],[-2.18,-1.78],[2.18,-1.78]].forEach(function(cp){
+      var p1=new T.Vector3(cp[0], cp[1], 0);
+      var p2=new T.Vector3(cp[0]*1.08, cp[1]*1.08, -1.5);
       var dir=p2.clone().sub(p1), len=dir.length();
       var strut=new T.Mesh(strutGeo, ringBackMat);
       strut.position.copy(p1).add(p2).multiplyScalar(0.5);
@@ -14351,26 +14386,24 @@ function p3StartGame(st, T){
       strut.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), dir.normalize());
       cell.add(strut);
     });
-    /* سحب تؤطّر القوس من الخلف وحول الحافة — مراكزها خارج قرص الحلقة تمامًا
-       (نصف قطر الفتحة الخارجية 2.09) فلا تحجب الفتحة أبدًا كما في البناء 78 */
-    [[0,3.15,-1.35,0.5,0],[0,-3.2,-1.35,0.52,0],
-     [-3.45,0,-1.3,0.45,Math.PI/2],[3.45,0,-1.3,0.45,-Math.PI/2],
-     [-2.8,2.75,-1.7,0.34,0],[2.8,2.75,-1.7,0.34,0],
-     [-2.8,-2.75,-1.7,0.34,0],[2.8,-2.75,-1.7,0.34,0]].forEach(function(cp){
+    /* قاعدة سحابية تقف عليها اللوحة ونفخات خلفية عند الزوايا والجوانب —
+       كلّها خلف مستوى الزجاج فلا تحجب الفتحة أبدًا */
+    [[-1.75,-2.1,-0.55,0.55],[0,-2.3,-0.7,0.62],[1.75,-2.1,-0.55,0.55],
+     [-2.5,1.95,-1.0,0.36],[2.5,1.95,-1.0,0.36],
+     [-2.65,-0.4,-1.15,0.4],[2.65,-0.4,-1.15,0.4]].forEach(function(cp){
       var cm=cloudMesh(cp[3], false);
       cm.position.set(cp[0], cp[1], cp[2]);
-      if(cp[4]) cm.rotation.z=cp[4];
       cell.add(cm);
     });
-    /* توهّج النفق: ضوء ناعم خلف الحلقة يشتدّ مع اقتراب الطائرة */
+    /* توهّج النفق: ضوء ناعم خلف اللوحة يشتدّ مع اقتراب الطائرة */
     var tGlow=new T.Sprite(new T.SpriteMaterial({map:gateGlowTex, transparent:true, opacity:0.14, depthWrite:false, fog:false}));
-    tGlow.scale.set(5.6, 5.6, 1); tGlow.position.z=-2.4;
+    tGlow.scale.set(7.6, 6.0, 1); tGlow.position.z=-2.4;
     cell.add(tGlow);
-    /* هالة الهدف/النبضة خلف الحلقة الأمامية */
+    /* هالة الهدف/النبضة خلف الإطار الأمامي */
     var halo=new T.Sprite(new T.SpriteMaterial({map:gateHaloTex, transparent:true, opacity:0, depthWrite:false, fog:false}));
-    halo.scale.set(6.2, 6.2, 1); halo.position.z=-0.9;
+    halo.scale.set(7.4, 5.8, 1); halo.position.z=-0.9;
     cell.add(halo);
-    cell.userData.ring=ring;
+    cell.userData.ring=frame;
     cell.userData.tGlow=tGlow;
     cell.userData.halo=halo;
     cell.userData.pulse=0;
@@ -14542,7 +14575,7 @@ function p3StartGame(st, T){
     if(fb){ fb.textContent=''; fb.className='feedback'; }
     var body=$('p3Body'); if(!body) return; body.innerHTML='';
     if(qbEl){
-      qbEl.innerHTML='<span class="p3-q-prompt">'+L('وين الشكل الصح للكلمة؟','Where\u2019s the correct form of the word?')+'</span>'
+      qbEl.innerHTML='<span class="p3-q-prompt">'+L('الشكل الصحيح؟','Which form is right?')+'</span>'
        +'<span class="p3-q-word">'+esc(hkStripMarks(it.w))+'</span>'
        +clipBtnHTML('p3QListenBtn', L('استمع','Listen'), L('إيقاف','Stop'), 'p3QPlay()', 'p3-q-listen');
       qbEl.style.display='flex';
@@ -14562,7 +14595,7 @@ function p3StartGame(st, T){
     gateSet=new T.Group();
     gates=opts.map(function(o, i){
       var lane=lanes[i];
-      var cell=gateCell();
+      var cell=gateCell(lane);
       cell.position.set(P3_LANES_X[lane], P3_LANES_Y[lane]-3.4, 0);
       cell.scale.setScalar(0.7);
       cell.userData.baseY=P3_LANES_Y[lane];
@@ -14588,10 +14621,10 @@ function p3StartGame(st, T){
     gateZ=SPAWNZ; resolved=false; gstate='fly';
     aimLane=-1; refreshAim();
   }
-  /* بناء 82: الحسم عند خط العبور — تنجح الطائرة إن كانت داخل فتحة حلقة
-     البوّابة الصحيحة لحظة العبور (نصف قطر سخيّ 1.95 للأطفال)؛ وإن عبرت
-     حلقة خاطئة أو فاتتها كل الحلقات فالارتطام اللطيف على البوّابة
-     المعنيّة/الأقرب كما كان، مع إظهار الصواب دائمًا. */
+  /* بناء 83: الحسم عند خط العبور — تنجح الطائرة إن كانت داخل لوحة
+     البوّابة الصحيحة لحظة العبور (مستطيل اللوحة بهامش سخيّ للأطفال)؛
+     وإن عبرت لوحة خاطئة أو فاتتها كل اللوحات فالارتطام اللطيف على
+     البوّابة المعنيّة/الأقرب كما كان، مع إظهار الصواب دائمًا. */
   function resolve(){
     resolved=true;
     var it=rounds[idx];
@@ -14602,7 +14635,7 @@ function p3StartGame(st, T){
       dx=planeState.x-P3_LANES_X[g.lane]; dy=planeState.y-P3_LANES_Y[g.lane];
       d=Math.sqrt(dx*dx+dy*dy);
       if(d<nd){ nd=d; near=g; }
-      if(d<=1.95) hit=g;
+      if(Math.abs(dx)<=2.35 && Math.abs(dy)<=1.95) hit=g;
     }
     gates.forEach(function(g){ g.plaque.classList.remove('aim'); });
     var rect=sceneEl.getBoundingClientRect();
@@ -14652,7 +14685,7 @@ function p3StartGame(st, T){
     if(!gates) return;
     if(!projV) projV=new T.Vector3();
     var dist=Math.max(8, -gateZ+8.8);
-    var sc=Math.max(0.5, Math.min(1.12, 30/dist));
+    var sc=Math.max(0.62, Math.min(1.18, 40/dist));
     var op=1;
     if(gateZ<-74) op=Math.max(0, (gateZ-SPAWNZ)/30);
     if(gstate==='exit' && gateZ>2) op=Math.max(0, (10-gateZ)/8);
@@ -14660,25 +14693,45 @@ function p3StartGame(st, T){
     var items=[], i, j, g;
     for(i=0;i<gates.length;i++){
       g=gates[i];
-      projV.set(P3_LANES_X[g.lane], P3_LANES_Y[g.lane]+2.75, gateZ);
+      projV.set(P3_LANES_X[g.lane], P3_LANES_Y[g.lane]+2.45, gateZ);
       projV.project(camera);
       var ax=(projV.x*0.5+0.5)*rect.width, ay=(-projV.y*0.5+0.5)*rect.height;
       items.push({g:g, ax:ax, ay:ay, cx:ax, cy:ay, w:g.plaque.offsetWidth*sc, h:g.plaque.offsetHeight*sc});
     }
-    items.sort(function(a, b){ return a.cy-b.cy; });
     var GAP=7;
-    for(i=0;i<items.length;i++){
-      var lo=topMin+items[i].h/2;
-      if(i>0) lo=Math.max(lo, items[i-1].cy+(items[i-1].h+items[i].h)/2+GAP);
-      if(items[i].cy<lo) items[i].cy=lo;
+    /* بناء 83: مستطيل الطائرة على الشاشة (إسقاط صندوق حولها) — عقبة
+       صلبة في مخطّط اللوحات حتى لا تحجب أيّ لوحة الطائرة أبدًا */
+    var pRect=null;
+    if(plane && plane.position){
+      var bx0=Infinity, by0=Infinity, bx1=-Infinity, by1=-Infinity;
+      var bcx=[2.4,-2.4], bcy=[1.3,-1.3], bcz=[0.5,-0.5];
+      for(var bxi=0;bxi<2;bxi++) for(var byi=0;byi<2;byi++) for(var bzi=0;bzi<2;bzi++){
+        projV.set(plane.position.x+bcx[bxi], plane.position.y+bcy[byi], plane.position.z+bcz[bzi]);
+        projV.project(camera);
+        var bsx=(projV.x*0.5+0.5)*rect.width, bsy=(-projV.y*0.5+0.5)*rect.height;
+        if(bsx<bx0)bx0=bsx; if(bsx>bx1)bx1=bsx; if(bsy<by0)by0=bsy; if(bsy>by1)by1=bsy;
+      }
+      if(isFinite(bx0) && bx1>bx0 && by1>by0) pRect={x0:bx0-GAP, y0:by0-GAP, x1:bx1+GAP, y1:by1+GAP};
     }
-    var lastIt=items[items.length-1];
-    if(lastIt && lastIt.cy+lastIt.h/2>rect.height-4){
-      var sh=(lastIt.cy+lastIt.h/2)-(rect.height-4), okShift=true;
-      for(i=0;i<items.length;i++) if(items[i].cy-sh-items[i].h/2<topMin) okShift=false;
-      if(okShift) for(i=0;i<items.length;i++) items[i].cy-=sh;
+    /* إخراج لوحة من مستطيل الطائرة على المحور الأصغر اختراقًا؛ وإن كان
+       الدفع لأعلى سيخترق شريط السؤال فيُدفَع أفقيًا بدلًا منه */
+    function p83PushOut(it){
+      if(!pRect) return;
+      var hw=it.w/2, hh=it.h/2;
+      var ox=Math.min(it.cx+hw, pRect.x1)-Math.max(it.cx-hw, pRect.x0);
+      var oy=Math.min(it.cy+hh, pRect.y1)-Math.max(it.cy-hh, pRect.y0);
+      if(ox<=0 || oy<=0) return;
+      if(oy<=ox){
+        var up=(it.cy < (pRect.y0+pRect.y1)/2);
+        if(up && it.cy-(oy+GAP)-hh < topMin)
+          it.cx += (it.cx < (pRect.x0+pRect.x1)/2 ? -1 : 1)*(ox+GAP);
+        else
+          it.cy += (up ? -1 : 1)*(oy+GAP);
+      } else {
+        it.cx += (it.cx < (pRect.x0+pRect.x1)/2 ? -1 : 1)*(ox+GAP);
+      }
     }
-    for(var pass2=0; pass2<2; pass2++){
+    function p83Pair(){
       for(i=0;i<items.length;i++){
         for(j=i+1;j<items.length;j++){
           var a=items[i], b=items[j];
@@ -14686,8 +14739,11 @@ function p3StartGame(st, T){
           var oy=(a.h+b.h)/2+GAP-Math.abs(a.cy-b.cy);
           if(ox>0 && oy>0){
             if(oy<=ox){
-              var push=oy/2;
-              if(a.cy<=b.cy){ a.cy-=push; b.cy+=push; } else { a.cy+=push; b.cy-=push; }
+              /* إن كانت العليا مثبّتة عند شريط السؤال فتتحرّك السفلى وحدها
+                 كامل المسافة — وإلا أعاد التثبيت التداخل من جديد */
+              var aUp=(a.cy<=b.cy), upIt=aUp?a:b, dnIt=aUp?b:a;
+              if(upIt.cy-upIt.h/2<=topMin+0.5){ dnIt.cy+=oy; }
+              else { var push=oy/2; upIt.cy-=push; dnIt.cy+=push; }
             } else {
               var pushX=ox/2;
               if(a.cx<=b.cx){ a.cx-=pushX; b.cx+=pushX; } else { a.cx+=pushX; b.cx-=pushX; }
@@ -14695,6 +14751,50 @@ function p3StartGame(st, T){
           }
         }
       }
+    }
+    /* بناء 83: اللوحات في صفّ واحد — سلسلة أفقية على خطّ الصفّ نفسه
+       (فلا تتكدّس اللوحات عموديًا بلا ضرورة) */
+    items.sort(function(a, b){ return a.cx-b.cx; });
+    for(i=1;i<items.length;i++){
+      var mnx=items[i-1].cx+(items[i-1].w+items[i].w)/2+GAP;
+      if(items[i].cx<mnx) items[i].cx=mnx;
+    }
+    var lastIX=items.length-1;
+    if(lastIX>0 && items[lastIX].cx+items[lastIX].w/2>rect.width-3){
+      var shx=(items[lastIX].cx+items[lastIX].w/2)-(rect.width-3), okShx=true;
+      for(i=0;i<items.length;i++) if(items[i].cx-shx-items[i].w/2<3) okShx=false;
+      if(okShx) for(i=0;i<items.length;i++) items[i].cx-=shx;
+    }
+    /* إزاحة الصفّ كوحدة واحدة خارج مستطيل الطائرة: تُختار أرخص إزاحة
+       ممكنة (لأعلى أولًا، ثم أفقيًا، والنزول أغلى ثمنًا) فتحافظ اللوحات
+       على صفّها ولا تتفرّق — وبذلك لا تحجب الطائرةَ لوحةٌ أبدًا */
+    if(pRect && items.length){
+      var rX0=Infinity, rY0=Infinity, rX1=-Infinity, rY1=-Infinity;
+      for(i=0;i<items.length;i++){
+        var itg=items[i];
+        if(itg.cx-itg.w/2<rX0) rX0=itg.cx-itg.w/2;
+        if(itg.cx+itg.w/2>rX1) rX1=itg.cx+itg.w/2;
+        if(itg.cy-itg.h/2<rY0) rY0=itg.cy-itg.h/2;
+        if(itg.cy+itg.h/2>rY1) rY1=itg.cy+itg.h/2;
+      }
+      if(rX1>pRect.x0 && rX0<pRect.x1 && rY1>pRect.y0 && rY0<pRect.y1){
+        var cands=[];
+        var dyU=pRect.y0-rY1; if(rY0+dyU>=topMin) cands.push({dx:0, dy:dyU, cost:Math.abs(dyU)});
+        var dxR=pRect.x1-rX0; if(rX1+dxR<=rect.width-3) cands.push({dx:dxR, dy:0, cost:Math.abs(dxR)*1.2});
+        var dxL=pRect.x0-rX1; if(rX0+dxL>=3) cands.push({dx:dxL, dy:0, cost:Math.abs(dxL)*1.2});
+        var dyD=pRect.y1-rY0; if(rY1+dyD<=rect.height-3) cands.push({dx:0, dy:dyD, cost:Math.abs(dyD)*3});
+        if(!cands.length){
+          cands=[{dx:0, dy:dyU, cost:Math.abs(dyU)}, {dx:dxR, dy:0, cost:Math.abs(dxR)*1.2}, {dx:dxL, dy:0, cost:Math.abs(dxL)*1.2}, {dx:0, dy:dyD, cost:Math.abs(dyD)*3}];
+        }
+        cands.sort(function(p, q){ return p.cost-q.cost; });
+        var mv=cands[0];
+        for(i=0;i<items.length;i++){ items[i].cx+=mv.dx; items[i].cy+=mv.dy; }
+      }
+    }
+    for(var pass2=0; pass2<2; pass2++) p83Pair();
+    for(var op2=0; op2<2; op2++){
+      for(i=0;i<items.length;i++) p83PushOut(items[i]);
+      p83Pair();
     }
     for(i=0;i<items.length;i++){
       var it3=items[i];
@@ -14706,6 +14806,23 @@ function p3StartGame(st, T){
         it3.g.dot.style.transform='translate('+it3.ax.toFixed(1)+'px,'+it3.ay.toFixed(1)+'px) translate(-50%,-50%)';
         it3.g.dot.style.opacity=op.toFixed(2);
       }
+    }
+    /* بناء 83: تلميع أخير بعد التثبيت على الحوافّ: فكّ أيّ تداخل أعاده
+       التثبيت، ثم إخراج من مستطيل الطائرة، ثم فكّ أخير — وبعدها تُعاد
+       كتابة تحويلات كل اللوحات من مواضعها النهائية حتى يطابق الرسم
+       الحساب تمامًا، وكشف المستطيلات للمختبِر الآلي */
+    p83Pair();
+    for(i=0;i<items.length;i++) p83PushOut(items[i]);
+    p83Pair();
+    for(i=0;i<items.length;i++){
+      var it4=items[i], hw4=it4.w/2;
+      if(it4.cx-hw4<3) it4.cx=hw4+3;
+      if(it4.cx+hw4>rect.width-3) it4.cx=rect.width-3-hw4;
+      it4.g.plaque.style.transform='translate('+it4.cx.toFixed(1)+'px,'+it4.cy.toFixed(1)+'px) translate(-50%,-50%) scale('+sc.toFixed(3)+')';
+    }
+    if(window.__P3){
+      window.__P3.planeRect=pRect;
+      window.__P3.plaqueBoxes=items.map(function(b){ return {x0:b.cx-b.w/2, y0:b.cy-b.h/2, x1:b.cx+b.w/2, y1:b.cy+b.h/2, op:op}; });
     }
   }
   function frame(ts){
