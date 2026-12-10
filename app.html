@@ -5223,6 +5223,15 @@ function runTFList(body, items, fb, onDone){
   }
   render();
 }
+/* ترتيب الجمل: يقبل الترتيب الأصلي وأي ترتيب بديل صحيح نحويًا (alts) —
+   فمثلًا «الطالبُ يكتبُ الدرسَ» جملة اسمية صحيحة مثل «يكتبُ الطالبُ الدرسَ»،
+   وكان الفحص القديم (مطابقة حرفية لترتيب واحد) يرفضها خطأً. */
+function orderOk(placedWords, item){
+  function same(arr){ return arr && arr.length===placedWords.length && arr.every(function(w,i){ return w===placedWords[i]; }); }
+  if(same(item.words)) return true;
+  if(item.alts) for(var k=0;k<item.alts.length;k++) if(same(item.alts[k])) return true;
+  return false;
+}
 function runBuildList(body, items, fb, onDone){
   var idx=0;
   function render(){
@@ -5240,8 +5249,9 @@ function runBuildList(body, items, fb, onDone){
         c.onclick=function(){ placed=placed.filter(function(x){ return x!==o; }); c.remove(); b.disabled=false; sfx('tap'); };
         area.appendChild(c); sfx('tap');
         if(placed.length===correct.length){
-          var ok=placed.every(function(x,i2){ return x.i===i2; });
-          if(ok){ fb.textContent=L('جملة صحيحة: ','Correct sentence: ')+correct.join(' '); fb.className='feedback good'; sfx('correct'); sparkle(area); nahhoReact(true); idx++;
+          var placedWords=placed.map(function(x){ return x.w; });
+          var ok=orderOk(placedWords, items[idx]);
+          if(ok){ fb.textContent=L('جملة صحيحة: ','Correct sentence: ')+placedWords.join(' '); fb.className='feedback good'; sfx('correct'); sparkle(area); nahhoReact(true); idx++;
             setTimeout(function(){ fb.textContent=''; if(idx>=items.length) onDone(area); else render(); },1400); }
           else { fb.textContent=L('الترتيب ليس صحيحًا… اضغط كلمة لإعادتها وجرّب من جديد.','The order is not right… tap a word to return it and try again.'); fb.className='feedback bad'; sfx('wrong'); nahhoReact(false); }
         }
@@ -5787,7 +5797,7 @@ var TF_BANK=[
  {s:'ظنَّ وأخواتها تنصب مفعولًا واحدًا فقط',t:false,why:'تنصب مفعولين أصلهما المبتدأ والخبر.'},
  {s:'المستثنى بعد «إلا» في الكلام التام المثبت منصوب',t:true,why:'حضرَ الطلابُ إلا عليًّا.'}];
 var MEM_PAIRS=[['أداة نصب','لنْ'],['أداة جزم','لمْ'],['مثنى','ولدانِ'],['جمع مؤنث سالم','طالبات'],['حرف جر','على'],['ضمير غائب','هو'],['ظرف زمان','صباحًا'],['اسم إشارة','هذا'],['مفعول مطلق','اجتهادًا'],['أداة استفهام للعدد','كم'],['نائب فاعل','الدرسُ في «كُتِبَ الدرسُ»'],['تمييز','أرزًا في «كيلو أرزًا»'],['ممنوع من الصرف','مساجد'],['توكيد معنوي','كلُّهم']];
-var BUILD_BANK=[{words:['العلمُ','نافعٌ']},{words:['يكتبُ','الطالبُ','الدرسَ']},{words:['الحديقةُ','أزهارُها','جميلةٌ']},{words:['ذهبَ','الولدُ','إلى','المدرسةِ']},{words:['عادَ','الجنديُّ','منتصرًا']},{words:['إنَّ','المثابرةَ','طريقُ','التفوقِ']},{words:['يا','طالبَ','العلمِ','اجتهدْ']}];
+var BUILD_BANK=[{words:['العلمُ','نافعٌ']},{words:['يكتبُ','الطالبُ','الدرسَ'],alts:[['الطالبُ','يكتبُ','الدرسَ']]},{words:['الحديقةُ','أزهارُها','جميلةٌ']},{words:['ذهبَ','الولدُ','إلى','المدرسةِ'],alts:[['الولدُ','ذهبَ','إلى','المدرسةِ']]},{words:['عادَ','الجنديُّ','منتصرًا'],alts:[['الجنديُّ','عادَ','منتصرًا']]},{words:['إنَّ','المثابرةَ','طريقُ','التفوقِ']},{words:['يا','طالبَ','العلمِ','اجتهدْ']}];
 var HUNT_BANK={'اسم':['كتاب','شجرة','معلّم','نهر','قلم','حديقة','أسد','مدرسة'],'فعل':['كتبَ','يلعبُ','يقرأُ','شربَ','يرسمُ','نامَ','يسبحُ','جرى'],'حرف':['في','من','إلى','على','عن','بـ','لـ','كـ']};
 var hubTimer=null;
 function clearHubTimer(){ if(hubTimer){ clearInterval(hubTimer); hubTimer=null; } }
@@ -7107,7 +7117,7 @@ function printReport(){
 }
 
 /* ---------- لعبة: رتّب الجملة (سحب أو ضغط) ---------- */
-var DRAG_BANK=[{words:['العلمُ','نافعٌ']},{words:['يكتبُ','الطالبُ','الدرسَ']},{words:['ذهبَ','الولدُ','إلى','المدرسةِ']},{words:['الحديقةُ','أزهارُها','جميلةٌ']},{words:['عادَ','الجنديُّ','منتصرًا']},{words:['إنَّ','المثابرةَ','طريقُ','التفوقِ']},{words:['يقرأُ','أخي','قصةً','ممتعةً']},{words:['المكتبةُ','قريبةٌ','من','بيتنا']},{words:['يا','طالبَ','العلمِ','اجتهدْ']},{words:['كُتِبَ','الدرسُ','على','السبورةِ']}];
+var DRAG_BANK=[{words:['العلمُ','نافعٌ']},{words:['يكتبُ','الطالبُ','الدرسَ'],alts:[['الطالبُ','يكتبُ','الدرسَ']]},{words:['ذهبَ','الولدُ','إلى','المدرسةِ'],alts:[['الولدُ','ذهبَ','إلى','المدرسةِ']]},{words:['الحديقةُ','أزهارُها','جميلةٌ']},{words:['عادَ','الجنديُّ','منتصرًا'],alts:[['الجنديُّ','عادَ','منتصرًا']]},{words:['إنَّ','المثابرةَ','طريقُ','التفوقِ']},{words:['يقرأُ','أخي','قصةً','ممتعةً'],alts:[['أخي','يقرأُ','قصةً','ممتعةً']]},{words:['المكتبةُ','قريبةٌ','من','بيتنا']},{words:['يا','طالبَ','العلمِ','اجتهدْ']},{words:['كُتِبَ','الدرسُ','على','السبورةِ'],alts:[['الدرسُ','كُتِبَ','على','السبورةِ']]}];
 function startDragGame(st){
   clearHubTimer();
   st.innerHTML='<div class="play-box"><h4>'+L('رتّب الجملة','Arrange the Sentence')+'</h4><p class="hint">'+L('اسحب الكلمات إلى منطقة الجملة بالترتيب الصحيح، أو اضغطها لتُنقل — واضغط كلمة في الجملة لإعادتها.','Drag the words into the sentence area in the correct order, or tap to move them — tap a word in the sentence to send it back.')+'</p><div id="tbody"></div><div class="feedback" id="dfb"></div></div>';
@@ -7126,8 +7136,9 @@ function startDragGame(st){
       c.onclick=function(){ placed=placed.filter(function(x){ return x!==o; }); c.remove(); srcBtn.disabled=false; sfx('tap'); };
       area.appendChild(c); sfx('tap');
       if(placed.length===correct.length){
-        var ok=placed.every(function(x,i2){ return x.i===i2; });
-        if(ok){ fb.textContent=L('جملة صحيحة: ','Correct sentence: ')+correct.join(' '); fb.className='feedback good'; sfx('correct'); sparkle(area); nahhoReact(true); idx++;
+        var placedWords=placed.map(function(x){ return x.w; });
+        var ok=orderOk(placedWords, items[idx]);
+        if(ok){ fb.textContent=L('جملة صحيحة: ','Correct sentence: ')+placedWords.join(' '); fb.className='feedback good'; sfx('correct'); sparkle(area); nahhoReact(true); idx++;
           setTimeout(function(){ fb.textContent=''; if(idx>=items.length){ addStars(2, st); confetti(70); hubResult(L('أحسنت الترتيب!','Great Arranging!'), [L('رتّبت <b>٤ جمل</b> بالسحب والضغط بنجاح','You arranged <b>4 sentences</b> by dragging and tapping')], 2, 'drag'); } else render(); },1400); }
         else { fb.textContent=L('الترتيب ليس صحيحًا… اضغط كلمة لإعادتها وجرّب من جديد.','The order is not right… tap a word to return it and try again.'); fb.className='feedback bad'; sfx('wrong'); nahhoReact(false); }
       }
@@ -11588,7 +11599,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#59C3AC;background:#114139}
    تظهر مجددًا لتلك النسخة، وتظهر من جديد لأي نسخة أحدث قادمة. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-89';
+var APP_BUILD='20261205-90';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
