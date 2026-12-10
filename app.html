@@ -2391,6 +2391,11 @@ html[data-theme="dark"] .fz-speak{background:#2D2115}
 <div id="certModal" style="display:none;position:fixed;inset:0;z-index:180;background:rgba(0,30,25,.72);overflow-y:auto;padding:18px 12px">
   <div style="max-width:860px;margin:0 auto">
     <div id="certStyleBar"></div>
+    <div id="certNameBar" style="display:none;max-width:860px;margin:0 auto 10px;background:rgba(255,255,255,.92);border:1.5px solid #E1A02D;border-radius:12px;padding:10px 12px">
+      <label for="certForNameInput" style="display:block;font-weight:700;color:#026758;margin-bottom:6px">اسم الطالب على هذه الشهادة:</label>
+      <input id="certForNameInput" class="cert-input" style="margin:0;width:100%" placeholder="اسم الطالب/ة"/>
+      <small style="display:block;color:#5A6D66;margin-top:6px">غيّر الاسم لتنزيل الشهادة لطالب آخر — اسم ملفك الشخصي لا يتغير.</small>
+    </div>
     <div id="certModalBody"></div>
     <div style="display:flex;gap:9px;justify-content:center;margin-top:14px;flex-wrap:wrap">
       <button class="big-btn" id="certDownloadBtn">تحميل الشهادة صورة</button>
@@ -5431,13 +5436,13 @@ function certMedalHTML(wi,color,accent,label,inner,nameCol){
   return '<div class="cert-medal-wrap"><div class="cert-rosette">'+starburstSVG(accent,106)+'<div class="cert-medal" style="width:78px;height:78px;overflow:hidden;background:radial-gradient(circle at 34% 30%,'+accent+','+color+' 70%);box-shadow:0 0 0 3px '+accent+',0 0 0 6px rgba(255,255,255,.65),0 12px 22px rgba(0,0,0,.25)">'+CERT_SEAL_IMG_HTML+(inner||certMotifSVG(wi,40,'#FFFFFF'))+'</div></div><div class="cert-ribbons lg"><i style="background:'+color+'"></i><i style="background:'+accent+'"></i></div><div class="cert-medal-name" style="color:'+(nameCol||color)+'">'+label+'</div></div>';
 }
 /* رقم تسلسلي ثابت للشهادة — يُشتق من اسم الطالب ومفتاح الشهادة وتاريخ إصدارها */
-function certSerial(info){ var seed=(state.childName||'')+'#'+(info.key||'')+'#'+(info.date||''); var h1=0,h2=7; for(var i=0;i<seed.length;i++){ var c=seed.charCodeAt(i); h1=((h1*31)+c)>>>0; h2=((h2*17)+c*(i+3))>>>0; } var s=(h1.toString(36)+h2.toString(36)).toUpperCase().replace(/[^A-Z0-9]/g,''); while(s.length<8) s+='0'; return 'NHW-'+s.slice(0,4)+'-'+s.slice(4,8); }
+function certSerial(info){ var seed=certName()+'#'+(info.key||'')+'#'+(info.date||''); var h1=0,h2=7; for(var i=0;i<seed.length;i++){ var c=seed.charCodeAt(i); h1=((h1*31)+c)>>>0; h2=((h2*17)+c*(i+3))>>>0; } var s=(h1.toString(36)+h2.toString(36)).toUpperCase().replace(/[^A-Z0-9]/g,''); while(s.length<8) s+='0'; return 'NHW-'+s.slice(0,4)+'-'+s.slice(4,8); }
 /* التاريخ الهجري الموافق لتاريخ إصدار الشهادة (للشهادات ذات التاريخ المحفوظ) */
 function certHijri(info,en){ if(!info||!info.iso) return ''; var d=new Date(info.iso+'T12:00:00'); if(isNaN(d)) return ''; try{ return new Intl.DateTimeFormat(en?'en-u-ca-islamic-umalqura':'ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(d); }catch(e){ try{ return new Intl.DateTimeFormat(en?'en-u-ca-islamic':'ar-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(d); }catch(e2){ return ''; } } }
 function certHTML(info, sample){
   var en = LANG()==='en';
   if(info.kind==='excellence'){
-    var nm= sample ? '………………' : (state.childName? esc(state.childName) : '………………');
+    var nm= sample ? '………………' : (certName()? esc(certName()) : '………………');
     var crownWM='<svg width="250" height="250" viewBox="0 0 24 24" fill="#F1C138" aria-hidden="true"><path d="M3 18h18l-1.6-9.5L14 13l-2-6.5L10 13l-5.4-4.5L3 18Zm0 2.2h18V22H3z"/></svg>';
     var crownMedal='<svg width="38" height="38" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M3 18h18l-1.6-9.5L14 13l-2-6.5L10 13l-5.4-4.5L3 18Zm0 2.2h18V22H3z"/></svg>';
     var xSerial= sample?'':certSerial(info); var xHij= sample?'':certHijri(info,en);
@@ -5465,7 +5470,7 @@ function certHTML(info, sample){
      +'<p style="font-size:.78rem;opacity:.75;margin:12px 0 0">'+(en?'Exclusive content for Student & Teacher Platform students — All rights reserved © Student & Teacher Platform':'محتوى حصري لطلاب منصة الطالب والمعلم — جميع الحقوق محفوظة © منصة الطالب والمعلم')+'</p>'
      +'</div></div></div>';
   }
-  var name= sample ? '………………' : (state.childName? esc(state.childName) : '………………');
+  var name= sample ? '………………' : (certName()? esc(certName()) : '………………');
   var main = info.kind==='unit'
     ? (en ? 'In appreciation of excellence in the unit quiz: <b>'+esc(info.title)+'</b>'
           : 'تقديرًا لتفوقه في اختبار وحدة: <b>'+esc(info.title)+'</b>')
@@ -5505,6 +5510,15 @@ function certHTML(info, sample){
 var currentCertKey=null;
 var certPreviewMode=false;
 var certPreviewInfo=null;
+/* اسم الطالب الظاهر على الشهادة المفتوحة — افتراضيًا اسم البطل، ويمكن تغييره
+   من شريط الاسم لتنزيل الشهادة لطالب آخر دون تغيير الملف الشخصي */
+var certForName='';
+function certName(){ return (certForName||'').trim() || state.childName || ''; }
+function certFileName(key){
+  var nm=certName().replace(/[\/\\:*?"<>|]/g,'').trim().replace(/\s+/g,'-');
+  if(nm.length>40) nm=nm.slice(0,40);
+  return 'shahada-'+key+(nm?'-'+nm:'')+'.jpg';
+}
 /* شريط اختيار نمط الشهادة — يظهر مع كل شهادة (عدا التميّز الذهبية دائمًا) */
 function renderCertStyleBar(info){
   var bar=$('certStyleBar'); if(!bar) return;
@@ -5525,7 +5539,9 @@ function setCertStyle(id){
 }
 function openCertModal(key){
   var info=certInfo(key); if(!info) return; currentCertKey=key; certPreviewMode=false; certPreviewInfo=null;
+  certForName=state.childName||'';
   var db=$('certDownloadBtn'); if(db) db.style.display='';
+  var nb=$('certNameBar'); if(nb) nb.style.display='none';
   if(!state.childName){
     renderCertStyleBar(null);
     $('certModalBody').innerHTML='<div class="cert"><h3>'+L('قبل شهادتك الأولى…','Before your first certificate…')+'</h3><p>'+L('ما اسم البطل الذي سيظهر على الشهادات؟','What is the hero’s name that will appear on the certificates?')+'</p>'
@@ -5534,18 +5550,33 @@ function openCertModal(key){
   } else {
     $('certModalBody').innerHTML=certHTML(info);
     renderCertStyleBar(info);
+    showCertNameBar();
   }
   $('certModal').style.display='block';
   applyLang($('certModal'));
 }
+/* شريط اسم الطالب على الشهادة: تغييره يحدّث المعاينة فورًا دون تغيير الملف الشخصي */
+function showCertNameBar(){
+  var nb=$('certNameBar'), inp=$('certForNameInput');
+  if(!nb || !inp) return;
+  nb.style.display='';
+  if(document.activeElement!==inp) inp.value=certName();
+  inp.oninput=function(){
+    certForName=inp.value;
+    if(currentCertKey){ var inf=certInfo(currentCertKey); if(inf) $('certModalBody').innerHTML=certHTML(inf); }
+  };
+}
 function saveNameFromCert(){
   var v=($('certNameInput').value||'').trim(); if(!v){ sfx('wrong'); return; }
   state.childName=v; save(); sfx('level');
-  if(currentCertKey){ var inf=certInfo(currentCertKey); $('certModalBody').innerHTML=certHTML(inf); renderCertStyleBar(inf); applyLang($('certModal')); }
+  certForName=v;
+  if(currentCertKey){ var inf=certInfo(currentCertKey); $('certModalBody').innerHTML=certHTML(inf); renderCertStyleBar(inf); applyLang($('certModal')); showCertNameBar(); }
   var ci=$('childNameInput'); if(ci) ci.value=v;
 }
 function closeCertModal(){
   $('certModal').style.display='none';
+  certForName='';
+  var nb=$('certNameBar'); if(nb) nb.style.display='none';
   /* لحظة إنجاز (شهادة) — الوقت المناسب الوحيد لطلب التقييم */
   setTimeout(function(){ if(typeof maybeAskRate==='function') maybeAskRate(true); },700);
 }
@@ -5577,7 +5608,7 @@ function drawCertDividerCanvas(x,cy,col){ x.save(); x.strokeStyle=col; x.lineWid
    (WebView لا ينزّل الملفات بنفسه) — وفي المتصفح يُنزّل بالطريقة العادية. */
 function downloadCertCanvas(cv, fileName){
   var dataUrl=null;
-  try{ dataUrl=cv.toDataURL('image/png'); }catch(e){}
+  try{ dataUrl=cv.toDataURL('image/jpeg', 0.92); }catch(e){}
   if(!dataUrl) return;
   try{
     if(window.ShareBridge && typeof window.ShareBridge.saveImage==='function'){ window.ShareBridge.saveImage(dataUrl, fileName); return; }
@@ -5615,7 +5646,7 @@ function drawCertPNG(done){
   x.fillText(en?'This certificate is awarded to the student:':'تُمنح هذه الشهادة للطالب/ة:', 620, 352);
   if(sv.nameGold){ var ng=x.createLinearGradient(360,0,880,0); ng.addColorStop(0,'#937300'); ng.addColorStop(.32,'#E1A02D'); ng.addColorStop(.5,'#EFCD61'); ng.addColorStop(.68,'#E1A02D'); ng.addColorStop(1,'#937300'); x.fillStyle=ng; } else { x.fillStyle=sv.title; }
   x.font='700 64px "Baloo Bhaijaan 2", Amiri, serif';
-  x.fillText(state.childName||'——————', 620, 440);
+  x.fillText(certName()||'——————', 620, 440);
   x.strokeStyle=sv.accent; x.lineWidth=3; x.beginPath(); x.moveTo(360,466); x.lineTo(880,466); x.stroke();
   x.fillStyle=ink; x.font='500 33px Tajawal, sans-serif';
   var line = info.kind==='unit' ? (en? 'In appreciation of excellence in the unit quiz: '+info.title : 'تقديرًا لتفوقه في اختبار وحدة: '+info.title) : (en? 'For completing all lessons of the world: '+info.title+' — World Hero Badge' : 'لإتمامه بنجاح جميع دروس عالم: '+info.title+' — وسام بطل العالم');
@@ -5637,7 +5668,7 @@ function drawCertPNG(done){
   x.direction='rtl'; x.fillStyle=sv.title; x.font='700 22px Tajawal, sans-serif';
   x.fillText('حمّل تطبيق «مغامرات النحو» — منصة الطالب والمعلم', 620, 908);
   if(typeof done==='function'){ done(cv); return; }
-  downloadCertCanvas(cv, 'shahada-'+currentCertKey+'.png');
+  downloadCertCanvas(cv, certFileName(currentCertKey));
   });
 }
 $('certDownloadBtn').onclick=function(){ if(certPreviewMode||!currentCertKey) return; if(!state.childName){ saveNameFromCert(); if(!state.childName) return; var inf=certInfo(currentCertKey); $('certModalBody').innerHTML=certHTML(inf); renderCertStyleBar(inf); return; } drawCertPNG(); };
@@ -5716,6 +5747,8 @@ function renderCertGallery(){
 }
 function openCertPreview(wi){
   certPreviewMode=true; currentCertKey=null;
+  certForName='';
+  var nb=$('certNameBar'); if(nb) nb.style.display='none';
   certPreviewInfo={key:'p'+wi, kind:'world', wi:wi, title:wName(WORLDS[wi],wi), score:'', date:''};
   var db=$('certDownloadBtn'); if(db) db.style.display='none';
   $('certModalBody').innerHTML=certHTML(certPreviewInfo, true);
@@ -5725,6 +5758,8 @@ function openCertPreview(wi){
 }
 function openExcellencePreview(){
   certPreviewMode=true; currentCertKey=null;
+  certForName='';
+  var nb2=$('certNameBar'); if(nb2) nb2.style.display='none';
   certPreviewInfo={key:'px', kind:'excellence', title:'', score:'', date:''};
   var db=$('certDownloadBtn'); if(db) db.style.display='none';
   $('certModalBody').innerHTML=certHTML(certPreviewInfo, true);
@@ -7563,7 +7598,7 @@ function drawExcellencePNG(info, done){
   x.fillStyle='#FBF4D9'; x.font='500 33px Tajawal, sans-serif';
   x.fillText(en?'This certificate is proudly awarded to the student:':'تُمنح هذه الشهادة بفخرٍ واعتزاز للطالب/ة:', 620, 410);
   var ng2=x.createLinearGradient(360,0,880,0); ng2.addColorStop(0,'#937300'); ng2.addColorStop(.32,'#E1A02D'); ng2.addColorStop(.5,'#EFCD61'); ng2.addColorStop(.68,'#E1A02D'); ng2.addColorStop(1,'#937300'); x.fillStyle=ng2; x.font='700 64px "Baloo Bhaijaan 2", Amiri, serif';
-  x.fillText(state.childName||'——————', 620, 496);
+  x.fillText(certName()||'——————', 620, 496);
   x.strokeStyle='#F1C138'; x.lineWidth=3; x.beginPath(); x.moveTo(360,522); x.lineTo(880,522); x.stroke();
   x.fillStyle='#FBF4D9'; x.font='500 30px Tajawal, sans-serif';
   x.fillText(en?'For outstanding distinction in completing the full Grammar Adventures journey':'لتميّزه الاستثنائي وإتمامه رحلة «مغامرات النحو» كاملةً عبر العوالم الثمانية', 620, 568);
@@ -7582,7 +7617,7 @@ function drawExcellencePNG(info, done){
   x.direction='rtl'; x.fillStyle='#F8DB80'; x.font='700 22px Tajawal, sans-serif';
   x.fillText('حمّل تطبيق «مغامرات النحو» — منصة الطالب والمعلم', 620, 908);
   if(typeof done==='function'){ done(cv); return; }
-  downloadCertCanvas(cv, 'shahada-excellence.png');
+  downloadCertCanvas(cv, certFileName('excellence'));
   });
 }
 </script>
@@ -9759,22 +9794,22 @@ function openSocialCert(){
   openSocialModal();
 }
 /* مشاركة الشهادة نفسها كصورة: نفس رسم الشهادة المستخدم في التحميل،
-   يُشارك ملف PNG عبر سلسلة المشاركة (الصورة أولًا متى دعمها الجهاز) —
+   يُشارك ملف JPG عبر سلسلة المشاركة (الصورة أولًا متى دعمها الجهاز) —
    وإن تعذّر، تُفتح بطاقة المشاركة القديمة كبديل. */
 function shareCertImage(){
   if(certPreviewMode || !currentCertKey) return;
   var info=certInfo(currentCertKey); if(!info) return;
-  if(!state.childName){ showToast(L('سجّل اسم الطالب أولًا ليظهر على الشهادة','Register the student’s name first so it appears on the certificate')); return; }
-  var text=(info.kind==='excellence' ? L('شهادة التميّز — مغامرات النحو','Excellence Certificate — Grammar Adventures') : L('شهادتي من تطبيق مغامرات النحو','My certificate from the Grammar Adventures app'))+' — '+(state.childName||'')+' — '+L('منصة الطالب والمعلم','Student & Teacher Platform');
+  if(!certName()){ showToast(L('سجّل اسم الطالب أولًا ليظهر على الشهادة','Register the student’s name first so it appears on the certificate')); return; }
+  var text=(info.kind==='excellence' ? L('شهادة التميّز — مغامرات النحو','Excellence Certificate — Grammar Adventures') : L('شهادتي من تطبيق مغامرات النحو','My certificate from the Grammar Adventures app'))+' — '+certName()+' — '+L('منصة الطالب والمعلم','Student & Teacher Platform');
   try{
     drawCertPNG(function(cv){
       if(cv && cv.toBlob){
         cv.toBlob(function(blob){
           var file=null;
-          try{ if(blob && typeof File!=='undefined') file=new File([blob],'shahada.png',{type:'image/png'}); }catch(e){}
+          try{ if(blob && typeof File!=='undefined') file=new File([blob],certFileName(currentCertKey),{type:'image/jpeg'}); }catch(e){}
           if(file){ shareSocialChain(text, file); return; }
           openSocialCert();
-        },'image/png');
+        },'image/jpeg', 0.92);
       } else openSocialCert();
     });
   }catch(e){ openSocialCert(); }
@@ -11599,7 +11634,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#59C3AC;background:#114139}
    تظهر مجددًا لتلك النسخة، وتظهر من جديد لأي نسخة أحدث قادمة. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-90';
+var APP_BUILD='20261205-92';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
