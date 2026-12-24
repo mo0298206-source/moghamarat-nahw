@@ -6812,7 +6812,7 @@ var voiceToken=0;
 var AUDIO_MISS={};
 var voiceHandlers=null;
 function getVoiceAudio(){
-  if(!voiceAudio){ try{ voiceAudio=new Audio(); voiceAudio.preload='auto'; }catch(e){ voiceAudio=null; } }
+  if(!voiceAudio){ try{ voiceAudio=new Audio(); voiceAudio.preload='auto'; voiceAudio.volume=1; voiceAudio.muted=false; }catch(e){ voiceAudio=null; } }
   return voiceAudio;
 }
 function stopVoiceAudio(){
@@ -6944,7 +6944,14 @@ function speakViaDeviceEn(text, rate, onState){
   });
 }
 /* المسار الأول: مقطع مسجّل في مسار نسبي بجانب الصفحة — أي فشل يسقط بهدوء إلى نطق الجهاز */
-function tryRecordedClip(path, text, rate, onState, lang){
+var AUDIO_HOST='https://mo0298206-source.github.io/moghamarat-nahw/';
+function resolveAudioPath(path){
+  if(!path) return path;
+  if(/^https?:\/\//i.test(path)) return path;
+  return AUDIO_HOST+String(path).replace(/^\/+/, '');
+}
+function tryRecordedClip(path, text, rate, onState, lang, attempt){
+  path=resolveAudioPath(path);
   var a=getVoiceAudio();
   if(!a || AUDIO_MISS[path]){ if(lang==='en') speakViaDeviceEn(text, rate, onState); else speakViaDevice(text, rate, onState); return; }
   var tk=++voiceToken;
@@ -6963,9 +6970,13 @@ function tryRecordedClip(path, text, rate, onState, lang){
   function onEnded(){ if(tk!==voiceToken) return; cleanup(); stopSpeakUI(); }
   function onFail(){
     if(tk!==voiceToken || failed) return; failed=true; cleanup();
-    AUDIO_MISS[path]=1;
     stopVoiceAudio();
     speaking=false; speakingViaAudio=false;
+    if(!attempt){
+      setTimeout(function(){ tryRecordedClip(path+(path.indexOf('?')<0?'?':'&')+'retry='+Date.now(), text, rate, onState, lang, 1); }, 350);
+      return;
+    }
+    AUDIO_MISS[path]=1;
     if(lang==='en') speakViaDeviceEn(text, rate, onState); else speakViaDevice(text, rate, onState);
   }
   a.addEventListener('playing', onPlaying);
@@ -6982,7 +6993,7 @@ function tryRecordedClip(path, text, rate, onState, lang){
       var ready=false; try{ ready=!a.paused && a.readyState>=2; }catch(e){}
       if(!ready) onFail();
     }
-  }, 5000);
+  }, 30000);
 }
 /* نطق نص: مقطع مسجّل أولًا إن وُجد مساره، وإلا نطق الجهاز — onState(true) عند بدء النطق لتحديث زر الدرس */
 function speakText(text, rate, onState, audioPath, lang){
@@ -11634,7 +11645,7 @@ html[data-theme="dark"] .bottom-nav button.on{color:#59C3AC;background:#114139}
    تظهر مجددًا لتلك النسخة، وتظهر من جديد لأي نسخة أحدث قادمة. */
 (function(){
 'use strict';
-var APP_BUILD='20261205-92';
+var APP_BUILD='20261205-93';
 var REMOTE_BASE='https://mo0298206-source.github.io/moghamarat-nahw/';
 if(!('fetch' in window))return;
 var T={
